@@ -21,3 +21,9 @@ The replay compares stationary echoes, one translation for the full input area, 
 Rerun the collector to retry missing files. The evaluation timestamps are inclusive Jerusalem local scan times. The JSON groups scores by five-minute steps, so key 12 denotes one hour. CSI measures exact-pixel overlap across all rainy predictions and observations. FSS compares rain-covered fractions of roughly 5 km neighborhoods. Within-hour decisions use only dry starts with all twelve future scans present, and consecutive decisions can refer to the same onset. An onset is a dry-to-wet transition at the selected pixel. Lead time is measured from the scan timestamp. Archive download times cannot reconstruct delivery delays.
 
 The evaluation uses Python 3.12 and pySTEPS 1.19, whose source build requires an OpenMP-capable compiler. Test the replay with the same dependencies as evaluate.py.
+
+## Live model selection
+
+On 7 December 2026 the owner promoted the experimental three-scan Lucas–Kanade tracker with Gaussian smoothing (sigma 2 pixels) and an echo threshold of 0.35. The historical judge recorded HOLD because 522 of 670 blind starts met the input requirements, below the required 536. On those cases the weighted 15-minute CSI increased from 0.455 to 0.518.
+
+The primary and previous forecasts use the same three consecutive scans. The logger prints the exact verification time, rounded to the five-minute radar grid closest to 15 minutes after the check. `primary` and `previous` each predict an echo at the home pixel at that time. The cutoff is an internal decision threshold. A missing historical scan leaves the current observation available and the forecast marked unavailable. Use the replay's Python 3.12 and pySTEPS build prerequisites for this CLI.

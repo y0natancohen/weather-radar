@@ -1,6 +1,6 @@
 # /// script
-# requires-python = ">=3.11"
-# dependencies = ["numpy>=1.26,<3", "pillow>=10,<13"]
+# requires-python = ">=3.12,<3.13"
+# dependencies = ["numpy>=1.26,<3", "pillow>=10,<13", "opencv-python-headless>=4.9,<5", "pysteps==1.19.0"]
 # ///
 """Log IMS rain radar at one privately configured location every five minutes."""
 import argparse
@@ -10,7 +10,8 @@ import math
 import re
 import subprocess
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -72,6 +73,44 @@ def fetch(path):
     ).stdout
 
 
+FRAME_PATH = re.compile(r"/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_\d{12}_0\.png")
+PRIMARY = "lk:2:0.35"
+COMPARISON = "lk:nearest:0.50"
+
+
+@lru_cache(maxsize=6)
+def radar_bytes(path):
+    if not FRAME_PATH.fullmatch(path):
+        raise ValueError("IMS frame unavailable")
+    return fetch(path)
+
+
+def forecast_home(frames, scan, lat, lon):
+    from research.models import CENTER, HALF_SCORE, fields, image_fields, pixel
+
+    x, y = pixel(lat, lon)
+    x += HALF_SCORE - CENTER[0]
+    y += HALF_SCORE - CENTER[1]
+    if not (0 <= x < 2*HALF_SCORE and 0 <= y < 2*HALF_SCORE):
+        raise ValueError("location outside evaluated forecast area")
+    by_time = {f["forecast_time"]: f for f in frames}
+    past = []
+    for offset in (10, 5, 0):
+        key = (scan - timedelta(minutes=offset)).strftime("%Y-%m-%d %H:%M:%S")
+        if key not in by_time:
+            raise ValueError("missing consecutive IMS scan")
+        past.append(image_fields(io.BytesIO(radar_bytes(by_time[key]["file_name"]))))
+    age = time.time() - scan.timestamp()
+    if not 0 <= age <= 900:
+        raise ValueError("scan expired before forecast")
+    lead = math.floor((age + 900) / 300 + 0.5)
+    target = scan + timedelta(minutes=5*lead)
+    readings = {model: ("echo" if pred[y,x] else "no echo")
+                for model, _, _, pred in fields(past,[PRIMARY, COMPARISON],leads=(lead,))}
+    return (f"forecast for {target:%Y-%m-%d %H:%M %Z} | primary={readings[PRIMARY]} "
+            f"| previous={readings[COMPARISON]} | scan lead={5*lead} min")
+
+
 def poll(lat, lon):
     scan_label = "unknown"
     try:
@@ -80,17 +119,22 @@ def poll(lat, lon):
         scan = datetime.fromisoformat(frame["forecast_time"]).replace(tzinfo=LOCAL)
         scan_label = scan.strftime("%Y-%m-%d %H:%M %Z")
         path = frame["file_name"]
-        if not re.fullmatch(r"/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_\d{12}_0\.png", path):
+        if not FRAME_PATH.fullmatch(path):
             raise ValueError("IMS frame unavailable")
         age = time.time() - scan.timestamp()
         if not 0 <= age <= 15 * 60:
             raise ValueError("stale or future scan")
-        with Image.open(io.BytesIO(fetch(path))) as image:
+        with Image.open(io.BytesIO(radar_bytes(path))) as image:
             home, nearest = radar_reading(image, lat, lon)
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError) as exc:
         log(f"IMS scan {scan_label} | home=unknown | nearest=unknown | {exc}")
         return False
-    log(f"IMS scan {scan_label} | home={home} | nearest={nearest}")
+    try:
+        outlook = forecast_home(frames, scan, lat, lon)
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError) as exc:
+        log(f"IMS scan {scan_label} | home={home} | nearest={nearest} | forecast unavailable | {exc}")
+        return False
+    log(f"IMS scan {scan_label} | home={home} | nearest={nearest} | {outlook}")
     return True
 
 

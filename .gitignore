@@ -2,3 +2,5 @@
 rain.log
 __pycache__/
 .env
+
+.radar-week/

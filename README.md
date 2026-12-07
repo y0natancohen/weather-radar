@@ -10,3 +10,14 @@ Each row in `rain.log` includes Jerusalem local check time, IMS scan time, wheth
     tail -f rain.log
 
 The observe commands append manual ground observations without querying IMS. To run the tests, use `uv run --with numpy --with pillow python -m unittest -v`.
+
+## Replay a week
+
+The replay compares stationary echoes, one translation for the full input area, OpenCV Farnebäck flow and pySTEPS Lucas–Kanade flow. It uses three consecutive five-minute scan times before issuing a forecast. Each method sees a roughly 200 km square around central Tel Aviv. The score covers the central 66 × 66 pixels, about 40 km across. The response is a visible radar echo. Local coverage gaps and ground-level precipitation can differ from that response.
+
+    python3 collect_radar.py .radar-week 2026-11-30T12:20 2026-12-07T12:15
+    uv run evaluate.py .radar-week 2026-11-30T12:20 2026-12-07T12:15 > .radar-week/scores.json
+
+Rerun the collector to retry missing files. The evaluation timestamps are inclusive Jerusalem local scan times. The JSON groups scores by five-minute steps, so key 12 denotes one hour. CSI measures exact-pixel overlap across all rainy predictions and observations. FSS compares rain-covered fractions of roughly 5 km neighborhoods. Within-hour decisions use only dry starts with all twelve future scans present, and consecutive decisions can refer to the same onset. An onset is a dry-to-wet transition at the selected pixel. Lead time is measured from the scan timestamp. Archive download times cannot reconstruct delivery delays.
+
+The evaluation uses Python 3.12 and pySTEPS 1.19, whose source build requires an OpenMP-capable compiler. Test the replay with the same dependencies as evaluate.py.

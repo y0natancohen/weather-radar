@@ -1,19 +1,28 @@
-"""Small AccuWeather MinuteCast field test. Run with uv run rain.py."""
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["numpy>=1.26,<3", "pillow>=10,<13"]
+# ///
+"""Log IMS rain radar at one privately configured location every five minutes."""
 import argparse
+import io
 import json
-import os
+import math
+import re
 import subprocess
-import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+
+import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 LOCAL = ZoneInfo("Asia/Jerusalem")
+BASE = "https://ims.gov.il"
+# The IMS viewer stretches its IMSRadar overlay between these Leaflet bounds.
+WEST, EAST = 31.7662931774178858, 37.864813247553009
+SOUTH, NORTH = 29.4468656950938161, 34.5318966003582659
 
 
 def log(message):
@@ -23,60 +32,87 @@ def log(message):
     print(line, flush=True)
 
 
-def forecast_row(payload):
-    def at(minute):
-        for segment in payload["Summaries"]:
-            if segment["StartMinute"] <= minute <= segment["EndMinute"]:
-                kind = segment["Type"]
-                if not kind:
-                    return "unknown"
-                return "dry" if kind.casefold() == "no precipitation" else kind
-        return "unknown"
-
-    outlook = " | ".join(f"{label}={at(m)}" for label, m in
-                         [("now", 0), ("+10m", 10), ("+15m", 15), ("+30m", 30)])
-    return f"AccuWeather forecast | {outlook} | {payload['Summary']['Phrase']}"
+def mercator(lat):
+    return math.asinh(math.tan(math.radians(lat)))
 
 
-def api_key():
-    if os.environ.get("ACCUWEATHER_API_KEY"):
-        return os.environ["ACCUWEATHER_API_KEY"]
-    if sys.platform == "darwin":
-        result = subprocess.run(["security", "find-generic-password", "-s",
-                                 "weather-radar-accuweather", "-w"], capture_output=True, text=True)
-        if result.returncode == 0 and result.stdout.strip():
-            return result.stdout.strip()
-    raise SystemExit("MinuteCast key needed. Set ACCUWEATHER_API_KEY or use the Keychain entry in README.md.")
+def radar_reading(image, lat, lon):
+    if not (SOUTH < lat < NORTH and WEST < lon < EAST):
+        raise ValueError("location outside IMS image")
+    if image.mode != "P" or "transparency" not in image.info:
+        raise ValueError("unexpected IMS image format")
+    rgba = np.asarray(image.convert("RGBA"))
+    alpha = rgba[:, :, 3]
+    wet = alpha == 255
+    if np.any((alpha != 0) & ~wet) or np.any(wet & (rgba[:, :, :3].max(axis=2) == rgba[:, :, :3].min(axis=2))):
+        raise ValueError("unexpected IMS overlay colors")
+    height, width = wet.shape
+    top = mercator(NORTH)
+    span = top - mercator(SOUTH)
+    col = int((lon - WEST) / (EAST - WEST) * width)
+    row = int((top - mercator(lat)) / span * height)
+    if wet[row, col]:
+        return "rain detected", "0 km"
+    rows, cols = np.nonzero(wet)
+    if not len(rows):
+        return "no echo detected", "none detected in image"
+    phi = np.arctan(np.sinh(top - (rows + 0.5) / height * span))
+    delta_lon = np.radians(WEST + (cols + 0.5) / width * (EAST - WEST) - lon)
+    home_phi = math.radians(lat)
+    hav = np.sin((phi - home_phi) / 2)**2 + np.cos(phi) * math.cos(home_phi) * np.sin(delta_lon / 2)**2
+    km = 12742 * math.asin(math.sqrt(float(hav.min())))
+    return "no echo detected", f"{km:.1f} km"
+
+
+def fetch(path):
+    # The system curl uses the macOS trust store even under uv-managed Python.
+    return subprocess.run(
+        ["curl", "--fail", "--silent", "--show-error", "--max-time", "20", BASE + path],
+        check=True, capture_output=True,
+    ).stdout
+
+
+def poll(lat, lon):
+    scan_label = "unknown"
+    try:
+        frames = json.loads(fetch("/he/radar_satellite"))["data"]["types"]["IMSRadar"]
+        frame = max(frames, key=lambda item: item["forecast_time"])
+        scan = datetime.fromisoformat(frame["forecast_time"]).replace(tzinfo=LOCAL)
+        scan_label = scan.strftime("%Y-%m-%d %H:%M %Z")
+        path = frame["file_name"]
+        if not re.fullmatch(r"/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_\d{12}_0\.png", path):
+            raise ValueError("IMS frame unavailable")
+        age = time.time() - scan.timestamp()
+        if not 0 <= age <= 15 * 60:
+            raise ValueError("stale or future scan")
+        with Image.open(io.BytesIO(fetch(path))) as image:
+            home, nearest = radar_reading(image, lat, lon)
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError) as exc:
+        log(f"IMS scan {scan_label} | home=unknown | nearest=unknown | {exc}")
+        return False
+    log(f"IMS scan {scan_label} | home={home} | nearest={nearest}")
+    return True
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checks", type=int, choices=range(1, 51), default=12, metavar="1..50")
-    parser.add_argument("--observe", choices=["rain", "dry"], help="Record what you see and exit.")
+    parser.add_argument("--checks", type=int, help="Stop after this many checks (default: keep running).")
+    parser.add_argument("--observe", choices=["rain", "dry"])
     args = parser.parse_args()
     if args.observe:
         log(f"observed | {args.observe}")
         return
-    key = api_key()
+    if args.checks is not None and args.checks < 1:
+        parser.error("--checks must be positive")
     location = json.loads((ROOT / ".location.json").read_text())
-    query = urlencode({"q": f"{location['latitude']:.3f},{location['longitude']:.3f}"})
-    req = Request("https://dataservice.accuweather.com/forecasts/v1/minute?" + query,
-                  headers={"Authorization": f"Bearer {key}"})
-    for check in range(args.checks):
-        started = time.monotonic()
-        try:
-            with urlopen(req, timeout=20) as response:
-                log(forecast_row(json.load(response)))
-        except HTTPError as error:
-            log(f"forecast unavailable | HTTP {error.code}")
-            if error.code < 500 or check == args.checks - 1:
-                raise SystemExit(1) from error
-        except (TimeoutError, URLError, ConnectionError) as error:
-            log(f"forecast unavailable | {type(error).__name__}")
-            if check == args.checks - 1:
-                raise SystemExit(1) from error
-        if check + 1 < args.checks:
-            time.sleep(max(0, 300 - (time.monotonic() - started)))
+    checks = 0
+    while True:
+        start = time.monotonic()
+        ok = poll(location["latitude"], location["longitude"])
+        checks += 1
+        if checks == args.checks:
+            raise SystemExit(0 if ok else 1)
+        time.sleep(max(0, 300 - (time.monotonic() - start)))
 
 
 if __name__ == "__main__":

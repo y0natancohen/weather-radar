@@ -1,12 +1,12 @@
-# Weather radar
+# IMS rain radar logger
 
-A five-minute AccuWeather MinuteCast logger for one location. Requires Python 3.9+ with Jerusalem time zone data and a MinuteCast-enabled key. Save coordinates locally in `.location.json` as a JSON object with numeric `latitude` and `longitude` fields. The client sends coordinates rounded to three decimals to AccuWeather.
+Run `uv run rain.py` to log a check every five minutes until stopped. The client uses system curl and the public [Israel Meteorological Service radar index](https://ims.gov.il/he/radar_satellite). Save your location locally in `.location.json` beside the script with numeric latitude and longitude fields. The location is only used on this computer.
 
-Set the ACCUWEATHER_API_KEY environment variable, or use Keychain Access on macOS to add a password item named weather-radar-accuweather.
+Each row in `rain.log` includes Jerusalem local check time, IMS scan time, whether the overlay shows a rain echo in the home pixel, and approximate straight-line distance to the nearest detected pixel center. A transparent pixel means no displayed echo. Radar may miss rain at ground level. The entire IMSRadar image is searched. Scans older than 15 minutes and unavailable frames produce unknown readings. During a network failure the next scheduled check retries.
 
-    uv run rain.py
     uv run rain.py --checks 1
     uv run rain.py --observe rain
     uv run rain.py --observe dry
+    tail -f rain.log
 
-The default session makes 12 checks five minutes apart. Press Ctrl-C to end early. Use a second terminal for observations. Each line prints to the terminal and appends to rain.log beside the script. Times use Asia/Jerusalem. Forecast columns correspond to minutes from the request. Missing intervals read unknown. Forecasts come from [AccuWeather](https://www.accuweather.com/). The [MinuteCast trial](https://developer.accuweather.com/faq) allows 50 requests per day across sessions.
+The observe commands append manual ground observations without querying IMS. To run the tests, use `uv run --with numpy --with pillow python -m unittest -v`.

@@ -1,0 +1,4 @@
+.location.json
+rain.log
+__pycache__/
+.env

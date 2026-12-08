@@ -1,0 +1,174 @@
+"""Private mobile forecast web server. Python 3.6+; bind behind a private HTTPS proxy."""
+import argparse
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
+import logging
+import math
+from pathlib import Path
+from socketserver import ThreadingMixIn
+import time
+
+from champion import CLASSES
+
+ASSETS = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+    "/style.css": ("style.css", "text/css; charset=utf-8"),
+}
+FRESH_SECONDS = 360
+MAX_AGE_SECONDS = 1800
+
+
+class APIError(Exception):
+    def __init__(self, status, code, message):
+        super().__init__(message)
+        self.status = status
+        self.code = code
+
+
+def coordinates(data):
+    if not isinstance(data, dict) or set(data) != {"latitude", "longitude"}:
+        raise APIError(400, "invalid_location", "Choose Home or send latitude and longitude.")
+    lat, lon = data["latitude"], data["longitude"]
+    if (type(lat) not in (float, int) or not -90 <= lat <= 90
+            or type(lon) not in (float, int) or not -180 <= lon <= 180):
+        raise APIError(400, "invalid_location", "Latitude or longitude is outside its valid range.")
+    return lat, lon
+
+
+def cell(grid, lat, lon):
+    def mercator(latitude):
+        return math.asinh(math.tan(math.radians(latitude)))
+
+    west, east = grid["west"], grid["east"]
+    north, south = grid["north"], grid["south"]
+    if west <= lon < east and south < lat <= north:
+        size = grid["image_size"]
+        x = int((lon-west)/(east-west)*size) - grid["x0"]
+        y = int((mercator(north)-mercator(lat))/(mercator(north)-mercator(south))*size) - grid["y0"]
+        if 0 <= x < grid["width"] and 0 <= y < grid["height"]:
+            return x, y
+    raise APIError(422, "outside_coverage", "This location is outside the Tel Aviv forecast area.")
+
+
+def utc(seconds):
+    return datetime.fromtimestamp(seconds, timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def forecast(snapshot, location, place, now):
+    issue = snapshot["issue_time"]
+    scan = snapshot["scan_time"]
+    if snapshot["version"] != 1 or scan != issue-600 or issue % 300 or issue > now:
+        raise ValueError("Unexpected snapshot version or clock")
+    age = now - issue
+    if age >= MAX_AGE_SECONDS:
+        raise APIError(503, "unavailable", "Radar updates are delayed. Try again later.")
+    x, y = cell(snapshot["grid"], *location)
+    rows = []
+    for row in snapshot["leads"]:
+        lead = row["minutes"]
+        shares = row["wet_shares"]
+        wet = row["wet_probability"][y][x]
+        if (row["target_time"] != issue+lead*60 or row["experimental"] is not (lead != 15)
+                or len(shares) != 4 or not all(0 <= s <= 1 for s in shares)
+                or not math.isclose(sum(shares), 1, abs_tol=1e-7) or not 0 <= wet <= 1):
+            raise ValueError("Invalid forecast parameters")
+        rows.append(dict(lead_minutes=lead, target_at=utc(row["target_time"]),
+                         experimental=row["experimental"], probabilities=[1-wet]+[wet*s for s in shares]))
+    if [r["lead_minutes"] for r in rows] != [15, 30, 60]:
+        raise ValueError("Incomplete forecast horizons")
+    return dict(place=place, status="fresh" if age <= FRESH_SECONDS else "stale",
+                issued_at=utc(issue), scan_at=utc(scan), classes=CLASSES, forecasts=rows)
+
+
+class Server(ThreadingMixIn, HTTPServer):
+    daemon_threads = True
+
+    def __init__(self, port, snapshot, home):
+        self.snapshot = snapshot
+        self.home = home
+        super().__init__(("127.0.0.1", port), Handler)
+
+
+class Handler(BaseHTTPRequestHandler):
+    timeout = 5
+
+    def log_request(self, code="-", size="-"):
+        # Do not persist request paths or phone positions in access logs.
+        logging.debug("HTTP response %s", code)
+
+    def reply(self, status, body, media):
+        self.send_response(status)
+        self.send_header("Content-Type", media)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Permissions-Policy", "geolocation=(self)")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def json_reply(self, status, data):
+        self.reply(status, json.dumps(data, allow_nan=False).encode(), "application/json")
+
+    def fail(self, exc):
+        self.json_reply(exc.status, {"error":{"code":exc.code, "message":str(exc)}})
+
+    def do_GET(self):
+        if self.path not in ASSETS:
+            self.fail(APIError(404, "not_found", "Unknown route."))
+            return
+        filename, media = ASSETS[self.path]
+        self.reply(200, Path(__file__).with_name(filename).read_bytes(), media)
+
+    def read_json(self):
+        if self.headers.get_content_type() != "application/json":
+            raise APIError(415, "invalid_request", "Send an application/json request.")
+        try:
+            size = int(self.headers["Content-Length"])
+        except (ValueError, TypeError):
+            raise APIError(411, "invalid_request", "A Content-Length header is required.")
+        if not 0 < size <= 1024:
+            raise APIError(413, "invalid_request", "The request must contain 1 to 1024 bytes.")
+        try:
+            return json.loads(self.rfile.read(size))
+        except (ValueError, RecursionError):
+            raise APIError(400, "invalid_request", "Invalid JSON.")
+
+    def do_POST(self):
+        if self.path != "/api/forecast":
+            self.fail(APIError(404, "not_found", "Unknown route."))
+            return
+        try:
+            data = self.read_json()
+            home = data == {"place":"home"}
+            location = self.server.home if home else coordinates(data)
+            snapshot = json.loads(self.server.snapshot.read_text())
+            result = forecast(snapshot, location, "home" if home else "current", time.time())
+        except APIError as exc:
+            self.fail(exc)
+            return
+        except (OSError, ValueError, KeyError, IndexError, TypeError, OverflowError) as exc:
+            logging.error("Radar snapshot unavailable: %s", exc)
+            self.fail(APIError(503, "unavailable", "A complete radar forecast is unavailable. Try again later."))
+            return
+        self.json_reply(200, result)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", type=Path, required=True)
+    parser.add_argument("--location", type=Path, required=True)
+    parser.add_argument("--port", type=int, default=8767)
+    args = parser.parse_args()
+    config = json.loads(args.location.read_text())
+    home = coordinates({k:config[k] for k in ("latitude", "longitude")})
+    server = Server(args.port, args.snapshot, home)
+    try:
+        server.serve_forever()
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

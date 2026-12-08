@@ -43,3 +43,15 @@ tar -cf - pyproject.toml uv.lock serving/Dockerfile.grid | docker build -f servi
 ```
 
 Add the two lines from [mobile.cron](mobile.cron) to the service user's existing crontab. The grid job checks for a new five-minute slot once per minute and retries when IMS frames arrive late. Writes are atomic. A failed update preserves the previous snapshot. Enable private HTTPS once on the Jetson with `sudo tailscale serve --bg --https=443 http://127.0.0.1:8767`. Open the private HTTPS URL on a phone signed into the same Tailscale network. Foreground location requires browser permission. This deployment uses Tailscale Serve and does not enable public Funnel.
+
+## Historical rainy-day replay
+
+Open `/replay` for the Tel Aviv Coast archive. Choose an issue date range and then one of the available forecast times. The replay reconstructs today's models from the radar features recorded for that issue time. Observed labels come from the gauge at the corresponding future target times. These reconstructions are separate from the forecasts saved prospectively by the forward test.
+
+Use `GET /api/history?start=2026-12-02&end=2026-12-02`. Both dates refer to the issue date in Israel and are inclusive. The maximum range is seven days. A successful response contains chronologically ordered `frames`; each includes the issue and scan times, class order, and three horizon forecasts with their target times, probability fractions, experimental flags, and observed gauge classes. Only complete matched forecasts are included. Dates with no complete forecasts return an empty list.
+
+Build the local query database once from the prepared archive. Run the build again when publishing an updated historical dataset. The web server reads `history.sqlite3` beside its regional snapshot by default; `--history-db` overrides the location.
+
+```sh
+python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/history.sqlite3
+```

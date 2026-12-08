@@ -5,15 +5,22 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import logging
 import math
+import sqlite3
 from pathlib import Path
 from socketserver import ThreadingMixIn
 import time
+from urllib.parse import parse_qs, urlsplit
+
+import history
 
 from champion import CLASSES
 
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+    "/replay": ("replay.html", "text/html; charset=utf-8"),
+    "/replay.js": ("replay.js", "application/javascript; charset=utf-8"),
+    "/replay.css": ("replay.css", "text/css; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
 FRESH_SECONDS = 360
@@ -85,7 +92,8 @@ def forecast(snapshot, location, place, now):
 class Server(ThreadingMixIn, HTTPServer):
     daemon_threads = True
 
-    def __init__(self, port, snapshot, home):
+    def __init__(self, port, snapshot, home, history_db=None):
+        self.history_db = history_db or snapshot.with_name("history.sqlite3")
         self.snapshot = snapshot
         self.home = home
         super().__init__(("127.0.0.1", port), Handler)
@@ -115,10 +123,27 @@ class Handler(BaseHTTPRequestHandler):
         self.json_reply(exc.status, {"error":{"code":exc.code, "message":str(exc)}})
 
     def do_GET(self):
-        if self.path not in ASSETS:
+        url = urlsplit(self.path)
+        if url.path == "/api/history":
+            params = parse_qs(url.query, keep_blank_values=True)
+            if set(params) != {"start", "end"} or any(len(values) != 1 for values in params.values()):
+                self.fail(APIError(400, "invalid_range", "Supply one start and end date in YYYY-MM-DD format."))
+                return
+            try:
+                data = history.query(self.server.history_db, params["start"][0], params["end"][0])
+            except history.InvalidRange as exc:
+                self.fail(APIError(400, "invalid_range", str(exc)))
+                return
+            except (OSError, sqlite3.Error) as exc:
+                logging.error("History archive unavailable: %s", exc)
+                self.fail(APIError(503, "unavailable", "The replay archive is unavailable."))
+                return
+            self.json_reply(200, data)
+            return
+        if url.path not in ASSETS:
             self.fail(APIError(404, "not_found", "Unknown route."))
             return
-        filename, media = ASSETS[self.path]
+        filename, media = ASSETS[url.path]
         self.reply(200, Path(__file__).with_name(filename).read_bytes(), media)
 
     def read_json(self):
@@ -159,11 +184,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--location", type=Path, required=True)
+    parser.add_argument("--history-db", type=Path, help="Replay database (default: history.sqlite3 beside snapshot)")
     parser.add_argument("--port", type=int, default=8767)
     args = parser.parse_args()
     config = json.loads(args.location.read_text())
     home = coordinates({k:config[k] for k in ("latitude", "longitude")})
-    server = Server(args.port, args.snapshot, home)
+    server = Server(args.port, args.snapshot, home, args.history_db)
     try:
         server.serve_forever()
     finally:

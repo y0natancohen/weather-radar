@@ -69,7 +69,7 @@ def fit(x, y):
     return mu, sd, result.x.reshape(a.shape[1],5)
 
 
-def data():
+def data(labeler, offsets):
     splits = dataset.load()
     mm, start, storms = dataset.study.gauge_inputs()
     bounds = {"selection":("2026-02-01","2026-03-01"),"confirmation":("2026-11-23","2026-12-07")}
@@ -82,12 +82,18 @@ def data():
                 lo,hi = map(dataset.study.prior.midnight,bounds[split])
                 keep=(t>=lo)&(t<hi)
                 t,y,x=t[keep],y[keep],x[keep]
+            lo,hi = map(dataset.study.prior.midnight, bounds[split] if split in bounds else dataset.study.SPLITS[split])
+            inside = (t+offsets[0]>=lo)&(t+offsets[-1]<hi)
+            # The original five-minute experiment used calendar membership by target time.
+            if offsets[0] != -2 or offsets[-1] != 2:
+                t,y,x=t[inside],y[inside],x[inside]
             idx=t-start
-            target=labels(mm,idx)
-            assert np.all(target>=0) and np.array_equal(np.where(mm[idx]>0,target,0),y)
-            ids.update(storms[int(epoch)] for epoch in (t[target>0,None]+np.arange(-2,3)).ravel() if epoch in storms)
+            target=labeler(mm,idx)
+            known=target>=0
+            idx,t,y,x,target=idx[known],t[known],y[known],x[known],target[known]
+            ids.update(storms[int(epoch)] for epoch in (t[target>0,None]+offsets).ravel() if epoch in storms)
             dates=np.array([datetime.fromtimestamp(int(v)*60,ZONE).date().isoformat() for v in t])
-            out[split][h]=dict(t=t,x=x,y=target,exact=y,prev=labels(mm,idx-5),day=dates,
+            out[split][h]=dict(t=t,x=x,y=target,exact=y,prev=labeler(mm,idx-5),day=dates,
                                active=(x[:,:3].max(1)>0)|(x[:,4]>0)|(x[:,6]>0))
         assert not ids & used
         used.update(ids)
@@ -148,8 +154,8 @@ def score(p,d):
                       for k in np.unique(d["day"][active])})
 
 
-def main():
-    panels=data()
+def main(labeler=labels, offsets=np.arange(-2,3), output=HERE):
+    panels=data(labeler, offsets)
     fits=train(panels["train"])
     results={}
     for split in ("selection","confirmation"):
@@ -168,7 +174,7 @@ def main():
         if split=="selection":
             winner=min(NAMES[1:],key=lambda n:np.mean([r[n]["active_rps"] for r in out.values()]))
             print("selection lock",winner,flush=True)
-            (HERE/"selection.json").write_text(json.dumps({"winner":winner,"parameters":{str(key):[v.tolist() for v in params] for key,params in fits.items()},"selection":out},indent=1)+"\n")
+            (output/"selection.json").write_text(json.dumps({"winner":winner,"parameters":{str(key):[v.tolist() for v in params] for key,params in fits.items()},"selection":out},indent=1)+"\n")
     rows=results["confirmation"]
     dates=sorted(set.intersection(*(set(r[winner]["days"]) for r in rows.values())))
     draws=np.random.default_rng(42).integers(len(dates),size=(5000,len(dates)))
@@ -178,7 +184,7 @@ def main():
         diff=np.array([r[winner]["days"][k][1]-r["baseline"]["days"][k][1] for k in dates])
         deltas.append(diff[draws].sum(1)/cases[draws].sum(1))
     results["delta95"]=np.quantile(np.mean(deltas,axis=0),[.025,.975]).tolist()
-    (HERE/"results.json").write_text(json.dumps(results,indent=1,allow_nan=False)+"\n")
+    (output/"results.json").write_text(json.dumps(results,indent=1,allow_nan=False)+"\n")
 
 
 if __name__=="__main__":

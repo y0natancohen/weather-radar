@@ -2,20 +2,25 @@
 
 ## What we want to predict
 
-Someone in Tel Aviv deciding when to go out needs probabilities at a specific place and time. Every five minutes, issue a forecast for the exact target minute. The official model covers +15 minutes. Evaluate +5, +10, +30 and +60 separately when developing other leads. A good +15 result alone cannot qualify an hour-ahead forecast.
+Someone in Tel Aviv deciding when to go out needs probabilities at a specific place and time. Every five minutes, issue probabilities for the peak rain around each target timestamp. The official model covers +15 minutes. Evaluate +5, +10, +30 and +60 separately when developing other leads. A good +15 result alone cannot qualify an hour-ahead forecast.
 
 Show five mutually exclusive percentages in this order: dry, very light rain, light rain, moderate rain, heavy rain. They sum to 100% before display rounding. The sum of the last four gives the probability of measurable rain. A rain-window alert, cloud cover and radar echo at a pixel answer different questions. Keep those as separate products. The original radar-map study gave 60% weight to central Tel Aviv and 40% to the surrounding area. The current primary comparison is a point forecast at Tel Aviv Coast. A home forecast verified against that gauge is a spatial proxy. [Forward test](research/38-forward/README.md)
 
 ## What counts as truth
 
-Use the IMS minute rain gauge. Require the target and the two minutes on either side to be observed. A zero at the target is dry even if neighboring minutes were wet. For a positive target, use the five-minute sum below. These boundaries follow the gauge's 0.1 mm resolution. They describe measurable intensity, and cannot verify mist or below-resolution drops at home.
+Use the maximum one-minute accumulation reported by the IMS gauge from four minutes before through five minutes after the target, inclusive. For 13:00 the window is 12:56–13:05 Israel time. All ten readings must be present and valid. Keep raw minutes intact. The numeric peak in mm per one-minute reading is the primary ground truth. An isolated pulse contributes to ten consecutive one-minute labels. Forecasts issued five minutes apart can share five verification minutes.
 
-| Five-minute accumulation around a positive target | Label |
+For ordinal scoring, use these provisional sensor bins. Their intensity names refer to the peak one-minute reading. Historical experiments used different targets and their absolute RPS values are not directly comparable.
+
+| Peak one-minute reading | Class |
 |---|---|
+| 0 mm | Dry |
 | 0.1 mm | Very light |
 | 0.2 mm | Light |
 | 0.3–0.6 mm | Moderate |
 | 0.7 mm or more | Heavy |
+
+Use the [peak target implementation and experiment](research/43-peak/run_trials.py) for new training and evaluation. Keep exact-minute scores as a secondary diagnostic. Score only after the full verification window is available.
 
 The neighboring observations are available **only for labeling**. Keep absent readings unknown. Record the scan time, issue time, target time, site, lead, probabilities, input availability and observation receipts. Group repeated forecasts sharing a scan or storm in evaluation. Report usable coverage and class counts alongside archive dates. The expanded archive contains about 1.74 million direct gauge minutes with gaps, and 57,026 radar origins. Those counts describe different units. [Dataset and measurement limits](research/32-maximum/RESULTS.md)
 
@@ -28,7 +33,7 @@ Score active wet and active dry times separately. Look at starts, continuing rai
 ## How to train
 
 * Start with all eligible training weather, including quiet periods. Full training weight outperformed reducing quiet weights to 10% or dropping them in the historical comparison. Give unsettled weather priority in selection and reporting.
-* Preserve occurrence frequencies. The sampled historical design kept all supported wet targets and roughly one in 64 dry targets on the five-minute grid. Weight a sampled dry control by 64 and a wet target by one. Show the full supported grid separately to diagnose archive bias. An exhaustive grid does not need sampling correction unless deliberately reproducing the sampled benchmark.
+* Preserve occurrence frequencies. The sampled historical design kept all supported wet targets and roughly one in 64 dry targets on the five-minute grid. Those weights apply to the historical exact-minute target. For peak labels, prefer continuously requested calendar blocks and report coverage. Show the full supported grid separately to diagnose archive bias. An exhaustive grid does not need sampling correction unless deliberately reproducing the sampled benchmark.
 * Fit new probabilistic adjustments with sampling-corrected ordinal ranked probability score (RPS), using equal weights on its four intensity thresholds. Do not balance labels to 50/50 or give heavy rain extra weight by default. If using balanced minibatches, correct their contribution to the objective and check calibration against the actual deployment frequency.
 * Use inputs available at issue. The frozen setup uses four radar scans spaced five minutes apart, ending ten minutes before issue. Simulate the gauge reporting delay with an hour ending 20 minutes before issue. For live runs record actual availability. A missing feed must be distinguishable from a valid zero.
 * Keep a simple reference. The official calibrated-growth champion maps one projected radar score to rain probability and uses fixed conditional wet-intensity shares. The paired challenger adjusts occurrence and intensity with radar and delayed gauge data. The historical champion predates direct ordinal training. [Frozen model](research/37-transitions/lock.json) · [Training-objective trial](research/34-ordinal/scores.json)

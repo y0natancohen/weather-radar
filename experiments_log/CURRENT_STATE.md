@@ -1,5 +1,7 @@
 # Current state
 
+New research uses the [ten-minute peak gauge target](../research/43-peak/ground_truth.py). The live champion below was trained on the earlier target.
+
 ## Official five-class champion, 8 December 2026
 
 For the Tel Aviv +15-minute forecast, use calibrated radar growth for the probability of measurable rain and the frozen conditional shares for very light, light, moderate and heavy rain. The forward collector records this model as `champion` and the radar-and-gauge adjustment as `challenger`. Active-weather ranked probability score is the primary metric. [Frozen parameters](../research/37-transitions/lock.json) · [Decision evidence](../research/37-transitions/RESULTS.md)

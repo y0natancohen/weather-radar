@@ -15,13 +15,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/38-forward"))
 import live_inputs as live
-from champion import load_model
+from calibration import HORIZONS, horizon_models
 from rain import EAST, NORTH, SOUTH, WEST
-
-HORIZONS = (15, 30, 60)
-# Twice the smoothed conditional counts obtained from phase 32 old_training()
-# with the measurable five-class labels. Its per-class half count is preserved.
-EXPERIMENTAL_WET_COUNTS = {30: (87, 65, 209, 193), 60: (87, 65, 213, 199)}
 
 
 def build_grid(slot, frames):
@@ -35,17 +30,11 @@ def build_grid(slot, frames):
         growth = np.zeros((len(steps), *shape))
     if growth.shape != (len(steps), *shape) or not np.isfinite(growth).all():
         raise ValueError("Invalid radar projection")
-    champion_coeff, champion_shares = load_model()
-    archive = json.loads((ROOT / "research/32-maximum/model.json").read_bytes())
+    models = horizon_models()
     issue = int(slot.timestamp())
     leads = []
     for horizon, field in zip(HORIZONS, growth, strict=True):
-        if horizon == 15:
-            coeff, shares = champion_coeff, champion_shares
-        else:
-            coeff = archive["growth_coefficients"][str(horizon)]
-            counts = EXPERIMENTAL_WET_COUNTS[horizon]
-            shares = [n / sum(counts) for n in counts]
+        coeff, shares = models[horizon]
         # Match the two-cell neighborhood margin used in the point forecaster.
         wet = live.compare.study.prior.growth_probability(field[2:-2, 2:-2].astype(float), coeff)
         leads.append(dict(minutes=horizon, target_time=issue + 60*horizon,

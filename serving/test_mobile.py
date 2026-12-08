@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 import time
 import unittest
+from unittest.mock import patch
 
 import mobile
 
@@ -49,6 +50,33 @@ class MobileForecastTest(unittest.TestCase):
         for value in [True, "5", float("nan"), 100]:
             with self.assertRaises(mobile.APIError):
                 mobile.coordinates(dict(latitude=value,longitude=5))
+
+    def test_history_http(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/"grid.json"
+            server = mobile.Server(0, path, (0, 5))
+            thread = Thread(target=server.serve_forever)
+            thread.start()
+            def get(route):
+                conn = HTTPConnection(*server.server_address, timeout=2)
+                try:
+                    conn.request("GET", route)
+                    response = conn.getresponse()
+                    return response.status, json.loads(response.read())
+                finally:
+                    conn.close()
+            try:
+                route = "/api/history?start=2026-12-02&end=2026-12-02"
+                self.assertEqual(get("/api/history?end=2026-12-02")[0], 400)
+                self.assertEqual(get(route + "&start=2026-12-03")[0], 400)
+                self.assertEqual(get(route)[0], 503)
+                with patch.object(mobile.history,"query",return_value={"frames":[]}) as query:
+                    self.assertEqual(get(route), (200, {"frames":[]}))
+                    query.assert_called_once_with(path.with_name("history.sqlite3"), "2026-12-02", "2026-12-02")
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
 
     def test_http_home_current_and_missing_snapshot(self):
         with TemporaryDirectory() as temp:

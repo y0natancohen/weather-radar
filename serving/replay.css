@@ -1,0 +1,22 @@
+.mast a {color:var(--muted);font-size:.88rem;font-weight:650;text-underline-offset:4px}
+.subtitle {color:var(--muted);margin:8px 0 22px;font-size:.94rem;line-height:1.5}
+#range {display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+#range label,.picker label {color:var(--muted);font-size:.8rem;font-weight:650}
+#range label {display:grid;gap:5px;min-width:0}
+input,select,.picker button,#range button {box-sizing:border-box;min-height:42px;border:1px solid var(--line);border-radius:7px;background:#fff;color:inherit;font:inherit;padding:7px 9px}
+input {font-size:16px;min-width:0;width:100%}
+#range button {background:#204640;border-color:#204640;color:white;font-weight:650;padding-inline:16px}
+.hint {margin:6px 0;font-size:.78rem;color:var(--muted)}
+.picker {display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:5px;margin:20px 0 0;max-width:460px}
+.picker label {grid-column:1/-1}
+.picker select {font-size:16px;width:100%}
+.picker button {font-size:22px;line-height:1}
+.picker button:disabled {opacity:.42;cursor:default}
+.archive {color:#c2d0cc;font-weight:650;font-size:13px}
+#observations th,#observations td {border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);padding-block:13px}
+#observations td {text-transform:capitalize}
+@media (max-width:550px) {
+  #range {display:grid;grid-template-columns:1fr 1fr}
+  #range button {grid-column:1/-1}
+  .subtitle {margin-bottom:15px;font-size:.85rem}
+}

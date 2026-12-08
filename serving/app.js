@@ -27,6 +27,14 @@ function element(tag, text, css) {
   return node;
 }
 
+for (const [i, name] of classNames.entries()) {
+  const item = element("li");
+  const swatch = element("span", undefined, "key " + colors[i]);
+  swatch.setAttribute("aria-hidden", "true");
+  item.append(swatch, document.createTextNode(name));
+  byId("legend").append(item);
+}
+
 function displayPercentages(probabilities) {
   // Allocate fractional hundredths together so the five displayed percentages total 100.
   const scaled = probabilities.map((p) => p * 10000);

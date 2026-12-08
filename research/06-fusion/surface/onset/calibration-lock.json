@@ -1,0 +1,231 @@
+{
+  "method": "intercept",
+  "beta": [
+    -0.5151246829020203,
+    1.0
+  ],
+  "OOF": {
+    "unchanged": {
+      "brier": 0.014855128958818969,
+      "binned_error": 0.016341451601759517,
+      "bins": [
+        {
+          "bounds": [
+            0,
+            0.05
+          ],
+          "raw_n": 390,
+          "dates": 53,
+          "wet": 8,
+          "mean_forecast": 0.008160349489802538,
+          "observed": 0.0006975933031042902
+        },
+        {
+          "bounds": [
+            0.05,
+            0.15
+          ],
+          "raw_n": 25,
+          "dates": 12,
+          "wet": 22,
+          "mean_forecast": 0.09767190378124993,
+          "observed": 0.19642857142857142
+        },
+        {
+          "bounds": [
+            0.15,
+            0.3
+          ],
+          "raw_n": 32,
+          "dates": 12,
+          "wet": 28,
+          "mean_forecast": 0.2169539111127969,
+          "observed": 0.1891891891891892
+        },
+        {
+          "bounds": [
+            0.3,
+            0.5
+          ],
+          "raw_n": 47,
+          "dates": 13,
+          "wet": 44,
+          "mean_forecast": 0.4339756282525835,
+          "observed": 0.3283582089552239
+        },
+        {
+          "bounds": [
+            0.5,
+            0.75
+          ],
+          "raw_n": 68,
+          "dates": 14,
+          "wet": 63,
+          "mean_forecast": 0.6278924205970338,
+          "observed": 0.29577464788732394
+        },
+        {
+          "bounds": [
+            0.75,
+            1
+          ],
+          "raw_n": 115,
+          "dates": 12,
+          "wet": 114,
+          "mean_forecast": 0.8890941929071923,
+          "observed": 0.7916666666666666
+        }
+      ],
+      "first_wet_bin_mean_score": 0.437003018470685,
+      "ongoing_wet_mean_score": 0.624712985557171
+    },
+    "intercept": {
+      "brier": 0.014288067588675483,
+      "binned_error": 0.010547479234614191,
+      "bins": [
+        {
+          "bounds": [
+            0,
+            0.05
+          ],
+          "raw_n": 399,
+          "dates": 53,
+          "wet": 17,
+          "mean_forecast": 0.005236407905820432,
+          "observed": 0.0014812233161976126
+        },
+        {
+          "bounds": [
+            0.05,
+            0.15
+          ],
+          "raw_n": 32,
+          "dates": 11,
+          "wet": 27,
+          "mean_forecast": 0.09267444893545514,
+          "observed": 0.15254237288135594
+        },
+        {
+          "bounds": [
+            0.15,
+            0.3
+          ],
+          "raw_n": 38,
+          "dates": 13,
+          "wet": 35,
+          "mean_forecast": 0.22824798055480958,
+          "observed": 0.28
+        },
+        {
+          "bounds": [
+            0.3,
+            0.5
+          ],
+          "raw_n": 58,
+          "dates": 13,
+          "wet": 55,
+          "mean_forecast": 0.41101270928876926,
+          "observed": 0.3793103448275862
+        },
+        {
+          "bounds": [
+            0.5,
+            0.75
+          ],
+          "raw_n": 59,
+          "dates": 13,
+          "wet": 55,
+          "mean_forecast": 0.6030428073197506,
+          "observed": 0.3142857142857143
+        },
+        {
+          "bounds": [
+            0.75,
+            1
+          ],
+          "raw_n": 91,
+          "dates": 10,
+          "wet": 90,
+          "mean_forecast": 0.8632203011312382,
+          "observed": 0.75
+        }
+      ],
+      "first_wet_bin_mean_score": 0.37389175106718214,
+      "ongoing_wet_mean_score": 0.5527219910243567
+    },
+    "slope": {
+      "brier": 0.015030996475253734,
+      "binned_error": 0.01175863399534795,
+      "bins": [
+        {
+          "bounds": [
+            0,
+            0.05
+          ],
+          "raw_n": 404,
+          "dates": 53,
+          "wet": 20,
+          "mean_forecast": 0.0034757772083562582,
+          "observed": 0.0017331022530329288
+        },
+        {
+          "bounds": [
+            0.05,
+            0.15
+          ],
+          "raw_n": 30,
+          "dates": 11,
+          "wet": 27,
+          "mean_forecast": 0.09456456162606267,
+          "observed": 0.23076923076923078
+        },
+        {
+          "bounds": [
+            0.15,
+            0.3
+          ],
+          "raw_n": 33,
+          "dates": 13,
+          "wet": 31,
+          "mean_forecast": 0.20178190056784875,
+          "observed": 0.34065934065934067
+        },
+        {
+          "bounds": [
+            0.3,
+            0.5
+          ],
+          "raw_n": 52,
+          "dates": 13,
+          "wet": 49,
+          "mean_forecast": 0.3836862958454719,
+          "observed": 0.35251798561151076
+        },
+        {
+          "bounds": [
+            0.5,
+            0.75
+          ],
+          "raw_n": 48,
+          "dates": 11,
+          "wet": 43,
+          "mean_forecast": 0.6163229737955068,
+          "observed": 0.22279792746113988
+        },
+        {
+          "bounds": [
+            0.75,
+            1
+          ],
+          "raw_n": 110,
+          "dates": 12,
+          "wet": 109,
+          "mean_forecast": 0.8900126431769465,
+          "observed": 0.7841726618705036
+        }
+      ],
+      "first_wet_bin_mean_score": 0.38970253386796005,
+      "ongoing_wet_mean_score": 0.5799875971610964
+    }
+  }
+}

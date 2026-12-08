@@ -1,0 +1,409 @@
+{
+  "dev": {
+    "rows": {
+      "metar_origins": 543,
+      "metar_central_wet_pixels": 8018,
+      "upper_origins": 385,
+      "upper_central_wet_pixels": 5009
+    },
+    "age_percentiles": {
+      "metar": [
+        40.0,
+        40.0,
+        40.0,
+        40.0
+      ],
+      "sonde": [
+        240.0,
+        600.0,
+        1127.9999999999973,
+        1320.0
+      ]
+    },
+    "observed_wet_days": {
+      "metar": 15,
+      "upper": 9
+    }
+  },
+  "selection": {
+    "rows": {
+      "metar_origins": 580,
+      "metar_central_wet_pixels": 7068,
+      "upper_origins": 392,
+      "upper_central_wet_pixels": 5030
+    },
+    "age_percentiles": {
+      "metar": [
+        40.0,
+        40.0,
+        40.0,
+        70.0
+      ],
+      "sonde": [
+        240.0,
+        600.0,
+        900.0,
+        1320.0
+      ]
+    },
+    "observed_wet_days": {
+      "metar": 15,
+      "upper": 9
+    }
+  },
+  "blind": {
+    "rows": {
+      "metar_origins": 191,
+      "metar_central_wet_pixels": 1278,
+      "upper_origins": 154,
+      "upper_central_wet_pixels": 1006
+    },
+    "age_percentiles": {
+      "metar": [
+        40.0,
+        40.0,
+        40.0,
+        40.0
+      ],
+      "sonde": [
+        240.0,
+        600.0,
+        1085.999999999998,
+        1320.0
+      ]
+    },
+    "observed_wet_days": {
+      "metar": 15,
+      "upper": 13
+    },
+    "new_fp": 10,
+    "largest_new_fp": {
+      "origin": "202411260600",
+      "arm": "winner",
+      "lead": 15,
+      "new_fp": 4,
+      "new_fn": 0,
+      "fixed_fp": 0,
+      "fixed_fn": 4,
+      "examples": [
+        {
+          "type": "new_false_alarm",
+          "y": 39,
+          "x": 26,
+          "base": 0.34746333956718445,
+          "candidate": 0.37467124639143917,
+          "truth": 0,
+          "past": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "future": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "fixed_miss",
+          "y": 40,
+          "x": 39,
+          "base": 0.34279000759124756,
+          "candidate": 0.3698242097856684,
+          "truth": 1,
+          "past": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "future": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "context": {
+        "metar_age_min": 40.0,
+        "sonde_age_min": 240.0,
+        "metar_wet": 1.0,
+        "metar_rh": 87.47,
+        "metar_pressure_hpa": 1014.901083,
+        "metar_pressure_change3h": 0.0,
+        "sonde_u850": 9.65111597951964,
+        "sonde_v850": 1.7017521411359173,
+        "sonde_shear": 16.35327045299058,
+        "sonde_rh850": 100.0,
+        "metar_low_ceiling": 0.0,
+        "metar_thunder": 0.0,
+        "sonde_u925": 4.169015820368589,
+        "sonde_v925": -1.944044004007218,
+        "sonde_rh925": 93.0,
+        "sonde_u700": 20.521610780689958,
+        "sonde_v700": -1.7954083006017527,
+        "sonde_rh700": 90.0
+      }
+    },
+    "new_fn": 0,
+    "largest_new_fn": {
+      "origin": "202411260600",
+      "arm": "winner",
+      "lead": 15,
+      "new_fp": 4,
+      "new_fn": 0,
+      "fixed_fp": 0,
+      "fixed_fn": 4,
+      "examples": [
+        {
+          "type": "new_false_alarm",
+          "y": 39,
+          "x": 26,
+          "base": 0.34746333956718445,
+          "candidate": 0.37467124639143917,
+          "truth": 0,
+          "past": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "future": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "fixed_miss",
+          "y": 40,
+          "x": 39,
+          "base": 0.34279000759124756,
+          "candidate": 0.3698242097856684,
+          "truth": 1,
+          "past": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "future": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "context": {
+        "metar_age_min": 40.0,
+        "sonde_age_min": 240.0,
+        "metar_wet": 1.0,
+        "metar_rh": 87.47,
+        "metar_pressure_hpa": 1014.901083,
+        "metar_pressure_change3h": 0.0,
+        "sonde_u850": 9.65111597951964,
+        "sonde_v850": 1.7017521411359173,
+        "sonde_shear": 16.35327045299058,
+        "sonde_rh850": 100.0,
+        "metar_low_ceiling": 0.0,
+        "metar_thunder": 0.0,
+        "sonde_u925": 4.169015820368589,
+        "sonde_v925": -1.944044004007218,
+        "sonde_rh925": 93.0,
+        "sonde_u700": 20.521610780689958,
+        "sonde_v700": -1.7954083006017527,
+        "sonde_rh700": 90.0
+      }
+    },
+    "fixed_fp": 5,
+    "largest_fixed_fp": {
+      "origin": "202412201200",
+      "arm": "winner",
+      "lead": 15,
+      "new_fp": 0,
+      "new_fn": 0,
+      "fixed_fp": 5,
+      "fixed_fn": 0,
+      "examples": [
+        {
+          "type": "fixed_false_alarm",
+          "y": 36,
+          "x": 33,
+          "base": 0.3638462424278259,
+          "candidate": 0.3416258756151241,
+          "truth": 0,
+          "past": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "future": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "context": {
+        "metar_age_min": 40.0,
+        "sonde_age_min": 600.0,
+        "metar_u": -3.6011108,
+        "metar_v": 6.237306869285007,
+        "metar_wet": 0.0,
+        "metar_rh": 93.69,
+        "metar_pressure_hpa": 1014.901083,
+        "metar_pressure_change3h": 1.015916999999945,
+        "sonde_u850": 8.437266056176615,
+        "sonde_v850": 5.907837294415778,
+        "sonde_shear": 7.837845280367517,
+        "sonde_rh850": 46.0,
+        "metar_low_ceiling": 0.0,
+        "metar_thunder": 0.0,
+        "sonde_u925": 5.89854221201613,
+        "sonde_v925": 4.949464594586354,
+        "sonde_rh925": 76.0,
+        "sonde_u700": 2.339599698690594,
+        "sonde_v700": -2.0337829898705717,
+        "sonde_rh700": 90.0
+      }
+    },
+    "fixed_fn": 6,
+    "largest_fixed_fn": {
+      "origin": "202411260600",
+      "arm": "winner",
+      "lead": 15,
+      "new_fp": 4,
+      "new_fn": 0,
+      "fixed_fp": 0,
+      "fixed_fn": 4,
+      "examples": [
+        {
+          "type": "new_false_alarm",
+          "y": 39,
+          "x": 26,
+          "base": 0.34746333956718445,
+          "candidate": 0.37467124639143917,
+          "truth": 0,
+          "past": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "future": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "fixed_miss",
+          "y": 40,
+          "x": 39,
+          "base": 0.34279000759124756,
+          "candidate": 0.3698242097856684,
+          "truth": 1,
+          "past": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "future": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "context": {
+        "metar_age_min": 40.0,
+        "sonde_age_min": 240.0,
+        "metar_wet": 1.0,
+        "metar_rh": 87.47,
+        "metar_pressure_hpa": 1014.901083,
+        "metar_pressure_change3h": 0.0,
+        "sonde_u850": 9.65111597951964,
+        "sonde_v850": 1.7017521411359173,
+        "sonde_shear": 16.35327045299058,
+        "sonde_rh850": 100.0,
+        "metar_low_ceiling": 0.0,
+        "metar_thunder": 0.0,
+        "sonde_u925": 4.169015820368589,
+        "sonde_v925": -1.944044004007218,
+        "sonde_rh925": 93.0,
+        "sonde_u700": 20.521610780689958,
+        "sonde_v700": -1.7954083006017527,
+        "sonde_rh700": 90.0
+      }
+    }
+  },
+  "warning20": {
+    "rows": {
+      "metar_origins": 182,
+      "metar_central_wet_pixels": 1054,
+      "upper_origins": 151,
+      "upper_central_wet_pixels": 1042
+    },
+    "age_percentiles": {
+      "metar": [
+        40.0,
+        40.0,
+        40.0,
+        40.0
+      ],
+      "sonde": [
+        240.0,
+        600.0,
+        960.0,
+        1320.0
+      ]
+    },
+    "observed_wet_days": {
+      "metar": 13,
+      "upper": 12
+    }
+  },
+  "warning25": {
+    "rows": {
+      "metar_origins": 188,
+      "metar_central_wet_pixels": 960,
+      "upper_origins": 154,
+      "upper_central_wet_pixels": 922
+    },
+    "age_percentiles": {
+      "metar": [
+        40.0,
+        40.0,
+        40.0,
+        40.0
+      ],
+      "sonde": [
+        240.0,
+        600.0,
+        960.0,
+        1320.0
+      ]
+    },
+    "observed_wet_days": {
+      "metar": 13,
+      "upper": 11
+    }
+  }
+}

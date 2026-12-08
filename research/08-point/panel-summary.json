@@ -1,0 +1,203 @@
+{
+  "panels": {
+    "autumn/calendar": {
+      "leads": {
+        "10": {
+          "scored": 288,
+          "sum_weights": 288,
+          "unknown_label": 1,
+          "weighted_wet": 1,
+          "wet": 1,
+          "wet_dates": 1
+        },
+        "15": {
+          "scored": 288,
+          "sum_weights": 288,
+          "unknown_label": 1,
+          "weighted_wet": 1,
+          "wet": 1,
+          "wet_dates": 1
+        },
+        "30": {
+          "scored": 289,
+          "sum_weights": 289,
+          "weighted_wet": 0,
+          "wet": 0,
+          "wet_dates": 0
+        },
+        "5": {
+          "scored": 288,
+          "sum_weights": 288,
+          "unknown_label": 1,
+          "weighted_wet": 2,
+          "wet": 2,
+          "wet_dates": 1
+        },
+        "60": {
+          "scored": 289,
+          "sum_weights": 289,
+          "weighted_wet": 0,
+          "wet": 0,
+          "wet_dates": 0
+        }
+      },
+      "origins": {
+        "scheduled": 335,
+        "supported": 289,
+        "unsupported_input": 46
+      }
+    },
+    "autumn/enriched": {
+      "leads": {
+        "10": {
+          "scored": 400,
+          "sum_weights": 9883,
+          "weighted_wet": 48,
+          "wet": 19,
+          "wet_dates": 1
+        },
+        "15": {
+          "scored": 400,
+          "sum_weights": 9883,
+          "weighted_wet": 45,
+          "wet": 16,
+          "wet_dates": 1
+        },
+        "30": {
+          "scored": 399,
+          "sum_weights": 9853,
+          "unknown_label": 1,
+          "weighted_wet": 41,
+          "wet": 12,
+          "wet_dates": 1
+        },
+        "5": {
+          "scored": 400,
+          "sum_weights": 9883,
+          "weighted_wet": 32,
+          "wet": 32,
+          "wet_dates": 2
+        },
+        "60": {
+          "scored": 400,
+          "sum_weights": 9883,
+          "weighted_wet": 35,
+          "wet": 6,
+          "wet_dates": 1
+        }
+      },
+      "origins": {
+        "sampled_dry_stratum": 380,
+        "sampled_wet_stratum": 73,
+        "scheduled": 453,
+        "supported": 400,
+        "supported_dry_stratum": 327,
+        "supported_wet_stratum": 73,
+        "unsupported_input": 53
+      }
+    },
+    "spring/calendar": {
+      "leads": {
+        "10": {
+          "scored": 87,
+          "sum_weights": 87,
+          "weighted_wet": 4,
+          "wet": 4,
+          "wet_dates": 3
+        },
+        "15": {
+          "scored": 87,
+          "sum_weights": 87,
+          "weighted_wet": 5,
+          "wet": 5,
+          "wet_dates": 5
+        },
+        "30": {
+          "scored": 87,
+          "sum_weights": 87,
+          "weighted_wet": 2,
+          "wet": 2,
+          "wet_dates": 2
+        },
+        "5": {
+          "scored": 87,
+          "sum_weights": 87,
+          "weighted_wet": 4,
+          "wet": 4,
+          "wet_dates": 3
+        },
+        "60": {
+          "scored": 87,
+          "sum_weights": 87,
+          "weighted_wet": 1,
+          "wet": 1,
+          "wet_dates": 1
+        }
+      },
+      "origins": {
+        "scheduled": 111,
+        "supported": 87,
+        "unsupported_input": 24
+      }
+    },
+    "spring/enriched": {
+      "leads": {
+        "10": {
+          "scored": 419,
+          "sum_weights": 6161,
+          "weighted_wet": 80,
+          "wet": 80,
+          "wet_dates": 10
+        },
+        "15": {
+          "scored": 419,
+          "sum_weights": 6161,
+          "weighted_wet": 128,
+          "wet": 70,
+          "wet_dates": 9
+        },
+        "30": {
+          "scored": 419,
+          "sum_weights": 6161,
+          "weighted_wet": 106,
+          "wet": 48,
+          "wet_dates": 6
+        },
+        "5": {
+          "scored": 419,
+          "sum_weights": 6161,
+          "weighted_wet": 106,
+          "wet": 106,
+          "wet_dates": 15
+        },
+        "60": {
+          "scored": 419,
+          "sum_weights": 6161,
+          "weighted_wet": 22,
+          "wet": 22,
+          "wet_dates": 4
+        }
+      },
+      "origins": {
+        "sampled_dry_stratum": 265,
+        "sampled_wet_stratum": 231,
+        "scheduled": 496,
+        "supported": 419,
+        "supported_dry_stratum": 198,
+        "supported_wet_stratum": 221,
+        "unsupported_input": 77
+      }
+    }
+  },
+  "sha256": {
+    "06-fusion/confirm/manifest.json": "ed52eca8fde3126cb2cb694a974b726417554631d15ace9cc02df7a8822c4fa2",
+    "06-fusion/prospective-season/manifest.json": "470b693d8caddfab5a946c0cfad0a6823361944df2f7d7240ab0d19e33bc762d",
+    "06-fusion/surface/enriched-design.json": "32dd6db614e3dc5ec246aa71f68960421dad8452563d1efad1933537f0a11b6c",
+    "06-fusion/surface/enriched-manifest.json": "472eb0bfcfeb29aed0b809e2d9e1b1b82a1b76c60595bdce3b634c49014e1cf2",
+    "06-fusion/surface/onset/design.json": "82ac0e7fcaf8f18fc3c8cc858e59ef452b175f474e3081db103715a42e89789d",
+    "06-fusion/surface/onset/manifest.json": "95613ed33491d2776535345da5f1d6d28b9f94fb11a451ff3b68ed068c054ec2",
+    "07-point/features.csv.gz": "a90f3f4dde28c54ee3200224628b009a07e08a9642c1b4862004643708dfaaf9",
+    "08-point/cache/panel-registration.md": "a25ef656d6ef1319e3cefd2d8bb012d03b3319c4c8534c402bfa70c372a73ecb",
+    "08-point/panel.csv.gz": "0498b0e104389563711936d9f3f0125d9f35b22f12f432ec824a939349da3c9c"
+  }
+}

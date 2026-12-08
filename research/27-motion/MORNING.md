@@ -1,0 +1,24 @@
+# Overnight Tel Aviv rain forecast results, December 8
+
+**Calibrated growth remains the 15-minute radar champion.** On 27,253 distinct historical forecast minutes at Tel Aviv Coast, it reduced Brier error 26.57% against the original constant 1.44% rain probability (95% interval 17.68%–35.32%). The gauge recorded rain at 182 target minutes on 22 dates. These results cover forecast times with usable archived radar in two winters. The outcome is rain measured at the coastal gauge in the single minute ending at the target time. [Two-winter comparison](../26-survival/reference-skill.json)
+
+## What ran overnight
+
+From **22:00 December 7 through 06:59 December 8, Jerusalem time**, the journal recorded **18 numbered study batches** (09–26) and **154 entries**. All 35 selection entries had distinct model names and used the same fixed +15 panel of 788 forecasts. Another 86 entries scored comparisons on other panels or against other references, and 33 recorded observations, diagnostics or decisions. Some candidates returned identical probabilities and some panels reused storms. The preceding 78 imported entries and the current morning round are excluded. Counting only midnight through 06:59 gives 145 entries comprising 32 selection comparisons, 80 other scored comparisons and 33 notes. [Append-only journal](../../experiments_log/overnight/rounds.jsonl) · [Progress chart and counting conventions](../../experiments_log/overnight/README.md)
+
+| Lead and use | Strongest evidence | Decision |
+|---|---|---|
+| +15 radar | Weather-block training reduced selection Brier from 0.010440 to 0.010263, a 1.70% improvement (95% interval −0.35% to +2.69%). On later January/March windows it gained 4.26% pooled but lost 1.83% in March. Only three wet target dates qualified across those windows. | Keep growth. Two later variants tied the selection record. [Fit](../14-dense/RESULTS.md) · [Transfer](../16-forward/RESULTS.md) |
+| +60 radar | A model using the strongest earlier echo along the projected path cut error 1.10% against calibrated live radar in dense 2026 (+0.68% to +2.60%) and 0.45% in winter 2025 (+0.01% to +0.80%). | Continue prospective testing against live radar at one hour. [One-hour replays](../21-long/RESULTS.md) |
+| +15 gauge backup | A local backup using three days of gauge history cut error 5.01% against the older backup on 40,211 queries across five eight-week periods. Adding Ashdod and Bet Dagan brought this to 5.38%, an incremental 0.39% with an interval spanning zero. | Prioritize the local backup for live comparison. Its gain on the full simulated service was much smaller because working radar handles most queries. [Five-calendar results and availability](../24-stations/RESULTS.md) |
+| +15 radar timing | Estimating a storm's timing error from earlier scans cut error 0.15% over growth on the 27,253 paired targets (−0.13% to +0.39%). Twelve rainy dates favored it and ten favored growth. | Continue recording pairs before the outcomes arrive. [Day-by-day audit](../26-survival/RESULTS.md) |
+
+## Failures that changed the research
+
+Smoothing downward revisions increased fixed-panel +15 error by 6.75%. Tracking offshore echo lifetime increased it by 2.84%. The lifetime model reduced probabilities on 178 fixed-panel cases by the experiment's substantial-change threshold, including 75 that actually verified wet. At +30, a neighborhood model looked 5.09% better on a sampled February panel but lost 0.69% when the full supported February clock included another 6,040 dry targets. The extra dry forecasts exposed false alarms. [Revision analysis](../20-revisions/RESULTS.md) · [Offshore cases](../26-survival/MODEL.md) · [Sampling comparison](../21-long/RESULTS.md)
+
+The live regional feed also appeared to have delayed readings. A controlled change to the request end time recovered two eligible Bet Dagan readings before issue. The recorder now requests the full upstream hour, clips inputs to their intended cutoff and keeps the original issue record. Each published forecast can be checked against the exact gauge minute when it arrives. [Live request repair](../25-onset/LIVE.md)
+
+## What still needs fresh evidence
+
+More independent rainy dates are the main gap. Completing a dry calendar or testing another model on the same storm cannot determine whether the small +15 gains transfer to new coastal rain onsets. A dry target at a gauge can have wet minutes immediately before or after it. In the 2025 winter replay, 59 of 146 wet targets were dry on both adjacent minutes. Keep the requested exact-minute definition, and report onset errors and unique wet dates alongside Brier error. Historical archive gaps also only approximate what a live outage would have been. Prospective records now distinguish source receipt time, different versions of the same forecast and actual gauge verification. [Minute sensitivity and outage evidence](../25-onset/RESULTS.md)

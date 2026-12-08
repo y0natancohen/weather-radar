@@ -1,0 +1,2854 @@
+{
+  "frames": {
+    "202510270620": {
+      "sha256": "2072a26fe73e07f90c8987fb991fd35757038003bc017b5022f85c56bbe9832a",
+      "status": "ok"
+    },
+    "202510270625": {
+      "sha256": "7410125d966f08549d5a3cc157fb56e55e5c430de446ac985131c971f47b66d7",
+      "status": "ok"
+    },
+    "202510271220": {
+      "sha256": "83effdf700e98c7aa3f111224fc19a53499eeb65a936b2dcbf217c1467781c3a",
+      "status": "ok"
+    },
+    "202510271225": {
+      "sha256": "ddebf8968f7bd9be02a6d9c52325d04819852669a0fdbc8435a5d9c7489614e3",
+      "status": "ok"
+    },
+    "202510271820": {
+      "sha256": "0ade8c2f2c792d3637dc6d99bdbba104935f69e9cf5b23f93c8a81df17e9f2c4",
+      "status": "ok"
+    },
+    "202510271825": {
+      "sha256": "29aa7eed88f90c4acf13320472173000fdd2996f20dd240696e75a756ace81f9",
+      "status": "ok"
+    },
+    "202510280020": {
+      "sha256": "1fb74a6756cc61301c9ef10a2bf8fdad140949af553d599886f73815e92cce08",
+      "status": "ok"
+    },
+    "202510280025": {
+      "sha256": "7d28670d3cdbef6c01b0cb99a688973c5dbd6a479bc464dc3b8173ee1bcec370",
+      "status": "ok"
+    },
+    "202510280620": {
+      "sha256": "df2405dbfcc4c807805181b81ed17a2a03df651b7d04f12fa4f21665eba224a2",
+      "status": "ok"
+    },
+    "202510280625": {
+      "sha256": "a76b0015206a9f6e5f442e1543369a9f501f37a89c722a77a41ded96b145c094",
+      "status": "ok"
+    },
+    "202510281220": {
+      "sha256": "5864d1f3971c6d67cad4cc25d148ded5a3a374ab555ebe2749344d5d4c268e51",
+      "status": "ok"
+    },
+    "202510281225": {
+      "sha256": "b657277ef94b9df2649d14eb6a201912bad4edc601174c76d5bbaa33f4e55ab5",
+      "status": "ok"
+    },
+    "202510281820": {
+      "sha256": "2487002e45636608560777ba2b8a03ab874973cc0f54278c7cfe8034b8579be2",
+      "status": "ok"
+    },
+    "202510281825": {
+      "sha256": "743dd636139f60247eaf514864f69bbeade5e6e098e6368e26cc405f52ca4400",
+      "status": "ok"
+    },
+    "202510290020": {
+      "sha256": "72b9ebac79dee65c4137190a521f73fcc0e227166d2091421592c2c406550013",
+      "status": "ok"
+    },
+    "202510290025": {
+      "reason": "Unknown radar product 202510290025.part",
+      "status": "unsupported"
+    },
+    "202510290620": {
+      "sha256": "3d95345b5a3c5f8c4f20c64a94959ecda8ac6d1ea7994cdb97dff3d9bd93e186",
+      "status": "ok"
+    },
+    "202510290625": {
+      "sha256": "96c61181ff2e6ac01a9c97be497f2cf48946d649799daa10cda275b4b7865611",
+      "status": "ok"
+    },
+    "202510291220": {
+      "reason": "Unknown radar product 202510291220.part",
+      "status": "unsupported"
+    },
+    "202510291225": {
+      "sha256": "aef3776109b54b21d013e2b71729b16065cdec835665523a644ea8cad05311b8",
+      "status": "ok"
+    },
+    "202510291820": {
+      "sha256": "0ef11e3e8d8ab7335d888a908e9010aaf928587a371972b3504aa484d90a5ee3",
+      "status": "ok"
+    },
+    "202510291825": {
+      "sha256": "db834b6e1782159efcac009142e74071f3b00c0859e43912176db52473432ca4",
+      "status": "ok"
+    },
+    "202510300020": {
+      "sha256": "ac94a2df7d5eeb3f83af09987f964ced6f9ed59c8ce2b8ca85594639b09196c1",
+      "status": "ok"
+    },
+    "202510300025": {
+      "sha256": "18e5b414a5ea52ac9e21dd73483e0271d1376a4e532651d6f5175621cacabaaa",
+      "status": "ok"
+    },
+    "202510300620": {
+      "sha256": "29f6dfb0889dbc010043bd950df92aa14809960b782cf17967b7a3b3c85d5cc7",
+      "status": "ok"
+    },
+    "202510300625": {
+      "sha256": "070796d8bee4a2fc5f8d2ed027030e693e26175ae0417c7f2f9d09ee170fa245",
+      "status": "ok"
+    },
+    "202510301220": {
+      "sha256": "ee2af014a1e17b6e632ed30954bd5f8b28bc50f745287ac5afcd5879319b0608",
+      "status": "ok"
+    },
+    "202510301225": {
+      "sha256": "b6ec744f29979f2b430a84dcb71fc02be79d5d5f2191b899899ac155204aae91",
+      "status": "ok"
+    },
+    "202510301820": {
+      "sha256": "f299e49022f0f118fd5c05ddbadbd65840949c96a7c1b114774351945cd2568d",
+      "status": "ok"
+    },
+    "202510301825": {
+      "sha256": "2f1c4020fc16f55f5f9bd7dc69afbfdc6df6d025b39e805c1e6ac82a157d52a5",
+      "status": "ok"
+    },
+    "202510310020": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202510310025": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202510310620": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202510310625": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202510311220": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202510311225": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202510311820": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202510311825": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511010020": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511010025": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511010620": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511010625": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511011220": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511011225": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511011820": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511011825": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511020020": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511020025": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511020620": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511020625": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511021220": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511021225": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511021820": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511021825": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511030020": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511030025": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202511030620": {
+      "sha256": "045a14643c01b9bb2e6b06e9b85fe4c5204400bfe5b6196fae628f1b4e6a3868",
+      "status": "ok"
+    },
+    "202511030625": {
+      "sha256": "e56830b8f216af7e00f63bf5add1d3b6fcf1184eb7115b74009acae1c7b2f035",
+      "status": "ok"
+    },
+    "202511031220": {
+      "sha256": "5e39ebf8335856f7825d16f88eca331c984f41342b19e151a081118732d7f15e",
+      "status": "ok"
+    },
+    "202511031225": {
+      "sha256": "cffe331fb233ed9a4fbdfcbbf12025d8244fe8bf3a52819ea459cbbf8819bbd3",
+      "status": "ok"
+    },
+    "202511031820": {
+      "sha256": "623b9aeb503f81a4b2022fb4f6660a8829eabadeaa0aa2bbdc6bbfecd0731dde",
+      "status": "ok"
+    },
+    "202511031825": {
+      "sha256": "7777f58edf902d9f5329587c362ab059752d3f94a8b6ff64646400a9ee5bc6a1",
+      "status": "ok"
+    },
+    "202511040020": {
+      "sha256": "56eeaea4d6efe2bcb1140aa851f7624f6889654902cf598670476d6898710295",
+      "status": "ok"
+    },
+    "202511040025": {
+      "sha256": "cb85ae1e613c5fa53989d98ef595682011e6593285ae7ef85c55c91c318ea527",
+      "status": "ok"
+    },
+    "202511040620": {
+      "sha256": "ac56cdfc60879c19328bea7572e2ad8c4051578c8822233faf300f3a1b7c1a39",
+      "status": "ok"
+    },
+    "202511040625": {
+      "sha256": "3bbbf054ba553eef87544110f7bc2cd80a65579c883e7395d5385550c60faac1",
+      "status": "ok"
+    },
+    "202511041220": {
+      "sha256": "3af23d4f9c82a4fccc253a6d07a6706b76546183a0d117be6a028eadb7ee417f",
+      "status": "ok"
+    },
+    "202511041225": {
+      "sha256": "32c11835798c372ecbc4a683a8757dd5a05d1ca458f99b48927490ed5f51da8d",
+      "status": "ok"
+    },
+    "202511041820": {
+      "sha256": "594863e535f70541327d65a58c38dafc970bbd71f743563cbecc4127868c6e06",
+      "status": "ok"
+    },
+    "202511041825": {
+      "sha256": "93a15596ba070cae0ca36d87ca85e1139a0ddb144f8a7eca7f4b3e3c22291e91",
+      "status": "ok"
+    },
+    "202511050020": {
+      "sha256": "7741c0971db680c9a009175ac6895eccc8151753b45d785b609b4557db849d26",
+      "status": "ok"
+    },
+    "202511050025": {
+      "sha256": "4809cb56be89228838d9f1539befbaed130572626b1fdf865e72f9c3c48d5be3",
+      "status": "ok"
+    },
+    "202511050620": {
+      "sha256": "eaccc03c97b5ff8bcd316274c563e210bd41f21e0c7560d09aff57879bebfbdd",
+      "status": "ok"
+    },
+    "202511050625": {
+      "sha256": "61517dd200ad8f9a42e0ad6787a20fecb04f5f20357229763fc07c386e1bf612",
+      "status": "ok"
+    },
+    "202511051220": {
+      "sha256": "e414b9765f22ee4428cd808e3b60a1e5b8ea33194fd45d926bfd7b301dfad273",
+      "status": "ok"
+    },
+    "202511051225": {
+      "sha256": "bb75adca2a8d055d629c41a00a749c87cbf4e8f84961eb92651676fa25918b23",
+      "status": "ok"
+    },
+    "202511051820": {
+      "sha256": "3f54d0462d7ddb06ffc74f308a8910f6b71e9a17188eae85c175e86c0f7b0819",
+      "status": "ok"
+    },
+    "202511051825": {
+      "sha256": "cdd551fd1c826171f0b93772bace62db0223acb1505064879fbd3d0c74464e8c",
+      "status": "ok"
+    },
+    "202511060020": {
+      "sha256": "143912a48da4a347e1fd13a964b4dc3243ff4e479bb02bb7f832becc9b01188c",
+      "status": "ok"
+    },
+    "202511060025": {
+      "sha256": "431797f965d873ff5800df8aef784cfebf497ab3e26e4664a6d7e4f9f9ea902e",
+      "status": "ok"
+    },
+    "202511060620": {
+      "sha256": "eadc81d45fd05afec9dc09f32ecd40560af72af8e6b1a171575c1c660c2ee2ba",
+      "status": "ok"
+    },
+    "202511060625": {
+      "sha256": "2b8c04aad03b8c76b00097c73c91fca312c66c1925fd4a307884ceb88b425bed",
+      "status": "ok"
+    },
+    "202511061220": {
+      "sha256": "8e8fe632cc628da066c7814de8d7efa1b6e2241803461580603369e8332db1ec",
+      "status": "ok"
+    },
+    "202511061225": {
+      "sha256": "5f50e5ac444762f6b134addd9a9472703f3c14f607265c42eba8c44d40ad74e1",
+      "status": "ok"
+    },
+    "202511061820": {
+      "sha256": "09880d11e4afe1c0c65095bdca0b76933d7fab2f28e1bcbe5c836bbcedda7dfb",
+      "status": "ok"
+    },
+    "202511061825": {
+      "sha256": "ba0920135169560863902bf211bf4a8da88f8aa988d283459e90d65817158c42",
+      "status": "ok"
+    },
+    "202511070020": {
+      "sha256": "dfcff30ef0caec8b8818774662a8e1b49ad074604b4cc3f062fc9d77257e05c0",
+      "status": "ok"
+    },
+    "202511070025": {
+      "sha256": "705c07539168e5a6fb97200e27cd25e64d96c4eeb1ec46395ef05d8b707260bf",
+      "status": "ok"
+    },
+    "202511070620": {
+      "sha256": "a518bb9176c0cab69e1ac7fd3615325ed64fe6e6a6698a77ef4fcd8d4b8761af",
+      "status": "ok"
+    },
+    "202511070625": {
+      "sha256": "e924422d1bffa06413416b56c53766fc43108617bd4d19a7e2dfe9f20592b516",
+      "status": "ok"
+    },
+    "202511071220": {
+      "sha256": "9aa04004d403d60a6561fc856ab4546f642e7053243c4882311ed4c377f598dc",
+      "status": "ok"
+    },
+    "202511071225": {
+      "sha256": "6c7b1bf43e8894c7a3b4c11f1665baef2cf9d373edd3426519a2ad5ef705e3bb",
+      "status": "ok"
+    },
+    "202511071820": {
+      "sha256": "d76c5bb25fae41f3f4b407b06cd18ffd3effcc8bb7091e586e23d5629496969f",
+      "status": "ok"
+    },
+    "202511071825": {
+      "sha256": "7025e3c3b228fd9f3ac81ae0afe37dcb5fc9a3362cb210b8886db95ca6eb4c2b",
+      "status": "ok"
+    },
+    "202511080020": {
+      "sha256": "c243d3f7707a914ff91d5fb08d9a596768f9070edcffedf4f5033b15ee7b7954",
+      "status": "ok"
+    },
+    "202511080025": {
+      "sha256": "4da51940ab068a8aa67529453ec4a4648fe0413b825164608813d56ce2765fb4",
+      "status": "ok"
+    },
+    "202511080620": {
+      "sha256": "5e2c805a79a6ee6d12060b46049980d0de510e84adbb5142b518c311d831e497",
+      "status": "ok"
+    },
+    "202511080625": {
+      "sha256": "5d064e8ce54b70de6a490256291da8b3282a9213c16679288f4bb62d066de286",
+      "status": "ok"
+    },
+    "202511081220": {
+      "sha256": "f1c1f058a3aa88a504d4adc6b90f226151b0fcf323e1ba2ebff5b8e382fecb21",
+      "status": "ok"
+    },
+    "202511081225": {
+      "sha256": "006c54a80efb81abf3cb9ccfbd4b1ddfea86e5e6f6e8599261afda46f8fcf3fd",
+      "status": "ok"
+    },
+    "202511081820": {
+      "sha256": "888e12ec194b4937fefe36822a77e414acfdc94c18545fc3e18a2d812888dc24",
+      "status": "ok"
+    },
+    "202511081825": {
+      "sha256": "79cf0b51051f45b09b87876d07bf0b66095fb83b0979d2d2c3eda108554b4fe3",
+      "status": "ok"
+    },
+    "202511090020": {
+      "sha256": "92cd1f419021f0803c503c52d4e86ea111667fb32736554dd98ce1cb89f5d5a3",
+      "status": "ok"
+    },
+    "202511090025": {
+      "reason": "Unknown radar product 202511090025.part",
+      "status": "unsupported"
+    },
+    "202511090620": {
+      "sha256": "3867548220a45046609fae4c00334817b8a720a9fa942ff4a531f843b1b1cf7b",
+      "status": "ok"
+    },
+    "202511090625": {
+      "sha256": "4d8c36a0470441dc91d7f713df86587cc61732655c696025fe273280dd1876bc",
+      "status": "ok"
+    },
+    "202511091220": {
+      "sha256": "5debad29e681c44eea695ea13894a57a0e085cef25e866e7ccc67068d3e56b5f",
+      "status": "ok"
+    },
+    "202511091225": {
+      "sha256": "c165b3e5d1e7ee4862d7a2ad9bf462d97537f5527f7b35ab773d78f506ffa5b1",
+      "status": "ok"
+    },
+    "202511091820": {
+      "sha256": "ee609a176dba028a13ae56d2b49591703de3887511c0fd451614aad9e81a4786",
+      "status": "ok"
+    },
+    "202511091825": {
+      "sha256": "6ec4be0fdd535962faf70f64f51dcca4133c264f006c00fa117be3df6ec27a45",
+      "status": "ok"
+    },
+    "202511100020": {
+      "sha256": "e02e4f14d2fd0bf8ee31c9ba26f05e148f84014d662124d0ec4f414865979eac",
+      "status": "ok"
+    },
+    "202511100025": {
+      "sha256": "a0a72cff604e32e5ca8970e73a68741f1381e56686588377f7f06c9870fb70e0",
+      "status": "ok"
+    },
+    "202511100620": {
+      "sha256": "292d6468abf1cc9627ebf1be17c5c4b5b2cc858da5368a0dbb2f9f0915aa3467",
+      "status": "ok"
+    },
+    "202511100625": {
+      "sha256": "bdc159983d3687b089dc769649435bdf349aac472bc685e630f0fbd0ec9670ef",
+      "status": "ok"
+    },
+    "202511101220": {
+      "sha256": "a117ab00d1fc503c45e5ed28db3bf33bba0a5f1b9bbe7bdfab4680cadb175a91",
+      "status": "ok"
+    },
+    "202511101225": {
+      "sha256": "02663b0dc195d8f18851928206b834e958ca5dd0488bcc54946d3381871e4456",
+      "status": "ok"
+    },
+    "202511101820": {
+      "sha256": "e464e56f4419859ac4644a21f5c71eda7229cddffdcc7ee60672014d313fd071",
+      "status": "ok"
+    },
+    "202511101825": {
+      "sha256": "057753147e825cb09050e14dbbe45a1d8308d9316f540ea7b32260af52b4c3f6",
+      "status": "ok"
+    },
+    "202511110020": {
+      "sha256": "e0cc6109bae29979941e2ea797919dd750e17afa09598143a156832edad711c8",
+      "status": "ok"
+    },
+    "202511110025": {
+      "sha256": "a435a5fe63d224d46e7995056a985275cd922a53b7862b6c20b67e28b6de302a",
+      "status": "ok"
+    },
+    "202511110620": {
+      "sha256": "e276abf0fd14fb40bedcf544bcf2f080f1e1a93ff712335fb27c91c7f1931604",
+      "status": "ok"
+    },
+    "202511110625": {
+      "sha256": "70a37335b8ac908567a0bc6a6d6c0f37d1bb2f683197a3c4b2d64cffaa93381e",
+      "status": "ok"
+    },
+    "202511111220": {
+      "sha256": "6eed4b02eef709485ad632ab874af939e1ae0586320815cf44088c27f90786e8",
+      "status": "ok"
+    },
+    "202511111225": {
+      "sha256": "c2b61bbfea1b651083853e8b3a37a48831ee9048f01f9a3b42a93ad806d36b1a",
+      "status": "ok"
+    },
+    "202511111820": {
+      "sha256": "7bfb219eb0acbe0a32e6f9840b3f22e2f0db81e2e4afcf56b01445a2f37e24d8",
+      "status": "ok"
+    },
+    "202511111825": {
+      "sha256": "cfcfd7268698645f3b58f51095d72a09fde3fdd95cfc23c09d9b88a3bb0ebe21",
+      "status": "ok"
+    },
+    "202511120020": {
+      "sha256": "468e7a63905a2e13abbc72ef53421392056e6f0fff44379533871bdad3aac8bf",
+      "status": "ok"
+    },
+    "202511120025": {
+      "sha256": "42de00063b072dc606547d16824edfca33e5997b73278a792a10d6510c4ce0c7",
+      "status": "ok"
+    },
+    "202511120620": {
+      "sha256": "410d7382513dd57ecf0003f5ff818c3bd588833db0c656af7fa1157f5ebe9cef",
+      "status": "ok"
+    },
+    "202511120625": {
+      "sha256": "61a67e3fe714fb6f91c1a0375a940f5c5b02caa30c27a2af5c63b6787bef5fbf",
+      "status": "ok"
+    },
+    "202511121220": {
+      "sha256": "bbdf76dda026d734b36981e76c2915f2708dfbef3e7539276d15baff059767ce",
+      "status": "ok"
+    },
+    "202511121225": {
+      "sha256": "a44e4a66e96eec6170e8f26088302d0c696859af0fafc46532b03441e3b3f6aa",
+      "status": "ok"
+    },
+    "202511121820": {
+      "sha256": "1a9917102c50e85bddf2157877b8a22851f6f6b3ac8cc1ca00111862a11d19bd",
+      "status": "ok"
+    },
+    "202511121825": {
+      "sha256": "87a845036ab4a74034526cd4f87831de9a497010c1f49e10e7f9255c86b42c88",
+      "status": "ok"
+    },
+    "202511130020": {
+      "sha256": "fc03f178a50ff48c18e7aad79914c71b2522f338ea1267a0b6bd426009002d80",
+      "status": "ok"
+    },
+    "202511130025": {
+      "sha256": "357c7424d2a15246930159df6e9ea42dc43a8260c7e735b4072b9f3f6e5291a8",
+      "status": "ok"
+    },
+    "202511130620": {
+      "sha256": "02734771b2fbf1a0a546708aecc64ad824eb15a81e79e03322ea6b26f6e6d48d",
+      "status": "ok"
+    },
+    "202511130625": {
+      "sha256": "d4a2b3fea7644d4bc87743a9b82e36f4c6b940a5310c26815af9d22fa334cc63",
+      "status": "ok"
+    },
+    "202511131220": {
+      "sha256": "24d71a0572600a1899bb8c276892b9987f77308e344a7dee55641cfa601d28cd",
+      "status": "ok"
+    },
+    "202511131225": {
+      "sha256": "b2e390f655610e96d79e86c7a9166dbcb36f6a09a48be4fdcbc6087515a9f474",
+      "status": "ok"
+    },
+    "202511131820": {
+      "sha256": "c210cfa13df79fc54e92214dcd47c47c36d48d0830128dfa5c1c42e42c8537b9",
+      "status": "ok"
+    },
+    "202511131825": {
+      "sha256": "7557073448b4d29e3fb6258ee410dd415be46d809352d37130ba182115a90657",
+      "status": "ok"
+    },
+    "202511140020": {
+      "sha256": "2d3360fd11a26d4c7bb95ffd575d49445fa74a338041074db28085b22a34a6ca",
+      "status": "ok"
+    },
+    "202511140025": {
+      "sha256": "9899a50f7475dd5d6f7ad7d2603b391f5430c0d31e0b705738d9481887e353de",
+      "status": "ok"
+    },
+    "202511140620": {
+      "sha256": "b103ac56bf23bac1a578f8d67e74552f881f16a31b5507e753c48d7eb895eab1",
+      "status": "ok"
+    },
+    "202511140625": {
+      "sha256": "beaf09c74b77c0f680c294b0767cfff6daa7288ec2f3b0311fdd27676e07a1e1",
+      "status": "ok"
+    },
+    "202511141220": {
+      "sha256": "53845bd312b1904c5386475627dc0aa60836928dd273a783ebce4000551a5e82",
+      "status": "ok"
+    },
+    "202511141225": {
+      "sha256": "471373e513f839f76bd05d8e80ea792ecaf6c3377cad923f7b46f39f0c63f59a",
+      "status": "ok"
+    },
+    "202511141820": {
+      "sha256": "ecb93ba45fc6d1ba0c37d05dfb17e497ed25c298dfe870bd36fe6bbbfd9a73c1",
+      "status": "ok"
+    },
+    "202511141825": {
+      "sha256": "5ab3db7674900057fffeacac58ec3862cdf87b7e454893d38a3f2fe9ee8432cb",
+      "status": "ok"
+    },
+    "202511150020": {
+      "sha256": "0bbf406d3121ed50a1639d7a59e35f92211a3f74853793264ab004af2a19de70",
+      "status": "ok"
+    },
+    "202511150025": {
+      "sha256": "642687f25a93fcecd5328bad05054d26c97dcd31b51ffbc3c3bbd0eb96f3e8eb",
+      "status": "ok"
+    },
+    "202511150620": {
+      "sha256": "8b442febc519186507be8e9b0ac6caa09602635376dae31903b21f44219e0970",
+      "status": "ok"
+    },
+    "202511150625": {
+      "sha256": "093f629f7e4206407465d67b1f61785110007a11b328dae931bd62016a0994cc",
+      "status": "ok"
+    },
+    "202511151220": {
+      "sha256": "e8b027206c8f561351a62dcc7b4642c3a5eac153a348b9825a8215d85f0fa367",
+      "status": "ok"
+    },
+    "202511151225": {
+      "sha256": "d1f0d57aa53ae49d3589adf1a118dc0e82256696b56f389148c3ea4b0d4fe0cb",
+      "status": "ok"
+    },
+    "202511151820": {
+      "sha256": "8a4c25e1efd97eedf10f2cc8c3b8e98a73fa54532ed33f0cb9566d41378800e7",
+      "status": "ok"
+    },
+    "202511151825": {
+      "sha256": "f7cdc7f856410751217eea81ec1ddac13ed79c1c646539fcb3e1214ef781c908",
+      "status": "ok"
+    },
+    "202511160020": {
+      "sha256": "bec97f6f3d72a33d262116e036e1cb66c6cfe75acbc37bf43ab93d371df0e072",
+      "status": "ok"
+    },
+    "202511160025": {
+      "sha256": "836303bd915ac5d80ddd901e0795c81383115669c26d3e1c2e629b53704afb44",
+      "status": "ok"
+    },
+    "202511160620": {
+      "sha256": "8a87443eb56b4e1fd9067cf368a5abb4011eeceb60fd8d2d27025ff3a5c7d474",
+      "status": "ok"
+    },
+    "202511160625": {
+      "sha256": "3424ac4ae892588ac43dbac25d0b4cfef4b7b5ea20585f8a5df7b88cd919bee1",
+      "status": "ok"
+    },
+    "202511161220": {
+      "sha256": "0154ff521f5d09d58cdba0b84b76af4e7ebb9e01e60e0801f2f79301538fd039",
+      "status": "ok"
+    },
+    "202511161225": {
+      "sha256": "66b539b2f253db80f32027029c26cfb311c6155e55c5e0aec0d5a04957b346d4",
+      "status": "ok"
+    },
+    "202511161820": {
+      "sha256": "d93f28e0ca3e966e4792221365bf79dada3b432764b0331601ffb5954a44a6b4",
+      "status": "ok"
+    },
+    "202511161825": {
+      "sha256": "582d1071f5715754dcf92a06266cae55a789a9c17f98e16dcc2a83b818ac5579",
+      "status": "ok"
+    },
+    "202511170020": {
+      "sha256": "05dd80d5e859fd425780d38720a57e7d149518e8bad3bcc9862f6b724aa22de7",
+      "status": "ok"
+    },
+    "202511170025": {
+      "sha256": "a0bd13caf6d707b9692c8434f7dc5e89e33eceefa78f2fe3d9e912b9326df3ce",
+      "status": "ok"
+    },
+    "202511170620": {
+      "sha256": "ff8f238af9b1720d52e7614566576a3fa9bcf54bb0acfa8e89ec2643cd506981",
+      "status": "ok"
+    },
+    "202511170625": {
+      "sha256": "386ab46ee2c2330c95fa4fd1e731abd986b43682351b2042244ae092adf59b87",
+      "status": "ok"
+    },
+    "202511171220": {
+      "sha256": "2c6483e194fc140cb3f0306994aacba56e6eb16b28b7e92f13fa283afc54d14b",
+      "status": "ok"
+    },
+    "202511171225": {
+      "sha256": "02618fa3a4a1738707c989fc6623cdd55cb604171dd4f7ba2c7ec1ee02f390c7",
+      "status": "ok"
+    },
+    "202511171820": {
+      "sha256": "e832f33a371e01c3e8f3c205096f0854e2bb65ebdbb608cd7866ffe9805b134b",
+      "status": "ok"
+    },
+    "202511171825": {
+      "sha256": "65b5feac5f5ab64d6cc590e934201113d94cf05e313df7ac7bb41667a76da9d6",
+      "status": "ok"
+    },
+    "202511180020": {
+      "sha256": "6bf5afebcf2c247d7b789e0d7f9af8dda063101b434571362a8f4af351ebc1a3",
+      "status": "ok"
+    },
+    "202511180025": {
+      "sha256": "6a4335dbdb8e9c38923903c9b567a84d8ac8a43703d12994e88d49548ff1c01c",
+      "status": "ok"
+    },
+    "202511180620": {
+      "sha256": "cfb88ee31a2db00c6b25019ccd5f66224a42020fc4315574fd0de5e8e2e75685",
+      "status": "ok"
+    },
+    "202511180625": {
+      "sha256": "254cdaedc4174a49c6d341650b873005bba80197dd6df467363e7687ffd5c71d",
+      "status": "ok"
+    },
+    "202511181220": {
+      "sha256": "f954b5f655d34b067de3010d54647773449bfde077fc4fe9022e86b4b68c4cdb",
+      "status": "ok"
+    },
+    "202511181225": {
+      "sha256": "c607e87f534970c7b67a7f15c623a5eb6777aeef9b7af5cf7f6078a9ea6137ac",
+      "status": "ok"
+    },
+    "202511181820": {
+      "sha256": "b37a2977fb62c07df938a31374623b9531aba146a9a067f19c53bc06d3e130bd",
+      "status": "ok"
+    },
+    "202511181825": {
+      "sha256": "da546ea76687714edeb71f78e5b7a66ffa859e8a83f73b46ccf4af385fc57ba5",
+      "status": "ok"
+    },
+    "202511190020": {
+      "sha256": "ee6c28afa5c8c40d546e22707524ed41357c2509c1eee379de89a6ac91e09304",
+      "status": "ok"
+    },
+    "202511190025": {
+      "sha256": "43d54364d61b60546b1fa0b3d189a22e4fff28cd2b5275b95c8fb932afccdc86",
+      "status": "ok"
+    },
+    "202511190620": {
+      "sha256": "960a2f2285e6dd0467f3b75f2537429a9012a8561450d7bd0aaaecbae0c818f9",
+      "status": "ok"
+    },
+    "202511190625": {
+      "sha256": "5e48164c2e433621bd83c0c4f9bfca31a54c030f37f132c1ee591f60a8f29c04",
+      "status": "ok"
+    },
+    "202511191220": {
+      "sha256": "d3d6c22c00c115e8a98f5bd3f8c2622ad9f808b1ca374e1647414ce52c4e500b",
+      "status": "ok"
+    },
+    "202511191225": {
+      "sha256": "1821846dacc9ebe829e75a627d7f842e67433614231da37e3f012902617c5661",
+      "status": "ok"
+    },
+    "202511191820": {
+      "sha256": "97d08bc418541fa60128fa7f4c3585863f886f2b5fe3e4a3b81668c38e29a7c5",
+      "status": "ok"
+    },
+    "202511191825": {
+      "sha256": "bd41c72bd6e1a7b14666db3a022c73ec544d5bc8cbfee1631a902382785154e0",
+      "status": "ok"
+    },
+    "202511200020": {
+      "sha256": "e82b241a659a4b27140681cd913f2b609241bcb7dfe689d0e4ec50de9fbf665b",
+      "status": "ok"
+    },
+    "202511200025": {
+      "sha256": "2f46a578c070fb1b8278af7aef7b981a693f732b80b32e7da2a4f62361fb6a2d",
+      "status": "ok"
+    },
+    "202511200620": {
+      "sha256": "4468d4ac69a5c3680747a564b05f9900c0442cf0e995d55ce762336343240436",
+      "status": "ok"
+    },
+    "202511200625": {
+      "sha256": "d5c627c284a4a3c1eaf427d05197f7c7a5e5f3c20d9433bfc4218514e5f49435",
+      "status": "ok"
+    },
+    "202511201220": {
+      "sha256": "94c2fc5986d3ee49c408d79490f6089d446686fb43aaa42cac4987d54e279885",
+      "status": "ok"
+    },
+    "202511201225": {
+      "sha256": "d9c6697219494d3c806229c37b1cfc2734f199a08a76ea072244e17a8d2a52b0",
+      "status": "ok"
+    },
+    "202511201820": {
+      "sha256": "eb81f0acf9dbe3798958781075d7acb2c13339020d92d9fa00db3656d8a53deb",
+      "status": "ok"
+    },
+    "202511201825": {
+      "sha256": "5c967d36a4d179b606b5cde45eaaf2daff679a42d5ce6e0cf3bcad65a4a9c665",
+      "status": "ok"
+    },
+    "202511210020": {
+      "sha256": "f6e19f3ff70b27fadeda3529b883881190dd3391f3796c935f28995501ce150a",
+      "status": "ok"
+    },
+    "202511210025": {
+      "sha256": "84794a0388a529cee18bff04a6c8a8c386b0361ed3f8c6b23dc4373bcb0a6d1b",
+      "status": "ok"
+    },
+    "202511210620": {
+      "sha256": "f74947be4a4056d9187532b456a9148932a91adf3e80dde465271571d58e12d3",
+      "status": "ok"
+    },
+    "202511210625": {
+      "sha256": "8b5870eb55d94a8b02cd680591c89197aa3d6f5f319ef97551e7f4c6c04e58e0",
+      "status": "ok"
+    },
+    "202511211220": {
+      "sha256": "7ec05beb8b02546a76f45ae4b4f043d78e5df58b4ee3b8fa3cec0c2d8427347f",
+      "status": "ok"
+    },
+    "202511211225": {
+      "sha256": "7a234c81a3ee1a716eedea2313cef8c4fe398c168cf21f218349a525ab11b8f5",
+      "status": "ok"
+    },
+    "202511211820": {
+      "sha256": "2292ee5f133c18f2fe6a08c712b91aa59555c4fc044aa2ef4c6614e69f93c4b0",
+      "status": "ok"
+    },
+    "202511211825": {
+      "sha256": "4c62ea3ccc77a7f4da7d26afa58241ec83bd578dca5221d8094b174cccb7a7ab",
+      "status": "ok"
+    },
+    "202511220020": {
+      "sha256": "59e5eecfcab3fdf20bd9905b09f214681305805ef7b4caed40e8832d803300a8",
+      "status": "ok"
+    },
+    "202511220025": {
+      "sha256": "c53478cba7eabfc3dc027f259a069029f6972a33f17b930077e8ae9f30e52969",
+      "status": "ok"
+    },
+    "202511220620": {
+      "sha256": "4b8640535510fe3a44b66f7d2dbc0604a4ea6ea7ec54fdb99717ba81e882a125",
+      "status": "ok"
+    },
+    "202511220625": {
+      "sha256": "3418c269733fcb4dd8810ca983940069f8dea880a53d685b0433c8e54fcc8f3e",
+      "status": "ok"
+    },
+    "202511221220": {
+      "sha256": "c2f44f164ed27bf09a7645349eaaeef2f1b331617eb0dd867bcd95194e9822d3",
+      "status": "ok"
+    },
+    "202511221225": {
+      "sha256": "6a2de4d028a9c2bc48b6caa1c84415442dc4a0639d563e8138cdd73c9602a076",
+      "status": "ok"
+    },
+    "202511221820": {
+      "sha256": "48d68e0674609ed73a16a3d4d3c02c6c6e9e860bbb7fd66b012877dfabb5b13b",
+      "status": "ok"
+    },
+    "202511221825": {
+      "sha256": "8f838d0883ed1af3da0e5863629c0198fbe8b3cb6c2e42c1a4dcf5aeb84969f7",
+      "status": "ok"
+    },
+    "202511230020": {
+      "sha256": "ed76ebb4b62a49f40dddc8ca067c9233c95c7bf7f45b436d532ca8f391ccd7b1",
+      "status": "ok"
+    },
+    "202511230025": {
+      "sha256": "22fef95cfb30a46b0024d2479a268d4b14b59e680a0adf7bb2709b6c71f631fc",
+      "status": "ok"
+    },
+    "202511230620": {
+      "sha256": "a54d3db719a5022f7617f197db97057b3c7b23166460414350b09b24956dfde0",
+      "status": "ok"
+    },
+    "202511230625": {
+      "sha256": "abee16694f69fbfb2956a4f1d418780e6b2c13e99e3e698aa6e9240d1f50b57e",
+      "status": "ok"
+    },
+    "202511231220": {
+      "sha256": "f18ca5f092df7b9d8c4a87fcc44f9c27431e21655ac4358ef7ebe3e0020f8d49",
+      "status": "ok"
+    },
+    "202511231225": {
+      "sha256": "11c776a57f11d82c21b16354388c5b734f1a8484a5674b094bd1129280aa8400",
+      "status": "ok"
+    },
+    "202511231820": {
+      "sha256": "de6b9cb1aab7da765017e7dbedaab550d904a43c011f0617110849b167fe2f6f",
+      "status": "ok"
+    },
+    "202511231825": {
+      "sha256": "baa3f62cf38995554f6a6ff69e24288ca362f6414e6b149fddf96c5c437c4bdb",
+      "status": "ok"
+    },
+    "202603160620": {
+      "sha256": "038f347043937dc8f11a3e9d2cc2090b73be588f70541f614c3b507116fcfe69",
+      "status": "ok"
+    },
+    "202603160625": {
+      "sha256": "ae1e496ad12282c54ed729b4a6f48f199ded0985f9e16dcffa58c4d327d7c63f",
+      "status": "ok"
+    },
+    "202603161220": {
+      "sha256": "d61d520505b369aee8ef7b602d530da94429d2f1d92e8d8ea090e2cabf9abbc8",
+      "status": "ok"
+    },
+    "202603161225": {
+      "sha256": "d25c38b58608504b709e043df22a682e9af850db57ab6d4b5c9128b519b89fd8",
+      "status": "ok"
+    },
+    "202603161820": {
+      "reason": "Unknown radar product 202603161820.part",
+      "status": "unsupported"
+    },
+    "202603161825": {
+      "reason": "Unknown radar product 202603161825.part",
+      "status": "unsupported"
+    },
+    "202603170020": {
+      "reason": "Unknown radar product 202603170020.part",
+      "status": "unsupported"
+    },
+    "202603170025": {
+      "reason": "Unknown radar product 202603170025.part",
+      "status": "unsupported"
+    },
+    "202603170620": {
+      "reason": "Unknown radar product 202603170620.part",
+      "status": "unsupported"
+    },
+    "202603170625": {
+      "reason": "Unknown radar product 202603170625.part",
+      "status": "unsupported"
+    },
+    "202603171220": {
+      "reason": "Unknown radar product 202603171220.part",
+      "status": "unsupported"
+    },
+    "202603171225": {
+      "reason": "Unknown radar product 202603171225.part",
+      "status": "unsupported"
+    },
+    "202603171820": {
+      "reason": "Unknown radar product 202603171820.part",
+      "status": "unsupported"
+    },
+    "202603171825": {
+      "reason": "Unknown radar product 202603171825.part",
+      "status": "unsupported"
+    },
+    "202603180020": {
+      "sha256": "8e5ae7880c66e2a5cbab5ea319bc458fc4189fd5079bf9bf35b78e8b8d120c3d",
+      "status": "ok"
+    },
+    "202603180025": {
+      "sha256": "05d9f17778e0d4fe005c4f7b7f65b7ae72374b7e5d50b8b31dd15e54bb1fcabd",
+      "status": "ok"
+    },
+    "202603180620": {
+      "sha256": "60a42cc437a4f326eb890e08fd8154efaf0028145ad5a05354ae60239278fdb5",
+      "status": "ok"
+    },
+    "202603180625": {
+      "sha256": "4affdbe9a62473aad0d134764b184ae3a191e1417613eebfb07fc1c74b4a0ab7",
+      "status": "ok"
+    },
+    "202603181220": {
+      "sha256": "2e45552fa87395e09e8a40f4b42cb8521bc96d03a0507871df6e321de9395dc6",
+      "status": "ok"
+    },
+    "202603181225": {
+      "sha256": "eb938482991c53fbb0a4d4117a28ae153167b5a21405c81f358a44190a1b233c",
+      "status": "ok"
+    },
+    "202603181820": {
+      "sha256": "614eae73d68d9c9e2b327e6522c93a753d1ef69b5f4fd8635bc23fb15dd1492e",
+      "status": "ok"
+    },
+    "202603181825": {
+      "sha256": "385d68307e19bfa5a283042e0cde7e85ad0ea76afa56f56bf2b2aff8f9f2f9bd",
+      "status": "ok"
+    },
+    "202603190020": {
+      "sha256": "9f75d1a77744c06233d6f0f23fe0112224244ce77eb102c74b6d4ad2a8beb8e2",
+      "status": "ok"
+    },
+    "202603190025": {
+      "sha256": "d9f95dce8dc1b4a1089f1567293768735234d3eecf36657b0000bb5f49e6dca5",
+      "status": "ok"
+    },
+    "202603190620": {
+      "sha256": "c824247363be87ca491ccf63360d7c367d94c916326b96fab6186713d8a3dde4",
+      "status": "ok"
+    },
+    "202603190625": {
+      "sha256": "6ad8ad5eda08e1e93df0141e773bdef475214f4200f371b34c8554f7c79e47b4",
+      "status": "ok"
+    },
+    "202603191220": {
+      "sha256": "f7f042884ece5cb2d56bc0975ecae1a6416e6e2356f028b7bd23514d0dc052b6",
+      "status": "ok"
+    },
+    "202603191225": {
+      "sha256": "aed475a48cc33ca55f67241e9f299a4c736149382bf16f5b23869dbc180fc0b2",
+      "status": "ok"
+    },
+    "202603191820": {
+      "sha256": "03b5cdd19e1144f26059dc76458c525935089db597cfa8d076c937f20a55a79d",
+      "status": "ok"
+    },
+    "202603191825": {
+      "sha256": "65d9b6628c8630d6e10f8e339bd5a56df2b44b431c64a571d39c37e43522c6bb",
+      "status": "ok"
+    },
+    "202603200020": {
+      "sha256": "4652d83447b45b2681309d4972367b323e2e0d9860051a10c2327a58b507cee6",
+      "status": "ok"
+    },
+    "202603200025": {
+      "sha256": "43f2e8fad963e04db193752fad0d3cdfd444b0d0d7e1272a76f5de617c141269",
+      "status": "ok"
+    },
+    "202603200620": {
+      "sha256": "78f4b4c93e2eb4cfb1e039dd4d5aa7623868717e485243e26ad56a2d6695400c",
+      "status": "ok"
+    },
+    "202603200625": {
+      "sha256": "9a423d4a0e307eb72e65a3dd8c491d221bc1ebd1eaca02c25a3aad0f0831a964",
+      "status": "ok"
+    },
+    "202603201220": {
+      "sha256": "739c237db617bf74ba36fbdf99bb3cdfe89afb40ecfd427c2ca53677149c8075",
+      "status": "ok"
+    },
+    "202603201225": {
+      "sha256": "e7fd53d8892bb0137674283ed302903fedf237edef08ef4c5a4cfecceecd44b8",
+      "status": "ok"
+    },
+    "202603201820": {
+      "sha256": "9ddc312c6da3ac581096518e76886c1ad3a54ce0386d7fd7a1ca0b8e28cdc7a1",
+      "status": "ok"
+    },
+    "202603201825": {
+      "sha256": "e00bc5089fc8e3ca2d926cc3f7f4a76fb53813f87e110aef3d39a6ae44d91d39",
+      "status": "ok"
+    },
+    "202603210020": {
+      "sha256": "77ca1eedd43397a31e234546e0baa6a1d619b0ba2078705cac8827aed3ac182d",
+      "status": "ok"
+    },
+    "202603210025": {
+      "sha256": "9dab542d8c446de57fca31ec951a72673a450bd4b28b0b5876201e956cceb233",
+      "status": "ok"
+    },
+    "202603210620": {
+      "sha256": "c9a1f3da6dd3c11c56f0f8c4b180eec1930c4527bb55ee5e37257c8698d67488",
+      "status": "ok"
+    },
+    "202603210625": {
+      "sha256": "cb3d423d1070a47e2ed7164c9d322bb22ab9bf2b406e2d5d2e2d999bacd5627e",
+      "status": "ok"
+    },
+    "202603211220": {
+      "sha256": "32416dac295838f1f6bf2071cad875089c9f09a686e2fcbfde824929993370d4",
+      "status": "ok"
+    },
+    "202603211225": {
+      "sha256": "43ebd709e968d4b541305d7509026aad58c8ed39c4723ddfad1eeaeb6349b09b",
+      "status": "ok"
+    },
+    "202603211820": {
+      "sha256": "62e60275c9cf477dae50512d6ed00d11bb22c7c755450782a56dff9e7a8fd16a",
+      "status": "ok"
+    },
+    "202603211825": {
+      "sha256": "556593af54795e775517d0d493c88705053b0ac69ec19b635671801e9ebff3ad",
+      "status": "ok"
+    },
+    "202603220020": {
+      "sha256": "ce4a4ba8999877f9a8117b32e235c9f1405bee592fa20f48bc3bf4e593414aeb",
+      "status": "ok"
+    },
+    "202603220025": {
+      "sha256": "b9225e9ff1891dd88fe779a66e0db002747d442910835f2cd122fef3f41c82c0",
+      "status": "ok"
+    },
+    "202603220620": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202603220625": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202603221220": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202603221225": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202603221820": {
+      "sha256": "8e26068ea94cb15ff8750f3ab45bf19169373381ed963495892f95bde6d8543a",
+      "status": "ok"
+    },
+    "202603221825": {
+      "sha256": "7c4966157609ccc8a91c5c1a67519b8864e79646510544d0150ef948f81554e2",
+      "status": "ok"
+    },
+    "202603230020": {
+      "sha256": "b2f5490a0c11585e75779441d1c337b7d5240f63263ea7d63e5c87983679b1c2",
+      "status": "ok"
+    },
+    "202603230025": {
+      "sha256": "e0cc40249806ed2a7ec8128cf0f43b092e8ec88f687a9544869448796be9da38",
+      "status": "ok"
+    },
+    "202603230620": {
+      "sha256": "43115f7ed2355455e8cc278962e1041b1ecf0848b435ec861e1ae64fb520e7ab",
+      "status": "ok"
+    },
+    "202603230625": {
+      "sha256": "e4005b652aa73caf8421f922d1179e0747f62cd4aa2cadbf1fff9bd71bcca595",
+      "status": "ok"
+    },
+    "202603231220": {
+      "sha256": "7117428540294cad8a8a11c9c859dba512d1802a8a44ae1659bce9ec04abd7cf",
+      "status": "ok"
+    },
+    "202603231225": {
+      "sha256": "510afcd75513f4fb50affbbc06c7e2ed4eb0d72a18103c709f1269c99cdcfd77",
+      "status": "ok"
+    },
+    "202603231820": {
+      "sha256": "537033d5ade4f75252f47896a76eb83a35bcdf42add0abf95b3326209f100e2a",
+      "status": "ok"
+    },
+    "202603231825": {
+      "sha256": "82247d22a3fded200a1e13bc3be5d07563e941ec0188849a79bdf2f9e6d2aabc",
+      "status": "ok"
+    },
+    "202603240020": {
+      "sha256": "653c4a2c6abf5cbb15d3225403e9d6e5376a78e97b3841ff90058be0661a1fd3",
+      "status": "ok"
+    },
+    "202603240025": {
+      "sha256": "1e29c0ffaad6563d813b2d7b0501f02f23536306474418b9e81d2ee0eff84e48",
+      "status": "ok"
+    },
+    "202603240620": {
+      "sha256": "68040423993b34b7f71304872bfe9831f0f8314324b9106876412c7c9d2fb095",
+      "status": "ok"
+    },
+    "202603240625": {
+      "sha256": "f7f38e886e3baf2c9ddc1bf0742d53923ebebf77badd6552180da7c088a246fb",
+      "status": "ok"
+    },
+    "202603241220": {
+      "sha256": "8247a9745fb76ebe8f5626a182147bc9257d467a133e700957a3454133b0eefb",
+      "status": "ok"
+    },
+    "202603241225": {
+      "sha256": "70cff33675735afd1bf8b4ec316a6188f877c611127df91d7bf8beaadce04480",
+      "status": "ok"
+    },
+    "202603241820": {
+      "sha256": "7b5ea45aaf58ce8af15a5172d8e2ff74ee36a837f561e5778d2dd917655be19a",
+      "status": "ok"
+    },
+    "202603241825": {
+      "sha256": "843e04a226171699bb349121ec28fb7e1075e800b61f4d3d642a3c0b98213d5a",
+      "status": "ok"
+    },
+    "202603250020": {
+      "sha256": "f4046c74384e1f2d1181d0772e8c9d973abfe3980a2cdd9c6fb2d85e4b9d903c",
+      "status": "ok"
+    },
+    "202603250025": {
+      "sha256": "5c44182bb6dce0587638895d899354f9b9aa855e77734214715f8a00d557007b",
+      "status": "ok"
+    },
+    "202603250620": {
+      "sha256": "d26983cf750bc89d210a97b5873529523e46f0b70cfd7811a9cac2393240831f",
+      "status": "ok"
+    },
+    "202603250625": {
+      "sha256": "c47614f42fc8915ac756caabcbe1e33efff6a89ac9f2ca5a7c68e4f029f57683",
+      "status": "ok"
+    },
+    "202603251220": {
+      "sha256": "27748bf9fe0ac1900b5668496b623f4034450b671a5f433612e54867d6f44014",
+      "status": "ok"
+    },
+    "202603251225": {
+      "sha256": "7fed707850bb0afdf6834f6c6cf6ac982056f0a3c947496d31f28d8079231009",
+      "status": "ok"
+    },
+    "202603251820": {
+      "sha256": "830f51d8625c436825ca11c1d0980069145f45f3a65144f73ae2a54f998491c8",
+      "status": "ok"
+    },
+    "202603251825": {
+      "sha256": "c56618b9f84bd95b6dbeaee3bf0d075af7917b569984ee452e7c750b568fd1f4",
+      "status": "ok"
+    },
+    "202603260020": {
+      "sha256": "348d6f511b4c4e21964c35fd65d2eb7db2cb44b3b1ac43c397103a08a8cd49bf",
+      "status": "ok"
+    },
+    "202603260025": {
+      "sha256": "5f76c37721735881b6dc5783d39873a8d294397e0827d350c986029573c89485",
+      "status": "ok"
+    },
+    "202603260620": {
+      "sha256": "074165e5e1bc4dd7a7416cc53953b2a19e7fe708cf64e23d5416c6cfcc5f46ad",
+      "status": "ok"
+    },
+    "202603260625": {
+      "sha256": "1267f525b0a946da9bf095c2ab4d89a8de392cbe02b6c925044fb8a0a40e380c",
+      "status": "ok"
+    },
+    "202603261220": {
+      "sha256": "8750035f1d6785e8cb066ce264ebee14d09ea65673fdb35f38c841974bc3ebc3",
+      "status": "ok"
+    },
+    "202603261225": {
+      "sha256": "3233057b1b34b89162287fb0a4e707503d4209ac31a3e2800977638be27e34be",
+      "status": "ok"
+    },
+    "202603261820": {
+      "sha256": "117afad653a80513741ad152800d24762b730d377a8449a6210739b9ad11c6a6",
+      "status": "ok"
+    },
+    "202603261825": {
+      "sha256": "e78a2372adc526c73b4f1990666a73f81c07e34d2a71bbd70ccaa7beb9ab9712",
+      "status": "ok"
+    },
+    "202603270020": {
+      "sha256": "302d8cd4cf14231b7a0854b7aa9de73bab16fc318b6f16d4d90df312366cac93",
+      "status": "ok"
+    },
+    "202603270025": {
+      "sha256": "30680c6a14460b01dca52e50a017645425fd2598044148aef0e030daf58f4989",
+      "status": "ok"
+    },
+    "202603270620": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202603270625": {
+      "curl_exit": 0,
+      "status": "404"
+    },
+    "202603271220": {
+      "sha256": "4b95de41fc71522d203de7b1f2d93791b71dbdb445b11c5cdf2f59f5d47cf61d",
+      "status": "ok"
+    },
+    "202603271225": {
+      "sha256": "530481cbaf3b2d165e4bbf47f13324bcd11bce227244301459c254bee05af7ec",
+      "status": "ok"
+    },
+    "202603271820": {
+      "sha256": "f9aa48b5cb3c49fdb8042b5989f3d4d1f80f9acc7b2dd7b8a430227d49c007a9",
+      "status": "ok"
+    },
+    "202603271825": {
+      "sha256": "c3dfa31a98fb8f5c491dc5a559e0d1511476acec4c7b06986fcb851bc0c1d4c7",
+      "status": "ok"
+    },
+    "202603280020": {
+      "sha256": "ab6c75a2f512fdc4e041e512fd0b769e4493722a42b78ab5bb37f918b6aee46f",
+      "status": "ok"
+    },
+    "202603280025": {
+      "sha256": "84eab22f86cf193c341124faf1566a9e63e47a1e516a6e7c4437bed3b8ae3234",
+      "status": "ok"
+    },
+    "202603280620": {
+      "reason": "Unknown radar product 202603280620.part",
+      "status": "unsupported"
+    },
+    "202603280625": {
+      "reason": "Unknown radar product 202603280625.part",
+      "status": "unsupported"
+    },
+    "202603281220": {
+      "reason": "Unknown radar product 202603281220.part",
+      "status": "unsupported"
+    },
+    "202603281225": {
+      "reason": "Unknown radar product 202603281225.part",
+      "status": "unsupported"
+    },
+    "202603281820": {
+      "sha256": "0897dc63093366da97ca43d3991c77e3ff19bd7d87a812348ea89dc68ed45b03",
+      "status": "ok"
+    },
+    "202603281825": {
+      "sha256": "c3f30d82891a1b59453039dc4a8b42789f7d13fe20e8838e642495afd8105fdb",
+      "status": "ok"
+    },
+    "202603290020": {
+      "sha256": "b9f527171ec8c770c5e2f545077e4dd0b1af06d4ab0e29fa90fef020341224c9",
+      "status": "ok"
+    },
+    "202603290025": {
+      "sha256": "6c4034db1bb00c07b0d8b01dfa0e83fbd9461286f1f0e5022ce3e550ba316683",
+      "status": "ok"
+    },
+    "202603290620": {
+      "sha256": "b1afdcd23fd9d01c707ed6c52597224f3b9898a7be9e87c653e9e76ec0591b43",
+      "status": "ok"
+    },
+    "202603290625": {
+      "sha256": "8889b78ba047d5db861138bf900b91ebd6b4b0e2ee6cc867c059dc5bde7165c4",
+      "status": "ok"
+    },
+    "202603291220": {
+      "sha256": "2045d3415ee9635c54df8472db2e87ddf24346bc81b14893ac1dc7179d82b9ff",
+      "status": "ok"
+    },
+    "202603291225": {
+      "sha256": "6f95c9dcfa2176d674a7d72098de7c557e03043d2e59c757ba13f1fbc648e12f",
+      "status": "ok"
+    },
+    "202603291820": {
+      "sha256": "7b3846639fc35661dabcd2295fccff9a0b621d97cbc2421a95d1cd60a75b57a3",
+      "status": "ok"
+    },
+    "202603291825": {
+      "sha256": "6a6984d7f8ec833eba61ee5d6366241cfe05b8da7afb98e47bb1a7c8e2369927",
+      "status": "ok"
+    },
+    "202603300020": {
+      "sha256": "8e8c97af50db13205190dc79411c52fc2828c85d486995ac72a646eff22cf7e7",
+      "status": "ok"
+    },
+    "202603300025": {
+      "sha256": "a63f8eb1439f079a61a0f8bad2cba228a558a5ed08b1597d394f091bdbc504fb",
+      "status": "ok"
+    },
+    "202603300620": {
+      "sha256": "b02018c68cb3c2b25884d71985c7d6659399fd0077d1f16c3fdf0449d9237388",
+      "status": "ok"
+    },
+    "202603300625": {
+      "sha256": "a3a08b576023913c56de069e1786366ecb06c8054765842a5b0b74268cf0e138",
+      "status": "ok"
+    },
+    "202603301220": {
+      "sha256": "9ca02764ce4aa5e46bf5484c462dc14f2ca4373c4b4a36c2e51bdf9d1cf56bad",
+      "status": "ok"
+    },
+    "202603301225": {
+      "sha256": "389f1f0b977ce4aa6e7362cde28134d50066f6f46c573e3a934e8ec82b727eb0",
+      "status": "ok"
+    },
+    "202603301820": {
+      "sha256": "1a753b3f37a6c2a9481cffd16f379979fa6811890ea5cc7a42a557bc19f2e947",
+      "status": "ok"
+    },
+    "202603301825": {
+      "sha256": "9154ae4854a9ec12f903f56628699fe16dce1bcd45fb081456e67ee61a46bba4",
+      "status": "ok"
+    },
+    "202603310020": {
+      "reason": "Unknown radar product 202603310020.part",
+      "status": "unsupported"
+    },
+    "202603310025": {
+      "reason": "Unknown radar product 202603310025.part",
+      "status": "unsupported"
+    },
+    "202603310620": {
+      "sha256": "b16233cc3eeed28807d94bb4c31ed8dc55c05556071b1250b7e0e4458927dd7d",
+      "status": "ok"
+    },
+    "202603310625": {
+      "sha256": "baee83a5ac5a0b5c3015df287ae7f4588a3add0249339c1f43ba8ed89d97347d",
+      "status": "ok"
+    },
+    "202603311220": {
+      "reason": "Unknown radar product 202603311220.part",
+      "status": "unsupported"
+    },
+    "202603311225": {
+      "reason": "Unknown radar product 202603311225.part",
+      "status": "unsupported"
+    },
+    "202603311820": {
+      "sha256": "c4e9a75e105fe91f9037a7a4d7cbfa43e37840745e0fee68eb2f129058c2082d",
+      "status": "ok"
+    },
+    "202603311825": {
+      "sha256": "c4e3032dd3b277b1fe9534e4343f0cc6f8f9a55c379ec6364b26b641e097b7d4",
+      "status": "ok"
+    },
+    "202604010020": {
+      "sha256": "59021cffcb6b772e9dffb46be433e79fd5bda4c6ec03dcfcec43a58c445ab34a",
+      "status": "ok"
+    },
+    "202604010025": {
+      "sha256": "7cefb484f6f63317003660ef60308ecbebe374b78d051449645bebc8b2b61bad",
+      "status": "ok"
+    },
+    "202604010620": {
+      "sha256": "d3b6871e3e1c4eb4b22eb1755bfe24bb229c527bce75bfab09a03324c1cb74fb",
+      "status": "ok"
+    },
+    "202604010625": {
+      "sha256": "1d28b0a53b63b35f3fc50f605b5fc2c7ce68890d7ec95b7eed8a54fb87cc1047",
+      "status": "ok"
+    },
+    "202604011220": {
+      "sha256": "cde42ecb93f1fba914c27fc25ad1d967c97d04626d3e902c6566473d5574b5a8",
+      "status": "ok"
+    },
+    "202604011225": {
+      "sha256": "641b8abc37e395fa5e529f70296e8cb6cae4adf919c7791208097a5dbd670f6d",
+      "status": "ok"
+    },
+    "202604011820": {
+      "sha256": "98ddf89dc2d4f5d778ade0c38defcbcf2d06deb2d3402c91534563b941552663",
+      "status": "ok"
+    },
+    "202604011825": {
+      "sha256": "e4810e2b6ee3883bcb0822a05d52bdfa7b5cc71a58373d30bf9d011583cbf401",
+      "status": "ok"
+    },
+    "202604020020": {
+      "sha256": "2711546f3fd88368344a6df11ea607072a1bcab7ab74c927be70bd2640f9b6d4",
+      "status": "ok"
+    },
+    "202604020025": {
+      "sha256": "8d67687b6fdc3a113206660793452ebb424a5effb0ceec8636fe7278e48ab025",
+      "status": "ok"
+    },
+    "202604020620": {
+      "sha256": "8c5b2053e626994582d5aff2a2a8fe16fee221682b8a647fb55f3a14342ef0f9",
+      "status": "ok"
+    },
+    "202604020625": {
+      "sha256": "76041bb8811bc69cfa5f0880cdf5ab8e4dce6f440e0de1ba0b52225f966c4ede",
+      "status": "ok"
+    },
+    "202604021220": {
+      "sha256": "af62cbd223ff48594490cd226498d6d8914d71e1cc1bcc3cef77f97990d2f121",
+      "status": "ok"
+    },
+    "202604021225": {
+      "sha256": "0d69a36be9e10a83be2e0af7c1d0c7223751158d3101e10661056aa275742e8a",
+      "status": "ok"
+    },
+    "202604021820": {
+      "sha256": "c09094b53d8bae86f5136380e4b23f61bf4c76dce27636246950630ddf5a32b4",
+      "status": "ok"
+    },
+    "202604021825": {
+      "sha256": "3e3d6e57c4f9fdb1fd3a6e89db3eac4b07431d24a98558a930c3da7aee909363",
+      "status": "ok"
+    },
+    "202604030020": {
+      "sha256": "646b50c6c8a1162d8fbd073942f323517cb744bbf4dc6239cb6bda344c3be8dc",
+      "status": "ok"
+    },
+    "202604030025": {
+      "sha256": "fcf5de814143d12124ba997d69a7b9ca6af8bdc6f1f00163f5968531226dea32",
+      "status": "ok"
+    },
+    "202604030620": {
+      "sha256": "8f1a49aef99d979c2c01841f2e59e9c8eedd764bf2df637b0b8139db31479f4a",
+      "status": "ok"
+    },
+    "202604030625": {
+      "sha256": "5c295a9516eb5a6db32b6a49e296a8fac5ac52e4b235d0ebb5888e09c415c38a",
+      "status": "ok"
+    },
+    "202604031220": {
+      "sha256": "20a6450359643b30b8097e6cc26b5d36f94e369774b8994496e3feb94abad718",
+      "status": "ok"
+    },
+    "202604031225": {
+      "sha256": "d32909a76a71ee0530cf6921605ff77043a976fec5bc98aaf186fdb962cbc388",
+      "status": "ok"
+    },
+    "202604031820": {
+      "sha256": "53d2b75b2bb0f329a0f17a389387991130a3236b25a29abfa744233cbe5c275d",
+      "status": "ok"
+    },
+    "202604031825": {
+      "sha256": "57fa3768b792681b2e1e7026e06d3dcecb9e5be76288e23d232bed40c00f7c56",
+      "status": "ok"
+    },
+    "202604040020": {
+      "sha256": "872f8c57dc525a755f93c6bb0812220834c3e7c14e3d3065625290ad89539f61",
+      "status": "ok"
+    },
+    "202604040025": {
+      "reason": "Unknown radar product 202604040025.part",
+      "status": "unsupported"
+    },
+    "202604040620": {
+      "sha256": "d8492c3f4f573ae6c143fe577567818609a1fd7598480d93ab629534b2bd1ad6",
+      "status": "ok"
+    },
+    "202604040625": {
+      "sha256": "a888117f9a59cfe5069d15cdef95f534c6908d0d1efb7629c4a5c6817cd77efc",
+      "status": "ok"
+    },
+    "202604041220": {
+      "reason": "Unknown radar product 202604041220.part",
+      "status": "unsupported"
+    },
+    "202604041225": {
+      "reason": "Unknown radar product 202604041225.part",
+      "status": "unsupported"
+    },
+    "202604041820": {
+      "reason": "Unknown radar product 202604041820.part",
+      "status": "unsupported"
+    },
+    "202604041825": {
+      "reason": "Unknown radar product 202604041825.part",
+      "status": "unsupported"
+    },
+    "202604050020": {
+      "reason": "Unknown radar product 202604050020.part",
+      "status": "unsupported"
+    },
+    "202604050025": {
+      "reason": "Unknown radar product 202604050025.part",
+      "status": "unsupported"
+    },
+    "202604050620": {
+      "reason": "Unknown radar product 202604050620.part",
+      "status": "unsupported"
+    },
+    "202604050625": {
+      "reason": "Unknown radar product 202604050625.part",
+      "status": "unsupported"
+    },
+    "202604051220": {
+      "sha256": "32cc0dba50ca145dbcb7ced59add007fc972404f48cdfa4b39404783792ac2e0",
+      "status": "ok"
+    },
+    "202604051225": {
+      "sha256": "0cf85d38501a7a152fcec33c3ea2998c9901002e04bb7815b41d9bba55ab6a67",
+      "status": "ok"
+    },
+    "202604051820": {
+      "reason": "Unknown radar product 202604051820.part",
+      "status": "unsupported"
+    },
+    "202604051825": {
+      "reason": "Unknown radar product 202604051825.part",
+      "status": "unsupported"
+    },
+    "202604060020": {
+      "reason": "Unknown radar product 202604060020.part",
+      "status": "unsupported"
+    },
+    "202604060025": {
+      "reason": "Unknown radar product 202604060025.part",
+      "status": "unsupported"
+    },
+    "202604060620": {
+      "reason": "Unknown radar product 202604060620.part",
+      "status": "unsupported"
+    },
+    "202604060625": {
+      "reason": "Unknown radar product 202604060625.part",
+      "status": "unsupported"
+    },
+    "202604061220": {
+      "sha256": "afd302a3f9fe21b36694d05963d50319da571e05f163bbb72a42c510f1cf7457",
+      "status": "ok"
+    },
+    "202604061225": {
+      "sha256": "666d78fb6afd8daa80314779b5d609b80a7ebd09adb10a6cdaa5059adcf38b50",
+      "status": "ok"
+    },
+    "202604061820": {
+      "sha256": "952a0570705031c7302ae8f293786f525909cf5d41e1842bb5a89aa2e42d60c0",
+      "status": "ok"
+    },
+    "202604061825": {
+      "sha256": "fa8d984c0a773ebeca6f019a890e4c9ec283cd494e0cdef4764937e985f92641",
+      "status": "ok"
+    },
+    "202604070020": {
+      "sha256": "e702561ed53623c09f190af4f48d2b83694e5c66cfcd90f506c572d13eb2925a",
+      "status": "ok"
+    },
+    "202604070025": {
+      "sha256": "3c4d8c55162c9bd90b6b5779ac1d62070135726e4914abe84db1a29970748a16",
+      "status": "ok"
+    },
+    "202604070620": {
+      "sha256": "d6187bb179ac95df2794288e35825a241ff2316e5686a4929bf09a89d16e6e98",
+      "status": "ok"
+    },
+    "202604070625": {
+      "sha256": "ae8ddfce175ed751927ed6b3e94ef6ed50df6368e3fe65021d2b9f30d5993348",
+      "status": "ok"
+    },
+    "202604071220": {
+      "sha256": "a73467640877662f8b4fcb3a0c96c4d4473d5e6e2b39c77921c05e11106a285f",
+      "status": "ok"
+    },
+    "202604071225": {
+      "sha256": "280f0fe3f9db7a1cea0d364b07c1be482126ea178d8bc2143c176da9c4ef3d78",
+      "status": "ok"
+    },
+    "202604071820": {
+      "sha256": "e25934f1960d37ee896e776f1ea086ccc31eb8e5e15995b2f0b1810c070af4e0",
+      "status": "ok"
+    },
+    "202604071825": {
+      "sha256": "5033bb61e90789ddca9a72c0f27ee34be82ee7efd50857c7d70b48c4ae5caeff",
+      "status": "ok"
+    },
+    "202604080020": {
+      "reason": "Unknown radar product 202604080020.part",
+      "status": "unsupported"
+    },
+    "202604080025": {
+      "reason": "Unknown radar product 202604080025.part",
+      "status": "unsupported"
+    },
+    "202604080620": {
+      "sha256": "3f9269e8ce0985cf403a1432111694c7fcd5b7837308a7de157e9ff23b85b68c",
+      "status": "ok"
+    },
+    "202604080625": {
+      "sha256": "3b5d36ca30936743766eb39b5bcb5e13b0d5f1c1102b095ad55baf1412017606",
+      "status": "ok"
+    },
+    "202604081220": {
+      "sha256": "a045738f4e4d3bb2e93c580f49e00fe86230779503df7f4ae2ae84dbce7e813e",
+      "status": "ok"
+    },
+    "202604081225": {
+      "sha256": "6d9564e506c9a5fe7d3a44496180e239f3ea4d1da42d059b41aaec39495dcbf3",
+      "status": "ok"
+    },
+    "202604081820": {
+      "sha256": "60bc96fa6b0c74897c8983441e5ba087068cc3386cea5ef969ba48ec918d7d46",
+      "status": "ok"
+    },
+    "202604081825": {
+      "sha256": "c92e678bb1644628a160a3d04ecf08220b6e7c56a6b9c53b9c538e00324ff2e2",
+      "status": "ok"
+    },
+    "202604090020": {
+      "sha256": "26912f2315128d28d4e2ba2ff5b6e2acdb645b2e0326c3be53b045a7278c1f5a",
+      "status": "ok"
+    },
+    "202604090025": {
+      "reason": "Unknown radar product 202604090025.part",
+      "status": "unsupported"
+    },
+    "202604090620": {
+      "sha256": "23ce227b986f9d7820ab851a747ff84657fd89b1bfdff444844af54644810fe1",
+      "status": "ok"
+    },
+    "202604090625": {
+      "sha256": "7ae630fd8fae1557b5af3e2255490c5485576829f28548668bb90e8247b261fc",
+      "status": "ok"
+    },
+    "202604091220": {
+      "sha256": "70fd77d31a3300648ce055520240ab4ec135bf9cfd6554bb671b18b643b2d713",
+      "status": "ok"
+    },
+    "202604091225": {
+      "sha256": "36eeea984e6ffae0449622a287d778a480a23cc602174fcf3f53f9afff68e899",
+      "status": "ok"
+    },
+    "202604091820": {
+      "sha256": "192ad3085f53465d17f729f45a0950a6701a9e498577043c1752b1ece3849768",
+      "status": "ok"
+    },
+    "202604091825": {
+      "sha256": "cc009cc1e67a38bf6cb3bd4d66e01055c6c5246ac624d90e3ad26dc949dbcd6e",
+      "status": "ok"
+    },
+    "202604100020": {
+      "sha256": "0f8039c9e259d99ef4c0403f693e284305ff21d7f9974f3a8e5d70e787d35a62",
+      "status": "ok"
+    },
+    "202604100025": {
+      "sha256": "05348f919d58d05e30f3de9246ca90264f5880478842cfd7cf55ab85374b07a9",
+      "status": "ok"
+    },
+    "202604100620": {
+      "sha256": "b6a7e7e4a626ae38a40a444c76466c9e32d265078d3caf60e0cf1c7138157802",
+      "status": "ok"
+    },
+    "202604100625": {
+      "sha256": "b6f39e6dd3c31ca82afa1405c7559dd5fc3c862af56fab75d88355ef2e202b76",
+      "status": "ok"
+    },
+    "202604101220": {
+      "sha256": "710dd996194014cf4676363943413fab7cd28a144e2cc2be3ee7609ec97998c3",
+      "status": "ok"
+    },
+    "202604101225": {
+      "sha256": "3356e71c8e1b640acbd075674229bde7208660668f958c6b030b2b9678dea395",
+      "status": "ok"
+    },
+    "202604101820": {
+      "reason": "Unknown radar product 202604101820.part",
+      "status": "unsupported"
+    },
+    "202604101825": {
+      "sha256": "aec599f28b9aa4be697ba70db3f0ac941539fda50c7544a9d8638bfd2e5d1cdc",
+      "status": "ok"
+    },
+    "202604110020": {
+      "reason": "Unknown radar product 202604110020.part",
+      "status": "unsupported"
+    },
+    "202604110025": {
+      "reason": "Unknown radar product 202604110025.part",
+      "status": "unsupported"
+    },
+    "202604110620": {
+      "sha256": "5594f18e05c15becb63fd0685342445a74d592ca1edbe764342646bb1abe82fb",
+      "status": "ok"
+    },
+    "202604110625": {
+      "sha256": "97b74dd3a076f3913118a007f2a1ffc2ad7aff69e3d3b368db4d91390578a80a",
+      "status": "ok"
+    },
+    "202604111220": {
+      "sha256": "f2f2faf4c202943dae642963d83b722a926b67c76ea7b8722fbbcdcabef1912b",
+      "status": "ok"
+    },
+    "202604111225": {
+      "sha256": "26c6fd8f89fd2757634fd661870211fbd75fe56bc902aa1490a6b03b3ca04fb6",
+      "status": "ok"
+    },
+    "202604111820": {
+      "sha256": "7b245778daf7e0fd7142bef1f6112aadd3f7ee23b6dbab1c626deb74b61ec475",
+      "status": "ok"
+    },
+    "202604111825": {
+      "sha256": "95dac7e1b95b391848898d747a775256eb3e3cc28ed185667c80f7975242f5a5",
+      "status": "ok"
+    },
+    "202604120020": {
+      "sha256": "857e1d137d84ab166d2d6d36706cce818ae1f140e13b5dcbb47147843281f703",
+      "status": "ok"
+    },
+    "202604120025": {
+      "reason": "Unknown radar product 202604120025.part",
+      "status": "unsupported"
+    },
+    "202604120620": {
+      "sha256": "9a810181a1095b601ab381abf9b1ae6b6e7584fe35d50f55029d235763cee09f",
+      "status": "ok"
+    },
+    "202604120625": {
+      "sha256": "8dafa73821cf38a4952c15beca39d8dd60df1ce6326eda0f85bec50749788836",
+      "status": "ok"
+    },
+    "202604121220": {
+      "sha256": "944c74e531f1a5f91d8425d948a5ce8ca12542f1794bc3cdaae38dd99f3640e9",
+      "status": "ok"
+    },
+    "202604121225": {
+      "sha256": "28d6859f54b5bb7b8ef1c5014e8d10188bae2f4ab40be52d1081b6ce4da2f6c4",
+      "status": "ok"
+    },
+    "202604121820": {
+      "sha256": "ee7880b3209291432ec2b52169f33ed4b9bea4fbc6231f6fead61c4327d0cce7",
+      "status": "ok"
+    },
+    "202604121825": {
+      "sha256": "bed4ab837988756c7ac0b5e695cb2aab7f6c53c4b3b7f5ba0e6b8eed53057760",
+      "status": "ok"
+    }
+  },
+  "origins": {
+    "202510270600": [
+      "202510270620",
+      "202510270625"
+    ],
+    "202510271200": [
+      "202510271220",
+      "202510271225"
+    ],
+    "202510271800": [
+      "202510271820",
+      "202510271825"
+    ],
+    "202510280000": [
+      "202510280020",
+      "202510280025"
+    ],
+    "202510280600": [
+      "202510280620",
+      "202510280625"
+    ],
+    "202510281200": [
+      "202510281220",
+      "202510281225"
+    ],
+    "202510281800": [
+      "202510281820",
+      "202510281825"
+    ],
+    "202510290000": [
+      "202510290020",
+      "202510290025"
+    ],
+    "202510290600": [
+      "202510290620",
+      "202510290625"
+    ],
+    "202510291200": [
+      "202510291220",
+      "202510291225"
+    ],
+    "202510291800": [
+      "202510291820",
+      "202510291825"
+    ],
+    "202510300000": [
+      "202510300020",
+      "202510300025"
+    ],
+    "202510300600": [
+      "202510300620",
+      "202510300625"
+    ],
+    "202510301200": [
+      "202510301220",
+      "202510301225"
+    ],
+    "202510301800": [
+      "202510301820",
+      "202510301825"
+    ],
+    "202510310000": [
+      "202510310020",
+      "202510310025"
+    ],
+    "202510310600": [
+      "202510310620",
+      "202510310625"
+    ],
+    "202510311200": [
+      "202510311220",
+      "202510311225"
+    ],
+    "202510311800": [
+      "202510311820",
+      "202510311825"
+    ],
+    "202511010000": [
+      "202511010020",
+      "202511010025"
+    ],
+    "202511010600": [
+      "202511010620",
+      "202511010625"
+    ],
+    "202511011200": [
+      "202511011220",
+      "202511011225"
+    ],
+    "202511011800": [
+      "202511011820",
+      "202511011825"
+    ],
+    "202511020000": [
+      "202511020020",
+      "202511020025"
+    ],
+    "202511020600": [
+      "202511020620",
+      "202511020625"
+    ],
+    "202511021200": [
+      "202511021220",
+      "202511021225"
+    ],
+    "202511021800": [
+      "202511021820",
+      "202511021825"
+    ],
+    "202511030000": [
+      "202511030020",
+      "202511030025"
+    ],
+    "202511030600": [
+      "202511030620",
+      "202511030625"
+    ],
+    "202511031200": [
+      "202511031220",
+      "202511031225"
+    ],
+    "202511031800": [
+      "202511031820",
+      "202511031825"
+    ],
+    "202511040000": [
+      "202511040020",
+      "202511040025"
+    ],
+    "202511040600": [
+      "202511040620",
+      "202511040625"
+    ],
+    "202511041200": [
+      "202511041220",
+      "202511041225"
+    ],
+    "202511041800": [
+      "202511041820",
+      "202511041825"
+    ],
+    "202511050000": [
+      "202511050020",
+      "202511050025"
+    ],
+    "202511050600": [
+      "202511050620",
+      "202511050625"
+    ],
+    "202511051200": [
+      "202511051220",
+      "202511051225"
+    ],
+    "202511051800": [
+      "202511051820",
+      "202511051825"
+    ],
+    "202511060000": [
+      "202511060020",
+      "202511060025"
+    ],
+    "202511060600": [
+      "202511060620",
+      "202511060625"
+    ],
+    "202511061200": [
+      "202511061220",
+      "202511061225"
+    ],
+    "202511061800": [
+      "202511061820",
+      "202511061825"
+    ],
+    "202511070000": [
+      "202511070020",
+      "202511070025"
+    ],
+    "202511070600": [
+      "202511070620",
+      "202511070625"
+    ],
+    "202511071200": [
+      "202511071220",
+      "202511071225"
+    ],
+    "202511071800": [
+      "202511071820",
+      "202511071825"
+    ],
+    "202511080000": [
+      "202511080020",
+      "202511080025"
+    ],
+    "202511080600": [
+      "202511080620",
+      "202511080625"
+    ],
+    "202511081200": [
+      "202511081220",
+      "202511081225"
+    ],
+    "202511081800": [
+      "202511081820",
+      "202511081825"
+    ],
+    "202511090000": [
+      "202511090020",
+      "202511090025"
+    ],
+    "202511090600": [
+      "202511090620",
+      "202511090625"
+    ],
+    "202511091200": [
+      "202511091220",
+      "202511091225"
+    ],
+    "202511091800": [
+      "202511091820",
+      "202511091825"
+    ],
+    "202511100000": [
+      "202511100020",
+      "202511100025"
+    ],
+    "202511100600": [
+      "202511100620",
+      "202511100625"
+    ],
+    "202511101200": [
+      "202511101220",
+      "202511101225"
+    ],
+    "202511101800": [
+      "202511101820",
+      "202511101825"
+    ],
+    "202511110000": [
+      "202511110020",
+      "202511110025"
+    ],
+    "202511110600": [
+      "202511110620",
+      "202511110625"
+    ],
+    "202511111200": [
+      "202511111220",
+      "202511111225"
+    ],
+    "202511111800": [
+      "202511111820",
+      "202511111825"
+    ],
+    "202511120000": [
+      "202511120020",
+      "202511120025"
+    ],
+    "202511120600": [
+      "202511120620",
+      "202511120625"
+    ],
+    "202511121200": [
+      "202511121220",
+      "202511121225"
+    ],
+    "202511121800": [
+      "202511121820",
+      "202511121825"
+    ],
+    "202511130000": [
+      "202511130020",
+      "202511130025"
+    ],
+    "202511130600": [
+      "202511130620",
+      "202511130625"
+    ],
+    "202511131200": [
+      "202511131220",
+      "202511131225"
+    ],
+    "202511131800": [
+      "202511131820",
+      "202511131825"
+    ],
+    "202511140000": [
+      "202511140020",
+      "202511140025"
+    ],
+    "202511140600": [
+      "202511140620",
+      "202511140625"
+    ],
+    "202511141200": [
+      "202511141220",
+      "202511141225"
+    ],
+    "202511141800": [
+      "202511141820",
+      "202511141825"
+    ],
+    "202511150000": [
+      "202511150020",
+      "202511150025"
+    ],
+    "202511150600": [
+      "202511150620",
+      "202511150625"
+    ],
+    "202511151200": [
+      "202511151220",
+      "202511151225"
+    ],
+    "202511151800": [
+      "202511151820",
+      "202511151825"
+    ],
+    "202511160000": [
+      "202511160020",
+      "202511160025"
+    ],
+    "202511160600": [
+      "202511160620",
+      "202511160625"
+    ],
+    "202511161200": [
+      "202511161220",
+      "202511161225"
+    ],
+    "202511161800": [
+      "202511161820",
+      "202511161825"
+    ],
+    "202511170000": [
+      "202511170020",
+      "202511170025"
+    ],
+    "202511170600": [
+      "202511170620",
+      "202511170625"
+    ],
+    "202511171200": [
+      "202511171220",
+      "202511171225"
+    ],
+    "202511171800": [
+      "202511171820",
+      "202511171825"
+    ],
+    "202511180000": [
+      "202511180020",
+      "202511180025"
+    ],
+    "202511180600": [
+      "202511180620",
+      "202511180625"
+    ],
+    "202511181200": [
+      "202511181220",
+      "202511181225"
+    ],
+    "202511181800": [
+      "202511181820",
+      "202511181825"
+    ],
+    "202511190000": [
+      "202511190020",
+      "202511190025"
+    ],
+    "202511190600": [
+      "202511190620",
+      "202511190625"
+    ],
+    "202511191200": [
+      "202511191220",
+      "202511191225"
+    ],
+    "202511191800": [
+      "202511191820",
+      "202511191825"
+    ],
+    "202511200000": [
+      "202511200020",
+      "202511200025"
+    ],
+    "202511200600": [
+      "202511200620",
+      "202511200625"
+    ],
+    "202511201200": [
+      "202511201220",
+      "202511201225"
+    ],
+    "202511201800": [
+      "202511201820",
+      "202511201825"
+    ],
+    "202511210000": [
+      "202511210020",
+      "202511210025"
+    ],
+    "202511210600": [
+      "202511210620",
+      "202511210625"
+    ],
+    "202511211200": [
+      "202511211220",
+      "202511211225"
+    ],
+    "202511211800": [
+      "202511211820",
+      "202511211825"
+    ],
+    "202511220000": [
+      "202511220020",
+      "202511220025"
+    ],
+    "202511220600": [
+      "202511220620",
+      "202511220625"
+    ],
+    "202511221200": [
+      "202511221220",
+      "202511221225"
+    ],
+    "202511221800": [
+      "202511221820",
+      "202511221825"
+    ],
+    "202511230000": [
+      "202511230020",
+      "202511230025"
+    ],
+    "202511230600": [
+      "202511230620",
+      "202511230625"
+    ],
+    "202511231200": [
+      "202511231220",
+      "202511231225"
+    ],
+    "202511231800": [
+      "202511231820",
+      "202511231825"
+    ],
+    "202603160600": [
+      "202603160620",
+      "202603160625"
+    ],
+    "202603161200": [
+      "202603161220",
+      "202603161225"
+    ],
+    "202603161800": [
+      "202603161820",
+      "202603161825"
+    ],
+    "202603170000": [
+      "202603170020",
+      "202603170025"
+    ],
+    "202603170600": [
+      "202603170620",
+      "202603170625"
+    ],
+    "202603171200": [
+      "202603171220",
+      "202603171225"
+    ],
+    "202603171800": [
+      "202603171820",
+      "202603171825"
+    ],
+    "202603180000": [
+      "202603180020",
+      "202603180025"
+    ],
+    "202603180600": [
+      "202603180620",
+      "202603180625"
+    ],
+    "202603181200": [
+      "202603181220",
+      "202603181225"
+    ],
+    "202603181800": [
+      "202603181820",
+      "202603181825"
+    ],
+    "202603190000": [
+      "202603190020",
+      "202603190025"
+    ],
+    "202603190600": [
+      "202603190620",
+      "202603190625"
+    ],
+    "202603191200": [
+      "202603191220",
+      "202603191225"
+    ],
+    "202603191800": [
+      "202603191820",
+      "202603191825"
+    ],
+    "202603200000": [
+      "202603200020",
+      "202603200025"
+    ],
+    "202603200600": [
+      "202603200620",
+      "202603200625"
+    ],
+    "202603201200": [
+      "202603201220",
+      "202603201225"
+    ],
+    "202603201800": [
+      "202603201820",
+      "202603201825"
+    ],
+    "202603210000": [
+      "202603210020",
+      "202603210025"
+    ],
+    "202603210600": [
+      "202603210620",
+      "202603210625"
+    ],
+    "202603211200": [
+      "202603211220",
+      "202603211225"
+    ],
+    "202603211800": [
+      "202603211820",
+      "202603211825"
+    ],
+    "202603220000": [
+      "202603220020",
+      "202603220025"
+    ],
+    "202603220600": [
+      "202603220620",
+      "202603220625"
+    ],
+    "202603221200": [
+      "202603221220",
+      "202603221225"
+    ],
+    "202603221800": [
+      "202603221820",
+      "202603221825"
+    ],
+    "202603230000": [
+      "202603230020",
+      "202603230025"
+    ],
+    "202603230600": [
+      "202603230620",
+      "202603230625"
+    ],
+    "202603231200": [
+      "202603231220",
+      "202603231225"
+    ],
+    "202603231800": [
+      "202603231820",
+      "202603231825"
+    ],
+    "202603240000": [
+      "202603240020",
+      "202603240025"
+    ],
+    "202603240600": [
+      "202603240620",
+      "202603240625"
+    ],
+    "202603241200": [
+      "202603241220",
+      "202603241225"
+    ],
+    "202603241800": [
+      "202603241820",
+      "202603241825"
+    ],
+    "202603250000": [
+      "202603250020",
+      "202603250025"
+    ],
+    "202603250600": [
+      "202603250620",
+      "202603250625"
+    ],
+    "202603251200": [
+      "202603251220",
+      "202603251225"
+    ],
+    "202603251800": [
+      "202603251820",
+      "202603251825"
+    ],
+    "202603260000": [
+      "202603260020",
+      "202603260025"
+    ],
+    "202603260600": [
+      "202603260620",
+      "202603260625"
+    ],
+    "202603261200": [
+      "202603261220",
+      "202603261225"
+    ],
+    "202603261800": [
+      "202603261820",
+      "202603261825"
+    ],
+    "202603270000": [
+      "202603270020",
+      "202603270025"
+    ],
+    "202603270600": [
+      "202603270620",
+      "202603270625"
+    ],
+    "202603271200": [
+      "202603271220",
+      "202603271225"
+    ],
+    "202603271800": [
+      "202603271820",
+      "202603271825"
+    ],
+    "202603280000": [
+      "202603280020",
+      "202603280025"
+    ],
+    "202603280600": [
+      "202603280620",
+      "202603280625"
+    ],
+    "202603281200": [
+      "202603281220",
+      "202603281225"
+    ],
+    "202603281800": [
+      "202603281820",
+      "202603281825"
+    ],
+    "202603290000": [
+      "202603290020",
+      "202603290025"
+    ],
+    "202603290600": [
+      "202603290620",
+      "202603290625"
+    ],
+    "202603291200": [
+      "202603291220",
+      "202603291225"
+    ],
+    "202603291800": [
+      "202603291820",
+      "202603291825"
+    ],
+    "202603300000": [
+      "202603300020",
+      "202603300025"
+    ],
+    "202603300600": [
+      "202603300620",
+      "202603300625"
+    ],
+    "202603301200": [
+      "202603301220",
+      "202603301225"
+    ],
+    "202603301800": [
+      "202603301820",
+      "202603301825"
+    ],
+    "202603310000": [
+      "202603310020",
+      "202603310025"
+    ],
+    "202603310600": [
+      "202603310620",
+      "202603310625"
+    ],
+    "202603311200": [
+      "202603311220",
+      "202603311225"
+    ],
+    "202603311800": [
+      "202603311820",
+      "202603311825"
+    ],
+    "202604010000": [
+      "202604010020",
+      "202604010025"
+    ],
+    "202604010600": [
+      "202604010620",
+      "202604010625"
+    ],
+    "202604011200": [
+      "202604011220",
+      "202604011225"
+    ],
+    "202604011800": [
+      "202604011820",
+      "202604011825"
+    ],
+    "202604020000": [
+      "202604020020",
+      "202604020025"
+    ],
+    "202604020600": [
+      "202604020620",
+      "202604020625"
+    ],
+    "202604021200": [
+      "202604021220",
+      "202604021225"
+    ],
+    "202604021800": [
+      "202604021820",
+      "202604021825"
+    ],
+    "202604030000": [
+      "202604030020",
+      "202604030025"
+    ],
+    "202604030600": [
+      "202604030620",
+      "202604030625"
+    ],
+    "202604031200": [
+      "202604031220",
+      "202604031225"
+    ],
+    "202604031800": [
+      "202604031820",
+      "202604031825"
+    ],
+    "202604040000": [
+      "202604040020",
+      "202604040025"
+    ],
+    "202604040600": [
+      "202604040620",
+      "202604040625"
+    ],
+    "202604041200": [
+      "202604041220",
+      "202604041225"
+    ],
+    "202604041800": [
+      "202604041820",
+      "202604041825"
+    ],
+    "202604050000": [
+      "202604050020",
+      "202604050025"
+    ],
+    "202604050600": [
+      "202604050620",
+      "202604050625"
+    ],
+    "202604051200": [
+      "202604051220",
+      "202604051225"
+    ],
+    "202604051800": [
+      "202604051820",
+      "202604051825"
+    ],
+    "202604060000": [
+      "202604060020",
+      "202604060025"
+    ],
+    "202604060600": [
+      "202604060620",
+      "202604060625"
+    ],
+    "202604061200": [
+      "202604061220",
+      "202604061225"
+    ],
+    "202604061800": [
+      "202604061820",
+      "202604061825"
+    ],
+    "202604070000": [
+      "202604070020",
+      "202604070025"
+    ],
+    "202604070600": [
+      "202604070620",
+      "202604070625"
+    ],
+    "202604071200": [
+      "202604071220",
+      "202604071225"
+    ],
+    "202604071800": [
+      "202604071820",
+      "202604071825"
+    ],
+    "202604080000": [
+      "202604080020",
+      "202604080025"
+    ],
+    "202604080600": [
+      "202604080620",
+      "202604080625"
+    ],
+    "202604081200": [
+      "202604081220",
+      "202604081225"
+    ],
+    "202604081800": [
+      "202604081820",
+      "202604081825"
+    ],
+    "202604090000": [
+      "202604090020",
+      "202604090025"
+    ],
+    "202604090600": [
+      "202604090620",
+      "202604090625"
+    ],
+    "202604091200": [
+      "202604091220",
+      "202604091225"
+    ],
+    "202604091800": [
+      "202604091820",
+      "202604091825"
+    ],
+    "202604100000": [
+      "202604100020",
+      "202604100025"
+    ],
+    "202604100600": [
+      "202604100620",
+      "202604100625"
+    ],
+    "202604101200": [
+      "202604101220",
+      "202604101225"
+    ],
+    "202604101800": [
+      "202604101820",
+      "202604101825"
+    ],
+    "202604110000": [
+      "202604110020",
+      "202604110025"
+    ],
+    "202604110600": [
+      "202604110620",
+      "202604110625"
+    ],
+    "202604111200": [
+      "202604111220",
+      "202604111225"
+    ],
+    "202604111800": [
+      "202604111820",
+      "202604111825"
+    ],
+    "202604120000": [
+      "202604120020",
+      "202604120025"
+    ],
+    "202604120600": [
+      "202604120620",
+      "202604120625"
+    ],
+    "202604121200": [
+      "202604121220",
+      "202604121225"
+    ],
+    "202604121800": [
+      "202604121820",
+      "202604121825"
+    ]
+  },
+  "source": "https://ims.gov.il/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_",
+  "usable": [
+    "202510270600",
+    "202510271200",
+    "202510271800",
+    "202510280000",
+    "202510280600",
+    "202510281200",
+    "202510281800",
+    "202510290600",
+    "202510291800",
+    "202510300000",
+    "202510300600",
+    "202510301200",
+    "202510301800",
+    "202511030600",
+    "202511031200",
+    "202511031800",
+    "202511040000",
+    "202511040600",
+    "202511041200",
+    "202511041800",
+    "202511050000",
+    "202511050600",
+    "202511051200",
+    "202511051800",
+    "202511060000",
+    "202511060600",
+    "202511061200",
+    "202511061800",
+    "202511070000",
+    "202511070600",
+    "202511071200",
+    "202511071800",
+    "202511080000",
+    "202511080600",
+    "202511081200",
+    "202511081800",
+    "202511090600",
+    "202511091200",
+    "202511091800",
+    "202511100000",
+    "202511100600",
+    "202511101200",
+    "202511101800",
+    "202511110000",
+    "202511110600",
+    "202511111200",
+    "202511111800",
+    "202511120000",
+    "202511120600",
+    "202511121200",
+    "202511121800",
+    "202511130000",
+    "202511130600",
+    "202511131200",
+    "202511131800",
+    "202511140000",
+    "202511140600",
+    "202511141200",
+    "202511141800",
+    "202511150000",
+    "202511150600",
+    "202511151200",
+    "202511151800",
+    "202511160000",
+    "202511160600",
+    "202511161200",
+    "202511161800",
+    "202511170000",
+    "202511170600",
+    "202511171200",
+    "202511171800",
+    "202511180000",
+    "202511180600",
+    "202511181200",
+    "202511181800",
+    "202511190000",
+    "202511190600",
+    "202511191200",
+    "202511191800",
+    "202511200000",
+    "202511200600",
+    "202511201200",
+    "202511201800",
+    "202511210000",
+    "202511210600",
+    "202511211200",
+    "202511211800",
+    "202511220000",
+    "202511220600",
+    "202511221200",
+    "202511221800",
+    "202511230000",
+    "202511230600",
+    "202511231200",
+    "202511231800",
+    "202603160600",
+    "202603161200",
+    "202603180000",
+    "202603180600",
+    "202603181200",
+    "202603181800",
+    "202603190000",
+    "202603190600",
+    "202603191200",
+    "202603191800",
+    "202603200000",
+    "202603200600",
+    "202603201200",
+    "202603201800",
+    "202603210000",
+    "202603210600",
+    "202603211200",
+    "202603211800",
+    "202603220000",
+    "202603221800",
+    "202603230000",
+    "202603230600",
+    "202603231200",
+    "202603231800",
+    "202603240000",
+    "202603240600",
+    "202603241200",
+    "202603241800",
+    "202603250000",
+    "202603250600",
+    "202603251200",
+    "202603251800",
+    "202603260000",
+    "202603260600",
+    "202603261200",
+    "202603261800",
+    "202603270000",
+    "202603271200",
+    "202603271800",
+    "202603280000",
+    "202603281800",
+    "202603290000",
+    "202603290600",
+    "202603291200",
+    "202603291800",
+    "202603300000",
+    "202603300600",
+    "202603301200",
+    "202603301800",
+    "202603310600",
+    "202603311800",
+    "202604010000",
+    "202604010600",
+    "202604011200",
+    "202604011800",
+    "202604020000",
+    "202604020600",
+    "202604021200",
+    "202604021800",
+    "202604030000",
+    "202604030600",
+    "202604031200",
+    "202604031800",
+    "202604040600",
+    "202604051200",
+    "202604061200",
+    "202604061800",
+    "202604070000",
+    "202604070600",
+    "202604071200",
+    "202604071800",
+    "202604080600",
+    "202604081200",
+    "202604081800",
+    "202604090600",
+    "202604091200",
+    "202604091800",
+    "202604100000",
+    "202604100600",
+    "202604101200",
+    "202604110600",
+    "202604111200",
+    "202604111800",
+    "202604120600",
+    "202604121200",
+    "202604121800"
+  ]
+}

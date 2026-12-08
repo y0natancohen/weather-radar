@@ -1,0 +1,222 @@
+{
+  "winter": {
+    "n": 14559,
+    "supported": 14619,
+    "wet_dates": 16,
+    "isolated": 59,
+    "offsets": {
+      "-1": {
+        "wet": 137,
+        "growth_brier": 0.007295245913010856,
+        "live_brier": 0.007382737834152979,
+        "growth_skill": 0.011850877426173856,
+        "interval": [
+          -0.01776599083004866,
+          0.04094803286802365
+        ],
+        "exact_wet_now_dry": 79,
+        "exact_dry_now_wet": 70
+      },
+      "0": {
+        "wet": 146,
+        "growth_brier": 0.00729025455429902,
+        "live_brier": 0.0074783677525043805,
+        "growth_skill": 0.025154312335384232,
+        "interval": [
+          -0.021228821590774487,
+          0.062452810047605674
+        ],
+        "exact_wet_now_dry": 0,
+        "exact_dry_now_wet": 0
+      },
+      "1": {
+        "wet": 121,
+        "growth_brier": 0.0063895399940624995,
+        "live_brier": 0.006531945975419377,
+        "growth_skill": 0.02180146343720102,
+        "interval": [
+          -0.005999831267296129,
+          0.05580698715145197
+        ],
+        "exact_wet_now_dry": 82,
+        "exact_dry_now_wet": 57
+      }
+    }
+  },
+  "january": {
+    "n": 3446,
+    "supported": 3446,
+    "wet_dates": 2,
+    "isolated": 0,
+    "offsets": {
+      "-1": {
+        "wet": 12,
+        "growth_brier": 0.003114030139701387,
+        "live_brier": 0.00302420491361114,
+        "growth_skill": -0.029702096470370698,
+        "interval": [
+          -0.066140346841284,
+          0.5103391216106787
+        ],
+        "exact_wet_now_dry": 3,
+        "exact_dry_now_wet": 6
+      },
+      "0": {
+        "wet": 9,
+        "growth_brier": 0.002159903185629731,
+        "live_brier": 0.00213546942215578,
+        "growth_skill": -0.011441869979709196,
+        "interval": [
+          -0.05307684362312015,
+          0.5103391216106787
+        ],
+        "exact_wet_now_dry": 0,
+        "exact_dry_now_wet": 0
+      },
+      "1": {
+        "wet": 10,
+        "growth_brier": 0.0024238363414398516,
+        "live_brier": 0.002415859223319354,
+        "growth_skill": -0.003301979702913682,
+        "interval": [
+          -0.04073276009364202,
+          0.5103391216106787
+        ],
+        "exact_wet_now_dry": 1,
+        "exact_dry_now_wet": 2
+      }
+    }
+  },
+  "february": {
+    "n": 6374,
+    "supported": 6374,
+    "wet_dates": 3,
+    "isolated": 10,
+    "offsets": {
+      "-1": {
+        "wet": 24,
+        "growth_brier": 0.002825990195827114,
+        "live_brier": 0.0029125869764112153,
+        "growth_skill": 0.029731912312126907,
+        "interval": [
+          -0.0206671484175943,
+          0.07483576595992628
+        ],
+        "exact_wet_now_dry": 18,
+        "exact_dry_now_wet": 16
+      },
+      "0": {
+        "wet": 26,
+        "growth_brier": 0.0030122406050389233,
+        "live_brier": 0.0030951096380877822,
+        "growth_skill": 0.026774183385651296,
+        "interval": [
+          -0.410525929140506,
+          0.06661796061113774
+        ],
+        "exact_wet_now_dry": 0,
+        "exact_dry_now_wet": 0
+      },
+      "1": {
+        "wet": 24,
+        "growth_brier": 0.002601748470351079,
+        "live_brier": 0.0026909779250726728,
+        "growth_skill": 0.03315874645058048,
+        "interval": [
+          -0.20702675216047048,
+          0.09476613792779298
+        ],
+        "exact_wet_now_dry": 13,
+        "exact_dry_now_wet": 11
+      }
+    }
+  },
+  "march": {
+    "n": 2815,
+    "supported": 2815,
+    "wet_dates": 1,
+    "isolated": 0,
+    "offsets": {
+      "-1": {
+        "wet": 1,
+        "growth_brier": 0.0003713356950300585,
+        "live_brier": 0.00040975524532051036,
+        "growth_skill": 0.09376219274606257,
+        "interval": [
+          -0.09501022198372569,
+          0.18532937653383016
+        ],
+        "exact_wet_now_dry": 1,
+        "exact_dry_now_wet": 1
+      },
+      "0": {
+        "wet": 1,
+        "growth_brier": 0.00041601370463217267,
+        "live_brier": 0.00041438418079277854,
+        "growth_skill": -0.003932398761643308,
+        "interval": [
+          -0.09501022198372569,
+          0.08314895335465135
+        ],
+        "exact_wet_now_dry": 0,
+        "exact_dry_now_wet": 0
+      },
+      "1": {
+        "wet": 1,
+        "growth_brier": 0.00041601370463217267,
+        "live_brier": 0.00041438418079277854,
+        "growth_skill": -0.003932398761643308,
+        "interval": [
+          -0.09501022198372569,
+          0.08314895335465135
+        ],
+        "exact_wet_now_dry": 0,
+        "exact_dry_now_wet": 0
+      }
+    }
+  },
+  "winter_2026": {
+    "n": 12635,
+    "supported": 12635,
+    "wet_dates": 6,
+    "isolated": 10,
+    "offsets": {
+      "-1": {
+        "wet": 37,
+        "growth_brier": 0.002357666747219835,
+        "live_brier": 0.0023854135762189405,
+        "growth_skill": 0.01163187351481676,
+        "interval": [
+          -0.028446244987618757,
+          0.05226305090936851
+        ],
+        "exact_wet_now_dry": 22,
+        "exact_dry_now_wet": 23
+      },
+      "0": {
+        "wet": 36,
+        "growth_brier": 0.002201355486564125,
+        "live_brier": 0.0022361335916780386,
+        "growth_skill": 0.015552785058702834,
+        "interval": [
+          -0.06347211868395625,
+          0.07299119910459424
+        ],
+        "exact_wet_now_dry": 0,
+        "exact_dry_now_wet": 0
+      },
+      "1": {
+        "wet": 35,
+        "growth_brier": 0.002066257488022087,
+        "live_brier": 0.002108732540316849,
+        "growth_skill": 0.02014245594577868,
+        "interval": [
+          -0.03201941671011794,
+          0.05504623738174058
+        ],
+        "exact_wet_now_dry": 14,
+        "exact_dry_now_wet": 13
+      }
+    }
+  }
+}

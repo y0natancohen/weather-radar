@@ -1,0 +1,3 @@
+# Independent eight-week archive
+
+Registered before any availability or score checks. Fix 3 December 2023 through 27 January 2024 inclusive. Sample every sixth hour across the entire block and omit the opening midnight so that history stays inside the period. This yields 223 scheduled origins and 2,007 distinct frames. Require all nine supported images for a complete case. Require at least 80% of scheduled origins and, at scoring, at least four central wet days. No replacement dates or alternative windows following availability or scoring. Freeze available-file hashes and statuses before reporting. The collector does not score models.

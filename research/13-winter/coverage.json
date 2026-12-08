@@ -1,0 +1,46 @@
+{
+  "weighted": {
+    "coverage": {
+      "wet": {
+        "known": 154,
+        "supported": 147,
+        "weighted_coverage": 0.9545454545454546
+      },
+      "dry": {
+        "known": 416,
+        "supported": 385,
+        "weighted_coverage": 0.9031528851873885
+      }
+    },
+    "fallback_probability": 0.014478565617477587,
+    "all_known_label_brier": {
+      "growth": 0.008452497054927446,
+      "live": 0.008292877953950898,
+      "challenger": 0.008823790064536229
+    },
+    "missing_loss_contribution": 0.0004208938499929595,
+    "skill_vs_growth": -0.04392702028713913
+  },
+  "calendar": {
+    "coverage": {
+      "wet": {
+        "known": 2,
+        "supported": 2,
+        "weighted_coverage": 1.0
+      },
+      "dry": {
+        "known": 445,
+        "supported": 406,
+        "weighted_coverage": 0.9123595505617977
+      }
+    },
+    "fallback_probability": 0.014478565617477587,
+    "all_known_label_brier": {
+      "growth": 0.004173143873517144,
+      "live": 0.00435568953572945,
+      "challenger": 0.0038865535990716296
+    },
+    "missing_loss_contribution": 1.8289766512851367e-05,
+    "skill_vs_growth": 0.0686749086855648
+  }
+}

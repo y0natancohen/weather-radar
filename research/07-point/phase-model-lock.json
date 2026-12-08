@@ -1,0 +1,68 @@
+{
+ "winner": "phase_radar",
+ "selection": {
+  "interpolated_champion": {
+   "n": 3940,
+   "wet": 575,
+   "brier": 0.011853545456918,
+   "baseline": 0.011853545456918,
+   "skill": 0.0
+  },
+  "phase_radar": {
+   "n": 3940,
+   "wet": 575,
+   "brier": 0.011664162079097266,
+   "baseline": 0.011853545456918,
+   "skill": 0.015976939432092552
+  },
+  "phase_gauge": {
+   "n": 3940,
+   "wet": 575,
+   "brier": 0.011811661029122187,
+   "baseline": 0.011853545456918,
+   "skill": 0.0035334936663501404
+  },
+  "phase_spatial_gauge": {
+   "n": 3940,
+   "wet": 575,
+   "brier": 0.011818478749540872,
+   "baseline": 0.011853545456918,
+   "skill": 0.002958330695620015
+  },
+  "phase_inland": {
+   "n": 3940,
+   "wet": 575,
+   "brier": 0.011955582300030892,
+   "baseline": 0.011853545456918,
+   "skill": -0.008608128553920569
+  }
+ },
+ "model": {
+  "spec": {
+   "name": "phase_radar",
+   "columns": [
+    "growth"
+   ],
+   "penalty": 1.5,
+   "shared": false,
+   "augment": false,
+   "recent": false,
+   "objective": "log"
+  },
+  "maps": {
+   "10/15": {
+    "mean": [
+     0.03694288078854765
+    ],
+    "scale": [
+     0.15152896724491483
+    ],
+    "beta": [
+     -5.5084954393173176,
+     0.9475567395644665
+    ]
+   }
+  }
+ },
+ "at": "2026-12-07T19:29:13.169846+00:00"
+}

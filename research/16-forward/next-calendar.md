@@ -1,0 +1,7 @@
+# Next calendar check
+
+Choose January 1 through February 11, 2024 inclusive in Jerusalem, the first six consecutive weeks of that year. This backward transfer asks how frozen +5 and +15 forecasts travel across winters. Keep the entire window, including unsupported and dry periods. Confirm it has no prior model evaluation by checking saved date indexes before interpreting it. Six weeks is a design choice based on the wet-date count of rolling windows on earlier study data; independent storm count may still be lower. No replacement dates based on observed rainfall.
+
+Before retrieving truth, probe only radar availability for local 12:00 January 1 and 22 and February 11. IMS may have changed its product or removed old scans. If all three are unsupported, do not schedule a bulk download. In that case prioritize prospective verification and an availability survey of other archives. On supported data keep the phase-16 models, coverage rules, references and exact-time Brier definition. Report block intervals, number of independent wet dates and coverage. This separate season cannot by itself establish prospective performance.
+
+Each half-hour use shadow.py to record one real receipt-timed issue. Use verify_shadow.py to pair older issues with subsequent station observations. Store missing observations as pending and retry. Assess gauge-backed versus incomplete-gauge issues separately. Report sample counts until multiple storms permit an uncertainty interval.

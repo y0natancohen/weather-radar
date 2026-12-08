@@ -1,0 +1,8096 @@
+{
+  "counts": {
+    "calendar_clock": 447,
+    "calendar_missing_target": 0,
+    "dry_missing_history": 1348,
+    "dry_no_recent_rain": 13677,
+    "dry_recent_rain": 931,
+    "eligible_clock": 16111,
+    "missing_target": 1,
+    "wet": 154
+  },
+  "gauge_sha256": {
+    "minute-202501050000-202501120000.json.gz": "09cf63843459c184749d771aeedd40c2cf7cbee2fcaee94e5f051c1dd8c62f0f",
+    "minute-202501120000-202501190000.json.gz": "1f0a1911eddb34df703aa930385d8dcd1dfaaef6ecb0eb98b8c04a927cf24752",
+    "minute-202501190000-202501260000.json.gz": "9d68f935cf5e6060db917b96028b5e34a3c318121a0acaaac669abb2f8bcfd63",
+    "minute-202501260000-202502020000.json.gz": "32f8684ed0a91541637f72d3d83fe7a27abc6c7ad067d7ed7090f7ce45625cd7",
+    "minute-202502020000-202502090000.json.gz": "185610b03a2114df6c0765c1d4462f401326062a60c4043c5ce20305dd93a96d",
+    "minute-202502090000-202502160000.json.gz": "f31d2808d1b3920a5175d373fbaa2586895806fed17d60ae5018d430b8fa8273",
+    "minute-202502160000-202502230000.json.gz": "3464d42b2d8151da80c5692a15d1163ca63ab7c1a7e6e508406569882b1d8203",
+    "minute-202502230000-202503020000.json.gz": "ee09ca1b8078889d8110ecf6db9038befd85007f6f144d5037ccd41f9e9dbdae"
+  },
+  "rows": [
+    {
+      "calendar": true,
+      "scan": "202501050300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501050600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501050840",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501050900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501051200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501051350",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501051500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501051535",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501051640",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501051800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501052100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501052315",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501060000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501060300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501060540",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501060600",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501060635",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501060720",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501060900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501060955",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501061200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501061345",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501061500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501061740",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501061800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501061840",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501062100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501070000",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501070205",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501070300",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501070435",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501070450",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501070600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501070900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501071200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501071240",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501071500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501071800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501072055",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501072100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501072335",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501080000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501080155",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501080300",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501080515",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501080600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501080900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501081200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501081230",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501081500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501081800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501082100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501082325",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501090000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501090300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501090600",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501090900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501091200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501091500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501091745",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501091800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501092100",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501092205",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501092245",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501100000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501100225",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501100300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501100515",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501100600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501100610",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501100900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501100935",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501100950",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501101055",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501101200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501101500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501101520",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501101610",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501101800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501102045",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501102100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501102155",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501102200",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501102205",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501102210",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501102215",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501102225",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501110000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501110100",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501110225",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501110235",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501110250",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501110255",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501110300",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501110550",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501110600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501110835",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501110900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501110955",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501111200",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501111500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501111525",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501111800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501112100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501120000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501120130",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501120205",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501120300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501120440",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501120600",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501120900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501121200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501121335",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501121500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501121735",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501121800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501121950",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501122100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501122300",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501122350",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501130000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501130300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501130600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501130715",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501130900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501131200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501131425",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501131500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501131800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501132035",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501132100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501140000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501140235",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501140300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501140425",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501140600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501140900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501140925",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501141150",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501141200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501141500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501141600",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501141800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501142015",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501142100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501142200",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501150000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501150300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501150600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501150900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501151200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501151500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501151710",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501151800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501152100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501152120",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501160000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501160300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501160600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501160820",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501160835",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501160900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501161200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501161425",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501161500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501161750",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501161800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501162015",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501162100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501170000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501170120",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501170300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501170600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501170835",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501170900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501171040",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501171200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501171245",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501171500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501171800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501171945",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501171950",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501172100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501172115",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501180000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501180045",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501180300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501180600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501180900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501181200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501181500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501181800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501182015",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501182025",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501182100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501182345",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501190000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501190300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501190600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501190900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501191200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501191320",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501191435",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501191500",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501191605",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501191630",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501191715",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501191800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501192100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501200000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501200125",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501200300",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501200350",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501200600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501200645",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501200900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501201200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501201325",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501201500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501201555",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501201800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501202100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501202135",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501202345",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501210000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501210235",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501210300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501210355",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501210600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501210710",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501210900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501211140",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501211200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501211410",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501211500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501211550",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501211800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501211820",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501211900",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501212040",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501212045",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501212100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501212110",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501220000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501220205",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501220300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501220420",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501220545",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501220600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501220605",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501220900",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501221110",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501221200",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501221500",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501221800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501222100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501230000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501230300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501230420",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501230425",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501230430",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501230440",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501230450",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501230455",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501230515",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501230525",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501230600",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501230615",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501230850",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501230855",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202501230900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501230910",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501230940",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501230950",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231015",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501231200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231240",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501231330",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501231340",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231345",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501231355",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501231500",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231510",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231635",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501231645",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501231650",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501231705",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231745",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231750",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501231800",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231805",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231835",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501231955",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501232100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501240000",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501240055",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501240140",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501240145",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501240150",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501240205",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501240230",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501240300",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501240320",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501240330",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501240600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501240750",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501240800",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501240810",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501240815",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501240900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501241020",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501241025",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501241030",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501241035",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501241040",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501241045",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501241050",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202501241130",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501241200",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501241500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501241800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501242100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501250000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501250300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501250500",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501250600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501250725",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501250900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501251125",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501251200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501251500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501251600",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501251710",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501251800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501252100",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501260000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501260025",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501260300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501260320",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501260600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501260715",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501260900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501261120",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501261200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501261500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501261800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501262100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501262155",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501262250",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501270000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501270300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501270600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501270900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501271010",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501271200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501271500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501271640",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501271800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501272100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501280000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501280300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501280600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501280900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501280905",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501280920",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501281200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501281500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501281550",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501281645",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501281800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501281935",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501282000",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501282100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501282205",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501290000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501290300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501290415",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501290600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501290720",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501290900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501291200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501291350",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501291500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501291800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501292100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501300000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501300045",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501300300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501300600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501300615",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501300900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501301200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501301500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501301640",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501301800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501301835",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501302100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501310000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501310300",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501310305",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501310440",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501310545",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501310600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501310900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501311200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501311205",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501311500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501311600",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501311800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501311915",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202501312100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202501312315",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502010000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502010030",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502010300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502010525",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502010600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502010900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502011200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502011440",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502011500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502011800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502011950",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502012100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502012355",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502020000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502020300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502020600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502020900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502021155",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502021200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502021255",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502021500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502021740",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502021800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502022100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502022240",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502030000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502030115",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502030135",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502030300",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502030550",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502030555",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502030600",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502030625",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502030900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502031150",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502031200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502031305",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502031445",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502031500",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502031600",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502031800",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502032100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502040000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502040055",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502040300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502040550",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502040600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502040900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502041040",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502041200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502041500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502041800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502041845",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502041930",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502042100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502042255",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502042320",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502050000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502050015",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502050100",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502050115",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502050300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502050450",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502050455",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502050600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502050610",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502050900",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502050945",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502051010",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502051030",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051040",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051055",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051100",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051130",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502051200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051345",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051405",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051445",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502051450",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502051500",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051535",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051545",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502051800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502051905",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502051910",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502051920",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502051930",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502052050",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502052055",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502052100",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502052135",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502052255",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502052300",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502060000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060015",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502060050",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502060055",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502060110",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502060135",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060150",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060215",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060235",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060240",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502060300",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060310",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060325",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502060415",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060420",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060435",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060530",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502060600",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060630",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060650",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060725",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060745",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502060815",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060825",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060835",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502060900",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502060950",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502061005",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502061200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502061400",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502061405",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502061450",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502061500",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502061535",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502061540",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502061545",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502061550",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502061610",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502061655",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502061700",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502061740",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502061800",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502062100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502062320",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502062355",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502070000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070020",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070100",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502070300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070505",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070515",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070520",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502070525",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502070530",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502070545",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502070600",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070610",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070630",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070720",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502070755",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070830",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502070900",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070920",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502070925",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502071200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502071500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502071800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502071845",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502071850",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502071915",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502071920",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502071930",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502071935",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502071945",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502071955",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502072040",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502072045",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502072050",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502072100",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502072130",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502072150",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502072315",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502080000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502080300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502080600",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502080900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502081200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502081405",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502081500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502081650",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502081800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502081855",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502082100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502082110",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502082350",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502090000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502090300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502090305",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502090515",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502090520",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502090525",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502090540",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502090545",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502090600",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502090645",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502090700",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502090715",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502090845",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502090900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502091145",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502091200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502091500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502091655",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502091800",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502091815",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502091925",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502092025",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502092030",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502092040",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502092100",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502092125",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502100000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502100300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502100330",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100335",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100340",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100345",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100350",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100355",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100400",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100405",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100415",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100420",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502100600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502100725",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100740",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100745",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100755",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502100815",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502100900",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502100935",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502101155",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502101200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502101220",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502101230",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502101235",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502101240",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502101340",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502101345",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502101500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502101705",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502101800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502101850",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502102050",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502102100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502102110",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502102245",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502110000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502110155",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110200",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110205",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110210",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110215",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110220",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110225",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110230",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110235",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110240",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110255",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502110300",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110305",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110310",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110320",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110330",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110340",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502110445",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502110500",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502110505",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502110520",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502110530",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502110600",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502110635",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502110900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502111200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502111450",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502111500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502111610",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502111800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502112100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502120000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502120300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502120600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502120845",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502120900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502120905",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502120925",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502120930",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502120935",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502120950",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502120955",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121000",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121005",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121010",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121015",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121025",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121030",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121035",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121040",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121045",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121050",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121100",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121145",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502121200",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121250",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121305",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121320",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121415",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121445",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121450",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121455",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502121500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121745",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121755",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502121800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121815",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502121825",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121845",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121850",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121910",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502121915",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502122005",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502122100",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502122110",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502122125",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502122310",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502130000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502130020",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502130100",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502130125",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502130300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502130600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502130900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502131200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502131445",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502131500",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502131505",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502131520",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502131800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502132100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502132200",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502140000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502140300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502140600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502140900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502141200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502141500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502141800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502142100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502142125",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502150000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502150215",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502150300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502150600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502150725",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502150900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502151200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502151335",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502151500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502151800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502152010",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502152100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502152215",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502160000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502160300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502160600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502160900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502161200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502161420",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502161500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502161600",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502161800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502162100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502162220",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502162255",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502170000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502170300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502170535",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502170600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502170900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502171200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502171255",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502171445",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502171500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502171800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502172100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502180000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502180015",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502180300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502180600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502180900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502181200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502181500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502181640",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502181800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502182100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502190000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502190300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502190600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502190900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502191200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502191500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502191800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502191925",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502192100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502192115",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502200000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502200300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502200450",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502200600",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502200615",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502200715",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502200720",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502200725",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502200755",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502200810",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502200900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502201200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502201500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502201615",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502201630",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502201710",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502201720",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502201750",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502201800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502202100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502210000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502210030",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502210300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502210305",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502210420",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502210600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502210650",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502210900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502210915",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502210925",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502210930",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502210935",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502211000",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502211110",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502211155",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502211200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502211455",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502211500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502211625",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502211645",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502211800",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502211810",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502212100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502220000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502220300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502220600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502220900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502221200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502221235",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502221500",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502221635",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502221800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502222020",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502222100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502230000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502230105",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502230120",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502230210",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502230245",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": true,
+      "scan": "202502230300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502230305",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502230310",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502230420",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502230500",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502230600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502230900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502231200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231330",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502231500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231530",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231555",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231605",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231615",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231625",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231630",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202502231715",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231725",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502231800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502231940",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502232100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502240000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502240140",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502240255",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502240300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502240515",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502240600",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502240610",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502240900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502241130",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502241155",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502241200",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502241500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502241540",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502241800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502242040",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502242100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502242145",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502242200",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502242255",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502242345",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502250000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502250300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502250335",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502250550",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502250600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502250900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502251025",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502251145",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502251200",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502251500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502251600",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502251800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502252100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502252210",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502260000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502260205",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502260300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502260505",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502260600",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502260755",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502260900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502261200",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502261235",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502261500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502261530",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502261800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502262015",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502262100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502270000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502270010",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502270110",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502270300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502270600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502270800",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502270900",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502270930",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502271200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502271430",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502271500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502271725",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502271800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502271845",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502271925",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502272100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502272320",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502280000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502280230",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502280300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502280600",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502280900",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502281200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502281245",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502281305",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502281500",
+      "stratum": "dry_missing_history",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502281700",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502281725",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502281740",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502281800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202502281810",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202502282100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202503010000",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010050",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202503010120",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010140",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010205",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202503010300",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010335",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202503010340",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202503010345",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202503010410",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010525",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010535",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202503010555",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202503010600",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010625",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010645",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503010745",
+      "stratum": "wet",
+      "weight": 1,
+      "weighted": true,
+      "y": 1
+    },
+    {
+      "calendar": false,
+      "scan": "202503010815",
+      "stratum": "dry_recent_rain",
+      "weight": 8,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202503010900",
+      "stratum": "dry_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503011115",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202503011200",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202503011500",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503011735",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202503011800",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503011840",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503011855",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503011925",
+      "stratum": "dry_missing_history",
+      "weight": 30,
+      "weighted": true,
+      "y": 0
+    },
+    {
+      "calendar": true,
+      "scan": "202503012100",
+      "stratum": "dry_no_recent_rain",
+      "weight": null,
+      "weighted": false,
+      "y": 0
+    },
+    {
+      "calendar": false,
+      "scan": "202503012135",
+      "stratum": "dry_no_recent_rain",
+      "weight": 60,
+      "weighted": true,
+      "y": 0
+    }
+  ]
+}

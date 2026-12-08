@@ -1,0 +1,3 @@
+# Independent earlier-winter radar window
+
+Registered before checking availability, labels or scores. The first full Sunday–Saturday four-week block of 2025 is January 5 through February 1 inclusive. Use every sixth hour at 00, 06, 12 and 18 local time, omitting the first origin so that all inputs fall within the registered dates. 111 origins, each requiring the same nine complete IMS scans as the prior study. The existing image contract and 80% complete-case coverage threshold apply; the later model analysis must separately check wet-day support. No replacement dates if unavailable. Freeze metadata and file hashes before scoring.

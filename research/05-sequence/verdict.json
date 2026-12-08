@@ -1,0 +1,48 @@
+{
+  "official": {
+    "verdict": "HOLD",
+    "selection": {
+      "gain15": 0.026851276066739982,
+      "central15": 0.03379256163409816,
+      "gain30": 0.0255516890739943,
+      "gain60": 0.02137960018109436
+    },
+    "test": {
+      "gain15": 0.012028749828727037,
+      "central15": 0.003814713896457711,
+      "gain30": 0.04010408447293712,
+      "gain60": 0.027257644541439613
+    },
+    "paired_interval": [
+      -0.005109617505734456,
+      0.030818753951127546
+    ],
+    "valid_draws": 2000,
+    "coverage_passed": true
+  },
+  "previous": {
+    "verdict": "HOLD",
+    "selection": {
+      "gain15": 0.003870141097842228,
+      "central15": 0.00544136256994987,
+      "gain30": 0.006938148659656362,
+      "gain60": -0.0010332965237607739
+    },
+    "test": {
+      "gain15": -0.0007492040943698486,
+      "central15": -0.003880297213003203,
+      "gain30": 0.010325189326676087,
+      "gain60": -0.0001625073980060232
+    },
+    "paired_interval": [
+      -0.010855308345045226,
+      0.008255592574381685
+    ],
+    "valid_draws": 2000,
+    "coverage_passed": true
+  },
+  "wet_days": 15,
+  "warning_passed": true,
+  "research_winner": false,
+  "live_recommendation": "HOLD"
+}

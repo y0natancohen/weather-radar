@@ -1,0 +1,14 @@
+# research-loop marker — created 2026-12-07 by research-loop-init.
+# Scope: the subtree this file sits in. Schema: the research-loop skill's SKILL.md.
+schema_version: 1
+scope: "tel-aviv-radar"
+domain: vision
+log:
+  backend: jsonl
+  path: "research/runs.jsonl"
+results_dirs:
+  - "research/"
+  - "experiments_log/"
+judge: "python3 research/judge.py"
+commit_policy: ask-per-program
+branch_model: "feature-branch"

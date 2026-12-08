@@ -1,0 +1,975 @@
+[
+  {
+    "issue": "2026-12-08T06:05:00+02:00",
+    "target": "2026-12-08T06:20:00+02:00",
+    "coast_cutoff": "2026-12-08T03:30:00+00:00",
+    "regional_cutoff": "2026-12-08T03:10:00+00:00",
+    "coverage": {
+      "recent": 60,
+      "prior": 4320,
+      "ashdod": 5,
+      "bet_dagan": 5,
+      "wind": false
+    },
+    "features": {
+      "recent_wet": 0,
+      "gap": 60,
+      "prior_wet": 288,
+      "ashdod_gate": false,
+      "bet_dagan_gate": false,
+      "climate_adjustment": 0.2228189861929773
+    },
+    "probabilities": {
+      "original": 0.007464233962481675,
+      "local": 0.008736852052041425,
+      "regional": 0.008736852052041425,
+      "recent_climate_local": 0.010893765347117279,
+      "recent_climate_regional": 0.010893765347117279
+    },
+    "status": "issued",
+    "attempts": {
+      "coast": [
+        {
+          "request": "2026-12-08T03:58:02.542074+00:00",
+          "receipt": "2026-12-08T03:58:03.516733+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "296a5e60a9775628e91e08551736d72dbde7e9c6fe80c42e94eaa890bfc8b5d2",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050431/202612080531/1/W/C/M/W",
+          "file": "coast-1.json"
+        }
+      ],
+      "ashdod": [
+        {
+          "request": "2026-12-08T03:58:02.545938+00:00",
+          "receipt": "2026-12-08T03:58:02.904925+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "6dd934965b3bef344b8d10a30ed6dd8b627886cf9054652deddbd42c8144203f",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080420/202612080511/1/W/C/M/W",
+          "file": "ashdod-1.json"
+        },
+        {
+          "request": "2026-12-08T03:58:43.536739+00:00",
+          "receipt": "2026-12-08T03:58:43.874036+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "6dd934965b3bef344b8d10a30ed6dd8b627886cf9054652deddbd42c8144203f",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080420/202612080511/1/W/C/M/W",
+          "file": "ashdod-2.json"
+        },
+        {
+          "request": "2026-12-08T03:59:23.881782+00:00",
+          "receipt": "2026-12-08T03:59:24.201520+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "6dd934965b3bef344b8d10a30ed6dd8b627886cf9054652deddbd42c8144203f",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080420/202612080511/1/W/C/M/W",
+          "file": "ashdod-3.json"
+        }
+      ],
+      "dagan": [
+        {
+          "request": "2026-12-08T03:58:02.546118+00:00",
+          "receipt": "2026-12-08T03:58:02.919742+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "eb6bdd78e9c935eaa9c6ce0f319f039da34fd6b2d66f8c9f08aabdf341b92793",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080420/202612080511/1/W/C/M/W",
+          "file": "dagan-1.json"
+        },
+        {
+          "request": "2026-12-08T03:58:43.537154+00:00",
+          "receipt": "2026-12-08T03:58:43.822427+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "eb6bdd78e9c935eaa9c6ce0f319f039da34fd6b2d66f8c9f08aabdf341b92793",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080420/202612080511/1/W/C/M/W",
+          "file": "dagan-2.json"
+        },
+        {
+          "request": "2026-12-08T03:59:23.882178+00:00",
+          "receipt": "2026-12-08T03:59:24.183769+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "eb6bdd78e9c935eaa9c6ce0f319f039da34fd6b2d66f8c9f08aabdf341b92793",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080420/202612080511/1/W/C/M/W",
+          "file": "dagan-3.json"
+        }
+      ]
+    },
+    "used": {
+      "coast": "coast-1.json",
+      "ashdod": "ashdod-1.json",
+      "dagan": "dagan-1.json"
+    },
+    "locks": {
+      "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+      "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+      "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+    },
+    "recorded_at": "2026-12-08T03:59:24.204712+00:00",
+    "verified": {
+      "mm": 0,
+      "receipt": {
+        "request": "2026-12-08T04:43:38.444515+00:00",
+        "receipt": "2026-12-08T04:43:38.832829+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "01cfc0b1f8c730e5abc5f5b70d9fc09b169d93456cec3d08bc1623542b3ba5b0"
+      },
+      "brier": {
+        "original": 5.571478864666489e-05,
+        "local": 7.633258377926046e-05,
+        "regional": 7.633258377926046e-05,
+        "recent_climate_local": 0.00011867412343805325,
+        "recent_climate_regional": 0.00011867412343805325
+      }
+    },
+    "availability_snapshot": {
+      "purpose": "availability-only snapshot",
+      "original_sha256": "8a42211615d50c08d3adc8790bc6810fb4cfa429edf739b6f51f8b32cd296f90",
+      "issue": "2026-12-08T06:05:00+02:00",
+      "target": "2026-12-08T06:20:00+02:00",
+      "coverage": {
+        "recent": 60,
+        "prior": 4320,
+        "ashdod": 5,
+        "bet_dagan": 5,
+        "wind": false
+      },
+      "features": {
+        "recent_wet": 0,
+        "gap": 60,
+        "prior_wet": 288,
+        "ashdod_gate": false,
+        "bet_dagan_gate": false,
+        "climate_adjustment": 0.2228189861929773
+      },
+      "newest_fixed_utc2": {
+        "ashdod": "202612080500",
+        "dagan": "202612080500"
+      },
+      "conditional_probabilities": {
+        "original": 0.007464233962481675,
+        "local": 0.008736852052041425,
+        "regional": 0.008736852052041425,
+        "recent_climate_local": 0.010893765347117279,
+        "recent_climate_regional": 0.010893765347117279
+      },
+      "original_probabilities": {
+        "original": 0.007464233962481675,
+        "local": 0.008736852052041425,
+        "regional": 0.008736852052041425,
+        "recent_climate_local": 0.010893765347117279,
+        "recent_climate_regional": 0.010893765347117279
+      },
+      "receipts": {
+        "ashdod": {
+          "request": "2026-12-08T04:03:15.012010+00:00",
+          "receipt": "2026-12-08T04:03:15.328489+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "6dd934965b3bef344b8d10a30ed6dd8b627886cf9054652deddbd42c8144203f",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080420/202612080511/1/W/C/M/W",
+          "file": "ashdod-availability.json"
+        },
+        "dagan": {
+          "request": "2026-12-08T04:03:15.012519+00:00",
+          "receipt": "2026-12-08T04:03:15.344517+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "eb6bdd78e9c935eaa9c6ce0f319f039da34fd6b2d66f8c9f08aabdf341b92793",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080420/202612080511/1/W/C/M/W",
+          "file": "dagan-availability.json"
+        }
+      },
+      "recorded_at": "2026-12-08T04:03:15.359069+00:00",
+      "verified": {
+        "mm": 0,
+        "receipt": {
+          "request": "2026-12-08T04:43:38.444515+00:00",
+          "receipt": "2026-12-08T04:43:38.832829+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "01cfc0b1f8c730e5abc5f5b70d9fc09b169d93456cec3d08bc1623542b3ba5b0"
+        },
+        "brier": {
+          "original": 5.571478864666489e-05,
+          "local": 7.633258377926046e-05,
+          "regional": 7.633258377926046e-05,
+          "recent_climate_local": 0.00011867412343805325,
+          "recent_climate_regional": 0.00011867412343805325
+        }
+      }
+    }
+  },
+  {
+    "issue": "2026-12-08T06:15:00+02:00",
+    "target": "2026-12-08T06:30:00+02:00",
+    "coast_cutoff": "2026-12-08T03:40:00+00:00",
+    "regional_cutoff": "2026-12-08T03:20:00+00:00",
+    "coverage": {
+      "recent": 60,
+      "prior": 4320,
+      "ashdod": 4,
+      "bet_dagan": 4,
+      "wind": false
+    },
+    "features": {
+      "recent_wet": 0,
+      "gap": 60,
+      "prior_wet": 288,
+      "ashdod_gate": false,
+      "bet_dagan_gate": false,
+      "climate_adjustment": 0.2228189861929773
+    },
+    "probabilities": {
+      "original": 0.007464233962481675,
+      "local": 0.008736852052041425,
+      "regional": 0.008736852052041425,
+      "recent_climate_local": 0.010893765347117279,
+      "recent_climate_regional": 0.010893765347117279
+    },
+    "status": "issued",
+    "attempts": {
+      "coast": [
+        {
+          "request": "2026-12-08T04:13:36.924788+00:00",
+          "receipt": "2026-12-08T04:13:38.130577+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "36fdeefb3bb3863d5800b74bc854df17278342f2f617f19e852cfb1765758848",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050441/202612080541/1/W/C/M/W",
+          "file": "coast-1.json"
+        }
+      ],
+      "ashdod": [
+        {
+          "request": "2026-12-08T04:13:36.924894+00:00",
+          "receipt": "2026-12-08T04:13:37.317364+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "6dd934965b3bef344b8d10a30ed6dd8b627886cf9054652deddbd42c8144203f",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080430/202612080521/1/W/C/M/W",
+          "file": "ashdod-1.json"
+        },
+        {
+          "request": "2026-12-08T04:14:18.155794+00:00",
+          "receipt": "2026-12-08T04:14:36.182885+00:00",
+          "http": "000",
+          "exit_code": 28,
+          "error": "curl: (28) Connection timed out after 18010 milliseconds",
+          "ok": false,
+          "sha256": null,
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080430/202612080521/1/W/C/M/W",
+          "file": "ashdod-2.json"
+        }
+      ],
+      "dagan": [
+        {
+          "request": "2026-12-08T04:13:36.930584+00:00",
+          "receipt": "2026-12-08T04:13:37.335171+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "eb6bdd78e9c935eaa9c6ce0f319f039da34fd6b2d66f8c9f08aabdf341b92793",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080430/202612080521/1/W/C/M/W",
+          "file": "dagan-1.json"
+        },
+        {
+          "request": "2026-12-08T04:14:18.160553+00:00",
+          "receipt": "2026-12-08T04:14:18.464291+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "eb6bdd78e9c935eaa9c6ce0f319f039da34fd6b2d66f8c9f08aabdf341b92793",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080430/202612080521/1/W/C/M/W",
+          "file": "dagan-2.json"
+        }
+      ]
+    },
+    "used": {
+      "coast": "coast-1.json",
+      "ashdod": "ashdod-1.json",
+      "dagan": "dagan-1.json"
+    },
+    "locks": {
+      "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+      "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+      "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+    },
+    "recorded_at": "2026-12-08T04:14:36.187760+00:00",
+    "verified": {
+      "mm": 0,
+      "receipt": {
+        "request": "2026-12-08T05:13:36.707356+00:00",
+        "receipt": "2026-12-08T05:13:37.012323+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "506ff77f756381d50d416eee170777e2a735d03d14ff8c7515202e1596eff10b"
+      },
+      "brier": {
+        "original": 5.571478864666489e-05,
+        "local": 7.633258377926046e-05,
+        "regional": 7.633258377926046e-05,
+        "recent_climate_local": 0.00011867412343805325,
+        "recent_climate_regional": 0.00011867412343805325
+      }
+    }
+  },
+  {
+    "issue": "2026-12-08T06:25:00+02:00",
+    "target": "2026-12-08T06:40:00+02:00",
+    "coast_cutoff": "2026-12-08T03:50:00+00:00",
+    "regional_cutoff": "2026-12-08T03:30:00+00:00",
+    "coverage": {
+      "recent": 55,
+      "prior": 4320,
+      "ashdod": 6,
+      "bet_dagan": 6,
+      "wind": true
+    },
+    "features": {},
+    "probabilities": {},
+    "status": "missing coastal history",
+    "attempts": {
+      "coast": [
+        {
+          "request": "2026-12-08T04:15:37.225521+00:00",
+          "receipt": "2026-12-08T04:15:38.363574+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "0757aa37b489178b3e3e45be9ef39bec08861f6de5d609a305003152ca084d9e",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050451/202612080551/1/W/C/M/W",
+          "file": "coast-1.json"
+        },
+        {
+          "request": "2026-12-08T04:16:18.386320+00:00",
+          "receipt": "2026-12-08T04:16:20.172693+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "0757aa37b489178b3e3e45be9ef39bec08861f6de5d609a305003152ca084d9e",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050451/202612080551/1/W/C/M/W",
+          "file": "coast-2.json"
+        },
+        {
+          "request": "2026-12-08T04:17:00.195552+00:00",
+          "receipt": "2026-12-08T04:17:01.113740+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "0757aa37b489178b3e3e45be9ef39bec08861f6de5d609a305003152ca084d9e",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050451/202612080551/1/W/C/M/W",
+          "file": "coast-3.json"
+        }
+      ],
+      "ashdod": [
+        {
+          "request": "2026-12-08T04:15:37.232497+00:00",
+          "receipt": "2026-12-08T04:15:37.699575+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "8ec65b8a2e89970444010c1732f64f9728f76410c65076136b20195f2825a0f3",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080440/202612080601/1/W/C/M/W",
+          "file": "ashdod-1.json"
+        }
+      ],
+      "dagan": [
+        {
+          "request": "2026-12-08T04:15:37.232778+00:00",
+          "receipt": "2026-12-08T04:15:37.622519+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "39371445618a8df267c6cdfe60527f705db4e3fbd8638a6a5da559922e43d4db",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080440/202612080601/1/W/C/M/W",
+          "file": "dagan-1.json"
+        }
+      ]
+    },
+    "used": {
+      "coast": "coast-1.json",
+      "ashdod": "ashdod-1.json",
+      "dagan": "dagan-1.json"
+    },
+    "locks": {
+      "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+      "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+      "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+    },
+    "recorded_at": "2026-12-08T04:17:01.125622+00:00",
+    "availability_snapshot": {
+      "purpose": "availability-only snapshot",
+      "original_sha256": "f9b794e91c4d3b2624dbcfa75a8e12bb074d88c0740b2f0920a12aa85cd317e5",
+      "issue": "2026-12-08T06:25:00+02:00",
+      "target": "2026-12-08T06:40:00+02:00",
+      "coverage": {
+        "recent": 60,
+        "prior": 4320,
+        "ashdod": 6,
+        "bet_dagan": 6,
+        "wind": true
+      },
+      "features": {
+        "recent_wet": 0,
+        "gap": 60,
+        "prior_wet": 288,
+        "ashdod_gate": true,
+        "bet_dagan_gate": false,
+        "climate_adjustment": 0.2228189861929773
+      },
+      "newest_fixed_utc2": {
+        "coast": "2026-12-08T05:50:00+02:00",
+        "ashdod": "202612080540",
+        "dagan": "202612080540"
+      },
+      "conditional_probabilities": {
+        "original": 0.007464233962481675,
+        "local": 0.008736852052041425,
+        "regional": 0.028770862342319296,
+        "recent_climate_local": 0.010893765347117279,
+        "recent_climate_regional": 0.03569557576459403
+      },
+      "original_probabilities": {},
+      "receipts": {
+        "coast": {
+          "request": "2026-12-08T04:20:16.422379+00:00",
+          "receipt": "2026-12-08T04:20:17.655335+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "369afaf60e3d20301df3fb448219db43c9ce9d845662cb4a4478d58932b9d18e",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050451/202612080551/1/W/C/M/W",
+          "file": "coast-availability.json"
+        }
+      },
+      "used": {
+        "coast": "coast-availability.json",
+        "ashdod": "ashdod-1.json",
+        "dagan": "dagan-1.json"
+      },
+      "recorded_at": "2026-12-08T04:20:17.686754+00:00",
+      "verified": {
+        "mm": 0,
+        "receipt": {
+          "request": "2026-12-08T05:13:36.800363+00:00",
+          "receipt": "2026-12-08T05:13:37.302604+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "0eb7f34ad47ca22b1ff6776d10fec468f47de1a9ed81185f23f9f5d0b33316ac"
+        },
+        "brier": {
+          "original": 5.571478864666489e-05,
+          "local": 7.633258377926046e-05,
+          "regional": 0.0008277625199206866,
+          "recent_climate_local": 0.00011867412343805325,
+          "recent_climate_regional": 0.0012741741291658725
+        }
+      }
+    }
+  },
+  {
+    "issue": "2026-12-08T06:45:00+02:00",
+    "target": "2026-12-08T07:00:00+02:00",
+    "coast_cutoff": "2026-12-08T04:10:00+00:00",
+    "regional_cutoff": "2026-12-08T03:50:00+00:00",
+    "coverage": {
+      "recent": 60,
+      "prior": 4320,
+      "ashdod": 6,
+      "bet_dagan": 6,
+      "wind": true
+    },
+    "features": {
+      "recent_wet": 0,
+      "gap": 60,
+      "prior_wet": 288,
+      "ashdod_gate": true,
+      "bet_dagan_gate": false,
+      "climate_adjustment": 0.2228189861929773
+    },
+    "probabilities": {
+      "original": 0.007464233962481675,
+      "local": 0.008736852052041425,
+      "regional": 0.028770862342319296,
+      "recent_climate_local": 0.010893765347117279,
+      "recent_climate_regional": 0.03569557576459403
+    },
+    "status": "issued",
+    "attempts": {
+      "coast": [
+        {
+          "request": "2026-12-08T04:43:38.016279+00:00",
+          "receipt": "2026-12-08T04:43:39.423710+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "d8044a3ff29dc0ff0ebadd910225b989eb9f828dd8e2dffd550f19efe4fdfcd4",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050511/202612080611/1/W/C/M/W",
+          "file": "coast-1.json"
+        }
+      ],
+      "ashdod": [
+        {
+          "request": "2026-12-08T04:43:38.016367+00:00",
+          "receipt": "2026-12-08T04:43:38.444292+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "acbe9e91f7c820b0789ac9d54cf6ddf6ea573ef1f878467b4826c5a6451b379a",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080500/202612080601/1/W/C/M/W",
+          "file": "ashdod-1.json"
+        }
+      ],
+      "dagan": [
+        {
+          "request": "2026-12-08T04:43:38.016460+00:00",
+          "receipt": "2026-12-08T04:43:38.575458+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "a50e7fdd182e0fbc96d393bd318ee87c06dd06a2ca47a8a5c993fd98699156fc",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080500/202612080601/1/W/C/M/W",
+          "file": "dagan-1.json"
+        }
+      ]
+    },
+    "used": {
+      "coast": "coast-1.json",
+      "ashdod": "ashdod-1.json",
+      "dagan": "dagan-1.json"
+    },
+    "locks": {
+      "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+      "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+      "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+    },
+    "recorded_at": "2026-12-08T04:43:39.433824+00:00",
+    "verified": {
+      "mm": 0,
+      "receipt": {
+        "request": "2026-12-08T05:43:41.202782+00:00",
+        "receipt": "2026-12-08T05:43:41.809029+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "2ae49111b55f3e3adb1dd8635522ca796e645b460072df374ac63f84baf04bda"
+      },
+      "brier": {
+        "original": 5.571478864666489e-05,
+        "local": 7.633258377926046e-05,
+        "regional": 0.0008277625199206866,
+        "recent_climate_local": 0.00011867412343805325,
+        "recent_climate_regional": 0.0012741741291658725
+      }
+    }
+  },
+  {
+    "issue": "2026-12-08T07:15:00+02:00",
+    "target": "2026-12-08T07:30:00+02:00",
+    "coast_cutoff": "2026-12-08T04:40:00+00:00",
+    "regional_cutoff": "2026-12-08T04:20:00+00:00",
+    "coverage": {
+      "recent": 60,
+      "prior": 4320,
+      "ashdod": 6,
+      "bet_dagan": 6,
+      "wind": true
+    },
+    "features": {
+      "recent_wet": 0,
+      "gap": 60,
+      "prior_wet": 288,
+      "ashdod_gate": false,
+      "bet_dagan_gate": false,
+      "climate_adjustment": 0.2228189861929773
+    },
+    "probabilities": {
+      "original": 0.007464233962481675,
+      "local": 0.008736852052041425,
+      "regional": 0.008736852052041425,
+      "recent_climate_local": 0.010893765347117279,
+      "recent_climate_regional": 0.010893765347117279
+    },
+    "status": "issued",
+    "attempts": {
+      "coast": [
+        {
+          "request": "2026-12-08T05:13:36.296996+00:00",
+          "receipt": "2026-12-08T05:13:38.163131+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "1c1628a2c2dcbb4d29cfec670515fe86eb7b8d265c40695c13cea737043b7a8e",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050541/202612080641/1/W/C/M/W",
+          "file": "coast-1.json"
+        }
+      ],
+      "ashdod": [
+        {
+          "request": "2026-12-08T05:13:36.297099+00:00",
+          "receipt": "2026-12-08T05:13:36.706837+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "de2cb53bdeed13e7c1185992af06cde1d8eba45461792ff41eaf8454592ee6cb",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080530/202612080701/1/W/C/M/W",
+          "file": "ashdod-1.json"
+        }
+      ],
+      "dagan": [
+        {
+          "request": "2026-12-08T05:13:36.297215+00:00",
+          "receipt": "2026-12-08T05:13:36.879059+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "16a0294e27a90e0f9642bb9decfa86ac2a5c6e09b7c48f32a5790d4cb2457e24",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080530/202612080701/1/W/C/M/W",
+          "file": "dagan-1.json"
+        }
+      ]
+    },
+    "used": {
+      "coast": "coast-1.json",
+      "ashdod": "ashdod-1.json",
+      "dagan": "dagan-1.json"
+    },
+    "locks": {
+      "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+      "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+      "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+    },
+    "recorded_at": "2026-12-08T05:13:38.175340+00:00",
+    "verified": {
+      "mm": 0,
+      "receipt": {
+        "request": "2026-12-08T06:13:46.506014+00:00",
+        "receipt": "2026-12-08T06:13:47.153159+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "3e262d26f57ff3f0939638059cded493ab61fb4bbbf1e152ff68be8096015d00"
+      },
+      "brier": {
+        "original": 5.571478864666489e-05,
+        "local": 7.633258377926046e-05,
+        "regional": 7.633258377926046e-05,
+        "recent_climate_local": 0.00011867412343805325,
+        "recent_climate_regional": 0.00011867412343805325
+      }
+    }
+  },
+  {
+    "issue": "2026-12-08T07:45:00+02:00",
+    "target": "2026-12-08T08:00:00+02:00",
+    "coast_cutoff": "2026-12-08T05:10:00+00:00",
+    "regional_cutoff": "2026-12-08T04:50:00+00:00",
+    "coverage": {
+      "recent": 60,
+      "prior": 4320,
+      "ashdod": 6,
+      "bet_dagan": 6,
+      "wind": true
+    },
+    "features": {
+      "recent_wet": 0,
+      "gap": 60,
+      "prior_wet": 288,
+      "ashdod_gate": false,
+      "bet_dagan_gate": false,
+      "climate_adjustment": 0.2228189861929773
+    },
+    "probabilities": {
+      "original": 0.007464233962481675,
+      "local": 0.008736852052041425,
+      "regional": 0.008736852052041425,
+      "recent_climate_local": 0.010893765347117279,
+      "recent_climate_regional": 0.010893765347117279
+    },
+    "status": "issued",
+    "attempts": {
+      "coast": [
+        {
+          "request": "2026-12-08T05:43:40.764147+00:00",
+          "receipt": "2026-12-08T05:43:42.112989+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "1061bf5cb4e0cd1e2796ac328378dfbe78782c36b48ff72081e8dd1359c976c3",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050611/202612080711/1/W/C/M/W",
+          "file": "coast-1.json"
+        }
+      ],
+      "ashdod": [
+        {
+          "request": "2026-12-08T05:43:40.764234+00:00",
+          "receipt": "2026-12-08T05:43:41.209177+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "231a279ee93fa63d49d42087b4a717a7529b5326b7d086c02957bfbea00ff059",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080600/202612080701/1/W/C/M/W",
+          "file": "ashdod-1.json"
+        }
+      ],
+      "dagan": [
+        {
+          "request": "2026-12-08T05:43:40.771563+00:00",
+          "receipt": "2026-12-08T05:43:41.239325+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "d2bc32cc4d907cf8ec08d20c0eff11e0e6160a09c9c126fd34d0df8fbd659abf",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080600/202612080701/1/W/C/M/W",
+          "file": "dagan-1.json"
+        }
+      ]
+    },
+    "used": {
+      "coast": "coast-1.json",
+      "ashdod": "ashdod-1.json",
+      "dagan": "dagan-1.json"
+    },
+    "locks": {
+      "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+      "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+      "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+    },
+    "recorded_at": "2026-12-08T05:43:42.127103+00:00",
+    "verified": {
+      "mm": 0,
+      "receipt": {
+        "request": "2026-12-08T06:43:58.739614+00:00",
+        "receipt": "2026-12-08T06:43:59.339436+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "f525088eb66af88dda007a30e122e831821e6187c7b6064bab85624130342461"
+      },
+      "brier": {
+        "original": 5.571478864666489e-05,
+        "local": 7.633258377926046e-05,
+        "regional": 7.633258377926046e-05,
+        "recent_climate_local": 0.00011867412343805325,
+        "recent_climate_regional": 0.00011867412343805325
+      }
+    }
+  },
+  {
+    "issue": "2026-12-08T08:15:00+02:00",
+    "target": "2026-12-08T08:30:00+02:00",
+    "coast_cutoff": "2026-12-08T05:40:00+00:00",
+    "regional_cutoff": "2026-12-08T05:20:00+00:00",
+    "coverage": {
+      "recent": 60,
+      "prior": 4320,
+      "ashdod": 6,
+      "bet_dagan": 6,
+      "wind": true
+    },
+    "features": {
+      "recent_wet": 0,
+      "gap": 60,
+      "prior_wet": 287,
+      "ashdod_gate": false,
+      "bet_dagan_gate": false,
+      "climate_adjustment": 0.22225544708111536
+    },
+    "probabilities": {
+      "original": 0.007464233962481675,
+      "local": 0.008736852052041425,
+      "regional": 0.008736852052041425,
+      "recent_climate_local": 0.01088769483515772,
+      "recent_climate_regional": 0.01088769483515772
+    },
+    "status": "issued",
+    "attempts": {
+      "coast": [
+        {
+          "request": "2026-12-08T06:13:46.203191+00:00",
+          "receipt": "2026-12-08T06:13:47.530520+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "b7ee488ad164755d47fe5402028e33fc779ffc738d7b9a4e1a0cff454ed5eb05",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050641/202612080741/1/W/C/M/W",
+          "file": "coast-1.json"
+        }
+      ],
+      "ashdod": [
+        {
+          "request": "2026-12-08T06:13:46.203295+00:00",
+          "receipt": "2026-12-08T06:13:46.671596+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "0e713e588c24fc4494a9597fb876df2bafb446a8e9aa7ebc67577c094e6005b7",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080630/202612080801/1/W/C/M/W",
+          "file": "ashdod-1.json"
+        }
+      ],
+      "dagan": [
+        {
+          "request": "2026-12-08T06:13:46.207533+00:00",
+          "receipt": "2026-12-08T06:13:46.600126+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "ac99510d8c482756f3a17aa305cb5d6fefff0fd20a04e8592f087ef63a4924a9",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080630/202612080801/1/W/C/M/W",
+          "file": "dagan-1.json"
+        }
+      ]
+    },
+    "used": {
+      "coast": "coast-1.json",
+      "ashdod": "ashdod-1.json",
+      "dagan": "dagan-1.json"
+    },
+    "locks": {
+      "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+      "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+      "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+    },
+    "recorded_at": "2026-12-08T06:13:47.545556+00:00"
+  },
+  {
+    "issue": "2026-12-08T08:45:00+02:00",
+    "target": "2026-12-08T09:00:00+02:00",
+    "coast_cutoff": "2026-12-08T06:10:00+00:00",
+    "regional_cutoff": "2026-12-08T05:50:00+00:00",
+    "coverage": {
+      "recent": 60,
+      "prior": 4320,
+      "ashdod": 6,
+      "bet_dagan": 6,
+      "wind": true
+    },
+    "features": {
+      "recent_wet": 0,
+      "gap": 60,
+      "prior_wet": 287,
+      "ashdod_gate": false,
+      "bet_dagan_gate": false,
+      "climate_adjustment": 0.22225544708111536
+    },
+    "probabilities": {
+      "original": 0.007464233962481675,
+      "local": 0.008736852052041425,
+      "regional": 0.008736852052041425,
+      "recent_climate_local": 0.01088769483515772,
+      "recent_climate_regional": 0.01088769483515772
+    },
+    "status": "issued",
+    "attempts": {
+      "coast": [
+        {
+          "request": "2026-12-08T06:43:58.346495+00:00",
+          "receipt": "2026-12-08T06:43:59.513580+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "610a4043ebeeb22bfc8f7298f9e80b9823c046c1ba817c068177220681ea68e9",
+          "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612050711/202612080811/1/W/C/M/W",
+          "file": "coast-1.json"
+        }
+      ],
+      "ashdod": [
+        {
+          "request": "2026-12-08T06:43:58.346594+00:00",
+          "receipt": "2026-12-08T06:43:58.861013+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "e9602fdcb569b59121687b1f4e7c2ee90d5bcbd29a848a8e4a66217e330d3685",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/202612080700/202612080801/1/W/C/M/W",
+          "file": "ashdod-1.json"
+        }
+      ],
+      "dagan": [
+        {
+          "request": "2026-12-08T06:43:58.346698+00:00",
+          "receipt": "2026-12-08T06:43:58.809618+00:00",
+          "http": "200",
+          "exit_code": 0,
+          "error": "",
+          "ok": true,
+          "sha256": "272381e49405573cfbae4ad62afc84d6657413288b2e49e8b02d84f05635280f",
+          "url": "https://ims.gov.il/en/envista_station_all_data_time_range/54/Rain&WD&WS/202612080700/202612080801/1/W/C/M/W",
+          "file": "dagan-1.json"
+        }
+      ]
+    },
+    "used": {
+      "coast": "coast-1.json",
+      "ashdod": "ashdod-1.json",
+      "dagan": "dagan-1.json"
+    },
+    "locks": {
+      "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+      "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+      "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+    },
+    "recorded_at": "2026-12-08T06:43:59.524638+00:00"
+  }
+]

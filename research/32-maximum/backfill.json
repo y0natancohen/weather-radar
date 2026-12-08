@@ -1,0 +1,30 @@
+{
+  "requested": 39901,
+  "existing": 18054,
+  "requested_range": [
+    "202312010145",
+    "202612080345"
+  ],
+  "terminal_state": {
+    "404": 17228,
+    "000": 160,
+    "ok": 8100,
+    "unsupported": 2471
+  },
+  "reused_earlier_receipts": {
+    "unsupported": 515,
+    "404": 310
+  },
+  "deferred_to_march": 18,
+  "download_receipts_final": {
+    "404": 17071,
+    "000": 3,
+    "ok": 8104,
+    "unsupported": 1956
+  },
+  "remaining_transport_failures": [
+    "202211161550",
+    "202211161555",
+    "202302061320"
+  ]
+}

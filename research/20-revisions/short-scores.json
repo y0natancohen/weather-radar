@@ -1,0 +1,381 @@
+{
+  "5": {
+    "january": {
+      "n": 3446,
+      "planned_known": 3727,
+      "missing_fresh": 281,
+      "missing_older": 98,
+      "wet": 9,
+      "wet_dates": 2,
+      "mean_probability": {
+        "growth": 0.004073190975684853,
+        "challenger": 0.003949765972801686,
+        "live": 0.004665665893392841
+      },
+      "brier": {
+        "growth": 0.0020815084451573434,
+        "challenger": 0.002080385040887553,
+        "live": 0.0020750211949998047
+      },
+      "nll": {
+        "growth": 0.010193231822013059,
+        "challenger": 0.01023862290478906,
+        "live": 0.011415329955233826
+      },
+      "observed": 0.00261172373766686,
+      "gain_vs_growth": {
+        "brier_gain": 1.1234042697902284e-06,
+        "ci": [
+          -0.0002047002181019594,
+          0.00017595127538653105
+        ],
+        "brier_skill": 0.0005397068036903097,
+        "skill_ci": [
+          -0.07979611912704865,
+          0.3976061726996917
+        ],
+        "resamples": 5000
+      },
+      "wet_gain_contribution": -5.799005273937496e-05,
+      "dry_gain_contribution": 5.9113457009165206e-05,
+      "cases": {
+        "largest_gain": {
+          "target": "2026-01-28T13:15:00+02:00",
+          "wet": 1,
+          "fresh": 0.20336529688528587,
+          "challenger": 0.2561695242162219,
+          "older": 0.3519775747693449
+        },
+        "largest_loss": {
+          "target": "2026-01-29T08:35:00+02:00",
+          "wet": 1,
+          "fresh": 0.34191058453177947,
+          "challenger": 0.2473310246330993,
+          "older": 0.07572576281808391
+        }
+      },
+      "gain_vs_live": {
+        "brier_gain": -5.363845887732069e-06,
+        "ci": [
+          -0.0005577251713924275,
+          0.0004094450474997175
+        ],
+        "brier_skill": -0.0025849595660309976,
+        "skill_ci": [
+          -0.25947229903538704,
+          0.7681499546026858
+        ],
+        "resamples": 5000
+      },
+      "all_known_brier_equal_climatology_when_current_missing": {
+        "growth": 0.0019403766601367412,
+        "challenger": 0.0019393379557864064,
+        "live": 0.001934378521139457
+      }
+    },
+    "march": {
+      "n": 2819,
+      "planned_known": 4303,
+      "missing_fresh": 1484,
+      "missing_older": 80,
+      "wet": 1,
+      "wet_dates": 1,
+      "mean_probability": {
+        "growth": 0.004046621676466617,
+        "challenger": 0.003987596795410577,
+        "live": 0.004680691961158608
+      },
+      "brier": {
+        "growth": 0.0004027698409808496,
+        "challenger": 0.0003713504254875558,
+        "live": 0.0004542331310114755
+      },
+      "nll": {
+        "growth": 0.004436768671968872,
+        "challenger": 0.004352467597822206,
+        "live": 0.005021794970055725
+      },
+      "observed": 0.000354735721887194,
+      "gain_vs_growth": {
+        "brier_gain": 3.141941549329214e-05,
+        "ci": [
+          -6.658366331323611e-05,
+          0.0001374827734293544
+        ],
+        "brier_skill": 0.07800836183955051,
+        "skill_ci": [
+          -0.11056614685245947,
+          0.25408508807690033
+        ],
+        "resamples": 5000
+      },
+      "wet_gain_contribution": 0.0,
+      "dry_gain_contribution": 3.141941549329377e-05,
+      "cases": {
+        "largest_gain": {
+          "target": "2026-03-14T15:30:00+02:00",
+          "wet": 0,
+          "fresh": 0.49842460009564926,
+          "challenger": 0.325349741953745,
+          "older": 0.011322521094868846
+        },
+        "largest_loss": {
+          "target": "2026-03-15T07:40:00+02:00",
+          "wet": 0,
+          "fresh": 0.28062123178598286,
+          "challenger": 0.3471394053304507,
+          "older": 0.4678300556018559
+        }
+      },
+      "gain_vs_live": {
+        "brier_gain": 8.28827055239175e-05,
+        "ci": [
+          -8.043025084872082e-05,
+          0.00028315938823920056
+        ],
+        "brier_skill": 0.18246732760192297,
+        "skill_ci": [
+          -0.13647596880585955,
+          0.4102969652244145
+        ],
+        "resamples": 5000
+      },
+      "all_known_brier_equal_climatology_when_current_missing": {
+        "growth": 0.0003361602169270248,
+        "challenger": 0.00031557659334450203,
+        "live": 0.00036987507042373274
+      }
+    },
+    "pooled_gain_vs_growth": {
+      "brier_gain": 1.4755400381370668e-05,
+      "ci": [
+        -0.00010887149973049435,
+        0.00012027068379130321
+      ],
+      "brier_skill": 0.01112655248414296,
+      "skill_ci": [
+        -0.0801881524909292,
+        0.2620039340234443
+      ],
+      "resamples": 5000
+    },
+    "pooled_gain_vs_live": {
+      "brier_gain": 3.434358083683938e-05,
+      "ci": [
+        -0.00028800621422690487,
+        0.0002812637718923319
+      ],
+      "brier_skill": 0.02552038605637441,
+      "skill_ci": [
+        -0.22209206690606498,
+        0.4720320133168538
+      ],
+      "resamples": 5000
+    },
+    "pooled": {
+      "n": 6265,
+      "wet": 10,
+      "wet_days": 3,
+      "scores": {
+        "growth": {
+          "brier": 0.0013261430620490377,
+          "nll": 0.007603053111721828,
+          "mean_probability": 0.0040612358512640695
+        },
+        "challenger": {
+          "brier": 0.001311387661667666,
+          "nll": 0.0075900878991482686,
+          "mean_probability": 0.003966788333365846
+        },
+        "live": {
+          "brier": 0.0013457312425044974,
+          "nll": 0.008538494340993272,
+          "mean_probability": 0.0046724270242837745
+        }
+      },
+      "gain_vs_growth": {
+        "brier_gain": 1.4755400381370668e-05,
+        "ci": [
+          -0.00010887149973049435,
+          0.00012027068379130321
+        ],
+        "brier_skill": 0.01112655248414296,
+        "skill_ci": [
+          -0.0801881524909292,
+          0.2620039340234443
+        ],
+        "resamples": 5000
+      },
+      "gain_vs_live": {
+        "brier_gain": 3.434358083683938e-05,
+        "ci": [
+          -0.00028800621422690487,
+          0.0002812637718923319
+        ],
+        "brier_skill": 0.02552038605637441,
+        "skill_ci": [
+          -0.22209206690606498,
+          0.4720320133168538
+        ],
+        "resamples": 5000
+      }
+    }
+  },
+  "10": {
+    "january": {
+      "n": 3446,
+      "planned_known": 3726,
+      "missing_fresh": 280,
+      "missing_older": 51,
+      "wet": 9,
+      "wet_dates": 2,
+      "mean_probability": {
+        "growth": 0.0041078789767410575,
+        "challenger": 0.0041078789767410575
+      },
+      "brier": {
+        "growth": 0.002175490380850057,
+        "challenger": 0.002175490380850057
+      },
+      "nll": {
+        "growth": 0.010950995360969502,
+        "challenger": 0.010950995360969502
+      },
+      "observed": 0.00261172373766686,
+      "gain_vs_growth": {
+        "brier_gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "brier_skill": 0.0,
+        "skill_ci": [
+          0.0,
+          0.0
+        ],
+        "resamples": 5000
+      },
+      "wet_gain_contribution": 0.0,
+      "dry_gain_contribution": 0.0,
+      "cases": {
+        "largest_gain": {
+          "target": "2026-01-19T01:30:00+02:00",
+          "wet": 0,
+          "fresh": 0.003235565698434742,
+          "challenger": 0.003235565698434742,
+          "older": null
+        },
+        "largest_loss": {
+          "target": "2026-01-19T01:30:00+02:00",
+          "wet": 0,
+          "fresh": 0.003235565698434742,
+          "challenger": 0.003235565698434742,
+          "older": null
+        }
+      },
+      "all_known_brier_equal_climatology_when_current_missing": {
+        "growth": 0.002027760583431129,
+        "challenger": 0.002027760583431129
+      }
+    },
+    "march": {
+      "n": 2818,
+      "planned_known": 4302,
+      "missing_fresh": 1484,
+      "missing_older": 41,
+      "wet": 1,
+      "wet_dates": 1,
+      "mean_probability": {
+        "growth": 0.004404120809120677,
+        "challenger": 0.004404120809120677
+      },
+      "brier": {
+        "growth": 0.0003627519679941968,
+        "challenger": 0.0003627519679941968
+      },
+      "nll": {
+        "growth": 0.004676895424956294,
+        "challenger": 0.004676895424956294
+      },
+      "observed": 0.00035486160397445,
+      "gain_vs_growth": {
+        "brier_gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "brier_skill": 0.0,
+        "skill_ci": [
+          0.0,
+          0.0
+        ],
+        "resamples": 5000
+      },
+      "wet_gain_contribution": 0.0,
+      "dry_gain_contribution": 0.0,
+      "cases": {
+        "largest_gain": {
+          "target": "2026-03-01T01:30:00+02:00",
+          "wet": 0,
+          "fresh": 0.0031647676682620227,
+          "challenger": 0.0031647676682620227,
+          "older": null
+        },
+        "largest_loss": {
+          "target": "2026-03-01T01:30:00+02:00",
+          "wet": 0,
+          "fresh": 0.0031647676682620227,
+          "challenger": 0.0031647676682620227,
+          "older": null
+        }
+      },
+      "all_known_brier_equal_climatology_when_current_missing": {
+        "growth": 0.00030993125930256135,
+        "challenger": 0.00030993125930256135
+      }
+    },
+    "pooled_gain_vs_growth": {
+      "brier_gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "brier_skill": 0.0,
+      "skill_ci": [
+        0.0,
+        0.0
+      ],
+      "resamples": 5000
+    },
+    "pooled": {
+      "n": 6264,
+      "wet": 10,
+      "wet_days": 3,
+      "scores": {
+        "growth": {
+          "brier": 0.001359989606995042,
+          "nll": 0.008128451679665987,
+          "mean_probability": 0.0042411499671059635
+        },
+        "challenger": {
+          "brier": 0.001359989606995042,
+          "nll": 0.008128451679665987,
+          "mean_probability": 0.0042411499671059635
+        }
+      },
+      "gain_vs_growth": {
+        "brier_gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "brier_skill": 0.0,
+        "skill_ci": [
+          0.0,
+          0.0
+        ],
+        "resamples": 5000
+      }
+    }
+  }
+}

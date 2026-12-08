@@ -1,0 +1,1300 @@
+{
+  "matched": 182,
+  "target_wet": 6,
+  "metrics": {
+    "later_radar": {
+      "hits": 2,
+      "misses": 4,
+      "false_alerts": 1,
+      "CSI": 0.2857142857142857
+    },
+    "parent": {
+      "hits": 4,
+      "misses": 2,
+      "false_alerts": 1,
+      "CSI": 0.5714285714285714
+    },
+    "candidate": {
+      "hits": 4,
+      "misses": 2,
+      "false_alerts": 1,
+      "CSI": 0.5714285714285714
+    }
+  },
+  "rows": [
+    {
+      "origin": "202411101800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411110600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411130000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411171200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411171800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411181200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411181800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411200000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411200600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411201200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411201800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411210000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411210600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411211200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411211800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411220000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411220600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411221200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411221800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411230000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411230600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411231200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411231800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411240000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411240600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411241200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411241800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411250000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411250600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411251200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411251800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411260000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411260600",
+      "weather_code_wet": false,
+      "later_radar": true,
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "origin": "202411261200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411261800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411270000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411270600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411271200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411271800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411280000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411280600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411281200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411281800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411290000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411290600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411291200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411291800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411300000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411300600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411301200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202411301800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412010000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412010600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412011200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412011800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412020000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412020600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412021200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412021800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412030000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412030600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412031200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412031800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412040000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412040600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412041200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412041800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412050000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412050600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412051200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412051800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412060000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412060600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412061200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412061800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412070000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412071800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412080600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412081200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412081800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412090000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412090600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412091200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412091800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412100000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412100600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412101200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412101800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412110000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412110600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412111200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412111800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412120000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412120600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412121200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412121800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412130000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412130600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412131200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412131800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412140000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412140600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412141200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412141800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412150600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412151200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412151800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412160000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412160600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412161200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412161800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412170000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412170600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412171200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412171800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412180000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412181800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412190000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412190600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412191800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412200000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412200600",
+      "weather_code_wet": true,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412201200",
+      "weather_code_wet": true,
+      "later_radar": true,
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "origin": "202412201800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412210000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412210600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412211200",
+      "weather_code_wet": true,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412211800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412220000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412220600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412221200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412221800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412230000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412230600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412231200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412231800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412240000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412240600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412241200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412241800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412250000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412251200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412251800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412260000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412260600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412261200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412261800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412270000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412270600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412271200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412271800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412280000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412280600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412281200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412281800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412290000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412290600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412291200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412291800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412300000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412300600",
+      "weather_code_wet": true,
+      "later_radar": false,
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "origin": "202412301200",
+      "weather_code_wet": true,
+      "later_radar": false,
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "origin": "202412301800",
+      "weather_code_wet": true,
+      "later_radar": true,
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "origin": "202412310000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412310600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412311200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202412311800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501010000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501010600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501011200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501011800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501020000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501020600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501021200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501021800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501030000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501030600",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501031200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501031800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501040000",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501041200",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    },
+    {
+      "origin": "202501041800",
+      "weather_code_wet": false,
+      "later_radar": false,
+      "parent": false,
+      "candidate": false
+    }
+  ]
+}

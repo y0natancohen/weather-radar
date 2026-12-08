@@ -1,0 +1,34 @@
+# Five-minute winter census and fifteen-minute historical transfer
+
+The earlier dry-minute sample estimated that the frozen five-minute challenger increased Brier error by 4.62% versus calibrated growth. Replacing the most influential date with its complete supported clock changed the estimate to a 2.37% improvement. We therefore fixed the eight-week calendar in advance and replayed every eligible origin, with equal weight for each supported forecast. The exact gauge minute ending at the requested time remains the target. This study revisits January 5 through March 1, 2025. The earlier of the two model-training periods ended before this winter, and the later training period followed it. This is historical transfer, not a prospective deployment trial.
+
+The five-minute challenger is the unbounded radar-trend and delayed-gauge model frozen in phase 12. The separate fifteen-minute challenger is the two-day-block model frozen in phase 14. Both use four radar scans ending ten minutes before the simulated request. The only input gauge history used for the main comparison ends twenty minutes before the request. Verification uses a later gauge observation exclusively as the outcome. At 01:14 Jerusalem time, IMS's newest reading was 19.2 minutes old, so the assumed gauge history was available for that request. A snapshot cannot establish publication timing throughout the historical winter. [Five-minute protocol](../14-dense/winter-census-protocol.md) · [Fifteen-minute extension](primary-protocol.md) · [IMS receipt](../11-gauge/receipts/20261208T011411.json)
+
+## Does training on rain amount help predict a wet minute?
+
+A separate development experiment used the recorded amount in the single target minute as training supervision. All training values used in the count models were integer multiples of 0.1 mm. The models treated those units as counts and returned the probability of a positive count. This is a statistical model of the recorded amount. It makes no assumption that each 0.1 mm unit corresponds to a separate physical gauge tip.
+
+We compared a log-linear Poisson mean, a negative-binomial mean with fitted dispersion, a curved negative-binomial mean, and a binary logistic curve using the same raw radar growth score. The negative-binomial likelihood permits greater variation than the Poisson at the same mean. We chose the family by weighted +15 Brier on the later development period after fitting the earlier one, then refitted that family before selection. The test still scores the binary event. [Negative-binomial likelihood](https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.NegativeBinomial.loglike.html)
+
+The log-linear negative binomial won development with 0.016839 Brier, narrowly ahead of the binary curve at 0.016864. On the 788-case selection panel, it increased +15 error by 6.33% against growth (95% interval 1.49% to 9.28% worse). The count model cut strong-echo probabilities from 56.1% to 34.6%. This helped on a Jan 9 dry minute amid neighboring wet readings. It hurt on Dec 29 at 06:35, when the gauge recorded 2.9 mm in one minute. It improved at +5 and +60 on selection, but the primary gate failed. We did not apply the count challenger to the winter census. [Development fit](count-lock.json) · [All selection horizons and cases](count-selection.json)
+
+## Full supported winter
+
+| Requested horizon and frozen challenger | Paired / wet targets | Growth Brier | Challenger Brier | Improvement vs growth (paired 95% interval) | Improvement vs calibrated live radar |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| +5, radar trend and delayed gauge | 14,624 / 147 | 0.007120 | 0.006820 | 4.21% (1.38% to 7.11%) | 4.87% (0.49% to 8.44%) |
+| +15, weather-block shrinkage | 14,622 / 146 | 0.007259 | 0.007065 | 2.67% (1.56% to 3.85%) | 5.12% (1.16% to 8.74%) |
+
+Both comparisons covered 16 wet dates. We resampled 28 two-day blocks to preserve dependence between nearby forecasts. For +5 there were 16,111 scheduled origins, 16,110 gauge labels and 14,625 complete radar sequences. Seven of 154 wet targets lacked a usable radar sequence. Applying the same frozen climatology on missing-radar cases gave the challenger 3.94% lower Brier than growth over all known labels. The 532 original weighted sample cases all retained their earlier radar availability, and their 4.62% loss reproduced. Omitting any single local date from the complete supported clock left +5 gains between 3.23% and 5.19%. Two fewer +15 target minutes fell within the study’s end boundary. [Five-minute scores and coverage](results.json) · [Fifteen-minute scores](primary.json) · [Complete forecast clock](predictions.csv.gz)
+
+At +5 the mean probability was 1.24% against 1.01% observed; log loss fell from 0.02637 to 0.02477. At +15 the mean was 1.12% against 1.00% observed; log loss fell from 0.02860 to 0.02695. Both models gained on wet observations and lost on dry ones. They also slightly increased Brier on first wet minutes after a fully observed 30-minute dry spell. The +5 onset comparison had eleven cases; the +15 comparison had ten. All 20 highest-probability dry +5 targets had measurable rain within five minutes on either side. The largest paired +5 loss (Feb 11 at 03:05, dry) and gain (03:10, wet) occurred five minutes apart in the same intermittent rain sequence.
+
+### Dry-minute verification
+
+With an expected 359 dry targets per draw, the original design returned the opposite sign from the full supported +5 comparison in 19.2% of 4,000 simulations. Using half the dry budget in proportion to calibrated radar risk gave no reversals in those 4,000 draws. The RMSE of the estimated absolute Brier gain fell from 0.000356 to 0.000075. These results are conditional on having issued radar predictions at every time and on this observed winter. The exact-week comparison shows where sampling misranked the models. [Interactive week-by-week comparison](winter-weeks.html) · [Dry sampling experiments](sampling.json)
+
+### Gauge input age
+
+Using 20, 30 and 40-minute gauge delays, +5 skill versus growth was 4.21%, 4.10%, and 4.22%; +15 skill was 2.67%, 2.69%, and 2.65%. With all gauge input removed, the frozen corrections retained 3.42% and 2.38% skill respectively from their radar terms. At 01:28, a second IMS query returned a latest reading 23.4 minutes old, too old to provide a complete history ending twenty minutes before request. The replay assumptions need prospective verification. [Scenario scores](delay.json) · [Second receipt](../11-gauge/receipts/20261208T012808.json)
+
+Both frozen challengers warrant forward replication. Keep the registered +15 champion and the operational CLI in place. This winter was chosen after earlier analysis of its storms. The next fixed trial evaluates two later periods with no tuning. [Forward replication protocol](forward-protocol.md)

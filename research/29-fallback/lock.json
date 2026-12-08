@@ -1,0 +1,18 @@
+{
+  "training": "winter 2025",
+  "cross_validation": {
+    "radar": 0.009253801215837392,
+    "blend": 0.009253801215837392,
+    "by_age": 0.009265164866629982,
+    "by_risk": 0.009276098372901961,
+    "choose_source": 0.009253801215837392
+  },
+  "arm": "radar",
+  "weights": [
+    0.0
+  ],
+  "gauge_training": [
+    "2023",
+    "2024"
+  ]
+}

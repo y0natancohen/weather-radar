@@ -1,0 +1,110 @@
+{
+  "issue": "2026-12-08T08:25:00+02:00",
+  "target": "2026-12-08T08:40:00+02:00",
+  "sources": {
+    "202612080755": {
+      "file": "16-forward/cache/shadow/20261208T0620Z/202612080755.png",
+      "receipt": {
+        "request": "2026-12-08T06:15:09.426202+00:00",
+        "receipt": "2026-12-08T06:15:09.645124+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "e612929bd28edbec49a73b4ef9c90fea3983f7641e7ea9d5f8dc81d2877481da"
+      }
+    },
+    "202612080800": {
+      "file": "16-forward/cache/shadow/20261208T0620Z/202612080800.png",
+      "receipt": {
+        "request": "2026-12-08T06:15:09.430027+00:00",
+        "receipt": "2026-12-08T06:15:09.669728+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "9d8f1b3a5b00421500e418ab26e4c32d9f6efea16ed2f3ea01a175dcbf347ed0"
+      }
+    },
+    "202612080805": {
+      "file": "16-forward/cache/shadow/20261208T0620Z/202612080805.png",
+      "receipt": {
+        "request": "2026-12-08T06:15:09.645350+00:00",
+        "receipt": "2026-12-08T06:15:09.807558+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "978342ced010f4b8cedecd9ed140daeb07b52f26ed7d78d1d291b193f03408b3"
+      }
+    },
+    "202612080810": {
+      "file": "16-forward/cache/shadow/20261208T0620Z/202612080810.png",
+      "receipt": {
+        "request": "2026-12-08T06:18:43.257267+00:00",
+        "receipt": "2026-12-08T06:18:50.427294+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "35c76b6fe7841a4290e5828b35d33a08b19558f084f54e8784f39d1ff2a94a07"
+      }
+    },
+    "202612080815": {
+      "file": "29-fallback/work/rescue/20261208T0625Z/202612080815.png",
+      "receipt": {
+        "request": "2026-12-08T06:21:18.288536+00:00",
+        "receipt": "2026-12-08T06:21:22.127359+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "e7cebbced7c2c4ced0a767d90faaacd0942d45727e1f58127d54f042ddcfaf77"
+      }
+    },
+    "coast": {
+      "file": "29-fallback/work/rescue/20261208T0625Z/coast.json",
+      "receipt": {
+        "request": "2026-12-08T06:21:18.288635+00:00",
+        "receipt": "2026-12-08T06:21:36.309065+00:00",
+        "http": "000",
+        "exit_code": 28,
+        "error": "curl: (28) Connection timed out after 18005 milliseconds",
+        "ok": false,
+        "sha256": null
+      }
+    }
+  },
+  "requested_frames": [
+    "202612080755",
+    "202612080800",
+    "202612080805",
+    "202612080810",
+    "202612080815"
+  ],
+  "coast_cutoff": "2026-12-08T05:50:00+00:00",
+  "features": {
+    "prior": {
+      "20": 0.0,
+      "25": 0.0,
+      "35": 0.0
+    },
+    "fresh": {
+      "20": 0.0,
+      "25": 0.0,
+      "35": 0.0
+    }
+  },
+  "coverage": {},
+  "probabilities": {
+    "prior": 0.003474825186275631,
+    "fresh": 0.003474825186275631
+  },
+  "radar_lock": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+  "gauge_locks": {
+    "joint-lock.json": "de1ddf3486a9f86ff85a9ef4d6e055e587323c5a2828a44f5cc6d33e328216fb",
+    "climate-lock.json": "5755ad43becfad90bb6ee759d3d435c11f6bb55dcc9e4af468d73a4829e59fa0",
+    "elapsed-lock.json": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17"
+  },
+  "recorded_at": "2026-12-08T06:21:36.650244+00:00"
+}

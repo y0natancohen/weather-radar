@@ -1,0 +1,57 @@
+{
+  "selection_binned": {
+    "removed_false_alarm": 150,
+    "introduced_miss": 80
+  },
+  "selection_cloudmotion": {
+    "introduced_false_alarm": 17,
+    "rescued_miss": 14,
+    "introduced_miss": 2,
+    "removed_false_alarm": 12
+  },
+  "selection_combo": {
+    "rescued_miss": 10,
+    "introduced_false_alarm": 17
+  },
+  "selection_growth": {
+    "removed_false_alarm": 39,
+    "introduced_miss": 17,
+    "introduced_false_alarm": 37
+  },
+  "selection_intercept": {
+    "removed_false_alarm": 102,
+    "introduced_miss": 79
+  },
+  "selection_local": {
+    "introduced_false_alarm": 35,
+    "rescued_miss": 24,
+    "introduced_miss": 3,
+    "removed_false_alarm": 16
+  },
+  "selection_texture": {
+    "introduced_false_alarm": 24,
+    "introduced_miss": 20,
+    "removed_false_alarm": 26
+  },
+  "selection_trend": {
+    "introduced_miss": 6,
+    "removed_false_alarm": 25,
+    "introduced_false_alarm": 13
+  },
+  "selection_upwind": {},
+  "selection_water": {
+    "removed_false_alarm": 51,
+    "introduced_miss": 29
+  },
+  "selection_west": {
+    "removed_false_alarm": 19,
+    "introduced_miss": 15,
+    "introduced_false_alarm": 16
+  },
+  "blind_trend": {
+    "introduced_miss": 3,
+    "removed_false_alarm": 17,
+    "rescued_miss": 6,
+    "introduced_false_alarm": 13
+  }
+}

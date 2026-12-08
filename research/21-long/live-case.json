@@ -1,0 +1,126 @@
+{
+  "issue": "2026-12-08T03:15:00+02:00",
+  "target": "2026-12-08T03:45:00+02:00",
+  "mm": 0.1,
+  "growth": 0.025553986297735462,
+  "live": 0.014912006762381665,
+  "frames": [
+    {
+      "stamp": "202612080305",
+      "station_rank": 2,
+      "fraction_3km": 0.8405797101449275,
+      "nearest": {
+        "km": 0.0,
+        "east_km": 0.0,
+        "north_km": -0.0
+      },
+      "gauge_mm": 0,
+      "digest": "0f79ae41294460b4b252170ff91689c896c265c9c6c09a56103f2e8af1e9890a"
+    },
+    {
+      "stamp": "202612080310",
+      "station_rank": 0,
+      "fraction_3km": 0.10144927536231885,
+      "nearest": {
+        "km": 1.3627038675050158,
+        "east_km": 1.2228053208662988,
+        "north_km": -0.6014224619800925
+      },
+      "gauge_mm": 0.1,
+      "digest": "ddca89e77ed24158a239b9bebdd8b836dae8c2207e108bc018c6735e056664f6"
+    },
+    {
+      "stamp": "202612080315",
+      "station_rank": 1,
+      "fraction_3km": 0.4057971014492754,
+      "nearest": {
+        "km": 0.0,
+        "east_km": 0.0,
+        "north_km": -0.0
+      },
+      "gauge_mm": 0,
+      "digest": "55ea7edcd415816670c1b8464e23ca84a28b901c58161348ab14c8b76e29d4ce"
+    },
+    {
+      "stamp": "202612080320",
+      "station_rank": 0,
+      "fraction_3km": 0.18840579710144928,
+      "nearest": {
+        "km": 1.202844923960185,
+        "east_km": 0.0,
+        "north_km": -1.202844923960185
+      },
+      "gauge_mm": 0,
+      "digest": "2373a2a7fe472dd56c5cce44b6d8a8fa76c9b3324881caafc49e36feede451e0"
+    },
+    {
+      "stamp": "202612080325",
+      "station_rank": 0,
+      "fraction_3km": 0.0,
+      "nearest": {
+        "km": 3.007112309900463,
+        "east_km": 0.0,
+        "north_km": -3.007112309900463
+      },
+      "gauge_mm": 0,
+      "digest": "ce8bf0e9fa09552bf72a5e131f4bc87304c032d68a88df7bfb0d4ceb7aa3b280"
+    },
+    {
+      "stamp": "202612080330",
+      "station_rank": 0,
+      "fraction_3km": 0.10144927536231885,
+      "nearest": {
+        "km": 1.834207981299448,
+        "east_km": -1.834207981299448,
+        "north_km": -0.0
+      },
+      "gauge_mm": 0,
+      "digest": "4cb5b7ef517272c04d0bef1c423f747303925ad5f7bc9f4f202006502ef8cfc7"
+    },
+    {
+      "stamp": "202612080335",
+      "station_rank": 5,
+      "fraction_3km": 0.9420289855072463,
+      "nearest": {
+        "km": 0.0,
+        "east_km": 0.0,
+        "north_km": -0.0
+      },
+      "gauge_mm": 0,
+      "digest": "e47465a8e086b4d06beedd9d4459496a3ad2e8a030737953722cd3833e0001f2"
+    },
+    {
+      "stamp": "202612080340",
+      "station_rank": 4,
+      "fraction_3km": 0.9855072463768116,
+      "nearest": {
+        "km": 0.0,
+        "east_km": 0.0,
+        "north_km": -0.0
+      },
+      "gauge_mm": 0.1,
+      "digest": "16a10d160bff298e695002b6aa656fbf8f4f0245229d4e0ff5f76c0d5d8d3aae"
+    },
+    {
+      "stamp": "202612080345",
+      "station_rank": 0,
+      "fraction_3km": 0.37681159420289856,
+      "nearest": {
+        "km": 0.6014224619800925,
+        "east_km": 0.0,
+        "north_km": -0.6014224619800925
+      },
+      "gauge_mm": 0.1,
+      "digest": "da443273eedf60f01d595d50334e7feeec2ad04063b98fa306a5756745b332a3"
+    }
+  ],
+  "measured_wet": {
+    "2026-12-08T03:10:00+02:00": 0.1,
+    "2026-12-08T03:40:00+02:00": 0.1,
+    "2026-12-08T03:41:00+02:00": 0.2,
+    "2026-12-08T03:42:00+02:00": 0.2,
+    "2026-12-08T03:43:00+02:00": 0.2,
+    "2026-12-08T03:44:00+02:00": 0.1,
+    "2026-12-08T03:45:00+02:00": 0.1
+  }
+}

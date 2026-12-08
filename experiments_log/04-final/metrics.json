@@ -1,0 +1,556 @@
+{
+  "selection": [
+    {
+      "minutes": 5,
+      "weighted": [
+        0.6919634599777209,
+        0.6919634599777209
+      ],
+      "central": [
+        0.6686512479963361,
+        0.6686512479963361
+      ],
+      "home": [
+        0.6052631578947368,
+        0.6052631578947368
+      ],
+      "two_day_interval": [
+        0.0,
+        0.0
+      ],
+      "errors": [
+        [
+          {
+            "hits": 5840,
+            "misses": 1208,
+            "false_alerts": 1686
+          },
+          {
+            "hits": 121141,
+            "misses": 18282,
+            "false_alerts": 27224
+          },
+          {
+            "hits": 23,
+            "misses": 6,
+            "false_alerts": 9
+          }
+        ],
+        [
+          {
+            "hits": 5840,
+            "misses": 1208,
+            "false_alerts": 1686
+          },
+          {
+            "hits": 121141,
+            "misses": 18282,
+            "false_alerts": 27224
+          },
+          {
+            "hits": 23,
+            "misses": 6,
+            "false_alerts": 9
+          }
+        ]
+      ]
+    },
+    {
+      "minutes": 10,
+      "weighted": [
+        0.6157653971611561,
+        0.6157653971611561
+      ],
+      "central": [
+        0.6061869240895129,
+        0.6061869240895129
+      ],
+      "home": [
+        0.5555555555555556,
+        0.5555555555555556
+      ],
+      "two_day_interval": [
+        0.0,
+        0.0
+      ],
+      "errors": [
+        [
+          {
+            "hits": 5526,
+            "misses": 1590,
+            "false_alerts": 2000
+          },
+          {
+            "hits": 106800,
+            "misses": 28883,
+            "false_alerts": 33805
+          },
+          {
+            "hits": 20,
+            "misses": 8,
+            "false_alerts": 8
+          }
+        ],
+        [
+          {
+            "hits": 5526,
+            "misses": 1590,
+            "false_alerts": 2000
+          },
+          {
+            "hits": 106800,
+            "misses": 28883,
+            "false_alerts": 33805
+          },
+          {
+            "hits": 20,
+            "misses": 8,
+            "false_alerts": 8
+          }
+        ]
+      ]
+    },
+    {
+      "minutes": 15,
+      "weighted": [
+        0.5396649329893293,
+        0.562646067958227
+      ],
+      "central": [
+        0.5315268368942158,
+        0.559878035958364
+      ],
+      "home": [
+        0.5263157894736842,
+        0.5675675675675675
+      ],
+      "two_day_interval": [
+        0.008354321502768533,
+        0.03447036418369764
+      ],
+      "errors": [
+        [
+          {
+            "hits": 5100,
+            "misses": 1968,
+            "false_alerts": 2527
+          },
+          {
+            "hits": 95704,
+            "misses": 36664,
+            "false_alerts": 41049
+          },
+          {
+            "hits": 20,
+            "misses": 6,
+            "false_alerts": 12
+          }
+        ],
+        [
+          {
+            "hits": 5325,
+            "misses": 1743,
+            "false_alerts": 2443
+          },
+          {
+            "hits": 97593,
+            "misses": 34775,
+            "false_alerts": 39815
+          },
+          {
+            "hits": 21,
+            "misses": 5,
+            "false_alerts": 11
+          }
+        ]
+      ]
+    },
+    {
+      "minutes": 30,
+      "weighted": [
+        0.3913131384061454,
+        0.40992667882048334
+      ],
+      "central": [
+        0.39190116678105696,
+        0.4035160806532245
+      ],
+      "home": [
+        0.45454545454545453,
+        0.43478260869565216
+      ],
+      "two_day_interval": [
+        0.0039227673419824196,
+        0.03531928821565127
+      ],
+      "errors": [
+        [
+          {
+            "hits": 4568,
+            "misses": 3141,
+            "false_alerts": 3947
+          },
+          {
+            "hits": 75696,
+            "misses": 59010,
+            "false_alerts": 59172
+          },
+          {
+            "hits": 20,
+            "misses": 10,
+            "false_alerts": 14
+          }
+        ],
+        [
+          {
+            "hits": 4843,
+            "misses": 2866,
+            "false_alerts": 4293
+          },
+          {
+            "hits": 84271,
+            "misses": 50435,
+            "false_alerts": 66158
+          },
+          {
+            "hits": 20,
+            "misses": 10,
+            "false_alerts": 16
+          }
+        ]
+      ]
+    },
+    {
+      "minutes": 60,
+      "weighted": [
+        0.20488777453695495,
+        0.22730067124181008
+      ],
+      "central": [
+        0.1867572156196944,
+        0.208874829001368
+      ],
+      "home": [
+        0.2,
+        0.20454545454545456
+      ],
+      "two_day_interval": [
+        0.009918996054488392,
+        0.04113647704060567
+      ],
+      "errors": [
+        [
+          {
+            "hits": 2090,
+            "misses": 4314,
+            "false_alerts": 4787
+          },
+          {
+            "hits": 49807,
+            "misses": 90806,
+            "false_alerts": 73995
+          },
+          {
+            "hits": 9,
+            "misses": 16,
+            "false_alerts": 20
+          }
+        ],
+        [
+          {
+            "hits": 2443,
+            "misses": 3961,
+            "false_alerts": 5292
+          },
+          {
+            "hits": 56426,
+            "misses": 84187,
+            "false_alerts": 80718
+          },
+          {
+            "hits": 9,
+            "misses": 16,
+            "false_alerts": 19
+          }
+        ]
+      ]
+    }
+  ],
+  "confirmation": [
+    {
+      "minutes": 5,
+      "weighted": [
+        0.7164777394012658,
+        0.7164777394012658
+      ],
+      "central": [
+        0.7056007659167065,
+        0.7056007659167065
+      ],
+      "home": [
+        0.8,
+        0.8
+      ],
+      "two_day_interval": [
+        0.0,
+        0.0
+      ],
+      "errors": [
+        [
+          {
+            "hits": 1474,
+            "misses": 207,
+            "false_alerts": 408
+          },
+          {
+            "hits": 27586,
+            "misses": 3391,
+            "false_alerts": 6668
+          },
+          {
+            "hits": 4,
+            "misses": 1,
+            "false_alerts": 0
+          }
+        ],
+        [
+          {
+            "hits": 1474,
+            "misses": 207,
+            "false_alerts": 408
+          },
+          {
+            "hits": 27586,
+            "misses": 3391,
+            "false_alerts": 6668
+          },
+          {
+            "hits": 4,
+            "misses": 1,
+            "false_alerts": 0
+          }
+        ]
+      ]
+    },
+    {
+      "minutes": 10,
+      "weighted": [
+        0.6745835497633605,
+        0.6745835497633605
+      ],
+      "central": [
+        0.6957272334915839,
+        0.6957272334915839
+      ],
+      "home": [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "two_day_interval": [
+        0.0,
+        0.0
+      ],
+      "errors": [
+        [
+          {
+            "hits": 1612,
+            "misses": 228,
+            "false_alerts": 477
+          },
+          {
+            "hits": 25320,
+            "misses": 5296,
+            "false_alerts": 8770
+          },
+          {
+            "hits": 6,
+            "misses": 2,
+            "false_alerts": 1
+          }
+        ],
+        [
+          {
+            "hits": 1612,
+            "misses": 228,
+            "false_alerts": 477
+          },
+          {
+            "hits": 25320,
+            "misses": 5296,
+            "false_alerts": 8770
+          },
+          {
+            "hits": 6,
+            "misses": 2,
+            "false_alerts": 1
+          }
+        ]
+      ]
+    },
+    {
+      "minutes": 15,
+      "weighted": [
+        0.5942039130507508,
+        0.6062318079853906
+      ],
+      "central": [
+        0.6083301490256018,
+        0.6130653266331658
+      ],
+      "home": [
+        0.8571428571428571,
+        0.8571428571428571
+      ],
+      "two_day_interval": [
+        -0.0026594541454846273,
+        0.04144600604589591
+      ],
+      "errors": [
+        [
+          {
+            "hits": 1592,
+            "misses": 407,
+            "false_alerts": 618
+          },
+          {
+            "hits": 23536,
+            "misses": 7250,
+            "false_alerts": 10288
+          },
+          {
+            "hits": 6,
+            "misses": 0,
+            "false_alerts": 1
+          }
+        ],
+        [
+          {
+            "hits": 1586,
+            "misses": 413,
+            "false_alerts": 588
+          },
+          {
+            "hits": 23878,
+            "misses": 6908,
+            "false_alerts": 9279
+          },
+          {
+            "hits": 6,
+            "misses": 0,
+            "false_alerts": 1
+          }
+        ]
+      ]
+    },
+    {
+      "minutes": 30,
+      "weighted": [
+        0.4574716016534681,
+        0.48212414988665425
+      ],
+      "central": [
+        0.4874835309617918,
+        0.5143873262204979
+      ],
+      "home": [
+        0.5,
+        0.5454545454545454
+      ],
+      "two_day_interval": [
+        0.006355621742153486,
+        0.0528792477274431
+      ],
+      "errors": [
+        [
+          {
+            "hits": 1480,
+            "misses": 554,
+            "false_alerts": 1002
+          },
+          {
+            "hits": 19156,
+            "misses": 11712,
+            "false_alerts": 15576
+          },
+          {
+            "hits": 6,
+            "misses": 4,
+            "false_alerts": 2
+          }
+        ],
+        [
+          {
+            "hits": 1591,
+            "misses": 443,
+            "false_alerts": 1059
+          },
+          {
+            "hits": 20698,
+            "misses": 10170,
+            "false_alerts": 16853
+          },
+          {
+            "hits": 6,
+            "misses": 4,
+            "false_alerts": 1
+          }
+        ]
+      ]
+    },
+    {
+      "minutes": 60,
+      "weighted": [
+        0.26437167605650846,
+        0.2808488071890428
+      ],
+      "central": [
+        0.26686121919584954,
+        0.2833178005591799
+      ],
+      "home": [
+        0.45454545454545453,
+        0.45454545454545453
+      ],
+      "two_day_interval": [
+        0.002307136099877841,
+        0.0381794430866783
+      ],
+      "errors": [
+        [
+          {
+            "hits": 823,
+            "misses": 921,
+            "false_alerts": 1340
+          },
+          {
+            "hits": 13323,
+            "misses": 16437,
+            "false_alerts": 21357
+          },
+          {
+            "hits": 5,
+            "misses": 2,
+            "false_alerts": 4
+          }
+        ],
+        [
+          {
+            "hits": 912,
+            "misses": 832,
+            "false_alerts": 1475
+          },
+          {
+            "hits": 14485,
+            "misses": 15275,
+            "false_alerts": 22505
+          },
+          {
+            "hits": 5,
+            "misses": 2,
+            "false_alerts": 4
+          }
+        ]
+      ]
+    }
+  ]
+}

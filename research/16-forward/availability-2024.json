@@ -1,0 +1,24 @@
+[
+  {
+    "scan": "202401011200",
+    "http": "000",
+    "exit": 28,
+    "png": false,
+    "bytes": null,
+    "retry_http": "404"
+  },
+  {
+    "scan": "202401221200",
+    "http": "404",
+    "exit": 0,
+    "png": false,
+    "bytes": 1349
+  },
+  {
+    "scan": "202402111200",
+    "http": "404",
+    "exit": 0,
+    "png": false,
+    "bytes": 1349
+  }
+]

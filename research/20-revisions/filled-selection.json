@@ -1,0 +1,145 @@
+{
+  "lock_sha256": "053b8e865da5adc002022506a9742c3989ac219a584372cfcd94eb7e9b0cb40c",
+  "prior_pairs": 615,
+  "now_paired": 781,
+  "recovered": 166,
+  "recovered_wet": 0,
+  "initial_seed": {
+    "404": 1,
+    "ok": 362,
+    "unsupported": 3
+  },
+  "frame_states": {
+    "404": 2,
+    "ok": 590,
+    "unsupported": 5
+  },
+  "requests": 231,
+  "original_brier": 0.011128647617337752,
+  "selection": {
+    "n": 788,
+    "wet": 120,
+    "n_supported": 781,
+    "n_onset": 12,
+    "wet_days": 10,
+    "observed": 0.014664548454112183,
+    "scores": {
+      "growth": {
+        "brier": 0.010439775425829561,
+        "nll": 0.04465201711962886,
+        "mean_p": 0.011371425395502555,
+        "wet_contribution": 0.00923219090475691,
+        "dry_contribution": 0.001207584521072652,
+        "onset_brier": 0.7273880693640723
+      },
+      "live": {
+        "brier": 0.010791321499284379,
+        "nll": 0.04848527451652451,
+        "mean_p": 0.01134028833014251,
+        "wet_contribution": 0.009682146973064108,
+        "dry_contribution": 0.0011091745262202701,
+        "onset_brier": 0.7067393885365935
+      },
+      "challenger": {
+        "brier": 0.011144714248216643,
+        "nll": 0.04673068880750051,
+        "mean_p": 0.015487757315674276,
+        "wet_contribution": 0.008942084802732307,
+        "dry_contribution": 0.002202629445484336,
+        "onset_brier": 0.7186119168967497
+      }
+    },
+    "gain_vs_growth": {
+      "brier_gain": -0.0007049388223870792,
+      "ci": [
+        -0.0016032572465742682,
+        -2.509728692411913e-05
+      ],
+      "brier_skill": -0.06752432821906829,
+      "skill_ci": [
+        -0.2133915990902775,
+        -0.002416666314156174
+      ],
+      "resamples": 5000
+    },
+    "gain_vs_live": {
+      "brier_gain": -0.00035339274893225866,
+      "ci": [
+        -0.0012316275068139733,
+        0.00043162236581242077
+      ],
+      "brier_skill": -0.03274786586199796,
+      "skill_ci": [
+        -0.17746952371576002,
+        0.031210252664582782
+      ],
+      "resamples": 5000
+    },
+    "cases": {
+      "largest_gain": {
+        "target": "2026-01-12T23:10:00+02:00",
+        "scan": "202601122245",
+        "y": 1,
+        "weight": 1.0,
+        "growth": 0.018579050349205917,
+        "challenger": 0.2119506953543063,
+        "gauge_trace": [
+          0.1,
+          0.1,
+          0.0,
+          0.1,
+          0.1,
+          0.1,
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0
+        ]
+      },
+      "largest_loss": {
+        "target": "2026-01-12T21:40:00+02:00",
+        "scan": "202601122115",
+        "y": 0,
+        "weight": 30.0,
+        "growth": 0.10979830935328537,
+        "challenger": 0.3361756745566233,
+        "gauge_trace": [
+          0.0,
+          0.0,
+          0.5,
+          0.2,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "groups": {
+      "prior_present": {
+        "n": 781,
+        "wet": 120,
+        "weighted_loss_gain": -0.0007049388223870812
+      },
+      "fresh_increased": {
+        "n": 254,
+        "wet": 82,
+        "weighted_loss_gain": 0.0
+      },
+      "fresh_decreased": {
+        "n": 527,
+        "wet": 38,
+        "weighted_loss_gain": -0.0007049388223870812
+      },
+      "unchanged_or_no_prior": {
+        "n": 7,
+        "wet": 0,
+        "weighted_loss_gain": 0.0
+      }
+    }
+  }
+}

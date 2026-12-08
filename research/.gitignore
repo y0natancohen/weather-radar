@@ -1,0 +1,25 @@
+data/
+cache/
+__pycache__/
+
+# Acquisition caches remain recoverable through each study's collectors.
+calendar-cache/
+feb-cache/
+supplement/
+*/work/**/*.png
+*/work/**/capture.lock
+*/work/**/acquire.lock
+/24-stations/work/20*/
+/24-stations/work/field/
+/24-stations/work/joint-live/
+/24-stations/work/radar/
+/24-stations/work/neighbor/20*/
+/24-stations/work/neighbor/20*.json
+/24-stations/work/port/20*.json
+/24-stations/work/second-site/20*.json
+/23-persistence/work/20*/
+/29-fallback/march24/minute-*.json.gz
+/29-fallback/march24/totals.json.gz
+/29-fallback/march24/radar/
+/06-fusion/nwp/20*-land.json
+/06-fusion/nwp/20*-sea.json

@@ -1,4 +1,56 @@
-# IMS rain radar logger
+# Tel Aviv rain nowcast
+
+A five-minute CLI and a prospective test for the probability of rain at a **specific timestamp 15 minutes ahead**. The official champion converts motion-adjusted radar coverage at a location into a probability of measurable rain and splits the wet probability among four intensities. The challenger adjusts this distribution with radar and delayed gauge observations. Both report dry, very light, light, moderate and heavy rain as percentages. IMS Tel Aviv Coast provides the verification gauge.
+
+[Research guide](RESEARCH_GUIDE.md) · [Serving notes](serving/README.md) · [Model decision](experiments_log/CURRENT_STATE.md) · [Experiment ledger](experiments_log/DECISIONS.md) · [Archive and attribution](research/ARTIFACTS.md)
+
+## Run a paired forecast
+
+From the checkout root, use uv and Python 3.12. Live requests need curl, network access to the Israel Meteorological Service and four consecutive radar scans. Install an OpenMP-capable compiler before the first dependency sync. On Linux, use GCC with its OpenMP development libraries. On macOS with Homebrew, configure LLVM and the OpenMP runtime for this shell.
+
+```sh
+brew install llvm libomp
+export CC="$(brew --prefix llvm)/bin/clang"
+export CXX="$(brew --prefix llvm)/bin/clang++"
+export SDKROOT="$(xcrun --show-sdk-path)"
+export CPPFLAGS="-I$(brew --prefix libomp)/include"
+export LDFLAGS="-L$(brew --prefix libomp)/lib -Wl,-rpath,$(brew --prefix libomp)/lib"
+```
+
+```sh
+uv sync --locked
+uv run --locked python research/38-forward/preview.py
+```
+
+The preview defaults to the public Tel Aviv Coast station. For another point in the evaluated Tel Aviv area, pass a local JSON file with numeric `latitude` and `longitude` fields. Use `.location.json` in the checkout root for the background collector. Git ignores that file.
+
+```sh
+uv run --locked python research/38-forward/preview.py --location .location.json
+```
+
+The output includes the five-minute issue slot, actual generation time, target in Israel time, active-weather flag, and both probability vectors. The preview makes a live request and keeps the forward-test database separate. A missing radar scan produces an unavailable forecast. Preview percentages are rounded for display.
+
+## Verify the release and replay the latest experiment
+
+```sh
+uv run --locked python -m unittest discover -s research/38-forward
+uv run --locked python research/39-ambiguity/evaluate.py
+```
+
+The replay fits the radar-neighborhood and radar/gauge disagreement candidates on the historical training split and writes `research/39-ambiguity/results.json`. Compare active-weather ranked probability score (lower is better) and the dry/wet error checks. The primary model parameters and candidate protocol are frozen. [Parameters](research/37-transitions/lock.json) · [Latest experiment](research/39-ambiguity/RESULTS.md)
+
+## Run the forward test on macOS
+
+With the local location file in place, install the five-minute collector under your user account. It writes both forecasts before the target and matches them later to the five-minute gauge window. The home forecast uses the coastal gauge as a proxy. The paired predictions at the gauge site provide the primary comparison.
+
+```sh
+python3 research/38-forward/install_macos.py
+uv run --locked python research/38-forward/score.py
+```
+
+The default output directory is `~/Library/Application Support/WeatherRadar/`. Open `home-forecasts.txt` for the latest 24 hours. The protected study window is December 9, 2026 through February 28, 2027 in Israel time. The service records eligible forecasts while the Mac is awake and the user session is available. [Collector operation and status](research/38-forward/README.md)
+
+## Radar echo logger
 
 Run `uv run rain.py` to log a check every five minutes until stopped. The client uses system curl and the public [Israel Meteorological Service radar index](https://ims.gov.il/he/radar_satellite). Save your location locally in `.location.json` beside the script with numeric latitude and longitude fields. The location is only used on this computer.
 
@@ -22,7 +74,7 @@ Rerun the collector to retry missing files. The evaluation timestamps are inclus
 
 The evaluation uses Python 3.12 and pySTEPS 1.19, whose source build requires an OpenMP-capable compiler. Test the replay with the same dependencies as evaluate.py.
 
-## Live model selection
+## Historical radar-echo model selection
 
 On 7 December 2026 the owner promoted the experimental three-scan Lucas–Kanade tracker with Gaussian smoothing (sigma 2 pixels) and an echo threshold of 0.35. The historical judge recorded HOLD because 522 of 670 blind starts met the input requirements, below the required 536. On those cases the weighted 15-minute CSI increased from 0.455 to 0.518.
 

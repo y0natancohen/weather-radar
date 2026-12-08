@@ -1,0 +1,1 @@
+{"parent": [], "airport": [["airport_drytail", 0.65]], "balloon": [["upper_humidity", 0.03]], "cross_source": [["shear_gate", 0.3]], "joint": [["airport_drytail", 0.65], ["upper_humidity", 0.03]]}

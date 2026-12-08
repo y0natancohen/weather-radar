@@ -1,0 +1,34 @@
+# Tel Aviv exact-minute forecasts, 04:43 research round
+
+## One hour ahead
+
+The earlier trajectory model captures some rain that is visible earlier on the projected path. Its stronger probabilities appear overconfident on recent coastal cases. We fitted alternatives on 14,613 radar-supported issues in January–March 2025, with 147 wet target minutes. Each of four validation blocks spanned a fortnight and excluded an extra day on each side from training. We froze each choice and its coefficients before scoring that candidate. We had already examined the 2026 weather in earlier rounds and devised the upper-range correction after reviewing the full-curve failure.
+
+| One-hour candidate | Brier reduction vs. the trajectory model on the 2026 replay | Log loss (lower is better) |
+|---|---:|---:|
+| Original trajectory model | Reference | 0.01968 |
+| Refit the whole probability curve | +7.00% | 0.02157 |
+| Require full-curve fits to preserve development log loss | 0.00% | 0.01968 |
+| Reduce confidence only above 10% | **+8.74%** | **0.01904** |
+
+The Jan 19–Mar 15 coastal replay covered 12,635 exact-minute forecasts and 37 wet outcomes on six dates. Full-curve recalibration raised the mean probability to 1.18%, compared with 1.03% from the trajectory model and 0.29% observed. It made already-low probabilities higher on many dry minutes. In contrast, the upper-range correction changed just 99 forecasts, 14 of them wet. The correction uses a gentler log-odds slope above 10%. It moved a 50% forecast to about 16%. Its lower false-alarm cost outweighed its higher error on wet minutes. The development tests at +5, +10 and +15 favored the existing curve; at +30 the correction gained 0.87% on the dense replay but lost 0.34% on fixed selection and 0.61% in sampled November. [Full-curve results](calibration.json) · [Dual-metric fit](dual-lock.json) · [Error by probability band](reliability.json) · [Short horizons](short-hinge.json)
+
+The upper-range correction beat the 60-minute trajectory model by 16.06% in January, 3.13% in February and 35.58% in March. March had only one wet target. The pooled 95% interval was −1.47% to +35.05% using two-day blocks and −3.84% to +19.71% using seven-day blocks. Against calibrated live advection, the pooled estimate was +9.73% (−0.53% to +36.67%). The correction gained 1.74% against the trajectory model on the fixed coastal selection and 0.91% in weighted November. It also helped at Bet Dagan in sampled February and November, on the same weather. Evaluate prospectively before promotion. [Frozen fit](hinge-lock.json) · [Dense paired scores](hinge-scores.json) · [Coastal and inland transfer](hinge-transfer.json)
+
+## Does smoothing a short-lived rain feature improve its forecast?
+
+Two variants reduced fine detail relative to the broad rain field according to a fixed lifetime or the observed similarity of detail between motion-aligned scans. The +15 fixed-panel winner from development increased Brier error by 1.46% versus growth; it also lost 1.66% in sampled February and 1.77% in sampled November. It reduced dry-minute false alarms but worsened errors on wet minutes. On February 24 at 13:45, the gauge recorded 0.1 mm during a seven-minute wet spell and smoothing reduced the forecast from 37.29% to 28.32%. Five minutes later the same adjustment helped on a dry minute. [Development choices](scale-lock.json) · [Scale scores](scale-scores.json)
+
+## What happened in the live comparison?
+
+The 03:45 issue assigned a 2.13% probability to its +15 target at 04:00. The gauge registered 0.1 mm. Replaying the available scans with a stationary rain field raised the estimate to 30.81%. Across all five verified +15 forecasts then available, including just one wet minute, the stationary replay reduced Brier error from 0.3092 to 0.1052. These are observations from one shower, and the stationary replay was chosen after inspecting it. This motivates comparing stationary and moving fields on older development storms and then separate future storms. [Issue-time replay and gauge sequence](case.json) · [Live timeline](field.html)
+
+**Live one-hour comparison.** The 04:50 issue used the frozen upper-range rule before any outcome was available. Its first forecast was 0.78% for the minute ending at 05:50 Jerusalem time. Both one-hour models agreed because the probability was below 10%. Future comparisons count separately how many issued forecasts the adjustment actually changed and how many of those later verified wet. At 04:49, the full field ledger had 39 issued forecast versions, 20 verified on 16 distinct targets, three wet. [First receipt](../16-forward/shadow/20261208T0250Z.json) · [Matched one-hour forecasts](prospective.json)
+
+On dense February forecasts, reducing fine-scale detail gained 0.91% at +5, lost 0.17% at +10, gained 0.47% at +15 and gained 2.01% at +30 versus growth. At +60 the gain was 0.51% against live advection but the scale model lost 0.21% against the trajectory model. The +30 gain also reversed in sampled November. Retain the operational forecast while collecting independent rainy dates.
+
+**How this affects an alert.** This monotone calibration preserves the risk ranking. With a 10% alert threshold both one-hour models flagged 14 wet and 85 dry minutes in the 2026 replay and missed 23 wet minutes. With a 20% threshold the trajectory model flagged 11 wet and 58 dry minutes, while the adjusted model stayed below 20% on every forecast. Higher Brier skill alone cannot decide which threshold fits the user's tolerance for a missed shower. [Fixed-threshold replay](alerts.json)
+
+**Separating two uses of storm motion.** The growth model uses a velocity to transport the rain field and an earlier velocity to estimate how much the rain changed. A four-way replay of the same five live +15 targets reproduced every issued growth probability. Keeping transport but estimating the growth correction with stationary echoes changed Brier from 0.3092 to 0.3103. Stopping transport while retaining the original growth estimate gave 0.1052. Stopping both gave 0.0625. This narrows the hypothesis for the next independent test. A previous model that favored a stationary field when velocity estimates disagreed already lost on fixed selection. [Component intervention](motion-components.json) · [Earlier motion-disagreement test](../18-disagreement/RESULTS.md)
+
+**Eight-week scale comparisons.** At +30, the scale adjustment gained 1.74% over growth on the 2026 dense replay (95% interval +0.47% to +5.28%; 37 wet minutes on six dates). It also gained 0.60% in winter 2025, with an interval from −1.31% to +3.07%. This merits a separate prospective comparison. At +15, the model lost 0.11% in the 2026 replay and 0.54% in the older winter. At +5, its estimated gain of 1.40% in 2026 (−0.08% to +5.02%; 36 wet minutes) reversed to a 0.17% loss in the older winter. [Matched comparisons](scale-scores.json)

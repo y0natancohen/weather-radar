@@ -1,0 +1,36 @@
+{
+  "supported": 284,
+  "original_supported": 37,
+  "winter_brier_replacing_one_day": {
+    "growth": 0.0073672377169078105,
+    "live": 0.007413292939252217,
+    "challenger": 0.007192987482223506
+  },
+  "winter_relative_gain": 0.02365204454912584,
+  "full_day_gain": 0.0055515036404276755,
+  "realized_sample_gain": -0.03096615351112306,
+  "simulations": {
+    "gauge_only": {
+      "samples": 10000,
+      "expected_dry": 14.208333333333334,
+      "rmse": 0.009260135598332261,
+      "wrong_sign_frequency": 0.125,
+      "gain_quantiles": [
+        -0.016695572959481514,
+        0.006925048737468398,
+        0.025691357117170695
+      ]
+    },
+    "gauge_and_radar": {
+      "samples": 10000,
+      "expected_dry": 14.208333333333334,
+      "rmse": 0.0053408205366767035,
+      "wrong_sign_frequency": 0.0186,
+      "gain_quantiles": [
+        0.00038873421927709763,
+        0.005761962821690987,
+        0.020579203835419103
+      ]
+    }
+  }
+}

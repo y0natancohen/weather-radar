@@ -1,0 +1,5 @@
+# Independent radar archive for the seven sequence-error rounds
+
+Freeze the eight full weeks from Sunday 10 November 2024 through Saturday 4 January 2025 before checking availability or rain labels. Sample every six hours on local radar timestamp labels, skipping the opening midnight. The 223 origins range from 10 November 06:00 to 4 January 18:00. The history and all targets stay inside the window. Earlier 2025 verification begins on 5 January. All previous scored studies were outside these dates.
+
+For each origin reserve four past/current scans and the five future scans at 5, 10, 15, 30, 60 minutes under the existing nine-image contract. Freeze additional targets at 20 and 25 minutes in a separate manifest. Use the official IMS graphic archive, existing image support validation, SHA-256 fingerprints and at most four concurrent transfers. Hold out all scores until the final model is frozen. Treat incomplete cases as unavailable. Require 80% complete cases for the primary comparison and at least four central wet days when scoring. Do not substitute a different interval based on results.

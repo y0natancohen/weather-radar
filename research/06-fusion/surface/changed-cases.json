@@ -1,0 +1,1269 @@
+{
+  "winter_wind": [
+    {
+      "stamp": "202411180600",
+      "grid_y": 25,
+      "grid_x": 38,
+      "type": "new_miss",
+      "before_probability": 0.40459367632865906,
+      "after_probability": 0.30875837802886963,
+      "radar_minus15_to_issue": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 27,
+      "grid_x": 36,
+      "type": "new_miss",
+      "before_probability": 0.40612295269966125,
+      "after_probability": 0.31288468837738037,
+      "radar_minus15_to_issue": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 36,
+      "grid_x": 40,
+      "type": "new_false_alarm",
+      "before_probability": 0.3336278200149536,
+      "after_probability": 0.38699567317962646,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 37,
+      "grid_x": 38,
+      "type": "new_false_alarm",
+      "before_probability": 0.33819085359573364,
+      "after_probability": 0.3950306177139282,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 37,
+      "grid_x": 39,
+      "type": "new_false_alarm",
+      "before_probability": 0.3052085041999817,
+      "after_probability": 0.36084693670272827,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 38,
+      "grid_x": 36,
+      "type": "new_false_alarm",
+      "before_probability": 0.3424674868583679,
+      "after_probability": 0.39825260639190674,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 38,
+      "grid_x": 37,
+      "type": "new_false_alarm",
+      "before_probability": 0.30864354968070984,
+      "after_probability": 0.36399874091148376,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 39,
+      "grid_x": 25,
+      "type": "new_miss",
+      "before_probability": 0.4029366374015808,
+      "after_probability": 0.3311502933502197,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 39,
+      "grid_x": 34,
+      "type": "new_false_alarm",
+      "before_probability": 0.3410654366016388,
+      "after_probability": 0.3928143382072449,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 39,
+      "grid_x": 35,
+      "type": "new_false_alarm",
+      "before_probability": 0.3079640567302704,
+      "after_probability": 0.3610645830631256,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 40,
+      "grid_x": 25,
+      "type": "new_miss",
+      "before_probability": 0.35274961590766907,
+      "after_probability": 0.2973077893257141,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411180600",
+      "grid_y": 40,
+      "grid_x": 26,
+      "type": "new_miss",
+      "before_probability": 0.3776099979877472,
+      "after_probability": 0.32629793882369995,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "station_cutoff": "202411180530",
+      "coastal_wind_speed": 2.8,
+      "coastal_wind_from": 117.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411181200",
+      "grid_y": 25,
+      "grid_x": 39,
+      "type": "new_miss",
+      "before_probability": 0.3576173782348633,
+      "after_probability": 0.342664897441864,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202411181130",
+      "coastal_wind_speed": 4.8,
+      "coastal_wind_from": 247.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 25,
+      "grid_x": 39,
+      "type": "new_false_alarm",
+      "before_probability": 0.29903939366340637,
+      "after_probability": 0.40041685104370117,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 26,
+      "grid_x": 39,
+      "type": "new_false_alarm",
+      "before_probability": 0.30954474210739136,
+      "after_probability": 0.41250643134117126,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 30,
+      "grid_x": 39,
+      "type": "new_false_alarm",
+      "before_probability": 0.30528727173805237,
+      "after_probability": 0.3777295649051666,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 32,
+      "grid_x": 38,
+      "type": "new_false_alarm",
+      "before_probability": 0.34027332067489624,
+      "after_probability": 0.38977864384651184,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 33,
+      "grid_x": 38,
+      "type": "new_false_alarm",
+      "before_probability": 0.31136640906333923,
+      "after_probability": 0.35900354385375977,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 35,
+      "grid_x": 37,
+      "type": "new_false_alarm",
+      "before_probability": 0.3319437801837921,
+      "after_probability": 0.38460564613342285,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 36,
+      "grid_x": 26,
+      "type": "new_miss",
+      "before_probability": 0.3661987781524658,
+      "after_probability": 0.29216843843460083,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 36,
+      "grid_x": 37,
+      "type": "new_false_alarm",
+      "before_probability": 0.31897443532943726,
+      "after_probability": 0.37953710556030273,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 37,
+      "grid_x": 26,
+      "type": "new_miss",
+      "before_probability": 0.35054975748062134,
+      "after_probability": 0.28181129693984985,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 37,
+      "grid_x": 27,
+      "type": "new_miss",
+      "before_probability": 0.41045913100242615,
+      "after_probability": 0.34647616744041443,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411260600",
+      "grid_y": 38,
+      "grid_x": 27,
+      "type": "new_miss",
+      "before_probability": 0.41201645135879517,
+      "after_probability": 0.34746333956718445,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202411260530",
+      "coastal_wind_speed": 7.9,
+      "coastal_wind_from": 334.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202411280000",
+      "grid_y": 25,
+      "grid_x": 29,
+      "type": "new_false_alarm",
+      "before_probability": 0.3353002667427063,
+      "after_probability": 0.3705834448337555,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202411272330",
+      "coastal_wind_speed": 2.7,
+      "coastal_wind_from": 119.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412211200",
+      "grid_y": 30,
+      "grid_x": 25,
+      "type": "new_miss",
+      "before_probability": 0.39499399065971375,
+      "after_probability": 0.3470536470413208,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "station_cutoff": "202412211130",
+      "coastal_wind_speed": 1.8,
+      "coastal_wind_from": 182.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412211200",
+      "grid_y": 36,
+      "grid_x": 39,
+      "type": "new_false_alarm",
+      "before_probability": 0.3105640709400177,
+      "after_probability": 0.35291779041290283,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "station_cutoff": "202412211130",
+      "coastal_wind_speed": 1.8,
+      "coastal_wind_from": 182.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412211200",
+      "grid_y": 37,
+      "grid_x": 40,
+      "type": "new_false_alarm",
+      "before_probability": 0.3200587332248688,
+      "after_probability": 0.3656255304813385,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "station_cutoff": "202412211130",
+      "coastal_wind_speed": 1.8,
+      "coastal_wind_from": 182.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412280600",
+      "grid_y": 25,
+      "grid_x": 27,
+      "type": "new_false_alarm",
+      "before_probability": 0.324099063873291,
+      "after_probability": 0.43266811966896057,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202412280530",
+      "coastal_wind_speed": 4.2,
+      "coastal_wind_from": 172.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412280600",
+      "grid_y": 25,
+      "grid_x": 28,
+      "type": "new_false_alarm",
+      "before_probability": 0.2780275344848633,
+      "after_probability": 0.39692553877830505,
+      "radar_minus15_to_issue": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202412280530",
+      "coastal_wind_speed": 4.2,
+      "coastal_wind_from": 172.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412280600",
+      "grid_y": 25,
+      "grid_x": 29,
+      "type": "new_false_alarm",
+      "before_probability": 0.22927744686603546,
+      "after_probability": 0.35188519954681396,
+      "radar_minus15_to_issue": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202412280530",
+      "coastal_wind_speed": 4.2,
+      "coastal_wind_from": 172.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412280600",
+      "grid_y": 26,
+      "grid_x": 25,
+      "type": "new_false_alarm",
+      "before_probability": 0.3135017454624176,
+      "after_probability": 0.3845338225364685,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202412280530",
+      "coastal_wind_speed": 4.2,
+      "coastal_wind_from": 172.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412280600",
+      "grid_y": 26,
+      "grid_x": 26,
+      "type": "new_false_alarm",
+      "before_probability": 0.2874002456665039,
+      "after_probability": 0.37038326263427734,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "station_cutoff": "202412280530",
+      "coastal_wind_speed": 4.2,
+      "coastal_wind_from": 172.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412300000",
+      "grid_y": 36,
+      "grid_x": 26,
+      "type": "new_false_alarm",
+      "before_probability": 0.3276638090610504,
+      "after_probability": 0.3520733118057251,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radar_plus5_10_15_30_60": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "station_cutoff": "202412292330",
+      "coastal_wind_speed": 10.2,
+      "coastal_wind_from": 274.0,
+      "coastal_prior_30m_mm": 0.4
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 35,
+      "grid_x": 32,
+      "type": "new_miss",
+      "before_probability": 0.45142829418182373,
+      "after_probability": 0.2947041392326355,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 36,
+      "grid_x": 31,
+      "type": "new_miss",
+      "before_probability": 0.3716086149215698,
+      "after_probability": 0.23031304776668549,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 36,
+      "grid_x": 32,
+      "type": "new_miss",
+      "before_probability": 0.4700410068035126,
+      "after_probability": 0.3106701374053955,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 37,
+      "grid_x": 31,
+      "type": "new_miss",
+      "before_probability": 0.39250919222831726,
+      "after_probability": 0.24508322775363922,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 37,
+      "grid_x": 32,
+      "type": "new_miss",
+      "before_probability": 0.49082493782043457,
+      "after_probability": 0.32666492462158203,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 38,
+      "grid_x": 31,
+      "type": "new_miss",
+      "before_probability": 0.4158703684806824,
+      "after_probability": 0.26547083258628845,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 38,
+      "grid_x": 32,
+      "type": "new_miss",
+      "before_probability": 0.5128074884414673,
+      "after_probability": 0.34838059544563293,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 39,
+      "grid_x": 30,
+      "type": "new_miss",
+      "before_probability": 0.3500451147556305,
+      "after_probability": 0.21729303896427155,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412300600",
+      "grid_y": 39,
+      "grid_x": 31,
+      "type": "new_miss",
+      "before_probability": 0.43995270133018494,
+      "after_probability": 0.2885769307613373,
+      "radar_minus15_to_issue": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412300530",
+      "coastal_wind_speed": 3.2,
+      "coastal_wind_from": 156.0,
+      "coastal_prior_30m_mm": 10.399999999999999
+    },
+    {
+      "stamp": "202412301200",
+      "grid_y": 25,
+      "grid_x": 30,
+      "type": "new_miss",
+      "before_probability": 0.3641037940979004,
+      "after_probability": 0.2617553174495697,
+      "radar_minus15_to_issue": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412301130",
+      "coastal_wind_speed": 3.6,
+      "coastal_wind_from": 176.0,
+      "coastal_prior_30m_mm": 0.0
+    },
+    {
+      "stamp": "202412301200",
+      "grid_y": 25,
+      "grid_x": 31,
+      "type": "new_miss",
+      "before_probability": 0.41904380917549133,
+      "after_probability": 0.3110012710094452,
+      "radar_minus15_to_issue": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "radar_plus5_10_15_30_60": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "station_cutoff": "202412301130",
+      "coastal_wind_speed": 3.6,
+      "coastal_wind_from": 176.0,
+      "coastal_prior_30m_mm": 0.0
+    }
+  ],
+  "fresh_ground": [
+    {
+      "endpoint": "Coast +11 to +15",
+      "model": "log_spacetime",
+      "stamp": "202603251800",
+      "truth": true,
+      "previous": 0.40890827775001526,
+      "score": 0.21653976824516505,
+      "new_wet": false,
+      "station": {
+        "coast_rain30": 0.5,
+        "dagan_rain30": 0.8,
+        "coast_rh": 71.0,
+        "dagan_rh": 78.0,
+        "dagan_pressure": 994.53,
+        "pressure_trend60": 1.6200000000000045,
+        "coast_ws": 3.5,
+        "coast_wd": 268.0,
+        "coast_ws_change30": -1.2000000000000002,
+        "coast_rh_change30": 6.0,
+        "coast_rain_change30": 0.5,
+        "source_end_fixed_UTC2": "202603251730"
+      }
+    },
+    {
+      "endpoint": "Coast +11 to +15",
+      "model": "time_max",
+      "stamp": "202603251800",
+      "truth": true,
+      "previous": 0.40890827775001526,
+      "score": 0.40890827775001526,
+      "new_wet": false,
+      "station": {
+        "coast_rain30": 0.5,
+        "dagan_rain30": 0.8,
+        "coast_rh": 71.0,
+        "dagan_rh": 78.0,
+        "dagan_pressure": 994.53,
+        "pressure_trend60": 1.6200000000000045,
+        "coast_ws": 3.5,
+        "coast_wd": 268.0,
+        "coast_ws_change30": -1.2000000000000002,
+        "coast_rh_change30": 6.0,
+        "coast_rain_change30": 0.5,
+        "source_end_fixed_UTC2": "202603251730"
+      }
+    },
+    {
+      "endpoint": "54 +1 to +10",
+      "model": "radar_all",
+      "stamp": "202603160600",
+      "truth": true,
+      "previous": 0.3211038463547206,
+      "score": 0.21158256972780431,
+      "new_wet": false,
+      "station": {
+        "coast_rain30": 0.0,
+        "dagan_rain30": 0.0,
+        "coast_rh": 67.0,
+        "dagan_rh": 84.0,
+        "dagan_pressure": 1010.6,
+        "pressure_trend60": 0.5,
+        "coast_ws": 1.8,
+        "coast_wd": 143.0,
+        "coast_ws_change30": -3.5,
+        "coast_rh_change30": 0.0,
+        "coast_rain_change30": 0.0,
+        "source_end_fixed_UTC2": "202603160530"
+      }
+    },
+    {
+      "endpoint": "178 +1 to +10",
+      "model": "radar_all",
+      "stamp": "202603181800",
+      "truth": false,
+      "previous": 0.7365813060287242,
+      "score": 0.24166879259397023,
+      "new_wet": false,
+      "station": {
+        "coast_rain30": 0.0,
+        "dagan_rain30": 0.0,
+        "coast_rh": 33.0,
+        "dagan_rh": 36.0,
+        "dagan_pressure": 995.88,
+        "pressure_trend60": -0.44000000000005457,
+        "coast_ws": 1.4,
+        "coast_wd": 135.0,
+        "coast_ws_change30": -0.40000000000000013,
+        "coast_rh_change30": 0.0,
+        "coast_rain_change30": 0.0,
+        "source_end_fixed_UTC2": "202603181730"
+      }
+    },
+    {
+      "endpoint": "54 +1 to +10",
+      "model": "radar_all",
+      "stamp": "202603250600",
+      "truth": false,
+      "previous": 0.04228630230242409,
+      "score": 0.2891976794575756,
+      "new_wet": true,
+      "station": {
+        "coast_rain30": 3.0,
+        "dagan_rain30": 7.2,
+        "coast_rh": 87.0,
+        "dagan_rh": 92.0,
+        "dagan_pressure": 999.28,
+        "pressure_trend60": 0.17999999999994998,
+        "coast_ws": 1.7,
+        "coast_wd": 92.0,
+        "coast_ws_change30": 0.09999999999999987,
+        "coast_rh_change30": 6.0,
+        "coast_rain_change30": -6.699999999999999,
+        "source_end_fixed_UTC2": "202603250530"
+      }
+    },
+    {
+      "endpoint": "178 +1 to +10",
+      "model": "radar_all",
+      "stamp": "202604020000",
+      "truth": false,
+      "previous": 0.3733508350621557,
+      "score": 0.21994997371327826,
+      "new_wet": false,
+      "station": {
+        "coast_rain30": 0.0,
+        "dagan_rain30": 0.0,
+        "coast_rh": 73.0,
+        "dagan_rh": 81.0,
+        "dagan_pressure": 1007.0,
+        "pressure_trend60": 0.2999999999999545,
+        "coast_ws": 2.7,
+        "coast_wd": 63.0,
+        "coast_ws_change30": 0.30000000000000027,
+        "coast_rh_change30": 0.0,
+        "coast_rain_change30": 0.0,
+        "source_end_fixed_UTC2": "202604012230"
+      }
+    }
+  ]
+}

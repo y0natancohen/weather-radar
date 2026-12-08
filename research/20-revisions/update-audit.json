@@ -1,0 +1,143 @@
+{
+  "winter": {
+    "n": 14332,
+    "wet": 146,
+    "thresholds": {
+      "0.1": {
+        "raised": 44,
+        "raised_wet": 9,
+        "lowered": 34,
+        "lowered_wet": 5,
+        "net_benefit_change_per_1000": 0.2325797748627779
+      },
+      "0.3": {
+        "raised": 31,
+        "raised_wet": 8,
+        "lowered": 14,
+        "lowered_wet": 0,
+        "net_benefit_change_per_1000": 0.2890634344723097
+      },
+      "0.5": {
+        "raised": 23,
+        "raised_wet": 12,
+        "lowered": 7,
+        "lowered_wet": 1,
+        "net_benefit_change_per_1000": 0.4186435947530003
+      }
+    },
+    "changes": {
+      "rise_10pp": {
+        "n": 52,
+        "wet": 15,
+        "gain_sum": -0.34536534560870435
+      },
+      "fall_10pp": {
+        "n": 29,
+        "wet": 5,
+        "gain_sum": 0.6725616662057972
+      },
+      "under_10pp": {
+        "n": 14251,
+        "wet": 126,
+        "gain_sum": 1.265257830638427
+      }
+    },
+    "brier_new": 0.007294421768285898,
+    "brier_old": 0.007405533556677996,
+    "dates": 56
+  },
+  "january": {
+    "n": 3395,
+    "wet": 9,
+    "thresholds": {
+      "0.1": {
+        "raised": 7,
+        "raised_wet": 2,
+        "lowered": 1,
+        "lowered_wet": 0,
+        "net_benefit_change_per_1000": 0.4581901489117983
+      },
+      "0.3": {
+        "raised": 2,
+        "raised_wet": 1,
+        "lowered": 2,
+        "lowered_wet": 1,
+        "net_benefit_change_per_1000": 0.0
+      },
+      "0.5": {
+        "raised": 0,
+        "raised_wet": 0,
+        "lowered": 0,
+        "lowered_wet": 0,
+        "net_benefit_change_per_1000": 0.0
+      }
+    },
+    "changes": {
+      "rise_10pp": {
+        "n": 3,
+        "wet": 1,
+        "gain_sum": 0.07614586628268433
+      },
+      "fall_10pp": {
+        "n": 3,
+        "wet": 1,
+        "gain_sum": -0.27657474124917675
+      },
+      "under_10pp": {
+        "n": 3389,
+        "wet": 7,
+        "gain_sum": 0.14661090056383494
+      }
+    },
+    "brier_new": 0.0022080201935695347,
+    "brier_old": 0.0021921680656158803,
+    "dates": 13
+  },
+  "march": {
+    "n": 2777,
+    "wet": 1,
+    "thresholds": {
+      "0.1": {
+        "raised": 2,
+        "raised_wet": 0,
+        "lowered": 2,
+        "lowered_wet": 0,
+        "net_benefit_change_per_1000": 0.0
+      },
+      "0.3": {
+        "raised": 1,
+        "raised_wet": 0,
+        "lowered": 1,
+        "lowered_wet": 0,
+        "net_benefit_change_per_1000": 0.0
+      },
+      "0.5": {
+        "raised": 0,
+        "raised_wet": 0,
+        "lowered": 0,
+        "lowered_wet": 0,
+        "net_benefit_change_per_1000": 0.0
+      }
+    },
+    "changes": {
+      "rise_10pp": {
+        "n": 2,
+        "wet": 0,
+        "gain_sum": -0.13097310914006485
+      },
+      "fall_10pp": {
+        "n": 2,
+        "wet": 0,
+        "gain_sum": 0.17227966511175788
+      },
+      "under_10pp": {
+        "n": 2773,
+        "wet": 1,
+        "gain_sum": 0.1074888852603212
+      }
+    },
+    "brier_new": 0.00036795978023770746,
+    "brier_old": 0.00042154114186248746,
+    "dates": 15
+  }
+}

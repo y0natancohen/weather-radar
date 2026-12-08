@@ -1,0 +1,12 @@
+{
+  "queried_local": "2026-12-07T16:34:19.578953",
+  "last_observation": {
+    "orig_winter_date": "2026-12-07T16:15:00+02:00",
+    "sid": "299",
+    "sname": "Tel Aviv Coast_1m",
+    "date": "07/12/2026 16:15",
+    "Rain_1_min": 0
+  },
+  "returned_records": 76,
+  "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612071500/202612071701/1/W/C/M/W"
+}

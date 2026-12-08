@@ -1,0 +1,146 @@
+{
+  "issue": "2026-12-08T08:15:00+02:00",
+  "scan": "202612080805",
+  "model_sha256": {
+    "07-point": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+    "12-departure": "cd9f059e5f0ca8c08ed1ebe404cb2ce70a23e7d4d49f984f47aea5a8d1e18446",
+    "14-dense": "72b0de4e99ae2cbb72bc74cf3b051c43c646855a303c871039cd8d79f0e06f6e",
+    "scale-lock": "95362e0d5771b6b67366194a745053b7b0b5e2854faae21544bd06541031050e",
+    "hinge-lock": "92067d4071cb7c43714875c06e2c736ba99f2a7e9362bb647b9bc5b9c93bc979",
+    "neighborhood-lock": "48a7cdcd37cb921bb47010d607a5df56261615e24b6116234390e8f64be03563",
+    "path-lock": "3bf8bea29c467ea96779bbd8eeea97a3d8dff6cb620b5cdd7c6da6ac00010e53"
+  },
+  "receipts": {
+    "202612080750": {
+      "request": "2026-12-08T06:13:46.205218+00:00",
+      "receipt": "2026-12-08T06:13:46.377854+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "b31a52728fb9ce83c4ab0683b34204c5d414446cdc1917c6ed8f4c0ebca3f145"
+    },
+    "202612080755": {
+      "request": "2026-12-08T06:13:46.209451+00:00",
+      "receipt": "2026-12-08T06:13:46.356283+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "e612929bd28edbec49a73b4ef9c90fea3983f7641e7ea9d5f8dc81d2877481da"
+    },
+    "202612080800": {
+      "request": "2026-12-08T06:13:46.356527+00:00",
+      "receipt": "2026-12-08T06:13:46.505807+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "9d8f1b3a5b00421500e418ab26e4c32d9f6efea16ed2f3ea01a175dcbf347ed0"
+    },
+    "202612080805": {
+      "request": "2026-12-08T06:14:43.073244+00:00",
+      "receipt": "2026-12-08T06:14:57.021321+00:00",
+      "http": "000",
+      "exit_code": 28,
+      "error": "curl: (28) Connection timed out after 13934 milliseconds",
+      "ok": false,
+      "sha256": null
+    },
+    "gauge": {
+      "request": "2026-12-08T06:13:46.506014+00:00",
+      "receipt": "2026-12-08T06:13:47.153159+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "3e262d26f57ff3f0939638059cded493ab61fb4bbbf1e152ff68be8096015d00"
+    }
+  },
+  "attempts": {
+    "202612080750": [
+      {
+        "request": "2026-12-08T06:13:46.205218+00:00",
+        "receipt": "2026-12-08T06:13:46.377854+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "b31a52728fb9ce83c4ab0683b34204c5d414446cdc1917c6ed8f4c0ebca3f145"
+      }
+    ],
+    "202612080755": [
+      {
+        "request": "2026-12-08T06:13:46.209451+00:00",
+        "receipt": "2026-12-08T06:13:46.356283+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "e612929bd28edbec49a73b4ef9c90fea3983f7641e7ea9d5f8dc81d2877481da"
+      }
+    ],
+    "202612080800": [
+      {
+        "request": "2026-12-08T06:13:46.356527+00:00",
+        "receipt": "2026-12-08T06:13:46.505807+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "9d8f1b3a5b00421500e418ab26e4c32d9f6efea16ed2f3ea01a175dcbf347ed0"
+      }
+    ],
+    "202612080805": [
+      {
+        "request": "2026-12-08T06:13:46.378111+00:00",
+        "receipt": "2026-12-08T06:13:46.548139+00:00",
+        "http": "404",
+        "exit_code": 0,
+        "error": "",
+        "ok": false,
+        "sha256": null
+      },
+      {
+        "request": "2026-12-08T06:14:03.874040+00:00",
+        "receipt": "2026-12-08T06:14:04.391228+00:00",
+        "http": "404",
+        "exit_code": 0,
+        "error": "",
+        "ok": false,
+        "sha256": null
+      },
+      {
+        "request": "2026-12-08T06:14:20.937859+00:00",
+        "receipt": "2026-12-08T06:14:32.125333+00:00",
+        "http": "404",
+        "exit_code": 0,
+        "error": "",
+        "ok": false,
+        "sha256": null
+      },
+      {
+        "request": "2026-12-08T06:14:43.073244+00:00",
+        "receipt": "2026-12-08T06:14:57.021321+00:00",
+        "http": "000",
+        "exit_code": 28,
+        "error": "curl: (28) Connection timed out after 13934 milliseconds",
+        "ok": false,
+        "sha256": null
+      }
+    ],
+    "gauge": [
+      {
+        "request": "2026-12-08T06:13:46.506014+00:00",
+        "receipt": "2026-12-08T06:13:47.153159+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "3e262d26f57ff3f0939638059cded493ab61fb4bbbf1e152ff68be8096015d00"
+      }
+    ]
+  },
+  "status": "radar unavailable at collection",
+  "recorded_at": "2026-12-08T06:14:57.027717+00:00"
+}

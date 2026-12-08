@@ -1,0 +1,31 @@
+{
+  "winner": "slow",
+  "alpha": 0.0,
+  "dev_alpha": {
+    "slow": 0.0,
+    "symmetric": 0.0,
+    "slow_ensemble": 0.0
+  },
+  "dev_brier": {
+    "slow": 0.017170319776606286,
+    "symmetric": 0.017170319776606286,
+    "slow_ensemble": 0.017170319776606286
+  },
+  "growth_dev": 0.017170319776606286,
+  "capped_dev": [
+    {
+      "n": 1,
+      "wet": 0,
+      "total": 960
+    },
+    {
+      "n": 2,
+      "wet": 0,
+      "total": 729
+    }
+  ],
+  "members": [
+    "slow"
+  ],
+  "epsilon": 1e-05
+}

@@ -1,0 +1,18 @@
+{
+  "rule": "point",
+  "gate": {
+    "csi": 0.367816091954023,
+    "precision": 0.4043321299638989,
+    "recall": 0.8028673835125448,
+    "first_recall": 0.6666666666666666,
+    "ongoing_recall": 0.8290598290598291,
+    "hits": 224.0,
+    "FP_weighted": 330.0,
+    "misses": 55.0,
+    "fp_sample": 11,
+    "first_hits": 30,
+    "first_total": 45
+  },
+  "salt": "TA-gauge-onset-season-v1/",
+  "base_lock": "c818e203cdd63c628039308b2d9d749c24ed2d8d2858a6d6a4973bbb4d2a9f33"
+}

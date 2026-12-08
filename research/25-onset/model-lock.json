@@ -1,0 +1,11 @@
+{
+  "arm": "late_projection",
+  "weight": 0.0,
+  "validation": {
+    "late_projection": 0.017170319776606286,
+    "offshore_coverage": 0.017170319776606286,
+    "offshore_intensity": 0.017170319776606286,
+    "offshore_dominance": 0.017170319776606286
+  },
+  "growth": 0.017170319776606286
+}

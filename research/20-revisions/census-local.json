@@ -1,0 +1,102 @@
+{
+  "original_weighted": {
+    "n": 334,
+    "wet": 26,
+    "weight": 6772,
+    "wet_rate": 0.00383933845245127,
+    "growth": {
+      "brier": 0.0024015757370434584,
+      "nll": 0.011026749318747153,
+      "mean_probability": 0.005541965733268814,
+      "max_probability": 0.5610373536321018
+    },
+    "live": {
+      "brier": 0.002584451669889263,
+      "nll": 0.012256693617255033,
+      "mean_probability": 0.00556865484543197,
+      "max_probability": 0.41881703246450946
+    },
+    "weather_block": {
+      "brier": 0.0023746615425859264,
+      "nll": 0.010857839097522711,
+      "mean_probability": 0.005642240060281118,
+      "max_probability": 0.5610192450187325
+    },
+    "skill_vs_growth": 0.011206889727602642
+  },
+  "original_unweighted": {
+    "n": 334,
+    "wet": 26,
+    "weight": 334,
+    "wet_rate": 0.07784431137724551,
+    "growth": {
+      "brier": 0.04844478261547976,
+      "nll": 0.15545934755535837,
+      "mean_probability": 0.04437735897707235,
+      "max_probability": 0.5610373536321018
+    },
+    "live": {
+      "brier": 0.05210329069848718,
+      "nll": 0.17632775809924203,
+      "mean_probability": 0.04087419259926336,
+      "max_probability": 0.41881703246450946
+    },
+    "weather_block": {
+      "brier": 0.04790588990619061,
+      "nll": 0.1523535424045825,
+      "mean_probability": 0.04672595002560087,
+      "max_probability": 0.5610192450187325
+    },
+    "skill_vs_growth": 0.011123854421362545
+  },
+  "additional": {
+    "n": 1839,
+    "wet": 0,
+    "weight": 1839,
+    "wet_rate": 0.0,
+    "growth": {
+      "brier": 0.00030375437177154735,
+      "nll": 0.004764838347079667,
+      "mean_probability": 0.004545929806183923,
+      "max_probability": 0.56014466112501
+    },
+    "live": {
+      "brier": 0.00031255879709846416,
+      "nll": 0.00504936721586003,
+      "mean_probability": 0.004848685833783121,
+      "max_probability": 0.41881703246450946
+    },
+    "weather_block": {
+      "brier": 0.0003087585499028528,
+      "nll": 0.0047825731237639115,
+      "mean_probability": 0.004562871668080949,
+      "max_probability": 0.5481963330713049
+    },
+    "skill_vs_growth": -0.016474423403753047
+  },
+  "all_local": {
+    "n": 2173,
+    "wet": 26,
+    "weight": 2173,
+    "wet_rate": 0.011965025310630465,
+    "growth": {
+      "brier": 0.007703249739189194,
+      "nll": 0.027927270963538517,
+      "mean_probability": 0.010668201938294706,
+      "max_probability": 0.5610373536321018
+    },
+    "live": {
+      "brier": 0.00827303024443571,
+      "nll": 0.03137563622416633,
+      "mean_probability": 0.010385970352729463,
+      "max_probability": 0.41881703246450946
+    },
+    "weather_block": {
+      "brier": 0.007624654487776808,
+      "nll": 0.02746490342279446,
+      "mean_probability": 0.01104352890296896,
+      "max_probability": 0.5610192450187325
+    },
+    "skill_vs_growth": 0.01020286944775306
+  }
+}

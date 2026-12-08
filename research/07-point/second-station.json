@@ -1,0 +1,522 @@
+{
+  "coordinates": [
+    32.0073,
+    34.8138
+  ],
+  "pixels_xy": {
+    "bet_dagan": [
+      38,
+      47
+    ],
+    "coast": [
+      30,
+      37
+    ]
+  },
+  "station": "212",
+  "reconciliation": {
+    "february": {
+      "matched_dry": 3992,
+      "inferred_dry_minutes": 40200,
+      "matched_wet": 40,
+      "explicit_wet_minutes": 120,
+      "explicit_dry_minutes": 0
+    },
+    "november": {
+      "matched_dry": 1731,
+      "inferred_dry_minutes": 19104,
+      "matched_wet": 285,
+      "explicit_wet_minutes": 1056,
+      "explicit_dry_minutes": 0
+    }
+  },
+  "sha256_lock": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+  "results": {
+    "february": {
+      "5/5": {
+        "n": 334,
+        "wet": 15,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.0022150029533372713,
+        "brier_reference": 0.0016374214525979877,
+        "brier_finalist": 0.0016374214525979877,
+        "brier_skill": 0.0,
+        "gain_interval": [
+          0.0,
+          0.0
+        ],
+        "nll_reference": 0.008023125860818926,
+        "nll_finalist": 0.008023125860818926
+      },
+      "5/10": {
+        "n": 334,
+        "wet": 14,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.002067336089781453,
+        "brier_reference": 0.0013372098318865508,
+        "brier_finalist": 0.0011524226891211464,
+        "brier_skill": 0.1381885911687507,
+        "gain_interval": [
+          -9.083431483472038e-05,
+          0.0007007372874241529
+        ],
+        "nll_reference": 0.006993460699478518,
+        "nll_finalist": 0.006157415239424115
+      },
+      "5/15": {
+        "n": 334,
+        "wet": 14,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.002067336089781453,
+        "brier_reference": 0.0015263115527480399,
+        "brier_finalist": 0.0014687543661142317,
+        "brier_skill": 0.037709985572853544,
+        "gain_interval": [
+          -0.0002426708322096868,
+          0.0004413735311773426
+        ],
+        "nll_reference": 0.00834990887156677,
+        "nll_finalist": 0.007583972973669563
+      },
+      "5/30": {
+        "n": 334,
+        "wet": 15,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.0022150029533372713,
+        "brier_reference": 0.0019522307174594832,
+        "brier_finalist": 0.00198466896556601,
+        "brier_skill": -0.016615991038569478,
+        "gain_interval": [
+          -0.0001631741770504086,
+          6.299924359401467e-05
+        ],
+        "nll_reference": 0.01103215952568576,
+        "nll_finalist": 0.010718568356539719
+      },
+      "5/60": {
+        "n": 334,
+        "wet": 16,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.002362669816893089,
+        "brier_reference": 0.0026012583905464823,
+        "brier_finalist": 0.0025172745037770044,
+        "brier_skill": 0.03228586866829264,
+        "gain_interval": [
+          8.683100460229409e-06,
+          0.00023933076186058086
+        ],
+        "nll_reference": 0.01764773071356854,
+        "nll_finalist": 0.016270161984446405
+      },
+      "10/5": {
+        "n": 334,
+        "wet": 14,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.002067336089781453,
+        "brier_reference": 0.0013372098318865508,
+        "brier_finalist": 0.0011524226891211464,
+        "brier_skill": 0.1381885911687507,
+        "gain_interval": [
+          -9.083431483472038e-05,
+          0.0007007372874241529
+        ],
+        "nll_reference": 0.006993460699478518,
+        "nll_finalist": 0.006157415239424115
+      },
+      "10/10": {
+        "n": 334,
+        "wet": 14,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.002067336089781453,
+        "brier_reference": 0.0015263115527480399,
+        "brier_finalist": 0.0014687543661142317,
+        "brier_skill": 0.037709985572853544,
+        "gain_interval": [
+          -0.0002426708322096868,
+          0.0004413735311773426
+        ],
+        "nll_reference": 0.00834990887156677,
+        "nll_finalist": 0.007583972973669563
+      },
+      "10/15": {
+        "n": 334,
+        "wet": 16,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.002362669816893089,
+        "brier_reference": 0.001993805781710273,
+        "brier_finalist": 0.001858868227391237,
+        "brier_skill": 0.06767838450307195,
+        "gain_interval": [
+          1.1735466889661595e-06,
+          0.0004220744138750175
+        ],
+        "nll_reference": 0.010177535062478829,
+        "nll_finalist": 0.009415333332853094
+      },
+      "10/30": {
+        "n": 334,
+        "wet": 16,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.002362669816893089,
+        "brier_reference": 0.0026050864591665936,
+        "brier_finalist": 0.002358513857085916,
+        "brier_skill": 0.09465044863023842,
+        "gain_interval": [
+          -8.343158256883518e-05,
+          0.000914206874910807
+        ],
+        "nll_reference": 0.015069108780478428,
+        "nll_finalist": 0.01334310118073613
+      },
+      "10/60": {
+        "n": 334,
+        "wet": 16,
+        "wet_dates": 3,
+        "population_weight": 6772,
+        "weighted_wet": 0.002362669816893089,
+        "brier_reference": 0.0024726181004487086,
+        "brier_finalist": 0.0024860495604454636,
+        "brier_skill": -0.005432080269216488,
+        "gain_interval": [
+          -0.00021697851348853958,
+          0.00017104787510449702
+        ],
+        "nll_reference": 0.017851550397173087,
+        "nll_finalist": 0.016694017866322533
+      }
+    },
+    "november": {
+      "5/5": {
+        "n": 629,
+        "wet": 139,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.06565950029052876,
+        "brier_reference": 0.045511196804877904,
+        "brier_finalist": 0.045511196804877904,
+        "brier_skill": 0.0,
+        "gain_interval": [
+          0.0,
+          0.0
+        ],
+        "nll_reference": 0.1800788040686302,
+        "nll_finalist": 0.1800788040686302
+      },
+      "5/10": {
+        "n": 629,
+        "wet": 150,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.07728065078442765,
+        "brier_reference": 0.05548700134609869,
+        "brier_finalist": 0.05506479340229277,
+        "brier_skill": 0.007609132473611502,
+        "gain_interval": [
+          -0.0034546223410610757,
+          0.00360353141764527
+        ],
+        "nll_reference": 0.2277734172365776,
+        "nll_finalist": 0.20438769830099687
+      },
+      "5/15": {
+        "n": 629,
+        "wet": 153,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.06130156885531668,
+        "brier_reference": 0.04419921512948227,
+        "brier_finalist": 0.04303840591069458,
+        "brier_skill": 0.026263118369570293,
+        "gain_interval": [
+          -8.204826186364528e-05,
+          0.0026005676794661862
+        ],
+        "nll_reference": 0.15497403663577092,
+        "nll_finalist": 0.14944391283328964
+      },
+      "5/30": {
+        "n": 629,
+        "wet": 147,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.05955839628123184,
+        "brier_reference": 0.04858969743736139,
+        "brier_finalist": 0.04732362386237565,
+        "brier_skill": 0.026056420224017218,
+        "gain_interval": [
+          0.00030164122215948016,
+          0.0024712762036826082
+        ],
+        "nll_reference": 0.2038612851151709,
+        "nll_finalist": 0.17734945500931296
+      },
+      "5/60": {
+        "n": 629,
+        "wet": 129,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.04590354445090064,
+        "brier_reference": 0.040295765435670323,
+        "brier_finalist": 0.04091423994625021,
+        "brier_skill": -0.015348374795541186,
+        "gain_interval": [
+          -0.002514595552682783,
+          0.0007600883802360785
+        ],
+        "nll_reference": 0.1692042877345092,
+        "nll_finalist": 0.16454022095608922
+      },
+      "10/5": {
+        "n": 629,
+        "wet": 150,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.07728065078442765,
+        "brier_reference": 0.05548700134609869,
+        "brier_finalist": 0.05506479340229277,
+        "brier_skill": 0.007609132473611502,
+        "gain_interval": [
+          -0.0034546223410610757,
+          0.00360353141764527
+        ],
+        "nll_reference": 0.2277734172365776,
+        "nll_finalist": 0.20438769830099687
+      },
+      "10/10": {
+        "n": 629,
+        "wet": 153,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.06130156885531668,
+        "brier_reference": 0.04419921512948227,
+        "brier_finalist": 0.04303840591069458,
+        "brier_skill": 0.026263118369570293,
+        "gain_interval": [
+          -8.204826186364528e-05,
+          0.0026005676794661862
+        ],
+        "nll_reference": 0.15497403663577092,
+        "nll_finalist": 0.14944391283328964
+      },
+      "10/15": {
+        "n": 629,
+        "wet": 153,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.05287623474723998,
+        "brier_reference": 0.033439068261152415,
+        "brier_finalist": 0.032258060340189305,
+        "brier_skill": 0.035318206588164314,
+        "gain_interval": [
+          0.00018654513208273425,
+          0.002209263744061778
+        ],
+        "nll_reference": 0.12235647128964897,
+        "nll_finalist": 0.1157231289607991
+      },
+      "10/30": {
+        "n": 629,
+        "wet": 152,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.0862870424171993,
+        "brier_reference": 0.06607108070306691,
+        "brier_finalist": 0.06633460758434952,
+        "brier_skill": -0.0039885359597329195,
+        "gain_interval": [
+          -0.0029126033914238345,
+          0.0015475014420249023
+        ],
+        "nll_reference": 0.2658170791870583,
+        "nll_finalist": 0.25870185297592563
+      },
+      "10/60": {
+        "n": 629,
+        "wet": 133,
+        "wet_dates": 5,
+        "population_weight": 3442,
+        "weighted_wet": 0.04706565950029053,
+        "brier_reference": 0.0436607695578418,
+        "brier_finalist": 0.04404491122517486,
+        "brier_skill": -0.008798325618703196,
+        "gain_interval": [
+          -0.0013210247496331427,
+          0.0004499110218908253
+        ],
+        "nll_reference": 0.18331907151378174,
+        "nll_finalist": 0.17537575864599167
+      }
+    },
+    "both": {
+      "5/5": {
+        "n": 963,
+        "wet": 154,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.023595065596240455,
+        "brier_reference": 0.01642237688264963,
+        "brier_finalist": 0.01642237688264963,
+        "brier_skill": 0.0,
+        "gain_interval": [
+          0.0,
+          0.0
+        ],
+        "nll_reference": 0.06600390169705217,
+        "nll_finalist": 0.06600390169705217
+      },
+      "5/10": {
+        "n": 963,
+        "wet": 164,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.027413354219698455,
+        "brier_reference": 0.019585063992050854,
+        "brier_finalist": 0.01932026878220287,
+        "brier_skill": 0.01352026268361739,
+        "gain_interval": [
+          -0.0010677493630486938,
+          0.0015131610955175295
+        ],
+        "nll_reference": 0.08139375543226636,
+        "nll_finalist": 0.07295873052216677
+      },
+      "5/15": {
+        "n": 963,
+        "wet": 167,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.022028588212257685,
+        "brier_reference": 0.015906587067837055,
+        "brier_finalist": 0.015477246691985152,
+        "brier_skill": 0.026991357355345302,
+        "gain_interval": [
+          -6.260433091761698e-05,
+          0.0010566307152006821
+        ],
+        "nll_reference": 0.057760546013175415,
+        "nll_finalist": 0.05538913383100384
+      },
+      "5/30": {
+        "n": 963,
+        "wet": 162,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.02153906402976307,
+        "brier_reference": 0.01766851821010706,
+        "brier_finalist": 0.017263372975240845,
+        "brier_skill": 0.022930345943467878,
+        "gain_interval": [
+          3.0429675933673043e-05,
+          0.000867743263516131
+        ],
+        "nll_reference": 0.07601334713866872,
+        "nll_finalist": 0.06687125211009812
+      },
+      "5/60": {
+        "n": 963,
+        "wet": 145,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.01703544155081261,
+        "brier_reference": 0.015303871788756414,
+        "brier_finalist": 0.015456608266552877,
+        "brier_skill": -0.009980250743388819,
+        "gain_interval": [
+          -0.000875911820562954,
+          0.00032843573450096533
+        ],
+        "nll_reference": 0.06872053953147315,
+        "nll_finalist": 0.06623545892789603
+      },
+      "10/5": {
+        "n": 963,
+        "wet": 164,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.027413354219698455,
+        "brier_reference": 0.019585063992050854,
+        "brier_finalist": 0.01932026878220287,
+        "brier_skill": 0.01352026268361739,
+        "gain_interval": [
+          -0.0010677493630486938,
+          0.0015131610955175295
+        ],
+        "nll_reference": 0.08139375543226636,
+        "nll_finalist": 0.07295873052216677
+      },
+      "10/10": {
+        "n": 963,
+        "wet": 167,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.022028588212257685,
+        "brier_reference": 0.015906587067837055,
+        "brier_finalist": 0.015477246691985152,
+        "brier_skill": 0.026991357355345302,
+        "gain_interval": [
+          -6.260433091761698e-05,
+          0.0010566307152006821
+        ],
+        "nll_reference": 0.057760546013175415,
+        "nll_finalist": 0.05538913383100384
+      },
+      "10/15": {
+        "n": 963,
+        "wet": 169,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.019385157626786765,
+        "brier_reference": 0.012590495957375032,
+        "brier_finalist": 0.012103044774508033,
+        "brier_skill": 0.03871580472423475,
+        "gain_interval": [
+          0.00011262212121293549,
+          0.0009475471135130697
+        ],
+        "nll_reference": 0.047980540593506794,
+        "nll_finalist": 0.04523983230988366
+      },
+      "10/30": {
+        "n": 963,
+        "wet": 168,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.030644213824162915,
+        "brier_reference": 0.02399239331128182,
+        "brier_finalist": 0.023917718342032202,
+        "brier_skill": 0.0031124435266115524,
+        "gain_interval": [
+          -0.0008229468210919764,
+          0.0008702000120315363
+        ],
+        "nll_reference": 0.09956827797368853,
+        "nll_finalist": 0.09602616596231457
+      },
+      "10/60": {
+        "n": 963,
+        "wet": 149,
+        "wet_dates": 8,
+        "population_weight": 10214,
+        "weighted_wet": 0.017427060896808302,
+        "brier_reference": 0.016352549304320552,
+        "brier_finalist": 0.016490905821459616,
+        "brier_skill": -0.008460853079495623,
+        "gain_interval": [
+          -0.0005026627383984387,
+          0.00017114529645581355
+        ],
+        "nll_reference": 0.07361219340513932,
+        "nll_finalist": 0.07016793129530444
+      }
+    }
+  }
+}

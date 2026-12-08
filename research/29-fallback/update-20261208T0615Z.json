@@ -1,0 +1,13 @@
+{
+  "original_issue": "2026-12-08T08:15:00+02:00",
+  "target": "2026-12-08T08:30:00+02:00",
+  "radar_scan": "2026-12-08T08:05:00+02:00",
+  "original_p": 0.01088769483515772,
+  "updated_p": 0.003474825186275631,
+  "source_hashes": {
+    "24-stations/work/joint-live/20261208T0615Z/issue.json": "2c35293f53d9a66a252fe0af35246868b58ef37e44dc1e61e08ac16b521f4c4c",
+    "28-weak/offgrid-live-20261208T0617Z.json": "a32302adc18bfbbafbfccac47eff68d47b7bfac9e874753d40a3228da2f0a039",
+    "16-forward/shadow/20261208T0615Z.json": "77c8e7a99ddf332f1781a35dace66586ad5f635b2a114f70c2cca4682a38e6fa"
+  },
+  "recorded_at": "2026-12-08T06:17:07.537276+00:00"
+}

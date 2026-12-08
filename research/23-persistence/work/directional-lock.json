@@ -1,0 +1,16 @@
+{
+  "winner": "separate",
+  "base_arm": "still/last_transition",
+  "coefficients": [
+    0.4106038365187035,
+    0.4384439954342713,
+    4.600372950631775e-16,
+    0.9961251041690787
+  ],
+  "development": {
+    "unchanged": 0.017170319776606286,
+    "raise_only": 0.01675482164408574,
+    "lower_only": 0.01633366828180072,
+    "separate": 0.015918170149280174
+  }
+}

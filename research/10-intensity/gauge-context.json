@@ -1,0 +1,198 @@
+{
+  "lowest_probability_wet_tail": {
+    "n": 20,
+    "complete": 20,
+    "extra_wet": 15,
+    "days": 8,
+    "weighted_extra_wet_fraction": 0.75,
+    "min_p": 0.003474825186275631,
+    "max_p": 0.008726456203354103,
+    "examples": [
+      {
+        "target": "2026-01-09T18:20:00+02:00",
+        "p": 0.003474825186275631,
+        "wet": true,
+        "weight": 1.0,
+        "amount": 0.1,
+        "other_wet": [],
+        "complete": true
+      },
+      {
+        "target": "2026-01-01T11:30:00+02:00",
+        "p": 0.003502162320440845,
+        "wet": true,
+        "weight": 1.0,
+        "amount": 0.2,
+        "other_wet": [
+          1
+        ],
+        "complete": true
+      },
+      {
+        "target": "2025-12-27T01:05:00+02:00",
+        "p": 0.003649272893505896,
+        "wet": true,
+        "weight": 1.0,
+        "amount": 0.1,
+        "other_wet": [
+          -3,
+          -2,
+          -1
+        ],
+        "complete": true
+      }
+    ]
+  },
+  "lowest_probability_wet_all": {
+    "n": 120,
+    "complete": 120,
+    "extra_wet": 111,
+    "days": 10,
+    "weighted_extra_wet_fraction": 0.925,
+    "min_p": 0.003474825186275631,
+    "max_p": 0.5610373536321018,
+    "examples": []
+  },
+  "highest_probability_dry_tail": {
+    "n": 20,
+    "complete": 20,
+    "extra_wet": 20,
+    "days": 6,
+    "weighted_extra_wet_fraction": 1.0,
+    "min_p": 0.4537687849851735,
+    "max_p": 0.5610373536321018,
+    "examples": [
+      {
+        "target": "2026-01-09T14:20:00+02:00",
+        "p": 0.5610373536321018,
+        "wet": false,
+        "weight": 1.0,
+        "amount": 0.0,
+        "other_wet": [
+          -4,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "complete": true
+      },
+      {
+        "target": "2026-01-01T13:40:00+02:00",
+        "p": 0.55409350390811,
+        "wet": false,
+        "weight": 1.0,
+        "amount": 0.0,
+        "other_wet": [
+          -4,
+          -2,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "complete": true
+      },
+      {
+        "target": "2025-12-29T08:50:00+02:00",
+        "p": 0.5536843463810353,
+        "wet": false,
+        "weight": 1.0,
+        "amount": 0.0,
+        "other_wet": [
+          -5,
+          -3,
+          -2,
+          -1,
+          1,
+          3,
+          5
+        ],
+        "complete": true
+      }
+    ]
+  },
+  "highest_probability_dry_all": {
+    "n": 668,
+    "complete": 668,
+    "extra_wet": 168,
+    "days": 27,
+    "weighted_extra_wet_fraction": 0.035222621852908344,
+    "min_p": 0.003474825186275631,
+    "max_p": 0.5610373536321018,
+    "examples": []
+  },
+  "highest_weighted_loss_dry_tail": {
+    "n": 20,
+    "complete": 20,
+    "extra_wet": 20,
+    "days": 6,
+    "weighted_extra_wet_fraction": 1.0,
+    "min_p": 0.10979830935328537,
+    "max_p": 0.5610373536321018,
+    "examples": [
+      {
+        "target": "2026-01-12T21:40:00+02:00",
+        "p": 0.10979830935328537,
+        "wet": false,
+        "weight": 30.0,
+        "amount": 0.0,
+        "other_wet": [
+          -3,
+          -2,
+          -1
+        ],
+        "complete": true
+      },
+      {
+        "target": "2026-01-09T14:20:00+02:00",
+        "p": 0.5610373536321018,
+        "wet": false,
+        "weight": 1.0,
+        "amount": 0.0,
+        "other_wet": [
+          -4,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "complete": true
+      },
+      {
+        "target": "2026-01-01T13:40:00+02:00",
+        "p": 0.55409350390811,
+        "wet": false,
+        "weight": 1.0,
+        "amount": 0.0,
+        "other_wet": [
+          -4,
+          -2,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "complete": true
+      }
+    ]
+  },
+  "highest_weighted_loss_dry_all": {
+    "n": 668,
+    "complete": 668,
+    "extra_wet": 168,
+    "days": 27,
+    "weighted_extra_wet_fraction": 0.035222621852908344,
+    "min_p": 0.003474825186275631,
+    "max_p": 0.5610373536321018,
+    "examples": []
+  }
+}

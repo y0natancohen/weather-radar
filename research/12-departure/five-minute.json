@@ -1,0 +1,2924 @@
+{
+  "lock_sha256": "cd9f059e5f0ca8c08ed1ebe404cb2ce70a23e7d4d49f984f47aea5a8d1e18446",
+  "archive_sha256": "2ec04d01e7456867e3f66adf3e9cf90545888e3186eacedb02726916e5fa6946",
+  "scheduled": 168,
+  "radar": 125,
+  "target_observed": 168,
+  "wet_among_all_observed": 0,
+  "wet_without_radar": 0,
+  "gauge_history": 154,
+  "radar_and_history": 114,
+  "label_and_history": 154,
+  "paired": 125,
+  "all_three": 114,
+  "audit": [
+    {
+      "scan": "202504010100",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504010505",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504010910",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504011315",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504011720",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504012125",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504020105",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504020510",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504020915",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504021320",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504021725",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504022130",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504030110",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504030515",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504030920",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504031325",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504031730",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504032135",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504040115",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504040520",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504040925",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504041330",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504041735",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504042140",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504050120",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504050525",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504050930",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504051335",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504051740",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504052145",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504060125",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504060530",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504060935",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504061340",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504061745",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504062150",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504070130",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504070535",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504070940",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504071345",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504071750",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504072155",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504080135",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504080540",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504080945",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504081350",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504081755",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504082100",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504090140",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504090545",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504090950",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504091355",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504091700",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504092105",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504100145",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504100550",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504100955",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504101300",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504101705",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504102110",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504110150",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504110555",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504110900",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504111305",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504111710",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504112115",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504120155",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504120500",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504120905",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504121310",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504121715",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504122120",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504130100",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504130505",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504130910",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504131315",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504131720",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504132125",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504140105",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504140510",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504140915",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504141320",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504141725",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504142130",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504150110",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504150515",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504150920",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504151325",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504151730",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504152135",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504160115",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504160520",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504160925",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504161330",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504161735",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504162140",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504170120",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504170525",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504170930",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504171335",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504171740",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504172145",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504180125",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504180530",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504180935",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504181340",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504181745",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504182150",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504190130",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504190535",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504190940",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504191345",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504191750",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504192155",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504200135",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504200540",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504200945",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504201350",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504201755",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504202100",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504210140",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504210545",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504210950",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504211355",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504211700",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504212105",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504220145",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504220550",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504220955",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504221300",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504221705",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504222110",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504230150",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504230555",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504230900",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504231305",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504231710",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504232115",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504240155",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504240500",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504240905",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504241310",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504241715",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504242120",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504250100",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504250505",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504250910",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504251315",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504251720",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504252125",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504260105",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504260510",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504260915",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504261320",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504261725",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504262130",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504270110",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504270515",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504270920",
+      "radar": false,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504271325",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504271730",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": false
+    },
+    {
+      "scan": "202504272135",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504280115",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504280520",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504280925",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504281330",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504281735",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    },
+    {
+      "scan": "202504282140",
+      "radar": true,
+      "target_observed": true,
+      "wet": false,
+      "gauge_history": true
+    }
+  ],
+  "metrics": {
+    "n": 125,
+    "wet": 0,
+    "n_supported": 114,
+    "n_onset": 0,
+    "wet_days": 0,
+    "observed": 0.0,
+    "scores": {
+      "growth": {
+        "brier": 8.098768135379941e-06,
+        "nll": 0.0028344632829105077,
+        "mean_p": 0.002830405979887043,
+        "wet_contribution": 0.0,
+        "dry_contribution": 8.098768135379941e-06,
+        "onset_brier": null
+      },
+      "live": {
+        "brier": 1.030199005272821e-05,
+        "nll": 0.0032146651999474278,
+        "mean_p": 0.003209503154443847,
+        "wet_contribution": 0.0,
+        "dry_contribution": 1.030199005272821e-05,
+        "onset_brier": null
+      },
+      "challenger": {
+        "brier": 7.992528307746802e-06,
+        "nll": 0.002825518049168153,
+        "mean_p": 0.0028215141725336495,
+        "wet_contribution": 0.0,
+        "dry_contribution": 7.992528307746802e-06,
+        "onset_brier": null
+      }
+    },
+    "gain_vs_growth": {
+      "brier_gain": 1.062398276331384e-07,
+      "ci": [
+        -3.284719093577546e-08,
+        3.75046752823798e-07
+      ],
+      "brier_skill": 0.013118023118728783,
+      "skill_ci": [
+        -0.004182194700085962,
+        0.04343051463169689
+      ],
+      "resamples": 5000
+    },
+    "gain_vs_live": {
+      "brier_gain": 2.3094617449814086e-06,
+      "ci": [
+        2.072273321853252e-06,
+        2.4370396775177522e-06
+      ],
+      "brier_skill": 0.22417627401705842,
+      "skill_ci": [
+        0.2002656262154823,
+        0.23702274301466775
+      ],
+      "resamples": 5000
+    },
+    "cases": {
+      "largest_gain": {
+        "target": "2025-04-14T01:20:00+03:00",
+        "scan": "202504140105",
+        "y": 0,
+        "weight": 1.0,
+        "growth": 0.006116045208152181,
+        "challenger": 0.004763101662138887,
+        "gauge_trace": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "largest_loss": {
+        "target": "2025-04-11T21:30:00+03:00",
+        "scan": "202504112115",
+        "y": 0,
+        "weight": 1.0,
+        "growth": 0.0028008644182346133,
+        "challenger": 0.0031008649850952966,
+        "gauge_trace": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "secondary_supported": false,
+  "predictions": [
+    {
+      "scan": "202504010100",
+      "target": "2025-04-01T01:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504010505",
+      "target": "2025-04-01T05:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504010910",
+      "target": "2025-04-01T09:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504011315",
+      "target": "2025-04-01T13:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504011720",
+      "target": "2025-04-01T17:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504012125",
+      "target": "2025-04-01T21:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504020105",
+      "target": "2025-04-02T01:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504020915",
+      "target": "2025-04-02T09:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504021320",
+      "target": "2025-04-02T13:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504021725",
+      "target": "2025-04-02T17:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504022130",
+      "target": "2025-04-02T21:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504030110",
+      "target": "2025-04-03T01:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504030920",
+      "target": "2025-04-03T09:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504031325",
+      "target": "2025-04-03T13:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504031730",
+      "target": "2025-04-03T17:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504032135",
+      "target": "2025-04-03T21:50:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504040520",
+      "target": "2025-04-04T05:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504040925",
+      "target": "2025-04-04T09:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504041330",
+      "target": "2025-04-04T13:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504042140",
+      "target": "2025-04-04T21:55:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504050525",
+      "target": "2025-04-05T05:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504050930",
+      "target": "2025-04-05T09:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504051335",
+      "target": "2025-04-05T13:50:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504060125",
+      "target": "2025-04-06T01:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504060530",
+      "target": "2025-04-06T05:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504060935",
+      "target": "2025-04-06T09:50:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504061340",
+      "target": "2025-04-06T13:55:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504061745",
+      "target": "2025-04-06T18:00:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504062150",
+      "target": "2025-04-06T22:05:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504070130",
+      "target": "2025-04-07T01:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504070535",
+      "target": "2025-04-07T05:50:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504070940",
+      "target": "2025-04-07T09:55:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504071345",
+      "target": "2025-04-07T14:00:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504071750",
+      "target": "2025-04-07T18:05:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504072155",
+      "target": "2025-04-07T22:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504080135",
+      "target": "2025-04-08T01:50:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504080540",
+      "target": "2025-04-08T05:55:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504080945",
+      "target": "2025-04-08T10:00:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504081350",
+      "target": "2025-04-08T14:05:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504081755",
+      "target": "2025-04-08T18:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504082100",
+      "target": "2025-04-08T21:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504090140",
+      "target": "2025-04-09T01:55:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504090545",
+      "target": "2025-04-09T06:00:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504090950",
+      "target": "2025-04-09T10:05:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504091355",
+      "target": "2025-04-09T14:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504091700",
+      "target": "2025-04-09T17:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504092105",
+      "target": "2025-04-09T21:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504100145",
+      "target": "2025-04-10T02:00:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504100550",
+      "target": "2025-04-10T06:05:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504100955",
+      "target": "2025-04-10T10:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.005477151833474636,
+      "lag5": 3.61844786311849e-06,
+      "live": 3.594730151235126e-05,
+      "growth_p": 0.0029033392765937843,
+      "live_p": 0.0032072046456653215,
+      "challenger_p": 0.002854446835094707
+    },
+    {
+      "scan": "202504101300",
+      "target": "2025-04-10T13:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504101705",
+      "target": "2025-04-10T17:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504102110",
+      "target": "2025-04-10T21:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504110555",
+      "target": "2025-04-11T06:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.000211215898161754,
+      "lag5": 5.099016198073514e-05,
+      "live": 0.0,
+      "growth_p": 0.0028047484719030636,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.002803354321391611
+    },
+    {
+      "scan": "202504110900",
+      "target": "2025-04-11T09:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504111305",
+      "target": "2025-04-11T13:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504111710",
+      "target": "2025-04-11T17:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0003544044157024473,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028073846229268273,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.002804298928586575
+    },
+    {
+      "scan": "202504112115",
+      "target": "2025-04-11T21:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0031008649850952966
+    },
+    {
+      "scan": "202504120155",
+      "target": "2025-04-12T02:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 1.5073470649440424e-06,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008921178611043,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008790169521047
+    },
+    {
+      "scan": "202504120500",
+      "target": "2025-04-12T05:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504120905",
+      "target": "2025-04-12T09:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0018342738039791584,
+      "lag5": 0.00010501182259758934,
+      "live": 1.4434692729992094e-06,
+      "growth_p": 0.0028347746810924754,
+      "live_p": 0.0032065640513765236,
+      "challenger_p": 0.0028196043163700095
+    },
+    {
+      "scan": "202504121310",
+      "target": "2025-04-12T13:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 6.012871450744584e-11,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644193395567,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.00280086441881696
+    },
+    {
+      "scan": "202504121715",
+      "target": "2025-04-12T17:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504122120",
+      "target": "2025-04-12T21:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504130505",
+      "target": "2025-04-13T05:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504130910",
+      "target": "2025-04-13T09:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504131315",
+      "target": "2025-04-13T13:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504131720",
+      "target": "2025-04-13T17:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504132125",
+      "target": "2025-04-13T21:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504140105",
+      "target": "2025-04-14T01:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.11920855939388275,
+      "lag5": 0.027627503499388695,
+      "live": 0.01881002075970173,
+      "growth_p": 0.006116045208152181,
+      "live_p": 0.0035753759266161913,
+      "challenger_p": 0.004763101662138887
+    },
+    {
+      "scan": "202504140510",
+      "target": "2025-04-14T05:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504140915",
+      "target": "2025-04-14T09:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.012065161019563675,
+      "lag5": 8.66839222624094e-09,
+      "live": 6.487664359156042e-05,
+      "growth_p": 0.003031561754561557,
+      "live_p": 0.0032077418429067705,
+      "challenger_p": 0.0030415845670448347
+    },
+    {
+      "scan": "202504141320",
+      "target": "2025-04-14T13:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504141725",
+      "target": "2025-04-14T17:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504142130",
+      "target": "2025-04-14T21:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504150110",
+      "target": "2025-04-15T01:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504150515",
+      "target": "2025-04-15T05:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504150920",
+      "target": "2025-04-15T09:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504160115",
+      "target": "2025-04-16T01:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504160520",
+      "target": "2025-04-16T05:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504161330",
+      "target": "2025-04-16T13:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504162140",
+      "target": "2025-04-16T21:55:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504170120",
+      "target": "2025-04-17T01:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504170525",
+      "target": "2025-04-17T05:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504170930",
+      "target": "2025-04-17T09:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504171335",
+      "target": "2025-04-17T13:50:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504171740",
+      "target": "2025-04-17T17:55:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504211700",
+      "target": "2025-04-21T17:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504212105",
+      "target": "2025-04-21T21:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504220145",
+      "target": "2025-04-22T02:00:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504220550",
+      "target": "2025-04-22T06:05:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504220955",
+      "target": "2025-04-22T10:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504221300",
+      "target": "2025-04-22T13:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504221705",
+      "target": "2025-04-22T17:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504222110",
+      "target": "2025-04-22T21:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504230150",
+      "target": "2025-04-23T02:05:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504230555",
+      "target": "2025-04-23T06:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504230900",
+      "target": "2025-04-23T09:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504231305",
+      "target": "2025-04-23T13:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504231710",
+      "target": "2025-04-23T17:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504232115",
+      "target": "2025-04-23T21:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504240155",
+      "target": "2025-04-24T02:10:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504240500",
+      "target": "2025-04-24T05:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504240905",
+      "target": "2025-04-24T09:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504241310",
+      "target": "2025-04-24T13:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504241715",
+      "target": "2025-04-24T17:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504242120",
+      "target": "2025-04-24T21:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504250100",
+      "target": "2025-04-25T01:15:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504250505",
+      "target": "2025-04-25T05:20:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504250910",
+      "target": "2025-04-25T09:25:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504251315",
+      "target": "2025-04-25T13:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504251720",
+      "target": "2025-04-25T17:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504260915",
+      "target": "2025-04-26T09:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504261320",
+      "target": "2025-04-26T13:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504261725",
+      "target": "2025-04-26T17:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504262130",
+      "target": "2025-04-26T21:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504271325",
+      "target": "2025-04-27T13:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504271730",
+      "target": "2025-04-27T17:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504272135",
+      "target": "2025-04-27T21:50:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504280115",
+      "target": "2025-04-28T01:30:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504280520",
+      "target": "2025-04-28T05:35:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504280925",
+      "target": "2025-04-28T09:40:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504281330",
+      "target": "2025-04-28T13:45:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504281735",
+      "target": "2025-04-28T17:50:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    },
+    {
+      "scan": "202504282140",
+      "target": "2025-04-28T21:55:00+03:00",
+      "w": 1,
+      "horizon": 5,
+      "y": 0,
+      "growth": 0.0,
+      "lag5": 0.0,
+      "live": 0.0,
+      "growth_p": 0.0028008644182346133,
+      "live_p": 0.0032065372548670747,
+      "challenger_p": 0.0028008644182346133
+    }
+  ]
+}

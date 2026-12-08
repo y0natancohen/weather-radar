@@ -1,0 +1,140 @@
+{
+  "radar_only": {
+    "dev": {
+      "cases": 1086,
+      "wet": 71,
+      "brier": 0.026822268690805767,
+      "hits": 54,
+      "false_alerts": 24,
+      "misses": 17,
+      "csi": 0.5684210526315789
+    },
+    "selection": {
+      "cases": 1160,
+      "wet": 62,
+      "brier": 0.03524732264589424,
+      "hits": 37,
+      "false_alerts": 40,
+      "misses": 25,
+      "csi": 0.3627450980392157
+    },
+    "winter": {
+      "cases": 382,
+      "wet": 9,
+      "brier": 0.013901763550365428,
+      "hits": 7,
+      "false_alerts": 7,
+      "misses": 2,
+      "csi": 0.4375
+    },
+    "winter_by_site": {
+      "178": {
+        "cases": 191,
+        "wet": 6,
+        "brier": 0.01812321422565769,
+        "hits": 5,
+        "false_alerts": 4,
+        "misses": 1,
+        "csi": 0.5
+      },
+      "54": {
+        "cases": 191,
+        "wet": 3,
+        "brier": 0.00968031287507317,
+        "hits": 2,
+        "false_alerts": 3,
+        "misses": 1,
+        "csi": 0.3333333333333333
+      }
+    }
+  },
+  "radar_recent_gauge": {
+    "dev": {
+      "cases": 1086,
+      "wet": 71,
+      "brier": 0.0250220815420615,
+      "hits": 55,
+      "false_alerts": 21,
+      "misses": 16,
+      "csi": 0.5978260869565217
+    },
+    "selection": {
+      "cases": 1160,
+      "wet": 62,
+      "brier": 0.03499390594581905,
+      "hits": 34,
+      "false_alerts": 32,
+      "misses": 28,
+      "csi": 0.3617021276595745
+    }
+  },
+  "radar_atmosphere": {
+    "dev": {
+      "cases": 1086,
+      "wet": 71,
+      "brier": 0.025420669765752517,
+      "hits": 57,
+      "false_alerts": 23,
+      "misses": 14,
+      "csi": 0.6063829787234043
+    },
+    "selection": {
+      "cases": 1160,
+      "wet": 62,
+      "brier": 0.03345061406104025,
+      "hits": 32,
+      "false_alerts": 34,
+      "misses": 30,
+      "csi": 0.3333333333333333
+    }
+  },
+  "radar_all": {
+    "dev": {
+      "cases": 1086,
+      "wet": 71,
+      "brier": 0.024242019876847598,
+      "hits": 59,
+      "false_alerts": 23,
+      "misses": 12,
+      "csi": 0.6276595744680851
+    },
+    "selection": {
+      "cases": 1160,
+      "wet": 62,
+      "brier": 0.033204528124298215,
+      "hits": 34,
+      "false_alerts": 34,
+      "misses": 28,
+      "csi": 0.3541666666666667
+    },
+    "winter": {
+      "cases": 382,
+      "wet": 9,
+      "brier": 0.013430846563615071,
+      "hits": 7,
+      "false_alerts": 6,
+      "misses": 2,
+      "csi": 0.4666666666666667
+    },
+    "winter_by_site": {
+      "178": {
+        "cases": 191,
+        "wet": 6,
+        "brier": 0.015632070290317726,
+        "hits": 5,
+        "false_alerts": 3,
+        "misses": 1,
+        "csi": 0.5555555555555556
+      },
+      "54": {
+        "cases": 191,
+        "wet": 3,
+        "brier": 0.011229622836912416,
+        "hits": 2,
+        "false_alerts": 3,
+        "misses": 1,
+        "csi": 0.3333333333333333
+      }
+    }
+  }
+}

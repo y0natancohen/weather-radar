@@ -1,0 +1,87 @@
+{
+  "selection": {
+    "targets": 788,
+    "counts": [
+      668,
+      14,
+      12,
+      45,
+      49
+    ],
+    "dates_per_class": [
+      27,
+      10,
+      6,
+      9,
+      8
+    ]
+  },
+  "winter": {
+    "targets": 14516,
+    "counts": [
+      14370,
+      32,
+      19,
+      68,
+      27
+    ],
+    "dates_per_class": [
+      56,
+      11,
+      9,
+      15,
+      11
+    ]
+  },
+  "january": {
+    "targets": 3446,
+    "counts": [
+      3437,
+      0,
+      0,
+      4,
+      5
+    ],
+    "dates_per_class": [
+      13,
+      0,
+      0,
+      2,
+      2
+    ]
+  },
+  "march": {
+    "targets": 2817,
+    "counts": [
+      2816,
+      0,
+      0,
+      0,
+      1
+    ],
+    "dates_per_class": [
+      15,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "all": {
+    "targets": 21567,
+    "counts": [
+      21291,
+      46,
+      31,
+      117,
+      82
+    ],
+    "dates_per_class": [
+      111,
+      21,
+      15,
+      26,
+      22
+    ]
+  }
+}

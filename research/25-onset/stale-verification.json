@@ -1,0 +1,34 @@
+[
+  {
+    "target": "2026-12-08T06:40:00+02:00",
+    "status": "verified",
+    "mm": 0,
+    "receipt": {
+      "request": "2026-12-08T05:13:36.800363+00:00",
+      "receipt": "2026-12-08T05:13:37.302604+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "0eb7f34ad47ca22b1ff6776d10fec468f47de1a9ed81185f23f9f5d0b33316ac"
+    },
+    "brier": 7.979898939631909e-05,
+    "constant_brier": 0.00022369754253308128
+  },
+  {
+    "target": "2026-12-08T07:00:00+02:00",
+    "status": "verified",
+    "mm": 0,
+    "receipt": {
+      "request": "2026-12-08T05:43:41.202782+00:00",
+      "receipt": "2026-12-08T05:43:41.809029+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "2ae49111b55f3e3adb1dd8635522ca796e645b460072df374ac63f84baf04bda"
+    },
+    "brier": 7.64160877480013e-05,
+    "constant_brier": 0.00022369754253308128
+  }
+]

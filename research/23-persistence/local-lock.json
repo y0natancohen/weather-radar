@@ -1,0 +1,71 @@
+{
+  "winner": "still/last_transition",
+  "coefficients": [
+    0.07178545919475057,
+    0.912206739169189
+  ],
+  "development": {
+    "unchanged": 0.017170319776606286,
+    "still/constant": 0.016156477153617125,
+    "still/repeated": 0.01615656468926485,
+    "still/last_transition": 0.016054394190550013,
+    "still_moving/constant": 0.016197774173692506,
+    "still_moving/repeated": 0.016200606468856068,
+    "still_moving/last_transition": 0.016094062920466584,
+    "moving_still/constant": 0.017170319776606307,
+    "moving_still/repeated": 0.017170319792123703,
+    "moving_still/last_transition": 0.01717031977660884,
+    "raw/constant": 0.016509536843905884,
+    "raw/repeated": 0.01644530103733978,
+    "raw/last_transition": 0.016372325236252667
+  },
+  "old_weights": {
+    "unchanged": [
+      -0.0
+    ],
+    "still/constant": [
+      0.43072676351687667
+    ],
+    "still/repeated": [
+      0.4870307050700811,
+      0.18787668580159592
+    ],
+    "still/last_transition": [
+      0.2916625053272865,
+      0.6392380812213416
+    ],
+    "still_moving/constant": [
+      0.4176086349771456
+    ],
+    "still_moving/repeated": [
+      0.47660980994094665,
+      0.1737140777741479
+    ],
+    "still_moving/last_transition": [
+      0.2698183386159541,
+      0.6309223101045409
+    ],
+    "moving_still/constant": [
+      2.129535325451698e-13
+    ],
+    "moving_still/repeated": [
+      1.2631370920994774e-12,
+      3.2867026584186684e-07
+    ],
+    "moving_still/last_transition": [
+      1.2061693968822855e-13,
+      5.856649696190774e-11
+    ],
+    "raw/constant": [
+      0.3839082437321123
+    ],
+    "raw/repeated": [
+      0.4362468493097563,
+      0.11178510685036555
+    ],
+    "raw/last_transition": [
+      0.1630023029644851,
+      0.7158050738440866
+    ]
+  }
+}

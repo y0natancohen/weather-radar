@@ -1,0 +1,104 @@
+{
+  "registered": "2026-12-08T08:44:36.665963+02:00",
+  "winner": "2025-04-01",
+  "rule": {
+    "times": "every five minutes in UTC, all inputs and exact +15 target within the local 28-day calendar",
+    "selection": "first non-overlap candidate with at least two of four predetermined weekly noon HTTP 200 frames",
+    "sample": "all known wet targets; within local day dry ceil(N/30) by ascending SHA256('new-30/'+UTC issue ISO), exact inverse selection weights",
+    "measurements": "IMS station 299 minute minute, fixed UTC+2 wall time; crosscheck 178 ten-minute amounts",
+    "models": "frozen calibrated growth, calibrated live radar and phase-14 weather-block, no fitting",
+    "sources": {
+      "07-point/lock.json": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+      "14-dense/lock.json": "72b0de4e99ae2cbb72bc74cf3b051c43c646855a303c871039cd8d79f0e06f6e"
+    }
+  },
+  "candidates": {
+    "2025-04-01": {
+      "overlap": {},
+      "probes": [
+        [
+          "202504011200",
+          "000"
+        ],
+        [
+          "202504081200",
+          "200"
+        ],
+        [
+          "202504151200",
+          "200"
+        ],
+        [
+          "202504221200",
+          "200"
+        ]
+      ]
+    }
+  },
+  "prior_source_count": 63,
+  "prior_sources": [
+    "06-fusion/joined/fresh-changed-pixels.csv.gz",
+    "06-fusion/joined/notice20-changed-pixels.csv.gz",
+    "06-fusion/joined/notice25-changed-pixels.csv.gz",
+    "06-fusion/joined/only15-changed-pixels.csv.gz",
+    "06-fusion/joined/only60-changed-pixels.csv.gz",
+    "06-fusion/joined/replication-changed-pixels.csv.gz",
+    "06-fusion/joined/second_core-changed-pixels.csv.gz",
+    "06-fusion/joined/second_notice20-changed-pixels.csv.gz",
+    "06-fusion/joined/second_notice25-changed-pixels.csv.gz",
+    "06-fusion/joined/second_only15-changed-pixels.csv.gz",
+    "06-fusion/joined/second_only60-changed-pixels.csv.gz",
+    "06-fusion/joined/selection-changed-pixels.csv.gz",
+    "07-point/features.csv.gz",
+    "07-point/february-features.csv.gz",
+    "07-point/november-features.csv.gz",
+    "07-point/predictions.csv.gz",
+    "07-point/selection-features.csv.gz",
+    "07-point/train-features.csv.gz",
+    "07-point/train_old-features.csv.gz",
+    "08-point/cache/half-hour-panel.csv.gz",
+    "08-point/new-epoch.csv.gz",
+    "08-point/panel.csv.gz",
+    "10-intensity/features.csv.gz",
+    "10-intensity/replication.csv.gz",
+    "15-census/predictions.csv.gz",
+    "16-forward/predictions.csv.gz",
+    "17-texture/features.csv.gz",
+    "17-texture/motion-features.csv.gz",
+    "18-disagreement/motion-features.csv.gz",
+    "19-spells/calendar-origins.csv.gz",
+    "20-revisions/work/feb-cache/predictions.csv.gz",
+    "21-long/february-raw.csv.gz",
+    "21-long/january-raw.csv.gz",
+    "21-long/march-raw.csv.gz",
+    "21-long/upstream-features.csv.gz",
+    "21-long/winter-raw.csv.gz",
+    "21-long/work/edge.csv.gz",
+    "22-scale/scale-features.csv.gz",
+    "23-persistence/local-features.csv.gz",
+    "23-persistence/work/february.csv.gz",
+    "23-persistence/work/january.csv.gz",
+    "23-persistence/work/march.csv.gz",
+    "23-persistence/work/winter.csv.gz",
+    "24-stations/work/2021/minutes.csv.gz",
+    "24-stations/work/neighbor/2022-coast/minutes.csv.gz",
+    "24-stations/work/neighbor/2022fall-coast/minutes.csv.gz",
+    "24-stations/work/neighbor/2023fall-coast/minutes.csv.gz",
+    "24-stations/work/neighbor/2026fall-coast/minutes.csv.gz",
+    "eight-week gauge 2021-01-04",
+    "eight-week gauge 2022-01-03",
+    "eight-week gauge 2022-11-07",
+    "eight-week gauge 2023-01-02",
+    "eight-week gauge 2023-10-02",
+    "eight-week gauge 2024-01-01",
+    "eight-week gauge 2025-01-05",
+    "eight-week gauge 2026-01-19",
+    "eight-week gauge 2026-10-12",
+    "registered 2024-03-04",
+    "registered 2024-11-10",
+    "registered 2025-10-01",
+    "registered 2025-11-24",
+    "registered 2026-03-16",
+    "registered 2026-11-23"
+  ]
+}

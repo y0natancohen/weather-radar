@@ -1,0 +1,31 @@
+{
+  "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612072213/202612080213/1/W/C/M/W",
+  "requested_at": "2026-12-08T02:13:59.112552+02:00",
+  "received_at": "2026-12-08T02:13:59.540953+02:00",
+  "latest": "2026-12-08T01:45:00+02:00",
+  "age_minutes": 28.992349216666668,
+  "records": 213,
+  "valid_minutes": 213,
+  "complete_history": {
+    "0": {
+      "30": false,
+      "60": false,
+      "120": false
+    },
+    "10": {
+      "30": false,
+      "60": false,
+      "120": false
+    },
+    "20": {
+      "30": false,
+      "60": false,
+      "120": false
+    },
+    "40": {
+      "30": true,
+      "60": true,
+      "120": true
+    }
+  }
+}

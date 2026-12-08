@@ -1,0 +1,19 @@
+{
+  "hashes": {
+    "minute-202603150000-202603290000.json.gz": "193c1e97ed7044187d28efe58973536b4195abda5aca5763e037656dfda323bf",
+    "minute-202603290000-202604120000.json.gz": "e740f897cd320fddcd3a034a8f6225f0937a55bc2c2b94a954667f070d58a14e",
+    "minute-202604120000-202604130000.json.gz": "e5a1917e19e94286a88964c90f15892fb048a8737b77dcfd857b953533e64594",
+    "202603150000-202604130000.json": "c95cf51174af66dc18e5010df4fea69633e1a2388a00af1d6317e139924db2a9"
+  },
+  "reconciliation": {
+    "matched_intervals": 4025,
+    "missing_interval": 2
+  },
+  "planned": 8044,
+  "known": 8043,
+  "wet": 107,
+  "wet_dates": 15,
+  "selected": 385,
+  "prior_supported": 572,
+  "prior_wet": 72
+}

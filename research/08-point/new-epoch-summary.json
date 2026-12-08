@@ -1,0 +1,65 @@
+{
+  "periods": {
+    "march_2025": [
+      "2025-03-01",
+      "2025-03-29"
+    ],
+    "spring_2026": [
+      "2026-04-13",
+      "2026-05-11"
+    ]
+  },
+  "gauge_crosscheck": {
+    "march_2025": {
+      "checked": 3969,
+      "matched": 3969,
+      "wet_ten_minute": 65,
+      "missing": 57
+    },
+    "spring_2026": {
+      "checked": 4009,
+      "matched": 4009,
+      "wet_ten_minute": 3,
+      "missing": 23
+    }
+  },
+  "counts": {
+    "march_2025": {
+      "eligible_dry": 8009,
+      "eligible_wet": 32,
+      "sample_wet": 32,
+      "sample_dry": 259,
+      "dst_excluded": 3,
+      "supported_wet": 31,
+      "supported_dry": 237,
+      "wet_dates": [
+        "2025-03-01",
+        "2025-03-07",
+        "2025-03-19",
+        "2025-03-20",
+        "2025-03-21",
+        "2025-03-22"
+      ]
+    },
+    "spring_2026": {
+      "eligible_dry": 8027,
+      "sample_dry": 250,
+      "missing_gauge": 26,
+      "eligible_wet": 3,
+      "sample_wet": 3,
+      "supported_dry": 129,
+      "supported_wet": 3,
+      "wet_dates": [
+        "2026-05-04"
+      ]
+    }
+  },
+  "csv_sha256": "78770aa88f186172616303282431e0c532bb90399ce3d8b98ee66b096931f5e8",
+  "protocol_sha256": "f901f54656c5af573972d9f475a45147718bb5c377b90db4604c15358ca788eb",
+  "transfer_status": {
+    "ok": 1621,
+    "unsupported": 375,
+    "404": 35,
+    "000": 8
+  }
+}

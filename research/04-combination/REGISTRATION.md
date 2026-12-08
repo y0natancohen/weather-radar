@@ -1,0 +1,5 @@
+# Moderate footprints with growth correction
+
+Keep 5 and 10 minutes pixel-for-pixel equal to the incumbent. At 15, 30 and 60 minutes compare recent-error gains 0.25 and 0.50, Gaussian widths 2, 3 and 4, and cutoffs 0.30, 0.35 and 0.40. Compute motion from the latest three scans and project the previous forecast error estimated independently from the preceding three scans. Decay the correction with a three-scan half life. Use a 20-pixel halo.
+
+Fit the three longer leads on development only. At each lead choose highest weighted CSI among configurations without a central decline versus incumbent. Permit unchanged incumbent as fallback. Prefer unchanged incumbent and then smaller gains and widths on exact ties. Freeze that single joint schedule, evaluate once on selection, and confirm only if it passes the usual registered selection rules. Use the separately registered eight-week archive as a single confirmation, with 60/40 geography and the unchanged +.010 promotion rule, coverage, 30/60 penalties, central score and two-day paired confidence interval. Earlier heldout periods have already informed this family and cannot promote it.

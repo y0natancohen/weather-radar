@@ -1,0 +1,53 @@
+{
+  "tables": [
+    "07-point/features.csv.gz",
+    "07-point/february-features.csv.gz",
+    "07-point/november-features.csv.gz",
+    "07-point/predictions.csv.gz",
+    "07-point/selection-features.csv.gz",
+    "07-point/train-features.csv.gz",
+    "07-point/train_old-features.csv.gz",
+    "08-point/new-epoch.csv.gz",
+    "08-point/panel.csv.gz",
+    "10-intensity/features.csv.gz",
+    "10-intensity/replication.csv.gz",
+    "15-census/predictions.csv.gz",
+    "16-forward/predictions.csv.gz",
+    "17-texture/features.csv.gz",
+    "17-texture/motion-features.csv.gz",
+    "18-disagreement/motion-features.csv.gz",
+    "19-spells/calendar-origins.csv.gz",
+    "21-long/february-raw.csv.gz",
+    "21-long/january-raw.csv.gz",
+    "21-long/march-raw.csv.gz",
+    "21-long/upstream-features.csv.gz",
+    "21-long/winter-raw.csv.gz",
+    "22-scale/scale-features.csv.gz",
+    "23-persistence/local-features.csv.gz"
+  ],
+  "days": {
+    "2026-03-16": {
+      "07-point/features.csv.gz": 28,
+      "08-point/panel.csv.gz": 28
+    },
+    "2025-03-03": {
+      "08-point/new-epoch.csv.gz": 26
+    },
+    "2025-01-05": {
+      "15-census/predictions.csv.gz": 28,
+      "21-long/winter-raw.csv.gz": 28
+    },
+    "2024-03-04": {},
+    "2023-03-06": {},
+    "2024-11-04": {
+      "07-point/train_old-features.csv.gz": 19,
+      "10-intensity/features.csv.gz": 19,
+      "17-texture/features.csv.gz": 19,
+      "17-texture/motion-features.csv.gz": 19,
+      "18-disagreement/motion-features.csv.gz": 19,
+      "21-long/upstream-features.csv.gz": 19,
+      "22-scale/scale-features.csv.gz": 19,
+      "23-persistence/local-features.csv.gz": 19
+    }
+  }
+}

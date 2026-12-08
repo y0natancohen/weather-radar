@@ -1,0 +1,30 @@
+{
+  "family": "unchanged",
+  "coefficients": {
+    "all": 0.0
+  },
+  "winter_cv": {
+    "unchanged": 0.007065135035756341,
+    "global": 0.007065135035756341,
+    "gauge_state": 0.007185350584175646,
+    "dry_rising": 0.007065135035756341
+  },
+  "all_coefficients": {
+    "unchanged": {
+      "all": 0.0
+    },
+    "global": {
+      "all": 0.0
+    },
+    "gauge_state": {
+      "dry": 0.0,
+      "missing": 0.0,
+      "wet": 0.0
+    },
+    "dry_rising": {
+      "arrival": 0.0,
+      "keep": 0.0
+    }
+  },
+  "n": 14622
+}

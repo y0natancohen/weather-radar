@@ -50,19 +50,13 @@ h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 650; }
 .lead,.exp { font-size:12px; color:#c1d3ce; }
 .exp { display:inline-block; width:fit-content; font-size:10px; color:#f1d9b0; font-weight:620; letter-spacing:.015em; }
 .bar { width:100%; height:17px; border-radius:4px; overflow:hidden; display:flex; background:#3e5757; }
-.bar span { flex-shrink:0; }
+.bar > span { flex:none; min-width:0; display:grid; place-content:center; overflow:hidden; }
+.bar b { visibility:hidden; white-space:nowrap; font-size:11px; line-height:1; font-weight:600; color:#071718; }
+.bar .moderate b { color:#fff; }
 #legend { display:flex; flex-wrap:wrap; gap:6px 12px; list-style:none; margin:7px 0 14px; padding:0; font-size:12px; }
 #legend li { display:inline-flex; align-items:center; gap:5px; }
 #legend .key { width:9px; height:9px; margin:0; }
 .scan { padding-top:14px; border-top:1px solid #416060; font-size:12px; color:#c2d0cc; flex-wrap:wrap; gap:4px 14px; }
-.detail { margin-top:24px; padding:22px 27px 13px; border:1px solid var(--line); background:#fff; border-radius:18px; }
-.detail h2 { font-size:21px; }
-table { width:100%; border-collapse:collapse; margin-top:12px; table-layout:fixed; }
-th,td { padding:10px 0; text-align:right; font-size:15px; font-variant-numeric:tabular-nums; }
-thead th { color:var(--muted); font-size:12px; font-weight:600; }
-th:first-child { width:34%; text-align:left; }
-tbody tr { border-top:1px solid #e1e7df; }
-tbody th { font-weight:550; }
 .key { display:inline-block; width:11px; height:11px; margin-right:9px; border-radius:3px; box-shadow:inset 0 0 0 1px #183b391f; }
 .dry {background:var(--dry)} .very-light {background:var(--very-light)} .light {background:var(--light)} .moderate {background:var(--moderate)} .heavy {background:var(--heavy)}
 .footnote { margin-top:13px; font-size:12px; line-height:1.5; color:var(--muted); }
@@ -76,8 +70,6 @@ tbody th { font-weight:550; }
   h2{font-size:21px}.forecast-row{grid-template-columns:100px minmax(0,1fr);gap:10px;padding:10px 0}
   .clock{font-size:18px}.lead{font-size:11px}.row-title{gap:6px}.bar{height:15px}
   .scan{padding-top:10px;font-size:11px}
-  .detail{margin-top:14px;padding:16px 15px 8px;border-radius:14px}
-  .detail h2{font-size:19px}table{margin-top:7px}
-  th,td {padding:9px 0;font-size:14px}.key{width:9px;height:9px;margin-right:6px}
+  .key{width:9px;height:9px;margin-right:6px}
 }
-@media(max-width:355px){.mast-inner,main{width:calc(100% - 20px)}.detail{padding-inline:10px}th,td{font-size:13px}}
+@media(max-width:355px){.mast-inner,main{width:calc(100% - 20px)}}

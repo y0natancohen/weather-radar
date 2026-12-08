@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#112f32">
   <title>Rain forecast · Tel Aviv Radar</title>
   <link rel="stylesheet" href="/style.css">
+  <script defer src="/bars.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -34,13 +35,6 @@
         <div id="chart"></div>
         <ul id="legend" aria-label="Rain intensity color legend"></ul>
         <div class="scan"><span id="scan"></span><span id="issue"></span></div>
-      </section>
-      <section class="detail" aria-labelledby="detail-heading">
-        <h2 id="detail-heading">Probability by class</h2>
-        <table>
-          <thead><tr><th scope="col">Intensity</th><th scope="col">+15 min</th><th scope="col">+30 min</th><th scope="col">+60 min</th></tr></thead>
-          <tbody id="values"></tbody>
-        </table>
       </section>
       <p class="footnote">Forecasts apply at each target time. All times are local to Israel.</p>
     </div>

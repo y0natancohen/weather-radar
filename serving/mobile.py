@@ -17,6 +17,7 @@ from champion import CLASSES
 
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
+    "/bars.js": ("bars.js", "application/javascript; charset=utf-8"),
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
     "/replay": ("replay.html", "text/html; charset=utf-8"),
     "/replay.js": ("replay.js", "application/javascript; charset=utf-8"),

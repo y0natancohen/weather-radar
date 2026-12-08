@@ -13,8 +13,6 @@ input {font-size:16px;min-width:0;width:100%}
 .picker button {font-size:22px;line-height:1}
 .picker button:disabled {opacity:.42;cursor:default}
 .archive {color:#c2d0cc;font-weight:650;font-size:13px}
-#observations th,#observations td {border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);padding-block:13px}
-#observations td {text-transform:capitalize}
 @media (max-width:550px) {
   #range {display:grid;grid-template-columns:1fr 1fr}
   #range button {grid-column:1/-1}

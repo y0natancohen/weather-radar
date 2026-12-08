@@ -5,8 +5,6 @@ const zone = "Asia/Jerusalem";
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: zone, hour: "2-digit", minute: "2-digit"});
 const date = new Intl.DateTimeFormat("en-GB", {timeZone: zone, day: "numeric", month: "short"});
 const fullDate = new Intl.DateTimeFormat("en-GB", {timeZone: zone, weekday: "short", day: "numeric", month: "short"});
-const classNames = ["Dry", "Very light", "Light", "Moderate", "Heavy"];
-const colors = ["dry", "very-light", "light", "moderate", "heavy"];
 const leads = [15, 30, 60];
 let place = "home";
 let sequence = 0;
@@ -18,31 +16,6 @@ try {
   if (localStorage.getItem("rain-place") === "current") place = "current";
 } catch {
   // Storage can be disabled. Location requests still work for this visit.
-}
-
-function element(tag, text, css) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (css) node.className = css;
-  return node;
-}
-
-for (const [i, name] of classNames.entries()) {
-  const item = element("li");
-  const swatch = element("span", undefined, "key " + colors[i]);
-  swatch.setAttribute("aria-hidden", "true");
-  item.append(swatch, document.createTextNode(name));
-  byId("legend").append(item);
-}
-
-function displayPercentages(probabilities) {
-  // Allocate fractional hundredths together so the five displayed percentages total 100.
-  const scaled = probabilities.map((p) => p * 10000);
-  const units = scaled.map(Math.floor);
-  const remaining = 10000 - units.reduce((a, b) => a + b, 0);
-  const order = units.map((_, i) => i).sort((a, b) => (scaled[b] - units[b]) - (scaled[a] - units[a]));
-  for (const i of order.slice(0, remaining)) units[i]++;
-  return units.map((n) => (n / 100) + "%");
 }
 
 function localTime(stamp, now) {
@@ -79,7 +52,6 @@ function render(data) {
     row.probabilities.some((p) => !Number.isFinite(p) || p < 0 || p > 1))) {
     throw new Error("The forecast response was incomplete. Try again.");
   }
-  const display = rows.map((r) => displayPercentages(r.probabilities));
   const now = new Date();
   const stale = data.status === "stale";
   byId("today").textContent = fullDate.format(now);
@@ -87,8 +59,8 @@ function render(data) {
   byId("freshness").classList.toggle("stale", stale);
   byId("scan").textContent = "Radar scan " + localTime(data.scan_at, now);
   byId("issue").textContent = "Forecast issued " + localTime(data.issued_at, now);
-  byId("chart").replaceChildren();
-  for (const [horizon, row] of rows.entries()) {
+  clearChart(byId("chart"));
+  for (const row of rows) {
     const panel = element("div", undefined, "forecast-row");
     const labels = element("div", undefined, "row-label");
     const title = element("div", undefined, "row-title");
@@ -96,28 +68,9 @@ function render(data) {
     targetTime.dateTime = row.target_at;
     title.append(targetTime, element("span", "+" + row.lead_minutes + "m", "lead"));
     labels.append(title);
-    if (row.experimental) labels.append(element("span", "Experimental", "exp"));
     if (new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
-    const bar = element("div", undefined, "bar");
-    bar.setAttribute("aria-hidden", "true");
-    for (const [i, p] of row.probabilities.entries()) {
-      const segment = element("span", undefined, colors[i]);
-      segment.style.width = (p * 100) + "%";
-      segment.title = classNames[i] + " " + display[horizon][i];
-      bar.append(segment);
-    }
-    panel.append(labels, bar);
+    panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);
-  }
-  byId("values").replaceChildren();
-  for (const [i, name] of classNames.entries()) {
-    const row = element("tr");
-    const key = element("th");
-    key.scope = "row";
-    key.append(element("span", undefined, "key " + colors[i]), document.createTextNode(name));
-    row.append(key);
-    for (const values of display) row.append(element("td", values[i]));
-    byId("values").append(row);
   }
   byId("result").hidden = false;
   byId("notice").hidden = true;

@@ -7,6 +7,7 @@
   <title>Storm replay · Tel Aviv Radar</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/replay.css">
+  <script defer src="/bars.js"></script>
   <script defer src="/replay.js"></script>
 </head>
 <body>
@@ -34,15 +35,8 @@
       <section class="outlook" aria-labelledby="outlook-heading">
         <div class="outlook-head"><h2 id="outlook-heading">Rain outlook</h2><span class="archive">Replay</span></div>
         <div id="chart"></div>
+        <ul id="legend" aria-label="Rain intensity color legend"></ul>
         <div class="scan"><span id="scan"></span><span id="issue"></span></div>
-      </section>
-      <section class="detail" aria-labelledby="detail-heading">
-        <h2 id="detail-heading">Probability by class</h2>
-        <table>
-          <thead><tr><th scope="col">Intensity</th><th scope="col">+15 min</th><th scope="col">+30 min</th><th scope="col">+60 min</th></tr></thead>
-          <tbody id="values"></tbody>
-          <tfoot><tr id="observations"><th scope="row">Gauge result</th></tr></tfoot>
-        </table>
       </section>
     </div>
   </main>

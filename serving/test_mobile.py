@@ -1,0 +1,81 @@
+from http.client import HTTPConnection
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import time
+import unittest
+
+import mobile
+
+
+def snapshot(issue):
+    return dict(version=1, issue_time=issue, scan_time=issue-600,
+                grid=dict(width=2, height=2, x0=49, y0=49, image_size=100,
+                          west=0, east=10, south=-5, north=5),
+                leads=[dict(minutes=h, target_time=issue+60*h, experimental=h!=15,
+                            wet_shares=[.1,.2,.3,.4], wet_probability=[[.1,.2],[.3,p]])
+                       for h,p in [(15,.1),(30,.2),(60,.4)]])
+
+
+class MobileForecastTest(unittest.TestCase):
+    def setUp(self):
+        self.issue = int(time.time()/300)*300
+        self.grid = snapshot(self.issue)
+
+    def test_point_projection_and_probability_order(self):
+        result = mobile.forecast(self.grid, (0,5), "home", self.issue+60)
+        self.assertEqual(result["classes"], ["dry","very light","light","moderate","heavy"])
+        self.assertEqual(result["status"], "fresh")
+        for row,wet in zip(result["forecasts"],(.1,.2,.4)):
+            self.assertAlmostEqual(sum(row["probabilities"]),1)
+            self.assertAlmostEqual(row["probabilities"][0],1-wet)
+            self.assertAlmostEqual(row["probabilities"][-1],wet*.4)
+            self.assertEqual(row["experimental"],row["lead_minutes"]!=15)
+            self.assertEqual(row["target_at"],mobile.utc(self.issue+row["lead_minutes"]*60))
+
+    def test_stale_and_expiry_preserve_scan_clock(self):
+        result=mobile.forecast(self.grid,(0,5),"current",self.issue+400)
+        self.assertEqual(result["status"],"stale")
+        self.assertEqual(result["issued_at"],mobile.utc(self.issue))
+        with self.assertRaises(mobile.APIError) as error:
+            mobile.forecast(self.grid,(0,5),"current",self.issue+1800)
+        self.assertEqual(error.exception.status,503)
+
+    def test_outside_crop_and_invalid_coordinates(self):
+        with self.assertRaises(mobile.APIError) as error:
+            mobile.forecast(self.grid,(0,4),"current",self.issue)
+        self.assertEqual(error.exception.code,"outside_coverage")
+        for value in [True, "5", float("nan"), 100]:
+            with self.assertRaises(mobile.APIError):
+                mobile.coordinates(dict(latitude=value,longitude=5))
+
+    def test_http_home_current_and_missing_snapshot(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/"grid.json"
+            server = mobile.Server(0,path,(0,5))
+            thread = Thread(target=server.serve_forever)
+            thread.start()
+            def post(data):
+                conn = HTTPConnection(*server.server_address, timeout=2)
+                try:
+                    conn.request("POST","/api/forecast",json.dumps(data),{"Content-Type":"application/json"})
+                    response=conn.getresponse()
+                    return response.status,json.loads(response.read())
+                finally:
+                    conn.close()
+            try:
+                self.assertEqual(post({"place":"home"})[0],503)
+                path.write_text(json.dumps(self.grid))
+                self.assertEqual(post({"place":"home"})[1]["place"],"home")
+                self.assertEqual(post({"latitude":0,"longitude":5})[1]["place"],"current")
+                self.assertEqual(post({"latitude":0,"longitude":8})[0],422)
+                self.assertEqual(post({"place":"somewhere"})[0],400)
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
+
+
+if __name__ == "__main__":
+    unittest.main()

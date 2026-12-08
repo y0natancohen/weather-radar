@@ -1,5 +1,7 @@
 # Current state
 
+The [six multisource gauge experiments](../research/46-multisource/RESULTS.md) retained the peak finalist. At +60 the all-input linear correction improved later active RPS by 2.34% and won four of five storms, but increased wet probability on dry active cases by 1.52 percentage points.
+
 The [one-hour motion study and forward comparison](../research/45-forward60/README.md) retained the phase 43 specialist blend as the peak-target research finalist. Neither motion round improved both endpoints consistently. Echo strength and two motion variants enter prospective observation.
 
 The [six-station spatial replay](../research/44-spatial/RESULTS.md) keeps direct gauge peaks as the primary outcome, uses future radar echoes for a secondary grid benchmark, and identifies echo strength for prospective testing. Measured-wind transport did not improve proxy-label accuracy.

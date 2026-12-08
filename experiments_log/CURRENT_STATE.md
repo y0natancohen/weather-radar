@@ -1,5 +1,7 @@
 # Current state
 
+The [six-station spatial replay](../research/44-spatial/RESULTS.md) keeps direct gauge peaks as the primary outcome, uses future radar echoes for a secondary grid benchmark, and identifies echo strength for prospective testing. Measured-wind transport did not improve proxy-label accuracy.
+
 New research uses the [ten-minute peak gauge target](../research/43-peak/ground_truth.py). The live champion below was trained on the earlier target.
 
 ## Official five-class champion, 8 December 2026

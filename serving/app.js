@@ -5,7 +5,7 @@ const zone = "Asia/Jerusalem";
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: zone, hour: "2-digit", minute: "2-digit"});
 const date = new Intl.DateTimeFormat("en-GB", {timeZone: zone, day: "numeric", month: "short"});
 const fullDate = new Intl.DateTimeFormat("en-GB", {timeZone: zone, weekday: "short", day: "numeric", month: "short"});
-const leads = [15, 30, 60];
+const leads = [0, 15, 30, 60];
 let place = "home";
 let sequence = 0;
 let request = null;
@@ -64,11 +64,11 @@ function render(data) {
     const panel = element("div", undefined, "forecast-row");
     const labels = element("div", undefined, "row-label");
     const title = element("div", undefined, "row-title");
-    const targetTime = element("time", localTime(row.target_at, now), "clock");
+    const targetTime = element("time", row.lead_minutes === 0 && !stale ? "Now" : localTime(row.target_at, now), "clock");
     targetTime.dateTime = row.target_at;
-    title.append(targetTime, element("span", "+" + row.lead_minutes + "m", "lead"));
+    title.append(targetTime, element("span", row.lead_minutes === 0 ? "0m" : "+" + row.lead_minutes + "m", "lead"));
     labels.append(title);
-    if (new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
+    if (row.lead_minutes > 0 && new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
     panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);
   }

@@ -84,7 +84,7 @@ def forecast(snapshot, location, place, now):
             raise ValueError("Invalid forecast parameters")
         rows.append(dict(lead_minutes=lead, target_at=utc(row["target_time"]),
                          experimental=row["experimental"], probabilities=[1-wet]+[wet*s for s in shares]))
-    if [r["lead_minutes"] for r in rows] != [15, 30, 60]:
+    if [r["lead_minutes"] for r in rows] != [0, 15, 30, 60]:
         raise ValueError("Incomplete forecast horizons")
     return dict(place=place, status="fresh" if age <= FRESH_SECONDS else "stale",
                 issued_at=utc(issue), scan_at=utc(scan), classes=CLASSES, forecasts=rows)

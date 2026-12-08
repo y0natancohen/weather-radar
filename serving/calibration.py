@@ -15,4 +15,8 @@ def horizon_models():
     models = {15: load_model()}
     for lead, counts in EXPERIMENTAL_WET_COUNTS.items():
         models[lead] = coefficients[str(lead)], [n / sum(counts) for n in counts]
+    # Both clocks project ten minutes from the last scan: age five plus lead five, or age ten at issue.
+    point_lock = archive.parents[1] / "07-point/lock.json"
+    occurrence = json.loads(point_lock.read_bytes())["finalist"]["maps"]["5/5"]
+    models[0] = occurrence, models[15][1]
     return models

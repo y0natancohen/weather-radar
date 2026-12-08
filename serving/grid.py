@@ -19,9 +19,12 @@ from calibration import HORIZONS, horizon_models
 from rain import EAST, NORTH, SOUTH, WEST
 
 
+LIVE_HORIZONS = (0,) + HORIZONS
+
+
 def build_grid(slot, frames):
     """Project each horizon at its own lead from the latest available scan."""
-    steps = tuple((10 + horizon) // 5 for horizon in HORIZONS)
+    steps = tuple((10 + horizon) // 5 for horizon in LIVE_HORIZONS)
     live.cv2.setNumThreads(1)
     shape = (2 * live.HALF_SCORE,) * 2
     if any(mask.any() for mask, _ in frames[-2:]):
@@ -33,7 +36,7 @@ def build_grid(slot, frames):
     models = horizon_models()
     issue = int(slot.timestamp())
     leads = []
-    for horizon, field in zip(HORIZONS, growth, strict=True):
+    for horizon, field in zip(LIVE_HORIZONS, growth, strict=True):
         coeff, shares = models[horizon]
         # Match the two-cell neighborhood margin used in the point forecaster.
         wet = live.compare.study.prior.growth_probability(field[2:-2, 2:-2].astype(float), coeff)
@@ -81,8 +84,8 @@ def refresh(path):
                 logging.warning("IMS radar unavailable for %s: %s", slot.isoformat(), exc)
                 continue
             snapshot = build_grid(slot, frames)
-            if snapshot["generated_at"] >= snapshot["leads"][0]["target_time"]:
-                raise TimeoutError("The earliest target has already passed")
+            if snapshot["generated_at"] >= issue + 15 * 60:
+                raise TimeoutError("The +15 minute target has already passed")
             write_snapshot(path, snapshot)
             return issue
     raise live.RadarUnavailable("No usable IMS radar sequence for the last three issue times")

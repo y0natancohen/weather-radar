@@ -16,7 +16,7 @@ def snapshot(issue):
                           west=0, east=10, south=-5, north=5),
                 leads=[dict(minutes=h, target_time=issue+60*h, experimental=h!=15,
                             wet_shares=[.1,.2,.3,.4], wet_probability=[[.1,.2],[.3,p]])
-                       for h,p in [(15,.1),(30,.2),(60,.4)]])
+                       for h,p in [(0,.3),(15,.1),(30,.2),(60,.4)]])
 
 
 class MobileForecastTest(unittest.TestCase):
@@ -28,7 +28,8 @@ class MobileForecastTest(unittest.TestCase):
         result = mobile.forecast(self.grid, (0,5), "home", self.issue+60)
         self.assertEqual(result["classes"], ["dry","very light","light","moderate","heavy"])
         self.assertEqual(result["status"], "fresh")
-        for row,wet in zip(result["forecasts"],(.1,.2,.4)):
+        self.assertEqual([r["lead_minutes"] for r in result["forecasts"]], [0,15,30,60])
+        for row,wet in zip(result["forecasts"],(.3,.1,.2,.4)):
             self.assertAlmostEqual(sum(row["probabilities"]),1)
             self.assertAlmostEqual(row["probabilities"][0],1-wet)
             self.assertAlmostEqual(row["probabilities"][-1],wet*.4)

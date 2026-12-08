@@ -72,3 +72,4 @@ h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 650; }
   .key{width:9px;height:9px;margin-right:6px}
 }
 @media(max-width:355px){.mast-inner,main{width:calc(100% - 20px)}}
+@media(max-width:355px){.locations button{padding-inline:5px}}

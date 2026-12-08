@@ -1,0 +1,1 @@
+* * * * * /usr/bin/flock -n "$HOME/.weather-radar-champion.lock" /usr/bin/python3 "$HOME/weather-radar-serving/serving/champion.py" 2>&1 | /usr/bin/logger -t weather-radar-champion

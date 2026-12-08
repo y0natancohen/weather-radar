@@ -1,0 +1,674 @@
+{
+ "array_hashes": {
+  "issue": "9d450aa578b6024a1e6c37e1cea4b5422916eb7b800e0ae7ac8b2f92d6ab913c",
+  "lead": "a507e09d8001c4dbe7805e996d5e5c9d9ed4eb3fdcbdbb03ac392d1b5ea42bb0",
+  "split": "6fae82b478c38e3501d4af88402297e74aa185c3c34e1af47fcaeaeb5b3ee8bb",
+  "y": "fb4502f1ad9ec93021dd25c06402ea94a3c137d36fa86d97b713a02dddca77ba",
+  "active": "6b0aea68bacda5fee4db620ff6e66a58a2cff0cb3cb0fc5c4bbdeabf017f15c3",
+  "reference": "554b07ea9e52666fdd37841a267be26aa52bef3eb8c397a0d66fe76b8c39dd54",
+  "strength": "1e982b416034c730113a9834a380734932af42dd01493eafaa0c9c841162bce5",
+  "X": "566c5bd998b66c3002dc6b116a87d14b367c925e0ae8c94480f9ec1fca2619e9",
+  "prev_y": "b5bcc3d599ef4ea73dd84579beabace4b2a7832015fe5073026a0b8732033c9d",
+  "storm": "5acb5d31b8cac1b95a5d4a41a340601937e7440a6ca504cc875966fa4760a732",
+  "names": "2a1ccbee74bf46992cbea90c0307691228ef8fcd8ed5e53544462afa73370d6b"
+ },
+ "panels": {
+  "confirmation_15": {
+   "cases": 3536,
+   "active": 1570,
+   "active_classes": [
+    1160,
+    260,
+    45,
+    71,
+    34
+   ],
+   "sources": {
+    "core": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    },
+    "local": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    },
+    "path": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    },
+    "donor": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    },
+    "wind": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    },
+    "radargeom": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    },
+    "humidity": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    },
+    "pressure": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    },
+    "satstatic": {
+     "active": 1505,
+     "wet": 400,
+     "storms": 5
+    },
+    "satpath": {
+     "active": 1476,
+     "wet": 398,
+     "storms": 4
+    },
+    "disagreement": {
+     "active": 1570,
+     "wet": 410,
+     "storms": 5
+    }
+   },
+   "complete": {
+    "active": 1476,
+    "wet": 398,
+    "storms": 4
+   }
+  },
+  "confirmation_30": {
+   "cases": 3533,
+   "active": 1595,
+   "active_classes": [
+    1187,
+    258,
+    45,
+    71,
+    34
+   ],
+   "sources": {
+    "core": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    },
+    "local": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    },
+    "path": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    },
+    "donor": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    },
+    "wind": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    },
+    "radargeom": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    },
+    "humidity": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    },
+    "pressure": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    },
+    "satstatic": {
+     "active": 1528,
+     "wet": 400,
+     "storms": 4
+    },
+    "satpath": {
+     "active": 1505,
+     "wet": 400,
+     "storms": 4
+    },
+    "disagreement": {
+     "active": 1595,
+     "wet": 408,
+     "storms": 4
+    }
+   },
+   "complete": {
+    "active": 1505,
+    "wet": 400,
+    "storms": 4
+   }
+  },
+  "confirmation_60": {
+   "cases": 3527,
+   "active": 1625,
+   "active_classes": [
+    1220,
+    255,
+    45,
+    71,
+    34
+   ],
+   "sources": {
+    "core": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    },
+    "local": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    },
+    "path": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    },
+    "donor": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    },
+    "wind": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    },
+    "radargeom": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    },
+    "humidity": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    },
+    "pressure": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    },
+    "satstatic": {
+     "active": 1555,
+     "wet": 400,
+     "storms": 4
+    },
+    "satpath": {
+     "active": 1423,
+     "wet": 374,
+     "storms": 4
+    },
+    "disagreement": {
+     "active": 1625,
+     "wet": 405,
+     "storms": 4
+    }
+   },
+   "complete": {
+    "active": 1423,
+    "wet": 374,
+    "storms": 4
+   }
+  },
+  "selection_15": {
+   "cases": 6382,
+   "active": 839,
+   "active_classes": [
+    753,
+    77,
+    5,
+    4,
+    0
+   ],
+   "sources": {
+    "core": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    },
+    "local": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    },
+    "path": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    },
+    "donor": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    },
+    "wind": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    },
+    "radargeom": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    },
+    "humidity": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    },
+    "pressure": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    },
+    "satstatic": {
+     "active": 765,
+     "wet": 75,
+     "storms": 6
+    },
+    "satpath": {
+     "active": 741,
+     "wet": 75,
+     "storms": 6
+    },
+    "disagreement": {
+     "active": 839,
+     "wet": 86,
+     "storms": 6
+    }
+   },
+   "complete": {
+    "active": 741,
+    "wet": 75,
+    "storms": 6
+   }
+  },
+  "selection_30": {
+   "cases": 6379,
+   "active": 944,
+   "active_classes": [
+    857,
+    77,
+    5,
+    5,
+    0
+   ],
+   "sources": {
+    "core": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    },
+    "local": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    },
+    "path": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    },
+    "donor": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    },
+    "wind": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    },
+    "radargeom": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    },
+    "humidity": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    },
+    "pressure": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    },
+    "satstatic": {
+     "active": 867,
+     "wet": 70,
+     "storms": 6
+    },
+    "satpath": {
+     "active": 812,
+     "wet": 67,
+     "storms": 6
+    },
+    "disagreement": {
+     "active": 944,
+     "wet": 87,
+     "storms": 6
+    }
+   },
+   "complete": {
+    "active": 812,
+    "wet": 67,
+    "storms": 6
+   }
+  },
+  "selection_60": {
+   "cases": 6373,
+   "active": 1074,
+   "active_classes": [
+    988,
+    76,
+    5,
+    5,
+    0
+   ],
+   "sources": {
+    "core": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    },
+    "local": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    },
+    "path": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    },
+    "donor": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    },
+    "wind": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    },
+    "radargeom": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    },
+    "humidity": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    },
+    "pressure": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    },
+    "satstatic": {
+     "active": 993,
+     "wet": 62,
+     "storms": 6
+    },
+    "satpath": {
+     "active": 835,
+     "wet": 58,
+     "storms": 6
+    },
+    "disagreement": {
+     "active": 1074,
+     "wet": 86,
+     "storms": 6
+    }
+   },
+   "complete": {
+    "active": 835,
+    "wet": 58,
+    "storms": 6
+   }
+  },
+  "train_15": {
+   "cases": 28849,
+   "active": 8040,
+   "active_classes": [
+    6924,
+    806,
+    129,
+    133,
+    48
+   ],
+   "sources": {
+    "core": {
+     "active": 8040,
+     "wet": 1116,
+     "storms": 49
+    },
+    "local": {
+     "active": 6164,
+     "wet": 1096,
+     "storms": 47
+    },
+    "path": {
+     "active": 8040,
+     "wet": 1116,
+     "storms": 49
+    },
+    "donor": {
+     "active": 8039,
+     "wet": 1116,
+     "storms": 49
+    },
+    "wind": {
+     "active": 8039,
+     "wet": 1116,
+     "storms": 49
+    },
+    "radargeom": {
+     "active": 8039,
+     "wet": 1116,
+     "storms": 49
+    },
+    "humidity": {
+     "active": 8040,
+     "wet": 1116,
+     "storms": 49
+    },
+    "pressure": {
+     "active": 8026,
+     "wet": 1116,
+     "storms": 49
+    },
+    "satstatic": {
+     "active": 881,
+     "wet": 141,
+     "storms": 20
+    },
+    "satpath": {
+     "active": 840,
+     "wet": 136,
+     "storms": 19
+    },
+    "disagreement": {
+     "active": 8040,
+     "wet": 1116,
+     "storms": 49
+    }
+   },
+   "complete": {
+    "active": 677,
+    "wet": 136,
+    "storms": 19
+   }
+  },
+  "train_30": {
+   "cases": 28823,
+   "active": 8211,
+   "active_classes": [
+    7105,
+    798,
+    127,
+    133,
+    48
+   ],
+   "sources": {
+    "core": {
+     "active": 8211,
+     "wet": 1106,
+     "storms": 48
+    },
+    "local": {
+     "active": 6321,
+     "wet": 1081,
+     "storms": 45
+    },
+    "path": {
+     "active": 8211,
+     "wet": 1106,
+     "storms": 48
+    },
+    "donor": {
+     "active": 8210,
+     "wet": 1106,
+     "storms": 48
+    },
+    "wind": {
+     "active": 8210,
+     "wet": 1106,
+     "storms": 48
+    },
+    "radargeom": {
+     "active": 8210,
+     "wet": 1106,
+     "storms": 48
+    },
+    "humidity": {
+     "active": 8211,
+     "wet": 1106,
+     "storms": 48
+    },
+    "pressure": {
+     "active": 8196,
+     "wet": 1106,
+     "storms": 48
+    },
+    "satstatic": {
+     "active": 903,
+     "wet": 138,
+     "storms": 23
+    },
+    "satpath": {
+     "active": 838,
+     "wet": 133,
+     "storms": 23
+    },
+    "disagreement": {
+     "active": 8211,
+     "wet": 1106,
+     "storms": 48
+    }
+   },
+   "complete": {
+    "active": 681,
+    "wet": 133,
+    "storms": 23
+   }
+  },
+  "train_60": {
+   "cases": 28799,
+   "active": 8412,
+   "active_classes": [
+    7347,
+    761,
+    129,
+    127,
+    48
+   ],
+   "sources": {
+    "core": {
+     "active": 8412,
+     "wet": 1065,
+     "storms": 48
+    },
+    "local": {
+     "active": 6522,
+     "wet": 1032,
+     "storms": 47
+    },
+    "path": {
+     "active": 8412,
+     "wet": 1065,
+     "storms": 48
+    },
+    "donor": {
+     "active": 8411,
+     "wet": 1065,
+     "storms": 48
+    },
+    "wind": {
+     "active": 8411,
+     "wet": 1065,
+     "storms": 48
+    },
+    "radargeom": {
+     "active": 8411,
+     "wet": 1065,
+     "storms": 48
+    },
+    "humidity": {
+     "active": 8412,
+     "wet": 1065,
+     "storms": 48
+    },
+    "pressure": {
+     "active": 8390,
+     "wet": 1065,
+     "storms": 48
+    },
+    "satstatic": {
+     "active": 939,
+     "wet": 134,
+     "storms": 20
+    },
+    "satpath": {
+     "active": 813,
+     "wet": 130,
+     "storms": 20
+    },
+    "disagreement": {
+     "active": 8412,
+     "wet": 1065,
+     "storms": 48
+    }
+   },
+   "complete": {
+    "active": 657,
+    "wet": 130,
+    "storms": 20
+   }
+  }
+ }
+}

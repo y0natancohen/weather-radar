@@ -35,7 +35,7 @@ h1 { font-size: clamp(34px,5vw,54px); font-weight: 650; letter-spacing: -.065em;
 .crosshair { border: 1.5px solid; border-radius:50%; }
 .crosshair::after { content:""; position:absolute; inset:4px; background:currentColor; border-radius:50%; }
 #notice { margin-top: 20px; line-height: 1.55; }
-.retry { margin-top:12px; border:1px solid var(--line); padding:10px 16px; border-radius:8px; background:white; color:#183b38; }
+.locations .retry { background:#204640; color:white; }
 .outlook { margin-top: 24px; padding: 24px 28px 17px; border-radius: 18px; background: #112f32; color: #f4f9ef; }
 h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 650; }
 .freshness { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:650; color:#baedca; }
@@ -64,7 +64,7 @@ h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 650; }
   .mast-inner{height:50px}
   .brand {font-size:17px}.radar-mark{width:27px;height:27px}
   main{padding-top:22px}.intro{display:block}
-  .locations{margin-top:13px}.locations button{min-height:39px}
+  .locations{margin-top:13px}.locations button{min-height:39px;padding-inline:9px;gap:5px}
   .outlook{margin-top:17px;padding:17px 16px 13px;border-radius:14px}
   h2{font-size:21px}.forecast-row{grid-template-columns:100px minmax(0,1fr);gap:10px;padding:10px 0}
   .clock{font-size:18px}.lead{font-size:11px}.row-title{gap:6px}.bar{height:15px}

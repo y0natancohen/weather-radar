@@ -18,13 +18,13 @@ for (const [i, name] of classNames.entries()) {
 }
 
 function displayPercentages(probabilities) {
-  // Allocate fractional hundredths together so the five displayed percentages total 100.
-  const scaled = probabilities.map((p) => p * 10000);
+  // Round the classes together so the five displayed percentages total 100.
+  const scaled = probabilities.map((p) => p * 100);
   const units = scaled.map(Math.floor);
-  const remaining = 10000 - units.reduce((a, b) => a + b, 0);
+  const remaining = 100 - units.reduce((a, b) => a + b, 0);
   const order = units.map((_, i) => i).sort((a, b) => (scaled[b] - units[b]) - (scaled[a] - units[a]));
   for (const i of order.slice(0, remaining)) units[i]++;
-  return units.map((n) => (n / 100) + "%");
+  return units.map((n) => n + "%");
 }
 
 

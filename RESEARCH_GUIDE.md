@@ -1,5 +1,7 @@
 # Tel Aviv rain forecast research guide
 
+For current model roles, the peak-target evaluation contract and the next experiment, start with the [research roadmap](RESEARCH_ROADMAP.md). The original +15 protocol and its prospective ledger remain reproducible below.
+
 ## What we want to predict
 
 Someone in Tel Aviv deciding when to go out needs probabilities at a specific place and time. Every five minutes, issue probabilities for the peak rain around each target timestamp. The official model covers +15 minutes. Evaluate +5, +10, +30 and +60 separately when developing other leads. A good +15 result alone cannot qualify an hour-ahead forecast.
@@ -38,7 +40,7 @@ Score active wet and active dry times separately. Look at starts, continuing rai
 * Use inputs available at issue. The frozen setup uses four radar scans spaced five minutes apart, ending ten minutes before issue. Simulate the gauge reporting delay with an hour ending 20 minutes before issue. For live runs record actual availability. A missing feed must be distinguishable from a valid zero.
 * Keep a simple reference. The official calibrated-growth champion maps one projected radar score to rain probability and uses fixed conditional wet-intensity shares. The paired challenger adjusts occurrence and intensity with radar and delayed gauge data. The historical champion predates direct ordinal training. [Frozen model](research/37-transitions/lock.json) · [Training-objective trial](research/34-ordinal/scores.json)
 
-## How to evaluate and decide
+## Original +15 champion evaluation and promotion rules
 
 **Primary metric: normalized RPS on active weather at +15.** For each of the four boundaries (at least very light, light, moderate, heavy), compare the forecast probability with the observed yes/no indicator. Square the error and average the four results. Zero is perfect. A confident prediction two classes away crosses two boundaries. Report raw RPS and relative reduction against the same baseline. A 1% reduction in error is different from a one-percentage-point change in forecast rain probability.
 
@@ -48,7 +50,7 @@ Score active wet and active dry times separately. Look at starts, continuing rai
 4. For promotion, repeat the gates on independent confirmation, preserve very-light/light skill, and avoid increases in fully dry-day mean risk or 10% alert frequency. Use paired seven-calendar-day resampling for the 95% interval of active-RPS gain; its lower bound must be positive. Report how many storms improved and whether one long storm dominates. Keep the official model if evidence is inconclusive.
 5. Keep the forward comparison frozen for December 9, 2026 through February 28, 2027, Israel time. Record predictions before outcomes, exclude episodes spanning the start, and report gaps and missed storms. No backfilled forecasts. Further challengers need their own prospectively frozen comparison. [Decision protocol](research/37-transitions/PROTOCOL.md)
 
-## What we have learned and what to try next
+## Findings from the original +15 study
 
 The radar-and-gauge challenger leads the official champion by 0.87% on pooled active RPS after its training period. The 13 reviewed confirmation storms gave a 0.79% gain with a 95% interval from a 3.01% loss to a 4.50% gain. The official champion won wet-target comparisons on three additional archive-gap storms. Those dates had appeared in earlier research. Keep both model roles explicit. [Historical results](research/36-active-weather/RESULTS.md) · [Additional storms](research/37-transitions/freshness.md)
 

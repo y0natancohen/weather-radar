@@ -2,6 +2,10 @@
 
 [Next-session roadmap and current evaluation requirements](../RESEARCH_ROADMAP.md)
 
+## Official Tel Aviv Coast binary champion
+
+The owner promoted the phase 43 Coast wet probability with the frozen phase 47 all-source adjustment at +15, +30 and +60 minutes. Apply the adjustment on the phase 43 reference's per-lead active gate. Use the reference wet probability on quiet issues. The output is the probability of measurable rain in the ten-minute verifying window at Coast. The February comparison selected zero weight on the phase 48 multi-station model. On 4,790 matched later active cases the champion scored 0.12841 Brier versus 0.13783 for the reference. On active dry cases its mean wet probability rose from 10.25% to 12.08%. [Endpoint and inputs](../serving/README.md) · [Frozen fit](../research/47-gauge-fusion/coast-correction-fit.json) · [Historical evaluation](../research/47-gauge-fusion/RESULTS.md)
+
 The [six multisource gauge experiments](../research/46-multisource/RESULTS.md) retained the peak finalist. At +60 the all-input linear correction improved later active RPS by 2.34% and won four of five storms, but increased wet probability on dry active cases by 1.52 percentage points.
 
 The [one-hour motion study and forward comparison](../research/45-forward60/README.md) retained the phase 43 specialist blend as the peak-target research finalist. Neither motion round improved both endpoints consistently. Echo strength and two motion variants enter prospective observation.

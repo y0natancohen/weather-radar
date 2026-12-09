@@ -1,10 +1,12 @@
-"""Loopback HTTP inference for the official +15-minute champion (Python 3.6+)."""
+"""Loopback HTTP inference for the five-class and Coast binary champions (Python 3.6+)."""
 import argparse
 import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import math
 from pathlib import Path
+
+import coast_binary
 
 LOCK = Path(__file__).resolve().parents[1] / "research/37-transitions/lock.json"
 DIGEST = "0fbc6d6c50e21653ce794fc0c343eea628391c99464d0a0480b7b2c30753465c"
@@ -43,22 +45,29 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self.reply(200, {"status":"ready", "lock_sha256":DIGEST})
+            self.reply(200, {"status":"ready", "lock_sha256":DIGEST, "coast_binary_sha256":coast_binary.DIGEST})
         else:
             self.reply(404, {"error":"Unknown endpoint"})
 
     def do_POST(self):
-        if self.path != "/predict":
+        if self.path not in ("/predict", "/predict/coast"):
             self.reply(404, {"error":"Unknown endpoint"})
             return
         try:
             size = int(self.headers["Content-Length"])
-            if not 0 < size <= 1024:
-                raise ValueError("Expected a JSON body of at most 1024 bytes")
+            limit = 16384 if self.path == "/predict/coast" else 1024
+            if not 0 < size <= limit:
+                raise ValueError("Expected a JSON body of at most %d bytes" % limit)
             data = json.loads(self.rfile.read(size))
-            if not isinstance(data,dict) or set(data) != {"growth"}:
-                raise ValueError("Expected one field named growth")
-            result = predict(self.server.model, data["growth"])
+            if self.path == "/predict/coast":
+                required = {"lead_minutes", "reference_wet_probability", "active", "features"}
+                if not isinstance(data, dict) or set(data) != required:
+                    raise ValueError("Expected lead_minutes, reference_wet_probability, active and features")
+                result = coast_binary.predict(self.server.coast_model, **data)
+            else:
+                if not isinstance(data,dict) or set(data) != {"growth"}:
+                    raise ValueError("Expected one field named growth")
+                result = predict(self.server.model, data["growth"])
         except (ValueError, TypeError) as exc:
             self.reply(400, {"error":str(exc)})
             return
@@ -72,6 +81,7 @@ def main():
     model = load_model()
     server = HTTPServer(("127.0.0.1", args.port), Handler)
     server.model = model
+    server.coast_model = coast_binary.load_model()
     try:
         server.serve_forever()
     finally:

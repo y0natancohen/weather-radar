@@ -3,24 +3,28 @@
 import argparse
 import json
 import pickle
+import sys
 from datetime import datetime
 
 import numpy as np
-from correction import corrected, design
 from experiment import HERE, predict
 from features47 import LEADS, Network
 from panel import CACHE, CLOCK, index
 
+sys.path.insert(0, str(HERE.parents[1] / "serving"))
+import coast_binary
+
 
 def coast_correction(features, names, lead, incumbent):
-    fit = json.loads((HERE / "coast-correction-fit.json").read_text())
+    fit = coast_binary.load_model()
     if names != fit["fields"]:
         raise ValueError("Incompatible correction feature order")
-    p = np.array([incumbent])
-    r = np.array([[0, 0, lead, 0, 1, 1]])
-    x = design((features, names, r, p), set(fit["families"]))
-    parms = tuple(np.asarray(fit[k]) for k in ("mean", "scale", "coefficients"))
-    return float((p + fit["weight"] * (corrected(x, p, parms) - p))[0])
+    weather = {
+        name: float(value)
+        for name, value in zip(names, features[0], strict=True)
+        if not name.startswith("base_") and np.isfinite(value)
+    }
+    return coast_binary.predict(fit, lead, incumbent, True, weather)["wet_probability"]
 
 
 def main():

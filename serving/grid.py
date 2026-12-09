@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/38-forward"))
 import live_inputs as live
 from calibration import HORIZONS, horizon_models
-from rain import EAST, NORTH, SOUTH, WEST
+from geometry import OVERLAY
 
 
 LIVE_HORIZONS = (0,) + HORIZONS
@@ -46,8 +46,7 @@ def build_grid(slot, frames):
     size = shape[0] - 4
     return dict(version=1, issue_time=issue, scan_time=issue-600, generated_at=int(time.time()),
                 grid=dict(width=size, height=size, x0=live.CENTER[0]-live.HALF_SCORE+2,
-                          y0=live.CENTER[1]-live.HALF_SCORE+2, image_size=940,
-                          west=WEST, east=EAST, south=SOUTH, north=NORTH),
+                          y0=live.CENTER[1]-live.HALF_SCORE+2, **OVERLAY),
                 leads=leads)
 
 

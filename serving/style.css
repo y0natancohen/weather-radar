@@ -82,3 +82,25 @@ h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 650; }
 .outlook-head { align-items:baseline; }
 .bar b, .scan { font-variant-numeric:tabular-nums; }
 ::selection { background:#b6e7d9; color:#112f32; }
+
+.observation { margin-top:22px; padding:20px 26px; border:1px solid var(--line); border-radius:18px; background:#fff; }
+.observation-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; }
+.observation-head h2 { font-size:21px; }
+#observation-place { font-size:13px; font-weight:600; color:var(--muted); }
+#conditions { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin:15px 0 10px; }
+#conditions button { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px; min-height:44px; font-size:14px; font-weight:600; color:#15383a; background:white; border:1px solid var(--line); border-radius:8px; }
+#conditions .key { width:10px; height:10px; margin:0; flex-shrink:0; }
+#conditions button[aria-pressed=true] { border:2px solid #245751; background:#edf6f2; }
+#conditions button:disabled { opacity:.58; }
+#tag-state { font-size:14px; line-height:1.5; font-variant-numeric:tabular-nums; }
+#tag-state.expiring { color:#895306; font-weight:650; }
+#tag-message,#reminder-info { font-size:13px; line-height:1.5; color:var(--muted); }
+#tag-message.error,#reminder-info.error { color:#972f29; }
+.text-action { border:0; background:transparent; padding:0 4px; min-height:44px; color:#235e57; text-decoration:underline; font-weight:600; }
+.reminder { margin-top:10px; border-top:1px solid #e6eae5; padding-top:2px; }
+.reminder label { display:inline-flex; align-items:center; min-height:44px; gap:8px; font-size:14px; cursor:pointer; }
+.reminder input { margin:0; width:18px; height:18px; accent-color:#245751; }
+@media(max-width:640px) {
+  .observation { margin-top:16px; padding:16px; border-radius:14px; }
+  #conditions { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

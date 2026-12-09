@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#112f32">
   <title>Rain forecast · Tel Aviv Radar</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script defer src="/bars.js"></script>
   <script defer src="/app.js"></script>
+  <script defer src="/observations.js"></script>
 </head>
 <body>
   <header class="mast">
@@ -19,12 +22,28 @@
   <main>
     <div class="intro">
       <h1>Rain forecast</h1>
-      <div class="locations" role="group" aria-label="Forecast location">
+      <div class="locations" role="group" aria-label="Forecast and observation location">
         <button type="button" id="home" aria-pressed="true"><span class="house" aria-hidden="true"></span>Home</button>
         <button type="button" id="current" aria-pressed="false"><span class="crosshair" aria-hidden="true"></span>Use my location</button>
         <button type="button" class="retry" id="retry" hidden>Try again</button>
       </div>
     </div>
+    <section class="observation" aria-labelledby="observation-heading">
+      <div class="observation-head">
+        <h2 id="observation-heading">What do you see now?</h2>
+        <span id="observation-place"></span>
+      </div>
+      <div id="conditions" role="group" aria-labelledby="observation-heading"></div>
+      <p id="tag-state">Checking last tag…</p>
+      <p id="tag-message" role="status"></p>
+      <p id="pending-count" role="status" hidden></p>
+      <button class="text-action" id="retry-tag" type="button" hidden>Retry save</button>
+      <button class="text-action" id="discard-tag" type="button" hidden></button>
+      <div class="reminder">
+        <label><input id="expiry-reminder" type="checkbox" disabled> Notify me when my tag expires</label>
+        <p id="reminder-info" role="status"></p>
+      </div>
+    </section>
     <p id="notice" role="status" aria-live="polite">Loading forecast…</p>
     <div id="result" hidden>
       <section class="outlook" aria-labelledby="outlook-heading">

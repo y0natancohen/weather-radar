@@ -28,11 +28,11 @@ The private mobile page offers Home and foreground phone location. The Jetson se
 
 **HTTP API** — POST `/api/forecast` with `Content-Type: application/json` and either `{"place":"home"}` or a JSON object with numeric `latitude` and `longitude`. A successful response has `issued_at`, `scan_at` (ISO 8601 UTC), `status`, `classes`, and `forecasts`. Each forecast includes `lead_minutes`, `target_at`, `experimental`, and an ordered array of five probability fractions. The page displays local Israel times. Each colored bar segment shows its percentage and class when the label fits. HTTP 422 means outside the modeled area. HTTP 503 means data unavailable or expired. Each response carries its original issue and target times. The handler keeps request coordinates out of logs.
 
-**Local preview.** Prepare a private home location file with numeric latitude and longitude fields, and run these commands from the checkout. The research environment needs Python 3.12. The web process uses only the Python standard library and supports Python 3.6+.
+**Local preview.** Prepare a private home location file with numeric latitude and longitude fields, and run these commands from the checkout. The research environment needs Python 3.12. The host web process and expiry worker support Python 3.6+ and use the system python3-cryptography package to sign Web Push requests.
 
 ```sh
 uv run --locked python serving/grid.py --output /tmp/rain-grid.json
-python3 serving/mobile.py --snapshot /tmp/rain-grid.json --location .location.json
+uv run --locked python serving/mobile.py --snapshot /tmp/rain-grid.json --location .location.json
 ```
 
 **Headless Jetson.** Place the checkout in `~/weather-radar-mobile` and the private location in `~/.local/share/weather-radar-mobile/home.json` with mode 600. Create the private data directory and build the grid worker once from a minimal context. The container uses the locked research environment and a read-only checkout. The host serves the page on loopback port 8767.
@@ -42,7 +42,24 @@ mkdir -p -m 700 ~/.local/share/weather-radar-mobile/data
 tar -cf - pyproject.toml uv.lock serving/Dockerfile.grid | docker build -f serving/Dockerfile.grid -t weather-radar-grid:local -
 ```
 
-Add the two lines from [mobile.cron](mobile.cron) to the service user's existing crontab. The grid job checks for a new five-minute slot once per minute and retries when IMS frames arrive late. Writes are atomic. A failed update preserves the previous snapshot. Enable private HTTPS once on the Jetson with `sudo tailscale serve --bg --https=443 http://127.0.0.1:8767`. Open the private HTTPS URL on a phone signed into the same Tailscale network. Foreground location requires browser permission. This deployment uses Tailscale Serve and does not enable public Funnel.
+Save an operator contact URI (HTTPS or mailto) in the private file `~/.local/share/weather-radar-mobile/push-contact`. The expiry worker supplies it to the push provider as the VAPID subject. Add the three lines from [mobile.cron](mobile.cron) to the service user's existing crontab. The grid job checks for a new five-minute slot once per minute and retries when IMS frames arrive late. Writes are atomic. A failed update preserves the previous snapshot. Enable private HTTPS once on the Jetson with `sudo tailscale serve --bg --https=443 http://127.0.0.1:8767`. Open the private HTTPS URL on a phone signed into the same Tailscale network. Foreground location requires browser permission. This deployment uses Tailscale Serve and does not enable public Funnel.
+
+## Manual observations
+
+The live page accepts tags at Home or the current phone location. All authorized visitors share one observer timeline on this private installation. A weather tap covers its location from the tap time until the next tap or twenty minutes, whichever comes first. No data ends coverage immediately without requiring a location fix. The browser uses the server clock for the elapsed and remaining time. Expiry applies while the page is closed. A dry label requires an explicit observation.
+
+The web process stores confirmed events in `observations.sqlite3` beside the grid snapshot. It stores the device subscriptions and VAPID signing key in `reminders.sqlite3`. Keep both databases in the private application data directory. Protect backups of both files. Rebuilding the replay archive does not affect either database. The notification worker checks the latest tag every five seconds. It sends an empty push to each opted-in device, which displays the reminder locally. On iPhone or iPad, add the site to the Home Screen, open it there, and enable the expiry reminder.
+
+Use the following commands on the host to export observations or match forecast targets. The outputs contain location data and belong in private storage. Target input is JSONL with numeric `latitude`, `longitude`, and `target_at` in UTC epoch milliseconds. The match uses the radar pixel and target time. It emits only covered targets and includes the age of the matched observation in milliseconds. Event and interval exports keep eyewitness source identity separate from gauge measurements. Interval starts are inclusive and ends exclusive.
+
+```sh
+db="$HOME/.local/share/weather-radar-mobile/data/observations.sqlite3"
+python3 serving/eyewitness.py --db "$db" --export events
+python3 serving/eyewitness.py --db "$db" --export intervals
+python3 serving/match_observations.py --db "$db" < private-targets.jsonl
+```
+
+Use `python3 serving/import_home_reports.py --db "$db" --location "$HOME/.local/share/weather-radar-mobile/home.json" < home-rain-ground-truth.json` to load the private chat log. The importer preserves report timestamps, marks the source as `eyewitness_chat`, and treats a stop report as the end of coverage. Repeating an import deduplicates the same reports.
 
 ## Historical rainy-day replay
 

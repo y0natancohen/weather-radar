@@ -1,0 +1,369 @@
+{
+  "experiment": 5,
+  "fit": "Phase 47 radar-and-gauge boosting with random station masking, 2025",
+  "gauge_input_delay_minutes": 30,
+  "directions": {
+    "coast_to_kfar": {
+      "training_sites": [
+        "coast",
+        "dagan",
+        "ashdod",
+        "hadera"
+      ],
+      "training_eligible_rows": 316107,
+      "periods": {
+        "test": {
+          "official_verifier": "kfar",
+          "scores": {
+            "no_gauges": {
+              "active": {
+                "cases": 4311,
+                "wet": 1298,
+                "cells": 3,
+                "brier": 0.1807821068787765,
+                "by_lead": {
+                  "15": 0.15047976684712527,
+                  "30": 0.1889830594065266,
+                  "60": 0.20288349438267758
+                },
+                "by_site": {
+                  "1": 0.1807821068787765
+                }
+              },
+              "all": {
+                "cases": 11946,
+                "wet": 1332,
+                "cells": 3,
+                "brier": 0.06806688672221946,
+                "by_lead": {
+                  "15": 0.05457617756880667,
+                  "30": 0.0697793477952583,
+                  "60": 0.07984513480259343
+                },
+                "by_site": {
+                  "1": 0.06806688672221946
+                }
+              }
+            },
+            "only_named_donor": {
+              "active": {
+                "cases": 4311,
+                "wet": 1298,
+                "cells": 3,
+                "brier": 0.17222010890802442,
+                "by_lead": {
+                  "15": 0.1458597193034665,
+                  "30": 0.18117404025227607,
+                  "60": 0.18962656716833073
+                },
+                "by_site": {
+                  "1": 0.17222010890802442
+                }
+              },
+              "all": {
+                "cases": 11946,
+                "wet": 1332,
+                "cells": 3,
+                "brier": 0.06481078837757648,
+                "by_lead": {
+                  "15": 0.052913032431528326,
+                  "30": 0.06690237416140159,
+                  "60": 0.07461695853979952
+                },
+                "by_site": {
+                  "1": 0.06481078837757648
+                }
+              }
+            }
+          },
+          "gain": {
+            "active": 0.008561997970752078,
+            "all": 0.0032560983446429798
+          },
+          "availability": {
+            "any_donor_rate_active_cases": 4311,
+            "any_donor_rate_all_cases": 11946,
+            "per_rate_active_cases": {
+              "peer_nearestrate": 4311,
+              "peer_nearest30": 4311,
+              "peer_nearest60": 4311,
+              "peer_nearest120": 4311
+            },
+            "per_rate_all_cases": {
+              "peer_nearestrate": 11946,
+              "peer_nearest30": 11946,
+              "peer_nearest60": 11946,
+              "peer_nearest120": 11946
+            }
+          }
+        },
+        "spring": {
+          "official_verifier": "kfar",
+          "scores": {
+            "no_gauges": {
+              "active": {
+                "cases": 3000,
+                "wet": 696,
+                "cells": 3,
+                "brier": 0.13243419079418636,
+                "by_lead": {
+                  "15": 0.10804646726534115,
+                  "30": 0.1335099210285941,
+                  "60": 0.15574618408862378
+                },
+                "by_site": {
+                  "1": 0.13243419079418636
+                }
+              },
+              "all": {
+                "cases": 21450,
+                "wet": 816,
+                "cells": 3,
+                "brier": 0.024090239626032146,
+                "by_lead": {
+                  "15": 0.018999590865559503,
+                  "30": 0.02354446501090168,
+                  "60": 0.029726663001635265
+                },
+                "by_site": {
+                  "1": 0.024090239626032146
+                }
+              }
+            },
+            "only_named_donor": {
+              "active": {
+                "cases": 3000,
+                "wet": 696,
+                "cells": 3,
+                "brier": 0.12719094285372723,
+                "by_lead": {
+                  "15": 0.10266939427902759,
+                  "30": 0.12809302195230884,
+                  "60": 0.15081041232984527
+                },
+                "by_site": {
+                  "1": 0.12719094285372723
+                }
+              },
+              "all": {
+                "cases": 21450,
+                "wet": 816,
+                "cells": 3,
+                "brier": 0.023267300383375836,
+                "by_lead": {
+                  "15": 0.018083078465668437,
+                  "30": 0.022682363102619115,
+                  "60": 0.029036459581839952
+                },
+                "by_site": {
+                  "1": 0.023267300383375836
+                }
+              }
+            }
+          },
+          "gain": {
+            "active": 0.005243247940459134,
+            "all": 0.0008229392426563099
+          },
+          "availability": {
+            "any_donor_rate_active_cases": 3000,
+            "any_donor_rate_all_cases": 21447,
+            "per_rate_active_cases": {
+              "peer_nearestrate": 3000,
+              "peer_nearest30": 3000,
+              "peer_nearest60": 3000,
+              "peer_nearest120": 3000
+            },
+            "per_rate_all_cases": {
+              "peer_nearestrate": 21447,
+              "peer_nearest30": 21432,
+              "peer_nearest60": 21414,
+              "peer_nearest120": 21378
+            }
+          }
+        }
+      }
+    },
+    "kfar_to_coast": {
+      "training_sites": [
+        "kfar",
+        "dagan",
+        "ashdod",
+        "hadera"
+      ],
+      "training_eligible_rows": 295818,
+      "periods": {
+        "test": {
+          "official_verifier": "coast",
+          "scores": {
+            "no_gauges": {
+              "active": {
+                "cases": 4433,
+                "wet": 1199,
+                "cells": 3,
+                "brier": 0.1645935545723298,
+                "by_lead": {
+                  "15": 0.14011900364457675,
+                  "30": 0.17681997584430928,
+                  "60": 0.17684168422810329
+                },
+                "by_site": {
+                  "0": 0.1645935545723298
+                }
+              },
+              "all": {
+                "cases": 11946,
+                "wet": 1230,
+                "cells": 3,
+                "brier": 0.06366587223329485,
+                "by_lead": {
+                  "15": 0.05195785636816824,
+                  "30": 0.06636740380596585,
+                  "60": 0.07267235652575045
+                },
+                "by_site": {
+                  "0": 0.06366587223329485
+                }
+              }
+            },
+            "only_named_donor": {
+              "active": {
+                "cases": 4433,
+                "wet": 1199,
+                "cells": 3,
+                "brier": 0.15900988028777127,
+                "by_lead": {
+                  "15": 0.1351644813607698,
+                  "30": 0.1712181204575054,
+                  "60": 0.17064703904503856
+                },
+                "by_site": {
+                  "0": 0.15900988028777127
+                }
+              },
+              "all": {
+                "cases": 11946,
+                "wet": 1230,
+                "cells": 3,
+                "brier": 0.061457716115243366,
+                "by_lead": {
+                  "15": 0.0501304944918248,
+                  "30": 0.06428903534571988,
+                  "60": 0.06995361850818543
+                },
+                "by_site": {
+                  "0": 0.061457716115243366
+                }
+              }
+            }
+          },
+          "gain": {
+            "active": 0.005583674284558526,
+            "all": 0.002208156118051488
+          },
+          "availability": {
+            "any_donor_rate_active_cases": 4433,
+            "any_donor_rate_all_cases": 11946,
+            "per_rate_active_cases": {
+              "peer_nearestrate": 4433,
+              "peer_nearest30": 4433,
+              "peer_nearest60": 4433,
+              "peer_nearest120": 4433
+            },
+            "per_rate_all_cases": {
+              "peer_nearestrate": 11946,
+              "peer_nearest30": 11946,
+              "peer_nearest60": 11946,
+              "peer_nearest120": 11946
+            }
+          }
+        },
+        "spring": {
+          "official_verifier": "coast",
+          "scores": {
+            "no_gauges": {
+              "active": {
+                "cases": 2988,
+                "wet": 716,
+                "cells": 3,
+                "brier": 0.13507006597012008,
+                "by_lead": {
+                  "15": 0.11151113624012748,
+                  "30": 0.143739095068154,
+                  "60": 0.14995996660207872
+                },
+                "by_site": {
+                  "0": 0.13507006597012008
+                }
+              },
+              "all": {
+                "cases": 21444,
+                "wet": 792,
+                "cells": 3,
+                "brier": 0.022350288205708585,
+                "by_lead": {
+                  "15": 0.017340849488302473,
+                  "30": 0.022118740521491785,
+                  "60": 0.02759127460733149
+                },
+                "by_site": {
+                  "0": 0.022350288205708585
+                }
+              }
+            },
+            "only_named_donor": {
+              "active": {
+                "cases": 2988,
+                "wet": 716,
+                "cells": 3,
+                "brier": 0.1354757334629936,
+                "by_lead": {
+                  "15": 0.1091506399402098,
+                  "30": 0.14600730084183192,
+                  "60": 0.15126925960693904
+                },
+                "by_site": {
+                  "0": 0.1354757334629936
+                }
+              },
+              "all": {
+                "cases": 21444,
+                "wet": 792,
+                "cells": 3,
+                "brier": 0.02240055438274845,
+                "by_lead": {
+                  "15": 0.01698508480074198,
+                  "30": 0.02247936210447794,
+                  "60": 0.027737216243025442
+                },
+                "by_site": {
+                  "0": 0.02240055438274845
+                }
+              }
+            }
+          },
+          "gain": {
+            "active": -0.0004056674928735182,
+            "all": -5.0266177039865606e-05
+          },
+          "availability": {
+            "any_donor_rate_active_cases": 2988,
+            "any_donor_rate_all_cases": 21444,
+            "per_rate_active_cases": {
+              "peer_nearestrate": 2988,
+              "peer_nearest30": 2988,
+              "peer_nearest60": 2988,
+              "peer_nearest120": 2988
+            },
+            "per_rate_all_cases": {
+              "peer_nearestrate": 21444,
+              "peer_nearest30": 21444,
+              "peer_nearest60": 21444,
+              "peer_nearest120": 21444
+            }
+          }
+        }
+      }
+    }
+  }
+}

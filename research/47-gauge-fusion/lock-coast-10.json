@@ -1,0 +1,40 @@
+{
+  "winner": {
+    "hidden": "radar"
+  },
+  "selection": {
+    "hidden": {
+      "climate": 0.11595520040800716,
+      "radar": 0.07988755465940883,
+      "radar_linear": 0.08695321967487774,
+      "gauges": 0.11107695020967835,
+      "radar_local": 0.09795071148248695,
+      "radar_neighbors": 0.08159606880948415,
+      "radar_network": 0.08162127403404314,
+      "weather": 0.10375498923079118,
+      "radar_nwp": 0.08305284107562422,
+      "all_full": 0.08502402065168924,
+      "all_masked": 0.08314422130048196,
+      "all_linear": 0.087400557747718,
+      "all_shallow": 0.0852966381887626,
+      "all_deep": 0.0827464413919879,
+      "no_meters": 0.08297453921506835,
+      "no_radar": 0.102703533153279,
+      "without_nwp": 0.0808805057322661,
+      "without_ir": 0.08316643495158937,
+      "without_airport": 0.08384397776122941,
+      "without_sonde": 0.08421496439734638,
+      "without_surface": 0.08618240022167267,
+      "without_sector": 0.09213128689138729,
+      "without_geom": 0.0832131945750161
+    }
+  },
+  "train": 295818,
+  "selection_cases": 48585,
+  "trained_on": [
+    "kfar",
+    "dagan",
+    "ashdod",
+    "hadera"
+  ]
+}

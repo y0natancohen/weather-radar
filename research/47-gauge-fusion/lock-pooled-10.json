@@ -1,0 +1,67 @@
+{
+  "winner": {
+    "full": "all_deep",
+    "hidden": "no_meters"
+  },
+  "selection": {
+    "full": {
+      "climate": 0.1140599720113133,
+      "radar": 0.07792539736372421,
+      "radar_linear": 0.0864631969189177,
+      "gauges": 0.10657545991987145,
+      "radar_local": 0.07699087263775418,
+      "radar_neighbors": 0.08018319689053001,
+      "radar_network": 0.08003211737870687,
+      "weather": 0.10259998786333452,
+      "radar_nwp": 0.0798045776787834,
+      "all_full": 0.07900308410462153,
+      "all_masked": 0.07804356518407313,
+      "all_linear": 0.0890080750901013,
+      "all_shallow": 0.08150920330444215,
+      "all_deep": 0.07680299776781893,
+      "no_meters": 0.07683967932500492,
+      "no_radar": 0.10135712724548525,
+      "without_nwp": 0.0804649282793258,
+      "without_ir": 0.0780079894838794,
+      "without_airport": 0.07830180603116567,
+      "without_sonde": 0.07878227683245555,
+      "without_surface": 0.0811955235680227,
+      "without_sector": 0.08830242575498233,
+      "without_geom": 0.07804975592317039
+    },
+    "hidden": {
+      "climate": 0.1140599720113133,
+      "radar": 0.07792539736372421,
+      "radar_linear": 0.0864631969189177,
+      "gauges": 0.11164877175918105,
+      "radar_local": 0.08055223869816644,
+      "radar_neighbors": 0.08018319689053001,
+      "radar_network": 0.08032343884363623,
+      "weather": 0.10228572092947173,
+      "radar_nwp": 0.0798045776787834,
+      "all_full": 0.0805132796738957,
+      "all_masked": 0.0786492623006648,
+      "all_linear": 0.08967238483866945,
+      "all_shallow": 0.08178262240714797,
+      "all_deep": 0.0774920231227049,
+      "no_meters": 0.07743802644631415,
+      "no_radar": 0.10199810670347803,
+      "without_nwp": 0.08203960666844187,
+      "without_ir": 0.07859865174802698,
+      "without_airport": 0.07902868922008062,
+      "without_sonde": 0.07916314765408809,
+      "without_surface": 0.08129470294905312,
+      "without_sector": 0.08887812808455513,
+      "without_geom": 0.07866657348998397
+    }
+  },
+  "train": 424806,
+  "selection_cases": 72627,
+  "trained_on": [
+    "coast",
+    "kfar",
+    "dagan",
+    "ashdod",
+    "hadera"
+  ]
+}

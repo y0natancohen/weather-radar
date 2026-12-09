@@ -27,28 +27,38 @@ function localTime(stamp, now) {
 let lastPhoneFix = null;
 
 function getLocation(forObservation = false) {
+  let deadline;
   return new Promise((resolve, reject) => {
-    if (!navigator.geolocation || !window.isSecureContext) {
+    if (!window.isSecureContext) {
       reject(new Error("Phone location needs a secure browser connection. Open this site over HTTPS or choose Home."));
       return;
     }
+    if (!navigator.geolocation) {
+      reject(new Error("This browser cannot share your location. Open the forecast in your phone’s browser or choose Home."));
+      return;
+    }
+    // The browser's position timeout starts only after the permission prompt is answered.
+    deadline = setTimeout(() => reject(new Error(
+      "Still waiting for your location. Check for a permission prompt, then try again or choose Home."
+    )), 30000);
     navigator.geolocation.getCurrentPosition(
-      ({coords, timestamp}) => {
-        const point = {latitude: coords.latitude, longitude: coords.longitude};
-        lastPhoneFix = {...point, accuracy: coords.accuracy, fix_at: Math.round(timestamp)};
-        resolve(forObservation ? lastPhoneFix : point);
-      },
+      resolve,
       (error) => {
         const reasons = {
-          1: "Location permission is off. Allow location in your browser settings, then try again, or choose Home.",
-          2: "Your phone could not determine its location. Try again or choose Home.",
-          3: "The location request timed out. Try again or choose Home."
+          1: "Location permission is blocked. Check this site’s permission in your browser settings, then try again or choose Home.",
+          2: "Your phone couldn’t find its location. Check that location services are on, then try again or choose Home.",
+          3: "Your phone needed more time to find its location. Try again or choose Home."
         };
         reject(new Error(reasons[error.code] || "Your phone’s location is unavailable. Try again or choose Home."));
       },
-      {enableHighAccuracy: forObservation, maximumAge: forObservation ? 0 : 60000, timeout: 12000}
+      {enableHighAccuracy: forObservation, maximumAge: forObservation ? 0 : 60000, timeout: 20000}
     );
-  });
+  }).then(({coords, timestamp}) => {
+    const point = {latitude: coords.latitude, longitude: coords.longitude};
+    const fix = {...point, accuracy: coords.accuracy, fix_at: Math.round(timestamp)};
+    if (!lastPhoneFix || fix.fix_at >= lastPhoneFix.fix_at) lastPhoneFix = fix;
+    return forObservation ? fix : point;
+  }).finally(() => clearTimeout(deadline));
 }
 
 function render(data) {
@@ -93,7 +103,7 @@ async function load(showLoading) {
   if (showLoading) {
     byId("result").hidden = true;
     byId("notice").hidden = false;
-    byId("notice").textContent = place === "current" ? "Getting your current location…" : "Loading home forecast…";
+    byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : "Loading home forecast…";
   }
   let timeout;
   try {
@@ -107,6 +117,9 @@ async function load(showLoading) {
       }
     }
     if (token !== sequence) return;
+    if (place === "current" && showLoading) {
+      byId("notice").textContent = "Location found. Loading your forecast…";
+    }
     const controller = new AbortController();
     request = controller;
     timeout = setTimeout(() => controller.abort(), 12000);

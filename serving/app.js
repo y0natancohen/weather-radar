@@ -25,24 +25,33 @@ function localTime(stamp, now) {
 }
 
 function getLocation() {
+  let deadline;
   return new Promise((resolve, reject) => {
-    if (!navigator.geolocation || !window.isSecureContext) {
+    if (!window.isSecureContext) {
       reject(new Error("Phone location needs a secure browser connection. Open this site over HTTPS or choose Home."));
       return;
     }
+    if (!navigator.geolocation) {
+      reject(new Error("This browser cannot share your location. Open the forecast in your phone’s browser or choose Home."));
+      return;
+    }
+    // The browser's position timeout starts only after the permission prompt is answered.
+    deadline = setTimeout(() => reject(new Error(
+      "Still waiting for your location. Check for a permission prompt, then try again or choose Home."
+    )), 30000);
     navigator.geolocation.getCurrentPosition(
       ({coords}) => resolve({latitude: coords.latitude, longitude: coords.longitude}),
       (error) => {
         const reasons = {
-          1: "Location permission is off. Allow location in your browser settings, then try again, or choose Home.",
-          2: "Your phone could not determine its location. Try again or choose Home.",
-          3: "The location request timed out. Try again or choose Home."
+          1: "Location permission is blocked. Check this site’s permission in your browser settings, then try again or choose Home.",
+          2: "Your phone couldn’t find its location. Check that location services are on, then try again or choose Home.",
+          3: "Your phone needed more time to find its location. Try again or choose Home."
         };
         reject(new Error(reasons[error.code] || "Your phone’s location is unavailable. Try again or choose Home."));
       },
-      {enableHighAccuracy: false, maximumAge: 60000, timeout: 12000}
+      {enableHighAccuracy: false, maximumAge: 60000, timeout: 20000}
     );
-  });
+  }).finally(() => clearTimeout(deadline));
 }
 
 function render(data) {
@@ -87,7 +96,7 @@ async function load(showLoading) {
   if (showLoading) {
     byId("result").hidden = true;
     byId("notice").hidden = false;
-    byId("notice").textContent = place === "current" ? "Getting your current location…" : "Loading home forecast…";
+    byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : "Loading home forecast…";
   }
   let timeout;
   try {
@@ -101,6 +110,9 @@ async function load(showLoading) {
       }
     }
     if (token !== sequence) return;
+    if (place === "current" && showLoading) {
+      byId("notice").textContent = "Location found. Loading your forecast…";
+    }
     const controller = new AbortController();
     request = controller;
     timeout = setTimeout(() => controller.abort(), 12000);

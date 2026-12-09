@@ -24,14 +24,20 @@ function localTime(stamp, now) {
   return (day === date.format(now) ? "" : day + " ") + clock.format(time);
 }
 
-function getLocation() {
+let lastPhoneFix = null;
+
+function getLocation(forObservation = false) {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation || !window.isSecureContext) {
       reject(new Error("Phone location needs a secure browser connection. Open this site over HTTPS or choose Home."));
       return;
     }
     navigator.geolocation.getCurrentPosition(
-      ({coords}) => resolve({latitude: coords.latitude, longitude: coords.longitude}),
+      ({coords, timestamp}) => {
+        const point = {latitude: coords.latitude, longitude: coords.longitude};
+        lastPhoneFix = {...point, accuracy: coords.accuracy, fix_at: Math.round(timestamp)};
+        resolve(forObservation ? lastPhoneFix : point);
+      },
       (error) => {
         const reasons = {
           1: "Location permission is off. Allow location in your browser settings, then try again, or choose Home.",
@@ -40,7 +46,7 @@ function getLocation() {
         };
         reject(new Error(reasons[error.code] || "Your phone’s location is unavailable. Try again or choose Home."));
       },
-      {enableHighAccuracy: false, maximumAge: 60000, timeout: 12000}
+      {enableHighAccuracy: forObservation, maximumAge: forObservation ? 0 : 60000, timeout: 12000}
     );
   });
 }

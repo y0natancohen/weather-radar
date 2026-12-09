@@ -12,11 +12,19 @@ import time
 from urllib.parse import parse_qs, urlsplit
 
 import history
+import eyewitness
+import reminders
+from geometry import OVERLAY, radar_cell
 
 from champion import CLASSES
 
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
+    "/observations.js": ("observations.js", "application/javascript; charset=utf-8"),
+    "/sw.js": ("sw.js", "application/javascript; charset=utf-8"),
+    "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/icon-192.png": ("icon-192.png", "image/png"),
+    "/icon-512.png": ("icon-512.png", "image/png"),
     "/bars.js": ("bars.js", "application/javascript; charset=utf-8"),
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
     "/replay": ("replay.html", "text/html; charset=utf-8"),
@@ -90,11 +98,25 @@ def forecast(snapshot, location, place, now):
                 issued_at=utc(issue), scan_at=utc(scan), classes=CLASSES, forecasts=rows)
 
 
+def observation_response(result):
+    # The status display needs the radar pixel. Precise positions belong in the private training export.
+    for name in ("latest", "receipt"):
+        if name in result and result[name] is not None:
+            event = result[name]
+            lat, lon = event.pop("latitude"), event.pop("longitude")
+            pixel = None if lat is None else radar_cell(lat, lon)
+            event["radar_cell"] = None if pixel is None else "{},{}".format(*pixel)
+    return result
+
+
 class Server(ThreadingMixIn, HTTPServer):
     daemon_threads = True
 
     def __init__(self, port, snapshot, home, history_db=None):
         self.history_db = history_db or snapshot.with_name("history.sqlite3")
+        self.observations_db = snapshot.with_name("observations.sqlite3")
+        self.reminders_db = snapshot.with_name("reminders.sqlite3")
+        eyewitness.initialize(self.observations_db)
         self.snapshot = snapshot
         self.home = home
         super().__init__(("127.0.0.1", port), Handler)
@@ -125,6 +147,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
+        if url.path == "/api/observation-grid":
+            self.json_reply(200, OVERLAY)
+            return
+        if url.path in ("/api/observations/status", "/api/push/key"):
+            self.annotation_request(url.path)
+            return
         if url.path == "/api/history":
             params = parse_qs(url.query, keep_blank_values=True)
             if set(params) != {"start", "end"} or any(len(values) != 1 for values in params.values()):
@@ -147,21 +175,57 @@ class Handler(BaseHTTPRequestHandler):
         filename, media = ASSETS[url.path]
         self.reply(200, Path(__file__).with_name(filename).read_bytes(), media)
 
-    def read_json(self):
+    def read_json(self, limit=1024):
         if self.headers.get_content_type() != "application/json":
             raise APIError(415, "invalid_request", "Send an application/json request.")
         try:
             size = int(self.headers["Content-Length"])
         except (ValueError, TypeError):
             raise APIError(411, "invalid_request", "A Content-Length header is required.")
-        if not 0 < size <= 1024:
-            raise APIError(413, "invalid_request", "The request must contain 1 to 1024 bytes.")
+        if not 0 < size <= limit:
+            raise APIError(413, "invalid_request", "The request must contain 1 to {} bytes.".format(limit))
         try:
             return json.loads(self.rfile.read(size))
         except (ValueError, RecursionError):
             raise APIError(400, "invalid_request", "Invalid JSON.")
 
+    def annotation_request(self, route):
+        now = int(time.time() * 1000)
+        try:
+            if self.headers.get("Sec-Fetch-Site") == "cross-site":
+                raise APIError(403, "cross_site", "Open the private forecast site to record observations.")
+            if route == "/api/observations/status":
+                result = observation_response(eyewitness.status(self.server.observations_db, now))
+            elif route == "/api/push/key":
+                result = {"public_key": reminders.public_key(self.server.reminders_db)}
+            elif route == "/api/observations":
+                result = observation_response(eyewitness.save(self.server.observations_db, self.read_json(), self.server.home, now))
+            else:
+                data = self.read_json(limit=4096)
+                if route == "/api/push/subscribe":
+                    reminders.subscribe(self.server.reminders_db, data)
+                else:
+                    reminders.unsubscribe(self.server.reminders_db, data)
+                result = {"ok": True}
+        except APIError as exc:
+            self.fail(exc)
+            return
+        except eyewitness.Error as exc:
+            self.fail(APIError(exc.status, "observation_error", str(exc)))
+            return
+        except reminders.InvalidSubscription as exc:
+            self.fail(APIError(400, "invalid_subscription", str(exc)))
+            return
+        except (OSError, sqlite3.Error) as exc:
+            logging.error("Private observation storage unavailable (%s)", type(exc).__name__)
+            self.fail(APIError(503, "unavailable", "Observation storage is unavailable. Please retry."))
+            return
+        self.json_reply(200, result)
+
     def do_POST(self):
+        if self.path in ("/api/observations", "/api/push/subscribe", "/api/push/unsubscribe"):
+            self.annotation_request(self.path)
+            return
         if self.path != "/api/forecast":
             self.fail(APIError(404, "not_found", "Unknown route."))
             return

@@ -7,6 +7,22 @@ curl --fail http://127.0.0.1:8766/health
 curl --fail -H 'Content-Type: application/json' -d '{"growth":0.1}' http://127.0.0.1:8766/predict
 ```
 
+## Official Coast rain probability
+
+POST prepared inputs to `/predict/coast` on the same loopback service. It returns `wet_probability` for Tel Aviv Coast for the ten minutes from target −4 through +5. Supply `lead_minutes` (15, 30 or 60), `reference_wet_probability` (1 minus the phase 43 dry-class probability), and the reference's per-lead Boolean `active` flag. A quiet issue returns the reference exactly. The [Coast reference producer](../research/45-forward60/acquire.py) computes the reference and flag from the same issue's observations.
+
+Supply phase 47 issue-time predictors by name in `features`. The server sets the Coast coordinates and lead. Omit missing or stale measurements or send JSON null. The service expects the transformed feature values from the [feature builder](../research/47-gauge-fusion/features47.py), including its source delays and units. Match the reference, active flag and feature set to the same issue and lead. The endpoint performs inference on the submitted data. Radar acquisition, gauge collection and preparation of the other sources run upstream. The response includes the fit checksum and whether the correction ran. Repeating the same request yields the same result.
+
+~~~sh
+curl --fail -H 'Content-Type: application/json' \
+  -d '{"lead_minutes":15,"reference_wet_probability":0.31,"active":true,"features":{"rad_near":0.2,"local_rate":0,"surface_rh":75}}' \
+  http://127.0.0.1:8766/predict/coast
+~~~
+
+This example returns a wet probability of 0.29086158. The existing `/predict` route serves five-class point forecasts.
+
+## Service installation
+
 On Linux, to keep the server running under an existing systemd user manager, place the checkout at `~/weather-radar-serving` and install the included unit.
 
 ```sh

@@ -1,6 +1,6 @@
 # Tel Aviv rain research roadmap
 
-Decision checkpoint · 9 December 2026 · phase 47 adds independent-station binary rain verification.
+Decision checkpoint · 9 December 2026 · the corrected Coast forecast is the official binary champion.
 
 ## Start here
 
@@ -8,7 +8,8 @@ For the phone, use the official calibrated radar-growth model. For a **new exper
 
 | Role | Model and inputs at issue | Evidence and artifact |
 |---|---|---|
-| Official +15 champion, used by the phone's radar forecast family | Four IMS scans ending ten minutes before issue. Project radar motion and growth, calibrate wet probability and distribute it using fitted wet-class shares. The mobile grid also provides lead-specific forecasts. | [Serving grid](serving/grid.py) · [Official decision and parameters](research/37-transitions/lock.json) · [Lead-specific calibration](serving/calibration.py) |
+| Official Tel Aviv Coast binary champion, +15/+30/+60 | On active issues apply the frozen phase 47 adjustment to the phase 43 wet probability. Quiet issues use the phase 43 wet probability. | [Official decision](experiments_log/CURRENT_STATE.md) · [Inference contract](serving/README.md) |
+| Official +15 five-class champion, used by the phone's radar forecast family | Four IMS scans ending ten minutes before issue. Project radar motion and growth, calibrate wet probability and distribute it using fitted wet-class shares. The mobile grid also provides lead-specific forecasts. | [Serving grid](serving/grid.py) · [Official decision and parameters](research/37-transitions/lock.json) · [Lead-specific calibration](serving/calibration.py) |
 | Peak-target research finalist, +15/+30/+60 | Equal probability blend of nonlinear radar growth and a radar–gauge interaction model. Uses projected radar at and around Coast and an hour of local gauge history ending twenty minutes before issue. | [Frozen phase 43 fit](research/43-peak/selection.json) · [Scores by lead](research/43-peak/RESULTS.md) |
 | Prospectively tested challenger | Fixed echo-strength correction to the finalist at the three leads. The same trial also records two experimental +60 motion configurations and last-scan persistence for comparison. | [Parameters](research/44-spatial/lock.json) · [Issued forecast definitions](research/45-forward60/acquire.py) · [Trial protocol](research/45-forward60/PROTOCOL.md) |
 | Retrospective +60 challenger | Regularized ordinal correction combining radar, local and upstream gauges, wind, satellite, humidity and pressure. Trained and evaluated in phase 46. A new prospective arm would require its own frozen fit and start time. | [Fit and evaluation](research/46-multisource/README.md) · [Source comparisons and decision](research/46-multisource/RESULTS.md) |

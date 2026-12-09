@@ -26,8 +26,9 @@ function localTime(stamp, now) {
 
 let lastPhoneFix = null;
 
-function getLocation(forObservation = false) {
+function getLocation(forObservation = false, retryForecast) {
   let deadline;
+  let expired = false;
   return new Promise((resolve, reject) => {
     if (!window.isSecureContext) {
       reject(new Error("Phone location needs a secure browser connection. Open this site over HTTPS or choose Home."));
@@ -38,21 +39,26 @@ function getLocation(forObservation = false) {
       return;
     }
     // The browser's position timeout starts only after the permission prompt is answered.
-    deadline = setTimeout(() => reject(new Error(
-      "Still waiting for your location. Check for a permission prompt, then try again or choose Home."
-    )), 30000);
-    navigator.geolocation.getCurrentPosition(
-      resolve,
-      (error) => {
+    deadline = setTimeout(() => {
+      expired = true;
+      reject(new Error("Your phone hasn’t shared a location yet. Check location access, then try again or choose Home."));
+    }, 30000);
+
+    function readPosition(highAccuracy) {
+      navigator.geolocation.getCurrentPosition(resolve, error => {
+        if (!expired && !highAccuracy && (error.code === 2 || error.code === 3) && retryForecast?.()) {
+          readPosition(true);
+          return;
+        }
         const reasons = {
           1: "Location permission is blocked. Check this site’s permission in your browser settings, then try again or choose Home.",
           2: "Your phone couldn’t find its location. Check that location services are on, then try again or choose Home.",
           3: "Your phone needed more time to find its location. Try again or choose Home."
         };
         reject(new Error(reasons[error.code] || "Your phone’s location is unavailable. Try again or choose Home."));
-      },
-      {enableHighAccuracy: forObservation, maximumAge: forObservation ? 0 : 60000, timeout: 20000}
-    );
+      }, {enableHighAccuracy: highAccuracy, maximumAge: highAccuracy ? 0 : 60000, timeout: highAccuracy ? 20000 : 10000});
+    }
+    readPosition(forObservation);
   }).then(({coords, timestamp}) => {
     const point = {latitude: coords.latitude, longitude: coords.longitude};
     const fix = {...point, accuracy: coords.accuracy, fix_at: Math.round(timestamp)};
@@ -88,6 +94,7 @@ function render(data) {
     panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);
   }
+  byId("freshness").hidden = false;
   byId("result").hidden = false;
   byId("notice").hidden = true;
 }
@@ -101,6 +108,7 @@ async function load(showLoading) {
   byId("current").setAttribute("aria-pressed", String(place === "current"));
   byId("retry").hidden = true;
   if (showLoading) {
+    byId("freshness").hidden = true;
     byId("result").hidden = true;
     byId("notice").hidden = false;
     byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : "Loading home forecast…";
@@ -110,7 +118,11 @@ async function load(showLoading) {
     let body = {place: "home"};
     if (place === "current") {
       try {
-        body = await getLocation();
+        body = await getLocation(false, () => {
+          if (token !== sequence) return false;
+          if (showLoading) byId("notice").textContent = "Still locating your phone. Trying a more accurate position…";
+          return true;
+        });
       } catch (error) {
         if (token === sequence) needsLocationAction = true;
         throw error;
@@ -140,6 +152,7 @@ async function load(showLoading) {
     if (token === sequence) render(data);
   } catch (error) {
     if (token !== sequence) return;
+    byId("freshness").hidden = true;
     byId("result").hidden = true;
     byId("notice").hidden = false;
     byId("notice").textContent = error instanceof TypeError || error.name === "AbortError"
@@ -152,6 +165,7 @@ async function load(showLoading) {
 }
 
 function select(selected) {
+  if (busy && selected === place) return;
   place = selected;
   needsLocationAction = false;
   try { localStorage.setItem("rain-place", place); } catch {

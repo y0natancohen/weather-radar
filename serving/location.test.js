@@ -22,7 +22,7 @@ function openPage() {
   runInNewContext(app, {
     document: {getElementById, addEventListener() {}},
     window: {isSecureContext: true},
-    navigator: {geolocation: {getCurrentPosition(success, error) { positions.push({success, error}); }}},
+    navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
     fetch: (_, {body}) => {
       forecasts.push(JSON.parse(body));
@@ -75,10 +75,40 @@ test.each([
 ])("location error %i explains how to recover", async (code, expected) => {
   const {getElementById, positions, forecasts, advance} = openPage();
   positions[0].error({code});
+  if (code !== 1) {
+    expect(positions).toHaveLength(2);
+    positions[1].error({code});
+  } else {
+    expect(positions).toHaveLength(1);
+  }
   await Bun.sleep(0);
   advance(30000);
   await Bun.sleep(0);
   expect(getElementById("notice").textContent).toMatch(expected);
   expect(getElementById("retry").hidden).toBe(false);
   expect(forecasts).toEqual([]);
+});
+
+test("a second tap keeps the first lookup alive and a temporary failure gets one fresh fix", async () => {
+  const {positions, forecasts, getElementById} = openPage();
+  getElementById("current").click();
+  expect(positions).toHaveLength(1);
+  positions[0].error({code: 2});
+  expect(positions).toHaveLength(2);
+  expect(positions[1].options.enableHighAccuracy).toBe(true);
+  expect(positions[1].options.maximumAge).toBe(0);
+  positions[1].success({coords: {latitude: 3, longitude: 4, accuracy: 20}, timestamp: Date.now()});
+  await Bun.sleep(0);
+  expect(forecasts).toEqual([{latitude: 3, longitude: 4}]);
+});
+
+test("a late failure after Home or a deadline cannot start another location lookup", async () => {
+  for (const action of ["home", "timeout"]) {
+    const {positions, getElementById, advance} = openPage();
+    if (action === "home") getElementById("home").click();
+    else advance(30000);
+    await Bun.sleep(0);
+    positions[0].error({code: 2});
+    expect(positions).toHaveLength(1);
+  }
 });

@@ -28,6 +28,18 @@
         <button type="button" class="retry" id="retry" hidden>Try again</button>
       </div>
     </div>
+    <p id="notice" role="status" aria-live="polite">Loading forecast…</p>
+    <div id="result" hidden>
+      <section class="outlook" aria-labelledby="outlook-heading">
+        <div class="outlook-head">
+          <div><h2 id="outlook-heading">The next hour</h2><time id="today"></time></div>
+          <span id="freshness" class="freshness"></span>
+        </div>
+        <div id="chart"></div>
+        <ul id="legend" aria-label="Rain intensity color legend"></ul>
+        <div class="scan"><span id="scan"></span><span id="issue"></span></div>
+      </section>
+    </div>
     <section class="observation" aria-labelledby="observation-heading">
       <div class="observation-head">
         <h2 id="observation-heading">What do you see now?</h2>
@@ -44,18 +56,6 @@
         <p id="reminder-info" role="status"></p>
       </div>
     </section>
-    <p id="notice" role="status" aria-live="polite">Loading forecast…</p>
-    <div id="result" hidden>
-      <section class="outlook" aria-labelledby="outlook-heading">
-        <div class="outlook-head">
-          <div><h2 id="outlook-heading">The next hour</h2><time id="today"></time></div>
-          <span id="freshness" class="freshness"></span>
-        </div>
-        <div id="chart"></div>
-        <ul id="legend" aria-label="Rain intensity color legend"></ul>
-        <div class="scan"><span id="scan"></span><span id="issue"></span></div>
-      </section>
-    </div>
   </main>
 </body>
 </html>

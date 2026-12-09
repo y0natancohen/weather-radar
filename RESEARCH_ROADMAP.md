@@ -1,6 +1,6 @@
 # Tel Aviv rain research roadmap
 
-Decision checkpoint · 9 December 2026 · next decision concerns the one-hour forecast.
+Decision checkpoint · 9 December 2026 · phase 47 adds independent-station binary rain verification.
 
 ## Start here
 
@@ -14,6 +14,8 @@ For the phone, use the official calibrated radar-growth model. For a **new exper
 | Retrospective +60 challenger | Regularized ordinal correction combining radar, local and upstream gauges, wind, satellite, humidity and pressure. Trained and evaluated in phase 46. A new prospective arm would require its own frozen fit and start time. | [Fit and evaluation](research/46-multisource/README.md) · [Source comparisons and decision](research/46-multisource/RESULTS.md) |
 
 There are two prospective ledgers. [Phase 38](research/38-forward/README.md) tests the earlier target and model pair. [Phase 45](research/45-forward60/README.md) tests the ten-minute peak at the Coast gauge. On the collecting Mac, check phase 45 with `uv run --locked python research/45-forward60/service.py status`. Report paired verified outcomes, coverage and wet storms. December 8 was warm-up. The scored period is December 9, 2026 through February 28, 2027, Israel time. Missed issues stay missing. Keep operational databases and the private home location outside Git.
+
+**Multi-station binary rain.** Phase 47 froze a five-station holdout framework and checked 15 new locations. Radar plus recent gauge history had lower Brier scores on both five-station calendars and the short municipal panel. At Coast, adjusting the existing wet probability with all available inputs improved the historical score at all three leads. The paired interval includes zero and dry-case probability increased by 1.83 percentage points. To evaluate these binary candidates further, collect fresh predicted probabilities and source receipt times alongside the existing trial and score onset and cessation separately. [Station experiments](research/47-gauge-fusion/RESULTS.md) · [Frozen Coast adjustment](research/47-gauge-fusion/coast-correction-fit.json)
 
 ## Evaluation contract for the next peak-target study
 

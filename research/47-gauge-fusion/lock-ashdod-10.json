@@ -1,0 +1,40 @@
+{
+  "winner": {
+    "hidden": "radar"
+  },
+  "selection": {
+    "hidden": {
+      "climate": 0.11392253410242013,
+      "radar": 0.07790745434295716,
+      "radar_linear": 0.08627285592314886,
+      "gauges": 0.11137499970272953,
+      "radar_local": 0.08627821043558721,
+      "radar_neighbors": 0.07902270021886958,
+      "radar_network": 0.07958880485382923,
+      "weather": 0.10381260448122488,
+      "radar_nwp": 0.08044217783076608,
+      "all_full": 0.0822814292690374,
+      "all_masked": 0.08112706513558475,
+      "all_linear": 0.08826161421941509,
+      "all_shallow": 0.08163603370183627,
+      "all_deep": 0.07929496366434184,
+      "no_meters": 0.08022548000099826,
+      "no_radar": 0.09955805510076361,
+      "without_nwp": 0.07833405652141727,
+      "without_ir": 0.08135859402294798,
+      "without_airport": 0.08051645872377762,
+      "without_sonde": 0.08048450033751602,
+      "without_surface": 0.08134674627445634,
+      "without_sector": 0.09142222226943063,
+      "without_geom": 0.07971933148967536
+    }
+  },
+  "train": 359732,
+  "selection_cases": 72124,
+  "trained_on": [
+    "coast",
+    "kfar",
+    "dagan",
+    "hadera"
+  ]
+}

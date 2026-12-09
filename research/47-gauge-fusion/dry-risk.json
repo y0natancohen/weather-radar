@@ -1,0 +1,450 @@
+{
+  "choice": "either-0.75-1",
+  "parameters": [
+    "either",
+    0.75,
+    1
+  ],
+  "selection": {
+    "incumbent": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.046848177865793594,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wet_probability": 0.09425357879660812,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.0607639300424258,
+      "wet_case_probability": 0.4301844956435795,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": 0.0
+    },
+    "uniform-0-0": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04668841219287732,
+      "gain": 0.0001597656729162936,
+      "ci": [
+        -0.0007410904142042051,
+        0.001824399577552443
+      ],
+      "wet_probability": 0.08758541112024601,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05471879222378519,
+      "wet_case_probability": 0.41726678522451316,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.006045137818640619
+    },
+    "uniform-0.25-0.25": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.046525125538540824,
+      "gain": 0.0003230523272527793,
+      "ci": [
+        -0.0005015557166466073,
+        0.001848614854035908
+      ],
+      "wet_probability": 0.08865174684752031,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.055479316030696016,
+      "wet_case_probability": 0.4214006860834643,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.005284614011729786
+    },
+    "uniform-0.5-0.5": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.0463981032724791,
+      "gain": 0.00045007459331450507,
+      "ci": [
+        -0.0003550059290631378,
+        0.001887112407631281
+      ],
+      "wet_probability": 0.0897180825747946,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05623983983760686,
+      "wet_case_probability": 0.42553458694241547,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.004524090204818954
+    },
+    "uniform-0.75-0.75": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04630734539469213,
+      "gain": 0.0005408324711014721,
+      "ci": [
+        -0.0002391956492623028,
+        0.0019064122098132658
+      ],
+      "wet_probability": 0.09078441830206892,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05700036364451769,
+      "wet_case_probability": 0.42966848780136657,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.003763566397908122
+    },
+    "uniform-1-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04625285190517992,
+      "gain": 0.0005953259606136792,
+      "ci": [
+        -0.00015777472215957138,
+        0.00191384048912313
+      ],
+      "wet_probability": 0.09185075402934323,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05776088745142851,
+      "wet_case_probability": 0.43380238866031773,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0030030425909972898
+    },
+    "radar_growth-0-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04641932528114556,
+      "gain": 0.00042885258464805286,
+      "ci": [
+        -0.0003083747805198655,
+        0.0018277117131845256
+      ],
+      "wet_probability": 0.08990879249916628,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05627093609209637,
+      "wet_case_probability": 0.42732636371757426,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0044929939503294426
+    },
+    "radar_growth-0.25-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.0463535134941514,
+      "gain": 0.0004946643716422083,
+      "ci": [
+        -0.0002206417384823894,
+        0.001851040663328726
+      ],
+      "wet_probability": 0.09039428288171052,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.0566434239319294,
+      "wet_case_probability": 0.4289453699532601,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.004120506110496404
+    },
+    "radar_growth-0.5-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04630383066915907,
+      "gain": 0.000544347196634531,
+      "ci": [
+        -0.00018298032182215298,
+        0.0018873934180500033
+      ],
+      "wet_probability": 0.09087977326425475,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05701591177176244,
+      "wet_case_probability": 0.43056437618894594,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.003748018270663365
+    },
+    "radar_growth-0.75-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04627027680616858,
+      "gain": 0.0005779010596250216,
+      "ci": [
+        -0.0001655370339699892,
+        0.0019031541938839928
+      ],
+      "wet_probability": 0.09136526364679898,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05738839961159548,
+      "wet_case_probability": 0.43218338242463183,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0033755304308303287
+    },
+    "radar_growth-1-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04625285190517992,
+      "gain": 0.0005953259606136792,
+      "ci": [
+        -0.00015777472215957138,
+        0.00191384048912313
+      ],
+      "wet_probability": 0.09185075402934323,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05776088745142851,
+      "wet_case_probability": 0.43380238866031773,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0030030425909972898
+    },
+    "local_tip-0-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04666363313360459,
+      "gain": 0.00018454473218901862,
+      "ci": [
+        -0.0007326168731916663,
+        0.0018305111872917695
+      ],
+      "wet_probability": 0.0895493277223416,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.056214672196053306,
+      "wet_case_probability": 0.4239255248547622,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0045492578463724965
+    },
+    "local_tip-0.25-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.046543556199587825,
+      "gain": 0.0003046216662057796,
+      "ci": [
+        -0.0005610127259743235,
+        0.00184984837809813
+      ],
+      "wet_probability": 0.09012468429909198,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05660122600989711,
+      "wet_case_probability": 0.4263947408061511,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.004162704032528695
+    },
+    "local_tip-0.5-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04643506701684478,
+      "gain": 0.0004131108489488095,
+      "ci": [
+        -0.000412625657345234,
+        0.0018736296509964374
+      ],
+      "wet_probability": 0.09070004087584241,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05698777982374091,
+      "wet_case_probability": 0.42886395675753997,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0037761502186848934
+    },
+    "local_tip-0.75-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04633816558537549,
+      "gain": 0.0005100122804181095,
+      "ci": [
+        -0.00027660456885092064,
+        0.0018922870221144154
+      ],
+      "wet_probability": 0.0912753974525928,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.057374333637584714,
+      "wet_case_probability": 0.4313331727089288,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0033895964048410916
+    },
+    "local_tip-1-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04625285190517992,
+      "gain": 0.0005953259606136792,
+      "ci": [
+        -0.00015777472215957138,
+        0.00191384048912313
+      ],
+      "wet_probability": 0.09185075402934323,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05776088745142851,
+      "wet_case_probability": 0.43380238866031773,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0030030425909972898
+    },
+    "either-0-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.046267539646864066,
+      "gain": 0.0005806382189295391,
+      "ci": [
+        -0.0001883871929108872,
+        0.001918622070137993
+      ],
+      "wet_probability": 0.09089615199371329,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05696831580382991,
+      "wet_case_probability": 0.4312224779447441,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0037956142385959044
+    },
+    "either-0.25-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04625767136341182,
+      "gain": 0.0005905065023817887,
+      "ci": [
+        -0.00017540620894192287,
+        0.001921278678105776
+      ],
+      "wet_probability": 0.09113480250262075,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05716645871572956,
+      "wet_case_probability": 0.43186745562363754,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0035974713266962504
+    },
+    "either-0.5-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04625193397864704,
+      "gain": 0.0005962438871465616,
+      "ci": [
+        -0.00016520048040989267,
+        0.0019227257582653042
+      ],
+      "wet_probability": 0.09137345301152824,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.057364601627629214,
+      "wet_case_probability": 0.4325124333025309,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.003399328414796597
+    },
+    "either-0.75-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04625032749256974,
+      "gain": 0.0005978503732238588,
+      "ci": [
+        -0.0001594564332494236,
+        0.001919368365295505
+      ],
+      "wet_probability": 0.09161210352043572,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.057562744539528865,
+      "wet_case_probability": 0.4331574109814243,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0032011855028969438
+    },
+    "either-1-1": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.04625285190517992,
+      "gain": 0.0005953259606136792,
+      "ci": [
+        -0.00015777472215957138,
+        0.00191384048912313
+      ],
+      "wet_probability": 0.09185075402934323,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.05776088745142851,
+      "wet_case_probability": 0.43380238866031773,
+      "incumbent": 0.046848177865793594,
+      "dry_increase": -0.0030030425909972898
+    }
+  },
+  "confirmation": {
+    "cases": 4790,
+    "wet": 1223,
+    "blocks": 10,
+    "wet_blocks": 3,
+    "unique_wet_windows": 410,
+    "cells": 3,
+    "model": 0.1286921439264017,
+    "gain": 0.009137036928502961,
+    "ci": [
+      -0.0006775329751967843,
+      0.010279574851449747
+    ],
+    "wet_probability": 0.19973386435470267,
+    "wet_frequency": 0.25532359081419626,
+    "dry_probability": 0.11948872637919492,
+    "wet_case_probability": 0.4337767156700224,
+    "incumbent": 0.13782918085490445,
+    "dry_increase": 0.01700855404253646
+  }
+}

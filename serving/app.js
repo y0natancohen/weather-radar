@@ -67,18 +67,14 @@ function getLocation(forObservation = false, retryForecast) {
   }).finally(() => clearTimeout(deadline));
 }
 
-function render(data) {
+function renderGrid(data, now) {
   const rows = data.forecasts;
   if (!Array.isArray(rows) || rows.length !== leads.length || rows.some((row, i) =>
     row.lead_minutes !== leads[i] || row.probabilities.length !== colors.length ||
     row.probabilities.some((p) => !Number.isFinite(p) || p < 0 || p > 1))) {
     throw new Error("The forecast response was incomplete. Try again.");
   }
-  const now = new Date();
-  const stale = data.status === "stale";
-  byId("today").textContent = fullDate.format(now);
-  byId("freshness").textContent = stale ? "Delayed update" : "Up to date";
-  byId("freshness").classList.toggle("stale", stale);
+  const stale = data.status === "delayed";
   byId("scan").textContent = "Radar scan " + localTime(data.scan_at, now);
   byId("issue").textContent = "Forecast issued " + localTime(data.issued_at, now);
   clearChart(byId("chart"));
@@ -94,14 +90,35 @@ function render(data) {
     panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);
   }
-  const coast = byId("coast");
-  coast.hidden = !data.coast;
-  if (data.coast) {
-    const probabilities = data.coast.forecasts.map(row =>
-      localTime(row.target_at, now) + " · " + Math.round(100 * row.wet_probability) + "%");
-    coast.textContent = "Tel Aviv Coast rain probability — " + probabilities.join("   |   ");
-  }
+}
+
+function productStatus(label, product, now) {
+  if (product.reason === "outside_coverage") return "This location is outside regional radar coverage.";
+  const state = {fresh: "updated", delayed: "delayed", unavailable: "unavailable"}[product.status];
+  const issued = product.issued_at && localTime(product.issued_at, now);
+  if (product.status === "fresh") return label + " updated " + issued;
+  return label + " " + state + (issued ? " · last forecast " + issued : "");
+}
+
+function render(data) {
+  const {grid, coast} = data;
+  if (data.version !== 2 || !grid || !coast) throw new Error("The forecast response was incomplete. Try again.");
+  const now = new Date(data.as_of);
+  byId("today").textContent = fullDate.format(now);
+  byId("freshness").textContent = productStatus("Regional radar", grid, now);
+  byId("freshness").classList.toggle("stale", grid.status !== "fresh");
   byId("freshness").hidden = false;
+  byId("regional").hidden = grid.status === "unavailable";
+  if (grid.status !== "unavailable") renderGrid(grid, now);
+  byId("coast-status").textContent = productStatus("Tel Aviv Coast", coast, now);
+  byId("coast-status").classList.toggle("stale", coast.status !== "fresh");
+  const chances = byId("coast");
+  chances.hidden = coast.status === "unavailable";
+  if (!chances.hidden) {
+    chances.textContent = "Rain probability · " + coast.forecasts.map(row =>
+      localTime(row.target_at, now) + " · " + Math.round(100 * row.wet_probability) + "%").join("   |   ");
+  }
+  byId("retry").hidden = grid.status !== "unavailable" && coast.status !== "unavailable";
   byId("result").hidden = false;
   byId("notice").hidden = true;
 }
@@ -142,12 +159,12 @@ async function load(showLoading) {
     const controller = new AbortController();
     request = controller;
     timeout = setTimeout(() => controller.abort(), 12000);
-    const response = await fetch("/api/forecast", {
+    const response = await fetch("/api/forecast?version=2", {
       method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body),
       cache: "no-store", signal: controller.signal
     });
     if (token !== sequence) return;
-    if (!response.ok) {
+    if (!response.ok && response.status !== 503) {
       let message = "The forecast service is unavailable. Try again shortly.";
       if (response.headers.get("content-type")?.includes("application/json")) {
         const problem = await response.json();
@@ -156,6 +173,7 @@ async function load(showLoading) {
       throw new Error(message);
     }
     const data = await response.json();
+    if (data.error) throw new Error(data.error.message);
     if (token === sequence) render(data);
   } catch (error) {
     if (token !== sequence) return;

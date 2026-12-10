@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import json
 from pathlib import Path
 import sys
@@ -52,6 +52,47 @@ class GridTest(unittest.TestCase):
                 with self.assertRaises(grid.live.RadarUnavailable):
                     grid.refresh(path)
             self.assertEqual(json.loads(path.read_bytes()), {"issue_time":1})
+
+    def test_cache_outage_preserves_previous_snapshot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "grid.json"
+            prior = {"issue_time": 1}
+            grid.write_snapshot(path, prior)
+            with self.assertRaises(grid.live.RadarUnavailable):
+                grid.refresh(path, root / "empty-cache")
+            self.assertEqual(json.loads(path.read_bytes()), prior)
+
+    def test_cached_grid_reproduces_every_cell_and_recovers_after_interrupted_publication(self):
+        issue = int(self.slot.timestamp())
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            store = grid.SourceStore(root / "cache")
+            path = root / "grid.json"
+            schedule = grid.live.frame_schedule(self.slot)
+            for stamp, url in schedule:
+                filename = Path(url).name.removeprefix("IMSRadar4GIS_").replace("_0.png", ".png")
+                body = (grid.ROOT / "research/32-maximum/backfill-cache" / filename).read_bytes()
+                store.tile("radar", "ims", int(stamp.timestamp()), body, received=issue)
+            # A revision arriving after issue must not affect either the manifest or output.
+            last, _ = schedule[-1]
+            store.tile("radar", "ims", int(last.timestamp()), b"late invalid revision", received=issue+1)
+            class Clock(datetime):
+                @classmethod
+                def now(cls, tz):
+                    return self.slot + timedelta(seconds=7)
+            with patch.object(grid, "datetime", Clock), patch.object(grid, "time") as clock:
+                clock.time.return_value = issue + 7
+                self.assertEqual(grid.refresh(path, store.root), issue)
+                result = json.loads(path.read_bytes())
+                direct = grid.build_grid(self.slot, self.frames)
+                self.assertEqual({k: result[k] for k in direct}, direct)
+                self.assertEqual(result["published_at"], issue + 7)
+                self.assertEqual(result["inputs"]["as_of"], issue)
+                self.assertEqual(len(result["inputs"]["radar"]), 4)
+                path.unlink()
+                self.assertEqual(grid.refresh(path, store.root), issue)
+                self.assertEqual(json.loads(path.read_bytes()), result)
 
 
 if __name__=="__main__":

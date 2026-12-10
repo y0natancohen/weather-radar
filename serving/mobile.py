@@ -5,9 +5,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import logging
 import math
+import os
 import sqlite3
 from pathlib import Path
 from socketserver import ThreadingMixIn
+from threading import Lock
 import time
 from urllib.parse import parse_qs, urlsplit
 
@@ -34,6 +36,7 @@ ASSETS = {
 }
 FRESH_SECONDS = 360
 MAX_AGE_SECONDS = 1800
+COAST_MAX_AGE_SECONDS = 900
 
 
 class APIError(Exception):
@@ -103,9 +106,13 @@ def coast_forecast(path, now):
         data = json.loads(path.read_text())
     except FileNotFoundError:
         return None
-    issue = data["issue_time"]
-    if not 0 <= now - issue < 900:
+    if not 0 <= now - data["issue_time"] < COAST_MAX_AGE_SECONDS:
         return None
+    return coast_rows(data)
+
+
+def coast_rows(data):
+    issue = data["issue_time"]
     model = "coast_learned_eight_group_blend"
     leads = data["leads"]
     if (data["model"] != model or data["station"] != "coast"
@@ -115,6 +122,58 @@ def coast_forecast(path, now):
     return dict(station="coast", model=model, issued_at=utc(issue),
                 forecasts=[dict(lead_minutes=r["lead_minutes"], target_at=utc(issue + 60*r["lead_minutes"]),
                                 wet_probability=r["wet_probability"]) for r in leads])
+
+
+class SnapshotFile:
+    """Reuse the parsed grid across readers while the publisher serves the same file."""
+
+    def __init__(self, path):
+        self.path = path
+        self.lock = Lock()
+        self.identity = None
+        self.data = None
+
+    def read(self):
+        with self.lock, self.path.open("rb") as stream:
+            stat = os.fstat(stream.fileno())
+            identity = (stat.st_ino, stat.st_mtime_ns, stat.st_size)
+            if identity != self.identity:
+                self.data = json.load(stream)
+                self.identity = identity
+            return self.data
+
+
+def product_forecast(kind, source, location, place, now):
+    result = dict(product=kind, status="unavailable", issued_at=None, published_at=None, forecasts=[])
+    try:
+        data = source.read()
+        issue = data["issue_time"]
+        published = data.get("published_at")  # Older publishers only recorded the issue time.
+        if type(issue) is not int or issue % 300 or not 0 < issue <= now:
+            raise ValueError("Invalid issue time")
+        if published is not None and (type(published) not in (int, float) or not issue <= published <= now):
+            raise ValueError("Invalid publication time")
+        result["issued_at"] = utc(issue)
+        result["published_at"] = utc(published) if published is not None else None
+        expiry = MAX_AGE_SECONDS if kind == "grid" else COAST_MAX_AGE_SECONDS
+        if now - issue >= expiry:
+            return dict(result, reason="expired")
+        if kind == "grid":
+            values = forecast(data, location, place, now)
+        else:
+            values = coast_rows(data)
+        result.update(values)
+        result["status"] = "fresh" if now - issue <= FRESH_SECONDS else "delayed"
+    except FileNotFoundError:
+        result["reason"] = "missing"
+    except APIError as exc:
+        if exc.code != "outside_coverage":
+            raise
+        result["reason"] = exc.code
+    except (OSError, ValueError, KeyError, IndexError, TypeError, OverflowError) as exc:
+        logging.error("%s forecast unavailable (%s)", kind, type(exc).__name__)
+        result.update(reason="invalid", issued_at=None, published_at=None)
+    return result
 
 
 def observation_response(result):
@@ -130,6 +189,7 @@ def observation_response(result):
 
 class Server(ThreadingMixIn, HTTPServer):
     daemon_threads = True
+    request_queue_size = 32
 
     def __init__(self, port, snapshot, home, history_db=None):
         self.history_db = history_db or snapshot.with_name("history.sqlite3")
@@ -137,6 +197,7 @@ class Server(ThreadingMixIn, HTTPServer):
         self.reminders_db = snapshot.with_name("reminders.sqlite3")
         eyewitness.initialize(self.observations_db)
         self.snapshot = snapshot
+        self.products = {"grid": SnapshotFile(snapshot), "coast": SnapshotFile(snapshot.with_name("coast.json"))}
         self.home = home
         super().__init__(("127.0.0.1", port), Handler)
 
@@ -245,14 +306,22 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ("/api/observations", "/api/push/subscribe", "/api/push/unsubscribe"):
             self.annotation_request(self.path)
             return
-        if self.path != "/api/forecast":
+        version_two = self.path == "/api/forecast?version=2"
+        if self.path != "/api/forecast" and not version_two:
             self.fail(APIError(404, "not_found", "Unknown route."))
             return
         try:
             data = self.read_json()
             home = data == {"place":"home"}
             location = self.server.home if home else coordinates(data)
-            snapshot = json.loads(self.server.snapshot.read_text())
+            if version_two:
+                now = time.time()
+                products = {name: product_forecast(name, source, location, "home" if home else "current", now)
+                            for name, source in self.server.products.items()}
+                available = any(product["status"] != "unavailable" for product in products.values())
+                self.json_reply(200 if available else 503, dict(version=2, as_of=utc(now), **products))
+                return
+            snapshot = self.server.products["grid"].read()
             result = forecast(snapshot, location, "home" if home else "current", time.time())
         except APIError as exc:
             self.fail(exc)

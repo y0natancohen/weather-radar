@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "research/38-forward"))
 import live_inputs as live
 from calibration import HORIZONS, horizon_models
 from geometry import OVERLAY
+from source_store import SourceStore
 
 
 LIVE_HORIZONS = (0,) + HORIZONS
@@ -62,11 +63,12 @@ def write_snapshot(path, snapshot):
             tmp.unlink(missing_ok=True)
 
 
-def refresh(path):
+def refresh(path, source_cache=None):
     """Return the issue time of the latest complete grid, preserving older data on failure."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.with_name(path.name + ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        store = SourceStore(source_cache) if source_cache is not None else None
         now = datetime.now(UTC)
         latest = now.replace(minute=now.minute//5*5, second=0, microsecond=0)
         prior_issue = json.loads(path.read_bytes())["issue_time"] if path.exists() else None
@@ -77,14 +79,35 @@ def refresh(path):
                 return prior_issue
             if prior_issue is not None and prior_issue > issue:
                 raise ValueError("Stored grid is ahead of the current clock")
+            if store is not None:
+                prior = store.get_issue("grid", issue)
+                if prior is not None:
+                    write_snapshot(path, prior)
+                    return issue
             try:
-                frames = [live.load_frame(t, p)[0] for t, p in live.frame_schedule(slot)]
+                if store is None:
+                    frames = [live.load_frame(t, p)[0] for t, p in live.frame_schedule(slot)]
+                else:
+                    frames, manifest = live.cached_frames(store, slot)
             except live.RadarUnavailable as exc:
+                if store is not None:
+                    store.record_skip("grid", issue, "missing_or_invalid_radar")
                 logging.warning("IMS radar unavailable for %s: %s", slot.isoformat(), exc)
                 continue
+            except ValueError:
+                if store is not None:
+                    store.record_skip("grid", issue, "invalid_radar")
+                raise
             snapshot = build_grid(slot, frames)
-            if snapshot["generated_at"] >= issue + 15 * 60:
+            snapshot["published_at"] = int(time.time())
+            if snapshot["published_at"] >= issue + 15 * 60:
+                if store is not None:
+                    store.record_skip("grid", issue, "deadline")
                 raise TimeoutError("The +15 minute target has already passed")
+            if store is not None:
+                snapshot["inputs"] = {"as_of": issue, "radar": manifest,
+                                      "feature_version": "regional-grid-v1"}
+                snapshot = store.save_issue("grid", issue, snapshot)
             write_snapshot(path, snapshot)
             return issue
     raise live.RadarUnavailable("No usable IMS radar sequence for the last three issue times")
@@ -93,8 +116,9 @@ def refresh(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--source-cache", type=Path)
     args = parser.parse_args()
-    print(datetime.fromtimestamp(refresh(args.output), UTC).isoformat())
+    print(datetime.fromtimestamp(refresh(args.output, args.source_cache), UTC).isoformat())
 
 
 if __name__ == "__main__":

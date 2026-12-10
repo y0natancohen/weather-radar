@@ -72,3 +72,13 @@ Build the local query database once from the prepared archive. Run the build aga
 ```sh
 python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/history.sqlite3
 ```
+
+### Independently refreshed forecasts
+
+The phone requests `POST /api/forecast?version=2` with the existing Home or coordinate body. The response contains the grid and Tel Aviv Coast products. Each carries its issue, publication and target times, forecast rows and status. A single usable product returns HTTP 200. If both are unavailable, HTTP 503 includes both reasons. The original endpoint remains available for installed older pages. Legacy snapshot writers may omit publication time.
+
+The Jetson marks each product delayed after six minutes. The Coast product expires at fifteen minutes and the grid at thirty minutes. The regional product depends on location coverage. The Coast product always refers to the Coast gauge. A foreground refresh reads local snapshots. Weather providers receive no requests from the web handler.
+
+Run the receipt-backed grid alongside the existing publisher with `python serving/grid.py --output /data/receipt-shadow/grid.json --source-cache /data/sources` in the grid image. Mount the same collector data directory as the forecast release. Network access is unnecessary for this job. The local cache stores the first issued grid with the exact scan digests so a retry cannot recalculate an already issued forecast with newer observations. The forecast release supplies the collector, shadow jobs, source health command and cron cutover utility.
+
+Deploy the API and its static assets together. Start a second instance on loopback against the same snapshot and location paths to exercise both API versions. Check one and ten concurrent Home and coordinate requests and verify a grid-only and Coast-only response using an isolated snapshot directory. Switch the web process after these checks pass. The web cutover is independent of either publisher cutover.

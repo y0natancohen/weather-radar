@@ -55,12 +55,29 @@ def load_frame(stamp,path):
     except (subprocess.CalledProcessError, OSError) as exc:
         raise RadarUnavailable(f"Could not fetch {path}: {exc}") from exc
     received = datetime.now(UTC)
-    try:
-        fields = image_fields(io.BytesIO(payload))
-    except (UnidentifiedImageError, UnsupportedFrame, OSError) as exc:
-        raise RadarUnavailable(f"Invalid IMS radar for {path}: {exc}") from exc
+    fields = decode_frame(io.BytesIO(payload), path)
     return fields, dict(scan_utc=stamp.isoformat(),path=path,sha256=hashlib.sha256(payload).hexdigest(),
                         requested_at=requested.isoformat(),received_at=received.isoformat())
+
+
+def decode_frame(source, name):
+    try:
+        return image_fields(source)
+    except (UnidentifiedImageError, UnsupportedFrame, OSError) as exc:
+        raise RadarUnavailable(f"Invalid IMS radar for {name}: {exc}") from exc
+
+
+def cached_frames(store, slot):
+    schedule = frame_schedule(slot)
+    stamps = [int(stamp.timestamp()) for stamp, _ in schedule]
+    try:
+        tiles = store.radar_tiles(stamps, int(slot.timestamp()))
+    except FileNotFoundError as exc:
+        raise RadarUnavailable(f"Missing cached IMS radar: {exc}") from exc
+    frames = [decode_frame(path, path) for path, _ in tiles]
+    manifest = [{"observed": stamp, "sha256": digest}
+                for stamp, (_, digest) in zip(stamps, tiles, strict=True)]
+    return frames, manifest
 
 
 def radar_values(frames, sites):

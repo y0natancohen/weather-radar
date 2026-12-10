@@ -40,6 +40,8 @@ h1 { font-size: clamp(34px,5vw,54px); font-weight: 650; letter-spacing: -.04em; 
 h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 650; }
 .freshness { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:650; color:#baedca; }
 .freshness::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
+.coast-summary { border-top:1px solid #416060; margin-top:14px; padding-top:12px; }
+#coast { font-variant-numeric:tabular-nums; margin:6px 0 2px; font-size:14px; line-height:1.6; }
 .freshness.stale { color:#ffce80; }
 #chart { margin: 7px 0 3px; }
 .forecast-row { padding: 15px 0; border-bottom: 1px solid #416060; display:grid; grid-template-columns: 154px minmax(0,1fr); gap:14px; align-items:center; }

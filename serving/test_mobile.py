@@ -1,6 +1,8 @@
+from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 import json
 from pathlib import Path
+import socket
 from tempfile import TemporaryDirectory
 from threading import Thread
 import time
@@ -62,6 +64,91 @@ class MobileForecastTest(unittest.TestCase):
         for value in [True, "5", float("nan"), 100]:
             with self.assertRaises(mobile.APIError):
                 mobile.coordinates(dict(latitude=value,longitude=5))
+
+    def test_partial_products_http(self):
+        model = "coast_learned_eight_group_blend"
+        issue = self.issue
+        grid = snapshot(issue)
+        grid["published_at"] = issue + 12
+        coast = dict(issue_time=issue, published_at=issue+15, station="coast", model=model,
+                     leads=[dict(lead_minutes=h, model=model, wet_probability=.4) for h in (15,30,60)])
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "grid.json"
+            coast_path = path.with_name("coast.json")
+            server = mobile.Server(0, path, (0,5))
+            worker = Thread(target=server.serve_forever)
+            worker.start()
+
+            def post(body=None, version=2):
+                conn = HTTPConnection(*server.server_address, timeout=2)
+                try:
+                    route = "/api/forecast" if version == 1 else "/api/forecast?version=2"
+                    conn.request("POST", route, json.dumps({"place": "home"} if body is None else body),
+                                 {"Content-Type": "application/json"})
+                    response = conn.getresponse()
+                    return response.status, json.loads(response.read())
+                finally:
+                    conn.close()
+
+            try:
+                with patch.object(mobile.time, "time", return_value=issue+60):
+                    status, pair = post()
+                    self.assertEqual(status, 503)
+                    self.assertEqual([pair[k]["reason"] for k in ("grid", "coast")], ["missing", "missing"])
+                    self.assertIsNone(pair["coast"]["issued_at"])
+
+                    coast_path.write_text(json.dumps(coast))
+                    status, pair = post()
+                    self.assertEqual(status, 200)
+                    self.assertEqual(pair["coast"]["status"], "fresh")
+                    self.assertEqual(pair["coast"]["published_at"], mobile.utc(issue+15))
+                    self.assertEqual(pair["coast"]["station"], "coast")
+                    self.assertEqual(pair["coast"]["forecasts"][0]["target_at"], mobile.utc(issue+900))
+                    self.assertEqual(post(version=1)[0], 503)
+                    self.assertEqual(post({"latitude": "bad", "longitude": 5})[0], 400)
+
+                    path.write_text(json.dumps(grid))
+                    self.assertEqual(post(version=1)[0], 200)
+                    status, pair = post({"latitude": 0, "longitude": 8})
+                    self.assertEqual((status, pair["grid"]["reason"], pair["coast"]["status"]),
+                                     (200, "outside_coverage", "fresh"))
+                    connect = socket.socket.connect
+
+                    def local_connect(client, address):
+                        self.assertEqual(address, server.server_address)
+                        return connect(client, address)
+
+                    with patch.object(socket.socket, "connect", local_connect), ThreadPoolExecutor(10) as pool:
+                        pairs = list(pool.map(lambda _: post(), range(20)))
+                    self.assertTrue(all(code == 200 and data["grid"]["status"] == data["coast"]["status"] == "fresh"
+                                        for code, data in pairs))
+                    self.assertEqual(pairs[0][1]["grid"]["published_at"], mobile.utc(issue+12))
+                    coast_path.write_text("!")
+                    status, pair = post()
+                    self.assertEqual((status, pair["grid"]["status"], pair["coast"]["reason"]), (200, "fresh", "invalid"))
+                    coast_path.write_text(json.dumps(coast))
+                    path.write_text("!")
+                    status, pair = post()
+                    self.assertEqual((status, pair["coast"]["status"], pair["grid"]["reason"]), (200, "fresh", "invalid"))
+                    path.write_text(json.dumps(grid))
+
+                for age, grid_state, coast_state, response_status in (
+                    (360, "fresh", "fresh", 200), (361, "delayed", "delayed", 200),
+                    (900, "delayed", "unavailable", 200), (1800, "unavailable", "unavailable", 503)
+                ):
+                    with patch.object(mobile.time, "time", return_value=issue+age):
+                        status, pair = post()
+                        self.assertEqual((status, pair["grid"]["status"], pair["coast"]["status"]),
+                                         (response_status, grid_state, coast_state))
+                        for k in ("grid", "coast"):
+                            self.assertEqual(pair[k]["issued_at"], mobile.utc(issue))
+                            if pair[k]["status"] == "unavailable":
+                                self.assertEqual(pair[k]["forecasts"], [])
+                                self.assertEqual(pair[k]["reason"], "expired")
+            finally:
+                server.shutdown()
+                server.server_close()
+                worker.join()
 
     def test_history_http(self):
         with TemporaryDirectory() as folder:

@@ -24,6 +24,17 @@ class MobileForecastTest(unittest.TestCase):
         self.issue = int(time.time()/300)*300
         self.grid = snapshot(self.issue)
 
+    def test_coast_uses_its_own_clock_and_station(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/"coast.json"
+            self.assertIsNone(mobile.coast_forecast(path, self.issue))
+            model = "coast_learned_eight_group_blend"
+            leads = [dict(model=model, lead_minutes=h, wet_probability=0.21) for h in (15,30,60)]
+            path.write_text(json.dumps(dict(issue_time=self.issue, model=model, station="coast", leads=leads)))
+            result = mobile.coast_forecast(path, self.issue+30)
+            self.assertEqual(result["forecasts"][0]["target_at"], mobile.utc(self.issue+900))
+            self.assertIsNone(mobile.coast_forecast(path, self.issue+900))
+
     def test_point_projection_and_probability_order(self):
         result = mobile.forecast(self.grid, (0,5), "home", self.issue+60)
         self.assertEqual(result["classes"], ["dry","very light","light","moderate","heavy"])

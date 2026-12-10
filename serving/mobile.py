@@ -98,6 +98,25 @@ def forecast(snapshot, location, place, now):
                 issued_at=utc(issue), scan_at=utc(scan), classes=CLASSES, forecasts=rows)
 
 
+def coast_forecast(path, now):
+    try:
+        data = json.loads(path.read_text())
+    except FileNotFoundError:
+        return None
+    issue = data["issue_time"]
+    if not 0 <= now - issue < 900:
+        return None
+    model = "coast_learned_eight_group_blend"
+    leads = data["leads"]
+    if (data["model"] != model or data["station"] != "coast"
+            or [r["lead_minutes"] for r in leads] != [15, 30, 60]
+            or any(r["model"] != model or not 0 <= r["wet_probability"] <= 1 for r in leads)):
+        raise ValueError("Invalid Coast forecast snapshot")
+    return dict(station="coast", model=model, issued_at=utc(issue),
+                forecasts=[dict(lead_minutes=r["lead_minutes"], target_at=utc(issue + 60*r["lead_minutes"]),
+                                wet_probability=r["wet_probability"]) for r in leads])
+
+
 def observation_response(result):
     # The status display needs the radar pixel. Precise positions belong in the private training export.
     for name in ("latest", "receipt"):
@@ -242,6 +261,11 @@ class Handler(BaseHTTPRequestHandler):
             logging.error("Radar snapshot unavailable: %s", exc)
             self.fail(APIError(503, "unavailable", "A complete radar forecast is unavailable. Try again later."))
             return
+        try:
+            result["coast"] = coast_forecast(self.server.snapshot.with_name("coast.json"), time.time())
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            logging.error("Coast snapshot unavailable: %s", exc)
+            result["coast"] = None
         self.json_reply(200, result)
 
 

@@ -94,6 +94,13 @@ function render(data) {
     panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);
   }
+  const coast = byId("coast");
+  coast.hidden = !data.coast;
+  if (data.coast) {
+    const probabilities = data.coast.forecasts.map(row =>
+      localTime(row.target_at, now) + " · " + Math.round(100 * row.wet_probability) + "%");
+    coast.textContent = "Tel Aviv Coast rain probability — " + probabilities.join("   |   ");
+  }
   byId("freshness").hidden = false;
   byId("result").hidden = false;
   byId("notice").hidden = true;

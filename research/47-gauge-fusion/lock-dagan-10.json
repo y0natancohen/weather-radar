@@ -1,0 +1,40 @@
+{
+  "winner": {
+    "hidden": "radar"
+  },
+  "selection": {
+    "hidden": {
+      "climate": 0.11720827983385797,
+      "radar": 0.07886630440286012,
+      "radar_linear": 0.08671855447645983,
+      "gauges": 0.11364270251873745,
+      "radar_local": 0.08580377027566008,
+      "radar_neighbors": 0.08118715714074104,
+      "radar_network": 0.08140241567997332,
+      "weather": 0.10717834906788064,
+      "radar_nwp": 0.08328459272303576,
+      "all_full": 0.08585198511308356,
+      "all_masked": 0.08329024131855066,
+      "all_linear": 0.08956472519888212,
+      "all_shallow": 0.08484546983076947,
+      "all_deep": 0.08302827260622582,
+      "no_meters": 0.08280424395691727,
+      "no_radar": 0.10593335009453331,
+      "without_nwp": 0.08111115144317736,
+      "without_ir": 0.08443111872045264,
+      "without_airport": 0.08414902615254351,
+      "without_sonde": 0.08329024131855066,
+      "without_surface": 0.08415707791904004,
+      "without_sector": 0.0922030449881765,
+      "without_geom": 0.08281387743120217
+    }
+  },
+  "train": 359735,
+  "selection_cases": 60607,
+  "trained_on": [
+    "coast",
+    "kfar",
+    "ashdod",
+    "hadera"
+  ]
+}

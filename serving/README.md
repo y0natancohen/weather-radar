@@ -7,6 +7,24 @@ curl --fail http://127.0.0.1:8766/health
 curl --fail -H 'Content-Type: application/json' -d '{"growth":0.1}' http://127.0.0.1:8766/predict
 ```
 
+## Official Coast rain probability
+
+POST prepared inputs to `/predict/coast` on the same loopback service. It returns `wet_probability` for Tel Aviv Coast for the ten minutes from target −4 through +5. Supply `lead_minutes` (15, 30 or 60), `reference_wet_probability` (1 minus the phase 43 dry-class probability), and the reference's per-lead Boolean `active` flag. A quiet issue returns the reference exactly. The [Coast reference producer](../research/45-forward60/acquire.py) computes the reference and flag from the same issue's observations.
+
+Supply phase 47 issue-time predictors by name in `features`. The server sets the Coast coordinates and lead. Omit missing or stale measurements or send JSON null. The service expects the transformed feature values from the [feature builder](../research/47-gauge-fusion/features47.py), including its source delays and units. Match the reference, active flag and feature set to the same issue and lead. The endpoint performs inference on the submitted data. Radar acquisition, gauge collection and preparation of the other sources run upstream. The response includes the fit checksum and whether the correction ran. Repeating the same request yields the same result.
+
+The learned blend applies 23 frozen experts in eight groups. Supply a `subsets` object with both `without_coast_surface` and `kfar_peers`. The former contains the surface fields aggregated with Coast excluded. The latter contains peer and geometry fields aggregated with Hakfar Hayarok as the only eligible donor. Use the same issue, reporting delays and units as the full feature packet. An empty subset represents a genuinely missing source. A legacy active request with no subsets receives the phase 47 forecast and a fallback reason. The response identifies the model used.
+
+The prepared-panel CLI constructs the full request for a supplied issue, lead, phase 43 wet probability and gate. Substitute the matching reference probability and gate from the issue-time producer.
+
+~~~sh
+uv run --locked --with scikit-learn==1.7.2 python research/49-coast-combinations/coast_packet.py \
+  2026-12-02T09:00:00+02:00 15 0.31 active | \
+  curl --fail -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8766/predict/coast
+~~~
+
+## Service installation
+
 On Linux, to keep the server running under an existing systemd user manager, place the checkout at `~/weather-radar-serving` and install the included unit.
 
 ```sh
@@ -55,3 +73,5 @@ Build the local query database once from the prepared archive. Run the build aga
 ```sh
 python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/history.sqlite3
 ```
+
+The scheduled Jetson Coast client fetches current IMS scans, Coast minute rain and the five official stations. It builds the two station subsets at the issue-time cutoff and submits three requests to the loopback champion. It publishes the verified responses and field coverage atomically to `coast.json` for the phone. The client omits optional feeds it does not acquire. Acquisition failures leave the previous issue available until it expires. [Client schedule](coast-client.cron) · [Live feature preparation](../research/49-coast-combinations/live_client.py)

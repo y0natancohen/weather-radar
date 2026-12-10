@@ -27,7 +27,19 @@ SURFACE = ("RH", "WS", "WD", "BP", "TD")
 
 def download(url):
     return subprocess.check_output(
-        ["curl", "-4", "-fsSL", "--connect-timeout", "5", "--max-time", "25", url]
+        [
+            "curl",
+            "-fsSL",
+            "--retry",
+            "2",
+            "--retry-max-time",
+            "40",
+            "--connect-timeout",
+            "7",
+            "--max-time",
+            "20",
+            url,
+        ]
     )
 
 
@@ -125,7 +137,7 @@ def issue_forecast(issue, endpoint, folder):
     first = issue - issue % 10 - 260
     with ThreadPoolExecutor(3) as pool:
         stations = pool.submit(station_rows, first, issue - 30)
-        coast = pool.submit(minute_gauge, first - 4, issue - 20)
+        coast = pool.submit(minute_gauge, first - 4, issue - 20, downloader=download)
         radar = pool.submit(radar_inputs, issue, folder)
         readings, _ = coast.result()
         data = observation_panel(issue, first, stations.result(), readings)

@@ -37,14 +37,14 @@ def _observations(body, first, last, received):
     return readings
 
 
-def fetch(first: int, last: int) -> tuple[dict[int, float], dict]:
+def fetch(first: int, last: int, *, downloader=None) -> tuple[dict[int, float], dict]:
     """Fetch an inclusive range of UTC epoch minutes, recording its publication evidence."""
     if first > last or last - first >= 1440:
         raise ValueError("One gauge request must span 1 to 1440 minutes")
     lo, hi = [datetime.fromtimestamp(m * 60, WINTER) for m in (first, last + 1)]
     url = f"{ENDPOINT}/{lo:%Y%m%d%H%M}/{hi:%Y%m%d%H%M}/1/W/C/M/W"
     requested = datetime.now(UTC)
-    body = subprocess.run(
+    body = downloader(url) if downloader is not None else subprocess.run(
         ["/usr/bin/curl", "-4", "--fail", "--silent", "--show-error", "--location",
          "--connect-timeout", "5", "--max-time", "15", url],
         check=True, stdout=subprocess.PIPE,

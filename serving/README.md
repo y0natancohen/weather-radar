@@ -13,13 +13,15 @@ POST prepared inputs to `/predict/coast` on the same loopback service. It return
 
 Supply phase 47 issue-time predictors by name in `features`. The server sets the Coast coordinates and lead. Omit missing or stale measurements or send JSON null. The service expects the transformed feature values from the [feature builder](../research/47-gauge-fusion/features47.py), including its source delays and units. Match the reference, active flag and feature set to the same issue and lead. The endpoint performs inference on the submitted data. Radar acquisition, gauge collection and preparation of the other sources run upstream. The response includes the fit checksum and whether the correction ran. Repeating the same request yields the same result.
 
-~~~sh
-curl --fail -H 'Content-Type: application/json' \
-  -d '{"lead_minutes":15,"reference_wet_probability":0.31,"active":true,"features":{"rad_near":0.2,"local_rate":0,"surface_rh":75}}' \
-  http://127.0.0.1:8766/predict/coast
-~~~
+The learned blend applies 23 frozen experts in eight groups. Supply a `subsets` object with both `without_coast_surface` and `kfar_peers`. The former contains the surface fields aggregated with Coast excluded. The latter contains peer and geometry fields aggregated with Hakfar Hayarok as the only eligible donor. Use the same issue, reporting delays and units as the full feature packet. An empty subset represents a genuinely missing source. A legacy active request with no subsets receives the phase 47 forecast and a fallback reason. The response identifies the model used.
 
-This example returns a wet probability of 0.29086158. The existing `/predict` route serves five-class point forecasts.
+The prepared-panel CLI constructs the full request for a supplied issue, lead, phase 43 wet probability and gate. Substitute the matching reference probability and gate from the issue-time producer.
+
+~~~sh
+uv run --locked --with scikit-learn==1.7.2 python research/49-coast-combinations/coast_packet.py \
+  2026-12-02T09:00:00+02:00 15 0.31 active | \
+  curl --fail -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8766/predict/coast
+~~~
 
 ## Service installation
 

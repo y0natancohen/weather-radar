@@ -24,3 +24,5 @@ uv run --locked --with plotly==6.3.0 python "$r/chart.py"
 ~~~
 
 `selection.json` stores the parameters fitted in February and the out-of-fold selection scores. `scores.json` stores the later evaluations, coverage, by-lead results and gauge controls. `diagnostics.json` stores the secondary group omissions and the active dry/wet scores. The forecasts, source packets and offline interactive chart stay under `.radar-week/`. Input histories use the original studies' assumed arrival delays. A retrospective replay cannot verify actual receipt times at every historical issue.
+
+To regenerate the promoted parameter bundle from the frozen fits, pass `--export-blend "$r/coast-blend.json.gz"` to the expert runner after generating the February selection file. Run `run49 "$r/serving_parity.py"` to compare the dependency-free scorer with the archived expert predictions.

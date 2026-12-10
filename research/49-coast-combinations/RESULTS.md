@@ -1,6 +1,10 @@
 # Combining ten experiments with the Coast rain champion
 
-**Keep the serving champion.** Forecasts from the earlier experiments contain information beyond the champion. A learned correction using eight experiment groups improved on the champion at all three leads in both longer evaluation periods. It lost on the last two days. The fixed 25% blend improved on all three evaluation periods, but essentially tied the champion in March and lost in February selection. Their relative scores varied with the share of wet outcomes.
+**Initial decision on December 9.** Forecasts from the earlier experiments contain information beyond the champion. A learned correction using eight experiment groups improved on the champion at all three leads in both longer evaluation periods. It lost on the last two days. The fixed 25% blend improved on all three evaluation periods, but essentially tied the champion in March and lost in February selection. Their relative scores varied with the share of wet outcomes.
+
+## December 10 promotion
+
+The owner chose lower overall forecast error across the three evaluation periods. Pool the squared errors of all 8,760 active forecasts within each lead and average the three lead scores. The learned eight-group blend scored 0.111497, the fixed blend scored 0.113180 and the phase 47 champion scored 0.114606. The learned blend had the lowest pooled error of all seven candidates with coverage on all three periods. Promote the frozen February fit as the official Coast binary champion. This retrospective decision uses an aggregation chosen after the period results were known. The 11.7% two-day municipal/personal result belongs to a separate candidate.
 
 ## Frozen comparisons
 

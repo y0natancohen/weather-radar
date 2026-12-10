@@ -12,6 +12,7 @@ import e04
 import e07
 import e08
 import e10
+import export
 from common import CORE, Network, assemble, fit, predict
 from experiment import design
 from panel import aligned_sum
@@ -39,23 +40,27 @@ def coast_packets(net, coast, kfar):
     return packets
 
 
-def project_tree(store, packets, key, training, arm, *, view="full"):
+def project_tree(store, models, packets, key, training, arm, *, view="full"):
     model = fit(*training, arm)
-    project_fitted_tree(store, packets, key, model, arm, view=view)
+    project_fitted_tree(store, models, packets, key, model, arm, view=view)
 
 
-def project_fitted_tree(store, packets, key, model, arm, *, view):
+def project_fitted_tree(store, models, packets, key, model, arm, *, view):
+    models[key] = export.tree(model, packets["select"][view][1], arm, view)
     for split, views in packets.items():
         x, names, _ = views[view]
         store[split][key] = predict(model, x, names, arm)
 
 
-def tree_experts(net, store, packets, train_full, train_mixed, sites, coast, kfar):
+def tree_experts(
+    net, store, models, packets, train_full, train_mixed, sites, coast, kfar
+):
     for arm in ("radar", "radar_local", "radar_neighbors", "radar_network"):
-        project_tree(store, packets, arm, train_full, arm)
+        project_tree(store, models, packets, arm, train_full, arm)
     mixed_gauges = fit(*train_mixed, "radar_network")
     project_fitted_tree(
         store,
+        models,
         packets,
         "radar_network_mixed",
         mixed_gauges,
@@ -64,6 +69,7 @@ def tree_experts(net, store, packets, train_full, train_mixed, sites, coast, kfa
     )
     project_fitted_tree(
         store,
+        models,
         packets,
         "radar_network_mixed_local_hidden",
         mixed_gauges,
@@ -73,9 +79,15 @@ def tree_experts(net, store, packets, train_full, train_mixed, sites, coast, kfa
 
     for arm, training in (("all_full", train_full), ("all_masked", train_mixed)):
         model = fit(*training, arm)
-        project_fitted_tree(store, packets, arm, model, arm, view="full")
+        project_fitted_tree(store, models, packets, arm, model, arm, view="full")
         project_fitted_tree(
-            store, packets, arm + "_local_hidden", model, arm, view="local_hidden"
+            store,
+            models,
+            packets,
+            arm + "_local_hidden",
+            model,
+            arm,
+            view="local_hidden",
         )
 
     donors = [site for site in sites if site != coast]
@@ -90,12 +102,12 @@ def tree_experts(net, store, packets, train_full, train_mixed, sites, coast, kfa
         ("all_masked", strict_mixed),
     ):
         project_tree(
-            store, packets, "strict_" + arm, training, arm, view="local_hidden"
+            store, models, packets, "strict_" + arm, training, arm, view="local_hidden"
         )
     named_donor = fit(*strict_mixed, "radar_network")
     for key, view in (("only_named_donor", "named_donor"), ("no_gauges", "no_gauges")):
         project_fitted_tree(
-            store, packets, key, named_donor, "radar_network", view=view
+            store, models, packets, key, named_donor, "radar_network", view=view
         )
 
     station_train = [e04.dataset(net, "train", net.sites[i]) for i in (coast, kfar)]
@@ -105,6 +117,7 @@ def tree_experts(net, store, packets, train_full, train_mixed, sites, coast, kfa
     ):
         project_tree(
             store,
+            models,
             packets,
             site + "_relative_radar",
             (x[keep], names, rows[keep]),
@@ -113,7 +126,7 @@ def tree_experts(net, store, packets, train_full, train_mixed, sites, coast, kfa
         )
 
 
-def distillation_experts(store, packets, train_full):
+def distillation_experts(store, models, packets, train_full):
     x, names, rows = train_full
     soft, _ = e07.chronological_labels(x, names, rows)
     hard = rows[:, 3]
@@ -129,6 +142,7 @@ def distillation_experts(store, packets, train_full):
         ("hard_all_2025_eligible", unrestricted, hard[unrestricted]),
     ):
         model = e07.student(train[sample], target)
+        models[key] = export.tree(model, names, e07.STUDENT, "full", regression=True)
         for split, views in packets.items():
             x, names, _ = views["full"]
             store[split][key] = np.clip(
@@ -136,8 +150,8 @@ def distillation_experts(store, packets, train_full):
             )
 
 
-def auxiliary_experts(net, store, packets, train_full):
-    x, _, rows = train_full
+def auxiliary_experts(net, store, models, packets, train_full):
+    x, fields, rows = train_full
     available, echo_wet = e08.future_echo(net.data["radar"], rows)
     common = np.flatnonzero(available)
     random = np.random.default_rng(4808)
@@ -155,7 +169,9 @@ def auxiliary_experts(net, store, packets, train_full):
         ),
         ("gauge_only_unrestricted", unrestricted, y[unrestricted]),
     ):
-        forecasts = e08.fit_predict(x[sample], targets, eval_arrays)
+        scale, networks = e08.fit_models(x[sample], targets)
+        models[key] = export.neural(scale, networks, fields)
+        forecasts = e08.project_models(scale, networks, eval_arrays, targets.ndim == 2)
         for split, forecast in zip(SPLITS, forecasts, strict=True):
             store[split][key] = forecast
 
@@ -165,6 +181,7 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, default=STUDY.parents[1] / ".radar-week/49"
     )
+    parser.add_argument("--export-blend", type=Path)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     net = Network()
@@ -176,13 +193,18 @@ def main():
     packets = coast_packets(net, coast, kfar)
     store = {split: {} for split in SPLITS}
 
-    tree_experts(net, store, packets, train_full, train_mixed, sites, coast, kfar)
+    models = {}
+    tree_experts(
+        net, store, models, packets, train_full, train_mixed, sites, coast, kfar
+    )
     print("Tree and donor forecasts fitted", flush=True)
-    distillation_experts(store, packets, train_full)
+    distillation_experts(store, models, packets, train_full)
     print("Distillation and hard-label forecasts fitted", flush=True)
-    auxiliary_experts(net, store, packets, train_full)
+    auxiliary_experts(net, store, models, packets, train_full)
     print("Paired radar and gauge auxiliary forecasts fitted", flush=True)
 
+    if args.export_blend:
+        export.write(models, args.export_blend)
     for split, predictions in store.items():
         rows = packets[split]["full"][2]
         if len(np.unique(rows[:, :3], axis=0)) != len(rows):

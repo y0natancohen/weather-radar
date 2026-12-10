@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 
 import coast_binary
+import coast_blend
 
 LOCK = Path(__file__).resolve().parents[1] / "research/37-transitions/lock.json"
 DIGEST = "0fbc6d6c50e21653ce794fc0c343eea628391c99464d0a0480b7b2c30753465c"
@@ -45,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self.reply(200, {"status":"ready", "lock_sha256":DIGEST, "coast_binary_sha256":coast_binary.DIGEST})
+            self.reply(200, {"status":"ready", "lock_sha256":DIGEST, "coast_binary_sha256":coast_blend.DIGEST, "coast_binary_model":coast_blend.MODEL})
         else:
             self.reply(404, {"error":"Unknown endpoint"})
 
@@ -61,9 +62,9 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if self.path == "/predict/coast":
                 required = {"lead_minutes", "reference_wet_probability", "active", "features"}
-                if not isinstance(data, dict) or set(data) != required:
+                if not isinstance(data, dict) or set(data) not in (required, required | {"subsets"}):
                     raise ValueError("Expected lead_minutes, reference_wet_probability, active and features")
-                result = coast_binary.predict(self.server.coast_model, **data)
+                result = coast_blend.predict(self.server.coast_blend, self.server.coast_model, **data)
             else:
                 if not isinstance(data,dict) or set(data) != {"growth"}:
                     raise ValueError("Expected one field named growth")
@@ -82,6 +83,7 @@ def main():
     server = HTTPServer(("127.0.0.1", args.port), Handler)
     server.model = model
     server.coast_model = coast_binary.load_model()
+    server.coast_blend = coast_blend.load_model()
     try:
         server.serve_forever()
     finally:

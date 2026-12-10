@@ -34,12 +34,10 @@ def with_missingness(x):
     return np.column_stack((np.where(missing, 0, x), missing))
 
 
-def fit_predict(x, targets, evaluations):
+def fit_models(x, targets):
     scale = StandardScaler().fit(with_missingness(x))
     train = scale.transform(with_missingness(x)).clip(-8, 8)
-    inputs = [scale.transform(with_missingness(a)).clip(-8, 8) for a in evaluations]
-    joint = targets.ndim == 2
-    probabilities = []
+    models = []
     for seed in SEEDS:
         model = MLPClassifier(
             hidden_layer_sizes=(32,),
@@ -55,10 +53,22 @@ def fit_predict(x, targets, evaluations):
                 "ignore", category=ConvergenceWarning, message="Stochastic Optimizer:"
             )
             model.fit(train, targets)
+        models.append(model)
+    return scale, models
+
+
+def project_models(scale, models, evaluations, joint):
+    inputs = [scale.transform(with_missingness(a)).clip(-8, 8) for a in evaluations]
+    probabilities = []
+    for model in models:
         probabilities.append(
             [model.predict_proba(a)[:, 0 if joint else 1] for a in inputs]
         )
     return [np.mean(fold, axis=0) for fold in zip(*probabilities, strict=True)]
+
+
+def fit_predict(x, targets, evaluations):
+    return project_models(*fit_models(x, targets), evaluations, targets.ndim == 2)
 
 
 def fit_fold(net, training_sites, target_sites, hidden_sites):

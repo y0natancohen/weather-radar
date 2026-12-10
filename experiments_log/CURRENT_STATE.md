@@ -4,7 +4,7 @@
 
 ## Official Tel Aviv Coast binary champion
 
-The owner promoted the phase 43 Coast wet probability with the frozen phase 47 all-source adjustment at +15, +30 and +60 minutes. Apply the adjustment on the phase 43 reference's per-lead active gate. Use the reference wet probability on quiet issues. The output is the probability of measurable rain in the ten-minute verifying window at Coast. The February comparison selected zero weight on the phase 48 multi-station model. On 4,790 matched later active cases the champion scored 0.12841 Brier versus 0.13783 for the reference. On active dry cases its mean wet probability rose from 10.25% to 12.08%. [Endpoint and inputs](../serving/README.md) · [Frozen fit](../research/47-gauge-fusion/coast-correction-fit.json) · [Historical evaluation](../research/47-gauge-fusion/RESULTS.md)
+The official Coast binary model applies the learned eight-group blend to the phase 47 corrected probability on active forecasts at +15, +30 and +60. Quiet forecasts return the phase 43 reference. It verifies measurable rain in the ten minutes around the target. Across 8,760 matched active forecasts the equal-lead pooled Brier fell from 0.114606 to 0.111497. The owner chose overall error as the promotion criterion. Active calls from older clients that omit the station subsets receive the phase 47 anchor and a fallback reason. [Endpoint and inputs](../serving/README.md) · [Blending study](../research/49-coast-combinations/RESULTS.md)
 
 The [six multisource gauge experiments](../research/46-multisource/RESULTS.md) retained the peak finalist. At +60 the all-input linear correction improved later active RPS by 2.34% and won four of five storms, but increased wet probability on dry active cases by 1.52 percentage points.
 

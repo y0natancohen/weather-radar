@@ -4,6 +4,8 @@
 
 For the Tel Aviv +15-minute forecast, use calibrated radar growth for the probability of measurable rain and the frozen conditional shares for very light, light, moderate and heavy rain. The forward collector records this model as `champion` and the radar-and-gauge adjustment as `challenger`. Active-weather ranked probability score is the primary metric. [Frozen parameters](../research/37-transitions/lock.json) · [Decision evidence](../research/37-transitions/RESULTS.md)
 
+The [three-horizon comparison](../research/40-horizons/RESULTS.md) retained the serving forecasts and identified two +60 candidates for prospective testing.
+
 For new experiments use the [research guide](../RESEARCH_GUIDE.md). The [disagreement study](../research/39-ambiguity/RESULTS.md) kept the current paired models.
 
 ## Original radar-echo study

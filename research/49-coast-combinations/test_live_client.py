@@ -1,8 +1,23 @@
+import io
+import json
+import sys
+import tempfile
+import threading
 import unittest
-from datetime import datetime
+from datetime import UTC, datetime
+from http.server import HTTPServer
+from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
+from PIL import Image
+import live_client
 from live_client import WINTER, Network, observation_panel, packets
+from serving.source_store import Record, SourceStore
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "serving"))
+import champion
 
 
 class LiveClientTest(unittest.TestCase):
@@ -40,3 +55,90 @@ class LiveClientTest(unittest.TestCase):
         late = observation_panel(issue + 5, first, rows[:-1], {})
         packet = next(packets(Network(late, first), np.array([53]), 15))
         self.assertEqual(packet["subsets"]["kfar_peers"], {})
+
+    def test_cache_without_station_data_preserves_previous_snapshot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "coast.json"
+            prior = {"issue_time": 1, "subset_fields": {}}
+            path.write_text(json.dumps(prior))
+            with self.assertRaisesRegex(ValueError, "observations unavailable"):
+                live_client.refresh(path, "http://127.0.0.1:1", root / "empty-cache")
+            self.assertEqual(json.loads(path.read_bytes()), prior)
+
+    def test_archived_wet_quartet_and_station_packets_match_cache(self):
+        self.assert_forecast_parity(wet=True)
+
+    def test_dry_quartet_and_station_packets_match_cache(self):
+        self.assert_forecast_parity(wet=False)
+
+    def assert_forecast_parity(self, wet):
+        issue = int(datetime(2024, 2, 5, 16, 50, tzinfo=UTC).timestamp()) // 60
+        first = issue - issue % 10 - 260
+        gauge = {t: 0.1 if wet and t % 7 == 0 else 0.0 for t in range(first - 4, issue - 19)}
+        rows = [
+            dict(sid=sid, date_for_sort=datetime.fromtimestamp(t * 60, WINTER).strftime("%Y%m%d%H%M"),
+                 Rain=0.5 if wet else 0.0, RH=70.0)
+            for t in range(first, issue - 29, 10)
+            for sid in live_client.IDS
+        ]
+        images = {
+            stamp: (ROOT / "research/32-maximum/backfill-cache" / (stamp + ".png")).read_bytes()
+            for stamp in (live_client.scan_stamp(issue - age) for age in live_client.OFFSETS)
+        }
+
+        if not wet:
+            with Image.open(io.BytesIO(next(iter(images.values())))) as source:
+                source.paste(0, (0, 0, *source.size))
+                encoded = io.BytesIO()
+                source.save(encoded, format="PNG", transparency=0)
+            images = dict.fromkeys(images, encoded.getvalue())
+
+        def ims_packet(url):
+            if url.endswith(".png"):
+                return images[url.split("_")[-2]]
+            if "/Rain_1_min/" in url:
+                records = [dict(sid="299", orig_winter_date=datetime.fromtimestamp(t * 60, WINTER).isoformat(),
+                                Rain_1_min=v) for t, v in gauge.items()]
+            else:
+                sites = url.split("all_data_time_range/")[1].split("/")[0].split("&")
+                records = [row for row in rows if row["sid"] in sites]
+            return json.dumps({"data": {"records": records}}).encode()
+
+        with tempfile.TemporaryDirectory() as folder, HTTPServer(("127.0.0.1", 0), champion.Handler) as server:
+            store = SourceStore(Path(folder) / "cache")
+            issue_at = issue * 60
+            store.put("station", [Record(r["sid"], live_client.minute(r["date_for_sort"]) * 60, r)
+                                  for r in rows], received=issue_at)
+            store.put("coast_minute", [Record("299", t * 60, v) for t, v in gauge.items()], received=issue_at)
+            store.put("coast_minute", [Record("299", (issue - 20) * 60, 99)], received=issue_at + 1)
+            for age in live_client.OFFSETS:
+                minute = issue - age
+                store.tile("radar", "ims", minute * 60, images[live_client.scan_stamp(minute)],
+                           received=issue_at)
+            server.coast_model = champion.coast_binary.load_model()
+            server.coast_blend = champion.coast_blend.load_model()
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                endpoint = f"http://127.0.0.1:{server.server_port}/predict/coast"
+                # IMS has no test endpoint. Both paths receive the same archived radar and station fixture.
+                with patch.object(live_client, "download", side_effect=ims_packet):
+                    direct = live_client.issue_forecast(issue, endpoint, Path(folder))
+                with patch.object(live_client, "time") as clock:
+                    clock.time.return_value = issue_at + 5
+                    path = Path(folder) / "coast.json"
+                    live_client.refresh(path, endpoint, store.root)
+                    cached = json.loads(path.read_bytes())
+                    path.unlink()
+                    live_client.refresh(path, "http://127.0.0.1:1", store.root)
+                    self.assertEqual(json.loads(path.read_bytes()), cached)
+            finally:
+                server.shutdown()
+                thread.join()
+            self.assertEqual(cached["published_at"], issue_at + 5)
+            self.assertEqual(cached["inputs"]["as_of"], issue_at)
+            self.assertEqual(len(cached["inputs"]["radar"]), 4)
+            self.assertTrue(all(cached["subset_fields"].values()))
+            self.assertEqual({k: cached[k] for k in direct}, direct)
+            self.assertEqual([lead["active"] for lead in direct["leads"]], [wet] * 3)

@@ -75,3 +75,65 @@ python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/hist
 ```
 
 The scheduled Jetson Coast client fetches current IMS scans, Coast minute rain and the five official stations. It builds the two station subsets at the issue-time cutoff and submits three requests to the loopback champion. It publishes the verified responses and field coverage atomically to `coast.json` for the phone. The client omits optional feeds it does not acquire. Acquisition failures leave the previous issue available until it expires. [Client schedule](coast-client.cron) · [Live feature preparation](../research/49-coast-combinations/live_client.py)
+
+## Receipt-aware Jetson release
+
+The receipt release has two independently deployable code trees. Stage the reviewed forecast tree under `~/.local/share/weather-radar/receipt-v1/forecast` and the reviewed phone tree under `~/.local/share/weather-radar/receipt-v1/mobile`. Keep their original directory layouts, including serving assets, research modules, frozen models and dependency locks. Keep the incumbent software available for rollback. The research and collection jobs use the existing Python 3.12 grid image. The release helper and phone service run under host Python.
+
+### Install collection and start a shadow comparison
+
+1. Verify the deployed code revisions and image, check free disk, and capture the current Coast and phone schedules. Keep the existing private location, phone observations and credentials in the deployment data directory.
+2. As the weather service user, create the source and candidate output directories. Write the UTC enrollment time once. It defines the beginning of the prospective training archive.
+3. Add [source-collector.cron](source-collector.cron), [receipt-shadow.cron](receipt-shadow.cron) and [prospective.cron](prospective.cron) to that user's crontab, preserving the existing entries. Install each command once. The collector has outbound network access. The grid and prospective jobs run offline. The Coast shadow job also needs the loopback champion endpoint. The candidate snapshot files are under `data/receipt-shadow/`. Production stays on its existing files during measurement.
+
+```sh
+release_dir="$HOME/.local/share/weather-radar/receipt-v1"
+weather_data="$HOME/.local/share/weather-radar-mobile/data"
+mkdir -p -m 700 "$weather_data/sources" "$weather_data/receipt-shadow"
+(umask 077; set -C; date -u -d tomorrow +%Y-%m-%dT00:00Z > "$weather_data/receipt-shadow/enrollment")
+```
+
+An existing enrollment file identifies an earlier start. Read and keep it on reinstall. The collector has separate persistent backoff per endpoint and shared provider cooldown. A provider failure appears in the source health output and the collector log. A minute tick can exit after recording a failure while independent requests still succeed. Confirm the source database, grouped station receipts and new radar tiles appear on the device.
+
+### Validation over the first 48 hours
+
+This shell function runs diagnostics in the same locked image on the Jetson. Set the two directory variables above first.
+
+```sh
+weather_diagnostic() {
+    /usr/bin/docker run --rm --network none --user "$(id -u):$(id -g)" \
+        --read-only --tmpfs /tmp --cap-drop ALL --security-opt=no-new-privileges \
+        -v "$release_dir/forecast:/app:ro" -v "$weather_data:/data" \
+        -w /app --entrypoint python weather-radar-grid:local "$@"
+}
+weather_diagnostic serving/source_health.py status --root /data/sources --hours 48
+weather_diagnostic research/50-live-inputs/prospective.py --root /data/sources status
+```
+
+Review each five-minute issue across the enrollment window. Use the report's input ages, first receipt delays, per-station coverage and exact radar quartet breakdown to explain missing issues. Inspect late arrivals separately from tiles that never arrived. Compare the incumbent observer and candidate on the same issues. The incumbent observer's first-seen lag includes its own polling delay. The candidate records actual publication time. Measure eligible issues published within 60 seconds and coverage over all slots. Measure phone p95 separately for Home and coordinates at one and ten simultaneous requests. Suggested release targets are 95% of eligible issues published within 60 seconds and warm local phone reads under 250 ms p95.
+
+Check deterministic wet and dry fixtures and compare a live eligible Coast issue against direct acquisition using `research/49-coast-combinations/live_client.py --source-cache /data/sources --compare-issue EPOCH_SECONDS` inside the forecast image with host networking. The direct comparison requires the loopback champion and online providers. Compare the feature manifest when a provider revision causes the two input sets to differ. Test independent grid and Coast expiry and complete one failure/recovery drill before enabling each publisher.
+
+### Switch and rollback
+
+Run these commands as the user who owns the weather crontab. Each operation preserves the original job lock. The first switch saves that job's exact original line under `receipt-v1/release/`, then substitutes the matching live command. The collector, shadow paths and other scheduled jobs keep their own entries. The helper serializes its own calls, rereads before installing a rebased crontab, and verifies the resulting target. Finish any manual `crontab -e` sessions first because the system crontab command provides no atomic compare-and-swap with independent editors.
+
+```sh
+switcher="$release_dir/forecast/serving/receipt_release.py"
+/usr/bin/python3 "$switcher" status web
+/usr/bin/python3 "$switcher" switch web
+/usr/bin/python3 "$switcher" switch grid
+/usr/bin/python3 "$switcher" switch coast
+```
+
+Switch one product and validate it before switching the next. After switching web, gracefully stop only the verified incumbent mobile Python process and allow its locked minute job to start the new entry point. Check the executable path and both Home and coordinate requests through the normal private mobile route. For either publisher, allow an in-flight incumbent cycle to finish. Check the next output's original issue, target times and input manifest. A fresh web response can still contain a delayed forecast.
+
+For rollback use `/usr/bin/python3 "$switcher" rollback web`, `rollback grid`, or `rollback coast`. Restart and check the web process when rolling back web. The helper restores only that archived line and reports whether it changed anything. If it reports an independently modified managed line, compare that line with the saved original and the current reviewed configuration before resolving the difference. Keep the collected timestamps and evaluation records after rollback.
+
+### Prospective scoring and archive maintenance
+
+`prospective.cron` freezes the municipal study at its fixed 14-day training boundary. Groups with insufficient support abstain. The auxiliary Coast study records prospective inputs and compares airport, infrared, GFS and sounding features with the deployed champion on matched issues. See the [auxiliary protocol](../research/50-live-inputs/AUXILIARY.md). The shadow job records predictions prospectively after the model's evaluation start. Use `research/50-live-inputs/prospective.py --root /data/sources score --model /data/receipt-shadow/municipal-v1.json --start START_UTC --end END_UTC` with explicit timezone-aware timestamps and windows whose labels have arrived. Review training-label versus inference-input comparisons, station holdouts and availability before making a model release.
+
+Use `source_health.py archive --root /data/sources --destination /backup/weather` with a writable archive volume mounted separately, then `verify --destination /backup/weather`. The archive retains immutable SQLite snapshots and digest-verified tile content. Record the returned database SHA if pinning an evaluation snapshot. Test recovery with `restore --destination /backup/weather --target /data/restored-validation` into an unused directory. These operations retain all live observations. Check the data directory's bytes and filesystem free space in the health report, and reserve capacity for the full prospective window before enabling additional imagery.
+
+The collector defers optional sources, including the municipal map, if the data volume has less than two GiB free. The operating system and core publishers share that reserve. Review `source_health.py status` and make a verified archive before removing data. For authorized PWS collection, explicitly enable the three station source names, mount a separate read-only API key file, set `WEATHER_PWS_KEY_FILE` to the container path and set `WEATHER_PWS_USE_ALLOWED=1` only after verifying the intended use with the provider. The shipped collection schedule uses public feeds.

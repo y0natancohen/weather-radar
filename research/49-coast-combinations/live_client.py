@@ -1,6 +1,9 @@
 """Issue the Tel Aviv Coast forecast from fresh IMS station observations and four radar scans."""
 
 import argparse
+import fcntl
+from urllib.error import URLError
+import hashlib
 import json
 import os
 import subprocess
@@ -19,6 +22,7 @@ from live_gauge import fetch as minute_gauge
 from panel import blank, minute
 from radar_panel import extract, initialize
 from sources import IDS, SITES
+from serving.source_store import SourceStore
 
 MODEL = "coast_learned_eight_group_blend"
 ENDPOINT = "http://127.0.0.1:8766/predict/coast"
@@ -119,6 +123,10 @@ def radar_inputs(issue, folder):
 
     with ThreadPoolExecutor(4) as pool:
         paths = list(pool.map(scan, OFFSETS))
+    return radar_fields(issue, paths)
+
+
+def radar_fields(issue, paths):
     _, projected = projection((issue, paths))
     if projected is None:
         raise ValueError("Unsupported IMS radar sequence")
@@ -133,8 +141,7 @@ def radar_inputs(issue, folder):
     return projected, radar
 
 
-def issue_forecast(issue, endpoint, folder):
-    first = issue - issue % 10 - 260
+def fetch_inputs(issue, first, folder):
     with ThreadPoolExecutor(3) as pool:
         stations = pool.submit(station_rows, first, issue - 30)
         coast = pool.submit(minute_gauge, first - 4, issue - 20, downloader=download)
@@ -142,6 +149,48 @@ def issue_forecast(issue, endpoint, folder):
         readings, _ = coast.result()
         data = observation_panel(issue, first, stations.result(), readings)
         projections, scans = radar.result()
+    return data, readings, projections, scans
+
+
+def cached_inputs(issue, first, store):
+    cutoff = issue * 60
+    rows = [r.value for r in store.rows("station", first * 60, cutoff - 1800, cutoff)]
+    readings = {
+        r.observed // 60: r.value
+        for r in store.rows("coast_minute", (first - 4) * 60, cutoff - 1200, cutoff)
+        if r.key == "299"
+    }
+    if not rows or not readings:
+        raise ValueError("Coast station observations unavailable at issue time")
+    times = [(issue - offset) * 60 for offset in OFFSETS]
+    if any(scan_stamp(t // 60) is None for t in times):
+        raise ValueError("Ambiguous IMS scan timestamp")
+    tiles = store.radar_tiles(times, cutoff)
+    projections, scans = radar_fields(issue, [path for path, _ in tiles])
+    features = observation_panel(issue, first, rows, readings)
+    # The hash pins the eligible revisions even if the upstream station revises history.
+    encoded = json.dumps([rows, sorted(readings.items())], sort_keys=True, allow_nan=False,
+                         separators=(",", ":")).encode()
+    manifest = {
+        "feature_version": "coast-phase49-v1",
+        "as_of": cutoff,
+        "station_sha256": hashlib.sha256(encoded).hexdigest(),
+        "station_rows": len(rows),
+        "coast_minutes": len(readings),
+        "radar": [{"observed": t, "sha256": digest}
+                  for t, (_, digest) in zip(times, tiles, strict=True)],
+    }
+    return (features, readings, projections, scans), manifest
+
+
+def issue_forecast(issue, endpoint, folder, store=None):
+    first = issue - issue % 10 - 260
+    if store is None:
+        inputs = fetch_inputs(issue, first, folder)
+        manifest = {}
+    else:
+        inputs, manifest = cached_inputs(issue, first, store)
+    data, readings, projections, scans = inputs
     for t, v in scans.items():
         data["radar"][(t - first) // 5, 0] = v
     net = Network(data, first)
@@ -175,6 +224,7 @@ def issue_forecast(issue, endpoint, folder):
         "kfar_latest_observed": (first + 5 * int(donor[-1])) * 60
         if len(donor)
         else None,
+        **({"inputs": manifest} if manifest else {}),
         "issue_time": issue * 60,
         "station": "coast",
         "model": MODEL,
@@ -184,19 +234,48 @@ def issue_forecast(issue, endpoint, folder):
     }
 
 
-def refresh(path, endpoint):
+def refresh(path, endpoint, source_cache=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_name(path.name + ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return publish(path, endpoint, source_cache)
+
+
+def publish(path, endpoint, source_cache):
     issue = int(time.time()) // 300 * 5
     if path.exists():
         prior = json.loads(path.read_bytes())
-        if prior["issue_time"] == issue * 60 and all(prior["subset_fields"].values()):
+        if prior["issue_time"] > issue * 60:
+            raise ValueError("Stored Coast forecast is ahead of the current clock")
+        if prior["issue_time"] == issue * 60 and (source_cache or all(prior["subset_fields"].values())):
             return
-    with tempfile.TemporaryDirectory() as folder:
-        forecast = issue_forecast(issue, endpoint, Path(folder))
-    if time.time() >= issue * 60 + 300:
-        raise TimeoutError("Coast issue expired during acquisition")
+    store = SourceStore(source_cache) if source_cache is not None else None
+    forecast = None if store is None else store.get_issue("coast", issue * 60)
+    if forecast is None:
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                forecast = issue_forecast(issue, endpoint, Path(folder), store)
+        except (FileNotFoundError, ValueError, URLError, TimeoutError) as exc:
+            if store is not None:
+                reason = "missing_radar" if isinstance(exc, FileNotFoundError) else type(exc).__name__
+                store.record_skip("coast", issue * 60, reason)
+            raise
+        forecast["published_at"] = int(time.time())
+        if forecast["published_at"] >= issue * 60 + 300:
+            if store is not None:
+                store.record_skip("coast", issue * 60, "deadline")
+            raise TimeoutError("Coast issue expired during acquisition")
+        if store is not None:
+            forecast = store.save_issue("coast", issue * 60, forecast)
     with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as out:
-        json.dump(forecast, out, allow_nan=False)
-    os.replace(out.name, path)
+        tmp = Path(out.name)
+        try:
+            json.dump(forecast, out, allow_nan=False)
+            out.flush()
+            os.fsync(out.fileno())
+            os.replace(tmp, path)
+        finally:
+            tmp.unlink(missing_ok=True)
     print(
         json.dumps(
             {
@@ -210,9 +289,39 @@ def refresh(path, endpoint):
     )
 
 
+def compare_issue(issue_at, endpoint, source_cache):
+    if issue_at % 300 or issue_at > time.time():
+        raise ValueError("Expected a past five-minute issue time in epoch seconds")
+    with tempfile.TemporaryDirectory() as folder:
+        issue = issue_at // 60
+        store = SourceStore(source_cache)
+        cached = issue_forecast(issue, endpoint, Path(folder), store)
+        direct = issue_forecast(issue, endpoint, Path(folder))
+    leads = []
+    for saved, upstream in zip(cached["leads"], direct["leads"], strict=True):
+        a, b = saved["request"], upstream["request"]
+        leads.append({
+            "lead_minutes": saved["lead_minutes"],
+            "identical_features": a["features"] == b["features"],
+            "identical_subsets": a["subsets"] == b["subsets"],
+            "identical_reference": a["reference_wet_probability"] == b["reference_wet_probability"],
+            "identical_active": a["active"] == b["active"],
+            "absolute_probability_difference": abs(saved["wet_probability"] - upstream["wet_probability"]),
+        })
+    return {"issue_time": issue_at, "cached_inputs": cached["inputs"], "leads": leads}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output", type=Path)
+    mode.add_argument("--compare-issue", type=int, metavar="EPOCH_SECONDS")
     parser.add_argument("--endpoint", default=ENDPOINT)
+    parser.add_argument("--source-cache", type=Path)
     args = parser.parse_args()
-    refresh(args.output, args.endpoint)
+    if args.compare_issue is None:
+        refresh(args.output, args.endpoint, args.source_cache)
+    elif args.source_cache is None:
+        parser.error("--compare-issue requires --source-cache")
+    else:
+        print(json.dumps(compare_issue(args.compare_issue, args.endpoint, args.source_cache)))

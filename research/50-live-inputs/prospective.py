@@ -234,7 +234,7 @@ def champion(store, issue):
     if saved["issue_time"] != issue or saved["station"] != "coast" or saved["model"] != "coast_learned_eight_group_blend":
         raise ValueError("Unexpected archived Coast champion identity")
     received = saved["archived_at"]
-    if type(received) is not int or received < issue:
+    if type(received) not in (int, float) or not math.isfinite(received) or received < issue:
         raise ValueError("Invalid live forecast capture timestamp")
     return {r["lead_minutes"]: r["wet_probability"] for r in saved["leads"]
             if r["lead_minutes"] in LEADS and received < issue + (r["lead_minutes"]-5)*60}

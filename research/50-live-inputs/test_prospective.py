@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import prospective as p
+import record_live
 from source_store import Record
 
 
@@ -87,6 +88,25 @@ class ProspectiveTest(unittest.TestCase):
         self.assertEqual(p.champion(self.store, issue), {})
         self.store.save_issue("production_coast", issue, snapshot)
         self.assertEqual(p.champion(self.store, issue), {30: .25, 60: .25})
+
+    def test_real_capture_accepts_fractional_seconds_and_rejects_invalid_receipts(self):
+        issue = self.start
+        model = "coast_learned_eight_group_blend"
+        packet = dict(issue_time=issue, model=model, station="coast",
+                      leads=[dict(lead_minutes=h, wet_probability=.4, active=True, model=model) for h in p.LEADS])
+        folder = Path(self.directory.name)
+        (folder / "coast.json").write_text(json.dumps(packet))
+        with patch.object(record_live.time, "time", return_value=issue+599.875):
+            self.assertEqual(record_live.capture(folder, folder)["coast"], issue)
+        self.assertEqual(p.champion(self.store, issue), {h: .4 for h in p.LEADS})
+        for captured, leads in ((issue+600.125, [30, 60]), (issue+1500., [60]), (issue+3300, [])):
+            with patch.object(self.store, "get_issue", return_value=dict(packet, archived_at=captured)):
+                self.assertEqual(list(p.champion(self.store, issue)), leads)
+        for invalid in (True, False, None, "123", float("nan"), float("inf"), float("-inf"), issue-.25):
+            with self.subTest(invalid=invalid):
+                with patch.object(self.store, "get_issue", return_value=dict(packet, archived_at=invalid)):
+                    with self.assertRaisesRegex(ValueError, "capture timestamp"):
+                        p.champion(self.store, issue)
 
     def test_daily_freeze_calendar_ignores_held_station_and_job_delays(self):
         start = self.start

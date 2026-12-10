@@ -90,7 +90,7 @@ The receipt release has two independently deployable code trees. Stage the revie
 release_dir="$HOME/.local/share/weather-radar/receipt-v1"
 weather_data="$HOME/.local/share/weather-radar-mobile/data"
 mkdir -p -m 700 "$weather_data/sources" "$weather_data/receipt-shadow"
-(umask 077; set -C; date -u +%FT%TZ > "$weather_data/receipt-shadow/enrollment")
+(umask 077; set -C; date -u -d tomorrow +%Y-%m-%dT00:00Z > "$weather_data/receipt-shadow/enrollment")
 ```
 
 An existing enrollment file identifies an earlier start. Read and keep it on reinstall. The collector has separate persistent backoff per endpoint and shared provider cooldown. A provider failure appears in the source health output and the collector log. A minute tick can exit after recording a failure while independent requests still succeed. Confirm the source database, grouped station receipts and new radar tiles appear on the device.
@@ -132,7 +132,7 @@ For rollback use `/usr/bin/python3 "$switcher" rollback web`, `rollback grid`, o
 
 ### Prospective scoring and archive maintenance
 
-`prospective.cron` retries fitting from the fixed enrollment start and freezes a candidate when the research criteria are met. The shadow job records predictions prospectively after the model's evaluation start. Use `research/50-live-inputs/prospective.py --root /data/sources score --model /data/receipt-shadow/municipal-v1.json --start START_UTC --end END_UTC` with explicit timezone-aware timestamps and windows whose labels have arrived. Review training-label versus inference-input comparisons, station holdouts and availability before making a model release.
+`prospective.cron` freezes the municipal study at its fixed 14-day training boundary. Groups with insufficient support abstain. The auxiliary Coast study records prospective inputs and compares airport, infrared, GFS and sounding features with the deployed champion on matched issues. See the [auxiliary protocol](../research/50-live-inputs/AUXILIARY.md). The shadow job records predictions prospectively after the model's evaluation start. Use `research/50-live-inputs/prospective.py --root /data/sources score --model /data/receipt-shadow/municipal-v1.json --start START_UTC --end END_UTC` with explicit timezone-aware timestamps and windows whose labels have arrived. Review training-label versus inference-input comparisons, station holdouts and availability before making a model release.
 
 Use `source_health.py archive --root /data/sources --destination /backup/weather` with a writable archive volume mounted separately, then `verify --destination /backup/weather`. The archive retains immutable SQLite snapshots and digest-verified tile content. Record the returned database SHA if pinning an evaluation snapshot. Test recovery with `restore --destination /backup/weather --target /data/restored-validation` into an unused directory. These operations retain all live observations. Check the data directory's bytes and filesystem free space in the health report, and reserve capacity for the full prospective window before enabling additional imagery.
 

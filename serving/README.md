@@ -73,3 +73,5 @@ Build the local query database once from the prepared archive. Run the build aga
 ```sh
 python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/history.sqlite3
 ```
+
+The scheduled Jetson Coast client fetches current IMS scans, Coast minute rain and the five official stations. It builds the two station subsets at the issue-time cutoff and submits three requests to the loopback champion. It publishes the verified responses and field coverage atomically to `coast.json` for the phone. The client omits optional feeds it does not acquire. Acquisition failures leave the previous issue available until it expires. [Client schedule](coast-client.cron) · [Live feature preparation](../research/49-coast-combinations/live_client.py)

@@ -23,13 +23,16 @@ def reduction(v, op):
 
 
 class Network:
-    def __init__(self):
-        with np.load(CACHE / "panel.npz") as data:
-            self.data = {k: data[k] for k in data.files}
-        d = self.data
+    def __init__(self, data=None, first_minute=CLOCK[0]):
+        if data is None:
+            with np.load(CACHE / "panel.npz") as archive:
+                data = {k: archive[k] for k in archive.files}
+        self.data = d = data
+        self.first_minute = first_minute
+        length = len(d["rain"])
         self.sites = list(d["names"])
         self.labels = {}
-        self.history = blank((N, len(self.sites), 4))
+        self.history = blank((length, len(self.sites), 4))
         for j, step in enumerate(d["steps"]):
             a = d["rain"][:, j]
             for width in (10, 15):
@@ -41,9 +44,9 @@ class Network:
                     coarse = aligned_sum(d["coarse_coast"], 10, width)
                     amount = np.where(np.isfinite(amount), amount, coarse)
                 # Each source has its own clock. Permit normal interval jitter only.
-                last = np.where(np.isfinite(amount), np.arange(N), -N)
+                last = np.where(np.isfinite(amount), np.arange(length), -length)
                 last = np.maximum.accumulate(last)
-                ok = np.arange(N) - last < step // 5
+                ok = np.arange(length) - last < step // 5
                 self.history[ok, j, col] = amount[last[ok]] * (60 / width)
 
     def rows(self, split, site, lead, width):
@@ -136,7 +139,7 @@ class Network:
         # Regional weather is pooled only over visible sources, including in strict station folds.
         surface = (
             d["surface"][s - s % 2]
-            if CLOCK[0] % 10 == 0
+            if self.first_minute % 10 == 0
             else d["surface"][s - (s + 1) % 2]
         )
         wx = np.where(allowed[:, :, None], surface, np.nan)

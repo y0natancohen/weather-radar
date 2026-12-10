@@ -7,6 +7,7 @@ from urllib.request import Request, urlopen
 
 import champion
 import coast_binary
+import coast_blend
 
 
 class CoastBinaryTest(unittest.TestCase):
@@ -43,6 +44,7 @@ class CoastBinaryTest(unittest.TestCase):
         server = HTTPServer(("127.0.0.1", 0), champion.Handler)
         server.model = champion.load_model()
         server.coast_model = coast_binary.load_model()
+        server.coast_blend = coast_blend.load_model()
         thread = threading.Thread(target=server.serve_forever)
         thread.start()
         base = "http://127.0.0.1:%s" % server.server_port
@@ -63,10 +65,22 @@ class CoastBinaryTest(unittest.TestCase):
                 "active": True,
                 "features": {"rad_near": 0.2, "local_rate": 0, "surface_rh": 75},
             }
+            legacy = post("/predict/coast", payload)
+            self.assertEqual(legacy["model"], coast_binary.MODEL)
+            self.assertAlmostEqual(legacy["wet_probability"], 0.29086158446857213)
+            payload["subsets"] = {"without_coast_surface": {}, "kfar_peers": {}}
             self.assertAlmostEqual(
-                post("/predict/coast", payload)["wet_probability"], 0.29086158446857213
+                post("/predict/coast", payload)["wet_probability"], 0.29197532330911796
             )
+            for lead in (15, 30, 60):
+                quiet = post(
+                    "/predict/coast", dict(payload, lead_minutes=lead, active=False)
+                )
+                self.assertEqual(quiet["model"], coast_blend.MODEL)
+                self.assertEqual(quiet["wet_probability"], 0.31)
             for invalid in (
+                {"subsets": {"invalid": {}}},
+                {"subsets": {"kfar_peers": {"local_rate": 1}}},
                 {"lead_minutes": 16},
                 {"active": "false"},
                 {"features": {"base_lat": 0}},

@@ -1,6 +1,6 @@
 # Tel Aviv rain research roadmap
 
-Decision checkpoint · 9 December 2026 · the corrected Coast forecast is the official binary champion.
+Decision checkpoint · 10 December 2026 · the learned Coast blend is the official binary champion.
 
 ## Start here
 
@@ -8,7 +8,7 @@ For the phone, use the official calibrated radar-growth model. For a **new exper
 
 | Role | Model and inputs at issue | Evidence and artifact |
 |---|---|---|
-| Official Tel Aviv Coast binary champion, +15/+30/+60 | On active issues apply the frozen phase 47 adjustment to the phase 43 wet probability. Quiet issues use the phase 43 wet probability. | [Official decision](experiments_log/CURRENT_STATE.md) · [Inference contract](serving/README.md) |
+| Official Tel Aviv Coast binary champion, +15/+30/+60 | On active issues combine the phase 47 corrected forecast with 23 expert predictions using the frozen phase 49 learned correction. Quiet issues use the phase 43 wet probability. | [Official decision](experiments_log/CURRENT_STATE.md) · [Inference contract](serving/README.md) |
 | Official +15 five-class champion, used by the phone's radar forecast family | Four IMS scans ending ten minutes before issue. Project radar motion and growth, calibrate wet probability and distribute it using fitted wet-class shares. The mobile grid also provides lead-specific forecasts. | [Serving grid](serving/grid.py) · [Official decision and parameters](research/37-transitions/lock.json) · [Lead-specific calibration](serving/calibration.py) |
 | Peak-target research finalist, +15/+30/+60 | Equal probability blend of nonlinear radar growth and a radar–gauge interaction model. Uses projected radar at and around Coast and an hour of local gauge history ending twenty minutes before issue. | [Frozen phase 43 fit](research/43-peak/selection.json) · [Scores by lead](research/43-peak/RESULTS.md) |
 | Prospectively tested challenger | Fixed echo-strength correction to the finalist at the three leads. The same trial also records two experimental +60 motion configurations and last-scan persistence for comparison. | [Parameters](research/44-spatial/lock.json) · [Issued forecast definitions](research/45-forward60/acquire.py) · [Trial protocol](research/45-forward60/PROTOCOL.md) |
@@ -17,6 +17,10 @@ For the phone, use the official calibrated radar-growth model. For a **new exper
 There are two prospective ledgers. [Phase 38](research/38-forward/README.md) tests the earlier target and model pair. [Phase 45](research/45-forward60/README.md) tests the ten-minute peak at the Coast gauge. On the collecting Mac, check phase 45 with `uv run --locked python research/45-forward60/service.py status`. Report paired verified outcomes, coverage and wet storms. December 8 was warm-up. The scored period is December 9, 2026 through February 28, 2027, Israel time. Missed issues stay missing. Keep operational databases and the private home location outside Git.
 
 **Multi-station binary rain.** Phase 47 froze a five-station holdout framework and checked 15 new locations. Radar plus recent gauge history had lower Brier scores on both five-station calendars and the short municipal panel. At Coast, adjusting the existing wet probability with all available inputs improved the historical score at all three leads. The paired interval includes zero and dry-case probability increased by 1.83 percentage points. To evaluate these binary candidates further, collect fresh predicted probabilities and source receipt times alongside the existing trial and score onset and cessation separately. [Station experiments](research/47-gauge-fusion/RESULTS.md) · [Frozen Coast adjustment](research/47-gauge-fusion/coast-correction-fit.json)
+
+**Source roles and station availability.** Phase 48 ran ten controlled studies of observations as training labels, issue-time predictors, and independent verifiers. Radar plus local and neighboring gauge histories beat radar alone in both seasons. Random station masking improved known-site outage scores but worsened all-feeds scores. The two-day personal-network pilot favored adding its training labels; a fixed-model switch showed much less value from its live inputs. Prioritize separate all-feeds and outage benchmarks on fresh storms, with the municipal verifier hidden. [Experiments and comparisons](research/48-source-roles/RESULTS.md)
+
+**Coast champion combinations.** In phase 49 a fixed blend of 75% champion and 25% from eight prior experiment groups improved across three retrospective evaluation periods and lost on February selection. The learned correction improved on both longer periods and lost on December 7–8. The two-day all-ten combination gained 11.7% over the champion. Compare the fixed blend and learned correction prospectively against the serving champion across wet cases and dry breaks. [Matched results and frozen fits](research/49-coast-combinations/RESULTS.md)
 
 ## Evaluation contract for the next peak-target study
 

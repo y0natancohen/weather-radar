@@ -2,8 +2,6 @@
 
 const id = name => document.getElementById(name);
 const leads = [15, 30, 60];
-const names = ["Dry", "Very light", "Light", "Moderate", "Heavy"];
-const colors = ["dry", "very-light", "light", "moderate", "heavy"];
 const zone = "Asia/Jerusalem";
 const stamp = new Intl.DateTimeFormat("en-GB", {
   timeZone: zone, year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
@@ -20,15 +18,6 @@ function node(tag, text, css) {
   return element;
 }
 
-function percentages(values) {
-  const scaled = values.map(value => value * 10000);
-  const units = scaled.map(Math.floor);
-  const remainder = 10000 - units.reduce((a, b) => a + b, 0);
-  const order = units.map((_, i) => i).sort((a, b) => (scaled[b] - units[b]) - (scaled[a] - units[a]));
-  for (const i of order.slice(0, remainder)) units[i]++;
-  return units.map(n => n / 100 + "%");
-}
-
 function localTime(value, issued) {
   const t = new Date(value);
   return (day.format(t) === day.format(issued) ? "" : day.format(t) + " ") + clock.format(t);
@@ -38,40 +27,20 @@ function show(index) {
   const frame = frames[index];
   if (!frame) return;
   const issued = new Date(frame.issued_at);
-  const display = frame.forecasts.map(row => percentages(row.probabilities));
   id("issued").selectedIndex = index;
   id("prev").disabled = index === 0;
   id("next").disabled = index === frames.length - 1;
-  id("chart").replaceChildren();
-  id("values").replaceChildren();
-  id("observations").replaceChildren(node("th", "Gauge result"));
-  id("observations").firstChild.scope = "row";
-  for (const [j, row] of frame.forecasts.entries()) {
+  clearChart(id("chart"));
+  for (const row of frame.forecasts) {
     const panel = node("div", undefined, "forecast-row");
     const labels = node("div", undefined, "row-label");
     const title = node("div", undefined, "row-title");
     title.append(node("span", localTime(row.target_at, issued), "clock"), node("span", "+" + row.lead_minutes + "m", "lead"));
     labels.append(title);
-    if (row.experimental) labels.append(node("span", "Experimental", "exp"));
-    const bar = node("div", undefined, "bar");
-    bar.setAttribute("aria-hidden", "true");
-    for (const [i, probability] of row.probabilities.entries()) {
-      const part = node("span", undefined, colors[i]);
-      part.style.width = probability * 100 + "%";
-      part.title = names[i] + " " + display[j][i];
-      bar.append(part);
-    }
-    panel.append(labels, bar);
+    const observed = Number.isInteger(row.observed) ? classNames[row.observed] : row.observed;
+    labels.append(node("span", "Gauge: " + (observed ?? "unavailable"), "lead"));
+    panel.append(labels, probabilityBar(row.probabilities));
     id("chart").append(panel);
-    const observation = Number.isInteger(row.observed) ? names[row.observed] : row.observed;
-    id("observations").append(node("td", observation ?? "Unavailable"));
-  }
-  for (const [i, name] of names.entries()) {
-    const tr = node("tr");
-    const key = node("th"); key.scope = "row";
-    key.append(node("span", undefined, "key " + colors[i]), document.createTextNode(name));
-    tr.append(key, ...display.map(column => node("td", column[i])));
-    id("values").append(tr);
   }
   id("issue").textContent = "Forecast issued " + clock.format(issued);
   id("scan").textContent = "Radar scan " + localTime(frame.scan_at, issued);
@@ -101,7 +70,7 @@ async function load(preferredTime) {
       return;
     }
     if (frames.some(frame => frame.forecasts.length !== leads.length ||
-      frame.forecasts.some((row, i) => row.lead_minutes !== leads[i] || row.probabilities.length !== names.length))) {
+      frame.forecasts.some((row, i) => row.lead_minutes !== leads[i] || row.probabilities.length !== classNames.length))) {
       throw new Error("The archive returned incomplete forecasts.");
     }
     loadedStart = start; loadedEnd = end;

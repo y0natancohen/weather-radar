@@ -7,16 +7,17 @@
   <title>Storm replay · Tel Aviv Radar</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/replay.css">
+  <script defer src="/bars.js"></script>
   <script defer src="/replay.js"></script>
 </head>
 <body>
   <header class="mast"><div class="mast-inner">
     <span class="brand"><span class="radar-mark" aria-hidden="true"></span>Tel Aviv Radar</span>
-    <a href="/">Live forecast ↗</a>
+    <a class="page-link" href="/">Live forecast</a>
   </div></header>
   <main>
     <h1>Storm replay</h1>
-    <p class="subtitle">Historical forecasts reconstructed at Tel Aviv Coast. All times are local to Israel.</p>
+    <p class="subtitle">Compare past forecasts with the Tel Aviv Coast rain gauge. Times are local.</p>
     <form id="range">
       <label>From <input type="date" id="start" value="2026-12-02" required></label>
       <label>Through <input type="date" id="end" value="2026-12-02" required></label>
@@ -32,17 +33,10 @@
         <button type="button" id="next" aria-label="Next available forecast">›</button>
       </div>
       <section class="outlook" aria-labelledby="outlook-heading">
-        <div class="outlook-head"><h2 id="outlook-heading">Rain outlook</h2><span class="archive">Replay</span></div>
+        <div class="outlook-head"><h2 id="outlook-heading">Rain outlook</h2></div>
         <div id="chart"></div>
+        <ul id="legend" aria-label="Rain intensity color legend"></ul>
         <div class="scan"><span id="scan"></span><span id="issue"></span></div>
-      </section>
-      <section class="detail" aria-labelledby="detail-heading">
-        <h2 id="detail-heading">Probability by class</h2>
-        <table>
-          <thead><tr><th scope="col">Intensity</th><th scope="col">+15 min</th><th scope="col">+30 min</th><th scope="col">+60 min</th></tr></thead>
-          <tbody id="values"></tbody>
-          <tfoot><tr id="observations"><th scope="row">Gauge result</th></tr></tfoot>
-        </table>
       </section>
     </div>
   </main>

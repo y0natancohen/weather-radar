@@ -16,7 +16,7 @@ def snapshot(issue):
                           west=0, east=10, south=-5, north=5),
                 leads=[dict(minutes=h, target_time=issue+60*h, experimental=h!=15,
                             wet_shares=[.1,.2,.3,.4], wet_probability=[[.1,.2],[.3,p]])
-                       for h,p in [(15,.1),(30,.2),(60,.4)]])
+                       for h,p in [(0,.3),(15,.1),(30,.2),(60,.4)]])
 
 
 class MobileForecastTest(unittest.TestCase):
@@ -24,11 +24,23 @@ class MobileForecastTest(unittest.TestCase):
         self.issue = int(time.time()/300)*300
         self.grid = snapshot(self.issue)
 
+    def test_coast_uses_its_own_clock_and_station(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/"coast.json"
+            self.assertIsNone(mobile.coast_forecast(path, self.issue))
+            model = "coast_learned_eight_group_blend"
+            leads = [dict(model=model, lead_minutes=h, wet_probability=0.21) for h in (15,30,60)]
+            path.write_text(json.dumps(dict(issue_time=self.issue, model=model, station="coast", leads=leads)))
+            result = mobile.coast_forecast(path, self.issue+30)
+            self.assertEqual(result["forecasts"][0]["target_at"], mobile.utc(self.issue+900))
+            self.assertIsNone(mobile.coast_forecast(path, self.issue+900))
+
     def test_point_projection_and_probability_order(self):
         result = mobile.forecast(self.grid, (0,5), "home", self.issue+60)
         self.assertEqual(result["classes"], ["dry","very light","light","moderate","heavy"])
         self.assertEqual(result["status"], "fresh")
-        for row,wet in zip(result["forecasts"],(.1,.2,.4)):
+        self.assertEqual([r["lead_minutes"] for r in result["forecasts"]], [0,15,30,60])
+        for row,wet in zip(result["forecasts"],(.3,.1,.2,.4)):
             self.assertAlmostEqual(sum(row["probabilities"]),1)
             self.assertAlmostEqual(row["probabilities"][0],1-wet)
             self.assertAlmostEqual(row["probabilities"][-1],wet*.4)

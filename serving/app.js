@@ -5,9 +5,7 @@ const zone = "Asia/Jerusalem";
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: zone, hour: "2-digit", minute: "2-digit"});
 const date = new Intl.DateTimeFormat("en-GB", {timeZone: zone, day: "numeric", month: "short"});
 const fullDate = new Intl.DateTimeFormat("en-GB", {timeZone: zone, weekday: "short", day: "numeric", month: "short"});
-const classNames = ["Dry", "Very light", "Light", "Moderate", "Heavy"];
-const colors = ["dry", "very-light", "light", "moderate", "heavy"];
-const leads = [15, 30, 60];
+const leads = [0, 15, 30, 60];
 let place = "home";
 let sequence = 0;
 let request = null;
@@ -20,48 +18,53 @@ try {
   // Storage can be disabled. Location requests still work for this visit.
 }
 
-function element(tag, text, css) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (css) node.className = css;
-  return node;
-}
-
-function displayPercentages(probabilities) {
-  // Allocate fractional hundredths together so the five displayed percentages total 100.
-  const scaled = probabilities.map((p) => p * 10000);
-  const units = scaled.map(Math.floor);
-  const remaining = 10000 - units.reduce((a, b) => a + b, 0);
-  const order = units.map((_, i) => i).sort((a, b) => (scaled[b] - units[b]) - (scaled[a] - units[a]));
-  for (const i of order.slice(0, remaining)) units[i]++;
-  return units.map((n) => (n / 100) + "%");
-}
-
 function localTime(stamp, now) {
   const time = new Date(stamp);
   const day = date.format(time);
   return (day === date.format(now) ? "" : day + " ") + clock.format(time);
 }
 
-function getLocation() {
+let lastPhoneFix = null;
+
+function getLocation(forObservation = false, retryForecast) {
+  let deadline;
+  let expired = false;
   return new Promise((resolve, reject) => {
-    if (!navigator.geolocation || !window.isSecureContext) {
+    if (!window.isSecureContext) {
       reject(new Error("Phone location needs a secure browser connection. Open this site over HTTPS or choose Home."));
       return;
     }
-    navigator.geolocation.getCurrentPosition(
-      ({coords}) => resolve({latitude: coords.latitude, longitude: coords.longitude}),
-      (error) => {
+    if (!navigator.geolocation) {
+      reject(new Error("This browser cannot share your location. Open the forecast in your phone’s browser or choose Home."));
+      return;
+    }
+    // The browser's position timeout starts only after the permission prompt is answered.
+    deadline = setTimeout(() => {
+      expired = true;
+      reject(new Error("Your phone hasn’t shared a location yet. Check location access, then try again or choose Home."));
+    }, 30000);
+
+    function readPosition(highAccuracy) {
+      navigator.geolocation.getCurrentPosition(resolve, error => {
+        if (!expired && !highAccuracy && (error.code === 2 || error.code === 3) && retryForecast?.()) {
+          readPosition(true);
+          return;
+        }
         const reasons = {
-          1: "Location permission is off. Allow location in your browser settings, then try again, or choose Home.",
-          2: "Your phone could not determine its location. Try again or choose Home.",
-          3: "The location request timed out. Try again or choose Home."
+          1: "Location permission is blocked. Check this site’s permission in your browser settings, then try again or choose Home.",
+          2: "Your phone couldn’t find its location. Check that location services are on, then try again or choose Home.",
+          3: "Your phone needed more time to find its location. Try again or choose Home."
         };
         reject(new Error(reasons[error.code] || "Your phone’s location is unavailable. Try again or choose Home."));
-      },
-      {enableHighAccuracy: false, maximumAge: 60000, timeout: 12000}
-    );
-  });
+      }, {enableHighAccuracy: highAccuracy, maximumAge: highAccuracy ? 0 : 60000, timeout: highAccuracy ? 20000 : 10000});
+    }
+    readPosition(forObservation);
+  }).then(({coords, timestamp}) => {
+    const point = {latitude: coords.latitude, longitude: coords.longitude};
+    const fix = {...point, accuracy: coords.accuracy, fix_at: Math.round(timestamp)};
+    if (!lastPhoneFix || fix.fix_at >= lastPhoneFix.fix_at) lastPhoneFix = fix;
+    return forObservation ? fix : point;
+  }).finally(() => clearTimeout(deadline));
 }
 
 function render(data) {
@@ -71,7 +74,6 @@ function render(data) {
     row.probabilities.some((p) => !Number.isFinite(p) || p < 0 || p > 1))) {
     throw new Error("The forecast response was incomplete. Try again.");
   }
-  const display = rows.map((r) => displayPercentages(r.probabilities));
   const now = new Date();
   const stale = data.status === "stale";
   byId("today").textContent = fullDate.format(now);
@@ -79,38 +81,27 @@ function render(data) {
   byId("freshness").classList.toggle("stale", stale);
   byId("scan").textContent = "Radar scan " + localTime(data.scan_at, now);
   byId("issue").textContent = "Forecast issued " + localTime(data.issued_at, now);
-  byId("chart").replaceChildren();
-  for (const [horizon, row] of rows.entries()) {
+  clearChart(byId("chart"));
+  for (const row of rows) {
     const panel = element("div", undefined, "forecast-row");
     const labels = element("div", undefined, "row-label");
     const title = element("div", undefined, "row-title");
-    const targetTime = element("time", localTime(row.target_at, now), "clock");
+    const targetTime = element("time", row.lead_minutes === 0 && !stale ? "Now" : localTime(row.target_at, now), "clock");
     targetTime.dateTime = row.target_at;
-    title.append(targetTime, element("span", "+" + row.lead_minutes + "m", "lead"));
+    title.append(targetTime, element("span", row.lead_minutes === 0 ? "0m" : "+" + row.lead_minutes + "m", "lead"));
     labels.append(title);
-    if (row.experimental) labels.append(element("span", "Experimental", "exp"));
-    if (new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
-    const bar = element("div", undefined, "bar");
-    bar.setAttribute("aria-hidden", "true");
-    for (const [i, p] of row.probabilities.entries()) {
-      const segment = element("span", undefined, colors[i]);
-      segment.style.width = (p * 100) + "%";
-      segment.title = classNames[i] + " " + display[horizon][i];
-      bar.append(segment);
-    }
-    panel.append(labels, bar);
+    if (row.lead_minutes > 0 && new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
+    panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);
   }
-  byId("values").replaceChildren();
-  for (const [i, name] of classNames.entries()) {
-    const row = element("tr");
-    const key = element("th");
-    key.scope = "row";
-    key.append(element("span", undefined, "key " + colors[i]), document.createTextNode(name));
-    row.append(key);
-    for (const values of display) row.append(element("td", values[i]));
-    byId("values").append(row);
+  const coast = byId("coast");
+  coast.hidden = !data.coast;
+  if (data.coast) {
+    const probabilities = data.coast.forecasts.map(row =>
+      localTime(row.target_at, now) + " · " + Math.round(100 * row.wet_probability) + "%");
+    coast.textContent = "Tel Aviv Coast rain probability — " + probabilities.join("   |   ");
   }
+  byId("freshness").hidden = false;
   byId("result").hidden = false;
   byId("notice").hidden = true;
 }
@@ -124,22 +115,30 @@ async function load(showLoading) {
   byId("current").setAttribute("aria-pressed", String(place === "current"));
   byId("retry").hidden = true;
   if (showLoading) {
+    byId("freshness").hidden = true;
     byId("result").hidden = true;
     byId("notice").hidden = false;
-    byId("notice").textContent = place === "current" ? "Getting your current location…" : "Loading home forecast…";
+    byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : "Loading home forecast…";
   }
   let timeout;
   try {
     let body = {place: "home"};
     if (place === "current") {
       try {
-        body = await getLocation();
+        body = await getLocation(false, () => {
+          if (token !== sequence) return false;
+          if (showLoading) byId("notice").textContent = "Still locating your phone. Trying a more accurate position…";
+          return true;
+        });
       } catch (error) {
         if (token === sequence) needsLocationAction = true;
         throw error;
       }
     }
     if (token !== sequence) return;
+    if (place === "current" && showLoading) {
+      byId("notice").textContent = "Location found. Loading your forecast…";
+    }
     const controller = new AbortController();
     request = controller;
     timeout = setTimeout(() => controller.abort(), 12000);
@@ -160,6 +159,7 @@ async function load(showLoading) {
     if (token === sequence) render(data);
   } catch (error) {
     if (token !== sequence) return;
+    byId("freshness").hidden = true;
     byId("result").hidden = true;
     byId("notice").hidden = false;
     byId("notice").textContent = error instanceof TypeError || error.name === "AbortError"
@@ -172,6 +172,7 @@ async function load(showLoading) {
 }
 
 function select(selected) {
+  if (busy && selected === place) return;
   place = selected;
   needsLocationAction = false;
   try { localStorage.setItem("rain-place", place); } catch {

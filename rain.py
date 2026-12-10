@@ -18,12 +18,11 @@ from zoneinfo import ZoneInfo
 import numpy as np
 from PIL import Image
 
+from serving.geometry import EAST, NORTH, SOUTH, WEST
+
 ROOT = Path(__file__).resolve().parent
 LOCAL = ZoneInfo("Asia/Jerusalem")
 BASE = "https://ims.gov.il"
-# The IMS viewer stretches its IMSRadar overlay between these Leaflet bounds.
-WEST, EAST = 31.7662931774178858, 37.864813247553009
-SOUTH, NORTH = 29.4468656950938161, 34.5318966003582659
 
 
 def log(message):

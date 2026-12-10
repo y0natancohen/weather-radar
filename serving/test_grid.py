@@ -25,8 +25,12 @@ class GridTest(unittest.TestCase):
         geometry = result["grid"]
         col,row = grid.live.pixel(*grid.live.COAST)
         xy = row-geometry["y0"], col-geometry["x0"]
-        lead15, lead30, lead60 = result["leads"]
+        now, lead15, lead30, lead60 = result["leads"]
         import champion
+        self.assertEqual(now["target_time"], result["issue_time"])
+        field = grid.live.features(self.frames, (2,))["combined"][0]
+        expected = champion.predict(grid.horizon_models()[0], float(field[xy[0]+2, xy[1]+2]))
+        self.assertAlmostEqual(now["wet_probability"][xy[0]][xy[1]], 1-expected["probabilities"][0])
         ref = champion.predict(champion.load_model(), grid.live.radar_values(self.frames, {"coast":grid.live.COAST})["coast"][0])
         q = lead15["wet_probability"][xy[0]][xy[1]]
         actual = [1-q] + [q*s for s in lead15["wet_shares"]]

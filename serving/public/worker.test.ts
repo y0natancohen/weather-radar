@@ -1,0 +1,51 @@
+import {expect, test} from "bun:test";
+import worker from "./worker";
+
+const issue = Math.floor(Date.now() / 300000) * 300;
+const grid = {
+  issue_time: issue, scan_time: issue - 600,
+  grid: {west: 34, east: 35, south: 31, north: 33, image_size: 1, x0: 0, y0: 0, width: 1, height: 1},
+  leads: [0, 15, 30, 60].map(minutes => ({minutes, wet_shares: [0.25, 0.25, 0.25, 0.25], wet_probability: [[0.2]]}))
+};
+const coast = {issue_time: issue, leads: [15, 30, 60].map(lead_minutes => ({lead_minutes, wet_probability: 0.5}))};
+
+function setup() {
+  const data = new Map<string, unknown>([["grid", grid], ["coast", coast]]);
+  const env = {PUBLISH_KEY: "test-only", FORECASTS: {
+    async get(key: string) {return data.get(key) ?? null;},
+    async put(key: string, value: string) {data.set(key, JSON.parse(value));}
+  }};
+  const request = (path: string, options: RequestInit = {}) =>
+    worker.fetch(new Request("https://example.org" + path, options), env);
+  const forecast = (body: unknown = {place: "home"}) => request("/api/forecast", {method: "POST", body: JSON.stringify(body)});
+  return {request, forecast, data};
+}
+
+test("city forecast and outside-coverage requests preserve independent products", async () => {
+  const {forecast} = setup();
+  const inside = await (await forecast()).json();
+  expect(inside.grid.forecasts[0].probabilities).toEqual([0.8, 0.05, 0.05, 0.05, 0.05]);
+  const outside = await (await forecast({latitude: 0, longitude: 0})).json();
+  expect(outside.grid.reason).toBe("outside_coverage");
+  expect(outside.coast.forecasts).toHaveLength(3);
+});
+
+test("expired forecasts keep the issue time and hide expired values", async () => {
+  const {data, forecast} = setup();
+  data.set("coast", {...coast, issue_time: issue - 900});
+  expect((await forecast()).status).toBe(200);
+  data.set("grid", {...grid, issue_time: issue - 1800});
+  const response = await forecast();
+  expect(response.status).toBe(503);
+  const result = await response.json();
+  expect(result.grid.forecasts).toEqual([]);
+  expect(result.coast.forecasts).toEqual([]);
+  expect(result.grid.issued_at).toBeTruthy();
+});
+
+test("only the publisher can write and observation routes are absent", async () => {
+  const {request} = setup();
+  expect((await request("/publish/grid", {method: "PUT"})).status).toBe(403);
+  expect((await request("/publish/grid", {method: "PUT", body: JSON.stringify(grid), headers: {Authorization: "Bearer test-only"}})).status).toBe(204);
+  expect((await request("/api/observations", {method: "POST"})).status).toBe(404);
+});

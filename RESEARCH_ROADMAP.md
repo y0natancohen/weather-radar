@@ -1,6 +1,6 @@
 # Tel Aviv rain research roadmap
 
-Decision checkpoint · 10 December 2026 · the learned Coast blend is the official binary champion.
+Decision checkpoint · 11 December 2026 · the learned Coast blend is the official binary champion.
 
 ## Start here
 
@@ -21,6 +21,8 @@ There are two prospective ledgers. [Phase 38](research/38-forward/README.md) tes
 **Source roles and station availability.** Phase 48 ran ten controlled studies of observations as training labels, issue-time predictors, and independent verifiers. Radar plus local and neighboring gauge histories beat radar alone in both seasons. Random station masking improved known-site outage scores but worsened all-feeds scores. The two-day personal-network pilot favored adding its training labels; a fixed-model switch showed much less value from its live inputs. Prioritize separate all-feeds and outage benchmarks on fresh storms, with the municipal verifier hidden. [Experiments and comparisons](research/48-source-roles/RESULTS.md)
 
 **Coast champion combinations.** In phase 49 a fixed blend of 75% champion and 25% from eight prior experiment groups improved across three retrospective evaluation periods and lost on February selection. The learned correction improved on both longer periods and lost on December 7–8. The two-day all-ten combination gained 11.7% over the champion. Compare the fixed blend and learned correction prospectively against the serving champion across wet cases and dry breaks. [Matched results and frozen fits](research/49-coast-combinations/RESULTS.md)
+
+**Auxiliary weather at Coast.** Phase 51 fitted a correction on March data. The previous-day GFS forecast provided the clearest added value. The two frozen strengths improved historical overall Brier and raised error on the early dry Jetson sample. Compare them across new wet and dry periods using saved issue-time inputs and finalized gauge observations. [Scores and forward comparison](research/51-coast-aux-replay/README.md)
 
 ## Evaluation contract for the next peak-target study
 

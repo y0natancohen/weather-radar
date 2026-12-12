@@ -37,6 +37,15 @@ class MobileForecastTest(unittest.TestCase):
             self.assertEqual(result["forecasts"][0]["target_at"], mobile.utc(self.issue+900))
             self.assertIsNone(mobile.coast_forecast(path, self.issue+900))
 
+    def test_phase51_coast_snapshot_requires_consistent_model(self):
+        model = "coast_phase51_full_strength"
+        leads = [dict(model=model, lead_minutes=h, wet_probability=.2) for h in (15, 30, 60)]
+        data = dict(issue_time=self.issue, station="coast", model=model, leads=leads)
+        self.assertEqual(mobile.coast_rows(data)["model"], model)
+        leads[1]["model"] = "coast_learned_eight_group_blend"
+        with self.assertRaises(ValueError):
+            mobile.coast_rows(data)
+
     def test_point_projection_and_probability_order(self):
         result = mobile.forecast(self.grid, (0,5), "home", self.issue+60)
         self.assertEqual(result["classes"], ["dry","very light","light","moderate","heavy"])

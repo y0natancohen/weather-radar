@@ -91,7 +91,7 @@ Build the local query database once from the prepared archive. Run the build aga
 python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/history.sqlite3
 ```
 
-The scheduled Jetson Coast client fetches current IMS scans, Coast minute rain and the five official stations. It builds the two station subsets at the issue-time cutoff and submits three requests to the loopback champion. It publishes the verified responses and field coverage atomically to `coast.json` for the phone. The client omits optional feeds it does not acquire. Acquisition failures leave the previous issue available until it expires. [Client schedule](coast-client.cron) · [Live feature preparation](../research/49-coast-combinations/live_client.py)
+The scheduled Coast client uses direct radar and gauge acquisition for the Phase 49 baseline. The production publisher applies the full-strength Phase 51 fit to active leads using auxiliary observations available at issue time. Quiet leads retain the baseline probability. The private snapshot records the model identity and the inputs used for the correction. [Client schedule](coast-client.cron) · [Phase 51 fit and evaluation](../research/51-coast-aux-replay/README.md)
 
 ### Independently refreshed forecasts
 
@@ -99,9 +99,9 @@ The phone requests `POST /api/forecast?version=2` with the existing Home or coor
 
 The Jetson marks each product delayed after six minutes. The Coast product expires at fifteen minutes and the grid at thirty minutes. The regional product depends on location coverage. The Coast product always refers to the Coast gauge. A foreground refresh reads local snapshots. Weather providers receive no requests from the web handler.
 
-Run the receipt-backed grid alongside the existing publisher with `python serving/grid.py --output /data/receipt-shadow/grid.json --source-cache /data/sources` in the grid image. Mount the same collector data directory as the forecast release. Network access is unnecessary for this job. The local cache stores the first issued grid with the exact scan digests so a retry cannot recalculate an already issued forecast with newer observations. The forecast release supplies the collector, shadow jobs, source health command and cron cutover utility.
+Keep one writer for each production snapshot. Install the [source collector](source-collector.cron) and [production capture](production-capture.cron) once in the service user's crontab. The collector stores timestamped weather observations. The capture archives the grid and Coast forecasts that users received. Remove the two receipt-based candidate publishers and the three prospective fit/study entries during this migration. Preserve the source database and forecast history.
 
-Deploy the API and its static assets together. Start a second instance on loopback against the same snapshot and location paths to exercise both API versions. Check one and ten concurrent Home and coordinate requests and verify a grid-only and Coast-only response using an isolated snapshot directory. Switch the web process after these checks pass. The web cutover is independent of either publisher cutover.
+Deploy the full release at an immutable revision. Start the compatible phone reader first and switch the locked Coast client job to the new revision. Keep the previous client command and release for rollback. Verify the next scheduled issue at all three leads against the frozen fit, the private snapshot and the signed-out public forecast. The Coast and grid writers have independent locks. Keep the regional writer on its existing acquisition path.
 
 ### Public forecast
 

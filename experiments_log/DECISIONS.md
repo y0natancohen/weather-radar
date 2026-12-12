@@ -33,3 +33,4 @@
 | 54 | 2026-12-12 | Spatial municipal gauge discrepancies | Retain Phase 51. The one-storm Coast score worsened slightly and the 30% alert counts were unchanged. | [Evidence](../research/54-municipal-residuals/RESULTS.md) |
 | 53 | 2026-12-12 | Earlier observation receipts | Hold. The receipt ledger supplied zero complete earlier radar or gauge inputs at 640 issue times. | [Evidence](../research/53-input-freshness/RESULTS.md) |
 | 55 | 2026-12-12 | INCA regional guidance | Hold. The historical panel and receipt ledger lack INCA vintages, and the sampled public hourly XML contains no precipitation field. | [Evidence](../research/55-inca/RESULTS.md) |
+| 56 | 2026-12-12 | Radar ensembles | Hold. The registered STEPS rule had zero wet calibration cases. The Coast-only sensitivity worsened Brier; LDCast skill remains unmeasured. | [Evidence](../research/56-radar-ensembles/RESULTS.md) |

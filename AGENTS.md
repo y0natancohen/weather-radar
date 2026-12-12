@@ -1,5 +1,7 @@
 # Pull request merges
 
-Before every merge, delegate the pull request review to a subagent and have it use the `code-review` skill. Fix the findings that require changes, then have the subagent review the updated diff. Repeat until the subagent reports no outstanding required changes on the commit being merged. If the code or merge target changes after review, run the review again.
+Before every merge, delegate the review to an independent subagent using the `code-review` skill. The review agent owns sign-off for this project, including changes to tests and CI workflows. This project requires no human sign-off.
 
-Record the reviewed head commit and the final review result on the pull request before merging. Follow the repository's existing approval and CI requirements.
+The agent chooses validation based on what could break. Verify that the affected behavior works and that changed tests and CI still catch regressions. When a check cannot run, record the gap and the evidence from any alternative validation. Keep the merge blocked while a required check is failing or a material risk remains unverified.
+
+Fix required findings and have the agent review the updated diff. Repeat until the agent approves the current head against the current base. Record both commit IDs, the verdict, and the validation results on the pull request. Re-run the review if either commit changes before merge.

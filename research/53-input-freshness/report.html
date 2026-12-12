@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Earlier observation receipts</title><style>body{max-width:65rem;margin:3rem auto;padding:0 1rem;font:1rem/1.55 system-ui}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.4rem}pre{overflow:auto}</style><main><h1>Earlier inputs at the Coast forecast issue</h1>
+<p><strong>Decision: HOLD.</strong> Across 640 scheduled five-minute issues, the collector never had either registered update at the issue boundary. The shortest receipt lag was 337 seconds for a radar scan and 905 seconds for a Coast gauge minute. The four scans ending five minutes before issue and the ten consecutive gauge minutes ending ten minutes before issue each had zero eligible issues.</p>
+<p>The legacy four-scan schedule was present in the receipt ledger at 229 issues. A complete ten-minute gauge block ending twenty minutes before issue was present at 43. Even a single gauge minute strictly newer than twenty minutes was available at zero issue boundaries. Source collection ran between boundaries. Its minimum individual receipt lag therefore need not equal the observation age at the following issue.</p>
+<p>From December 10 at 16:05 UTC through the December 12 snapshot at 21:22:04 UTC, the complete target windows totaled 633 at +15, 630 at +30 and 624 at +60. All were dry in the snapshot. Seven, ten and sixteen scheduled targets respectively were incomplete or still in the future. The study could estimate input availability. Candidate Brier scores, false alarms and misses remain unmeasured. These are ledger receipts. The direct production publisher also makes its own requests, so these counts do not measure its uptime or establish the earliest possible provider delivery.</p>
+<p>The collector requests radar only through the scan five minutes before its current five-minute slot. This policy first requests the desired scan at or after the forecast boundary. Assess any earlier-polling policy on new receipts before attempting another model comparison.</p>
+<p>To reproduce on a copy of the source ledger, run the command below with the database path in the environment. Its input digest covers the two selected sources through the fixed cutoff. The gauge windows use the latest revisions available at that cutoff.</p>
+<pre><code class="language-sh">python3 research/53-input-freshness/census.py &quot;$SOURCE_DB&quot; 1797110524
+</code></pre>
+<p>Registration · Counted inputs and outcomes · Collector schedule</p>
+<details><summary>Registered experiment</summary><h1>Can earlier receipts improve rain forecasts?</h1>
+<p>Compare the frozen Phase 51 probability with a radar-only update and a gauge-only update separately. Start with a feasibility census across every five-minute issue in the available receipt ledger. The radar arm requires four consecutive scans ending five minutes before issue instead of ten. The gauge arm requires a complete ten-minute Coast block ending ten minutes before issue instead of twenty. All required observations must have reached the ledger by issue time. Count single newer observations separately from complete inputs. Verify all ten gauge minutes from target minus four to plus five at leads 15, 30 and 60.</p>
+<p>If the receipt history contains enough wet and dry training and later verification periods, fit one regularized correction per source on earlier events and compare equal-lead Brier on later events, with Phase 51 fallback. Tabulate misses and false calls at 30%. Stop after the availability census if an arm has no eligible wet training or verification events. Report unsupported arms as unscored. A change to the champion needs lower paired error across fresh storms with an uncertainty interval excluding zero and no increase in false positives at the registered threshold.</p>
+</details><details><summary>Measured results</summary><pre>{
+  &quot;as_of_utc&quot;: &quot;2026-12-12T21:22:04+00:00&quot;,
+  &quot;first_slot_utc&quot;: &quot;2026-12-10T16:05:00+00:00&quot;,
+  &quot;slots&quot;: 640,
+  &quot;first_receipt_minimum_lag_seconds&quot;: {
+    &quot;coast_minute&quot;: 905,
+    &quot;radar&quot;: 337
+  },
+  &quot;eligible_slots&quot;: {
+    &quot;baseline_radar&quot;: 229,
+    &quot;newer_radar&quot;: 0,
+    &quot;newer_radar_frame&quot;: 0,
+    &quot;baseline_gauge_block&quot;: 43,
+    &quot;newer_gauge_block&quot;: 0,
+    &quot;any_gauge_newer_than_20min&quot;: 0
+  },
+  &quot;verified_as_of_snapshot&quot;: {
+    &quot;15&quot;: {
+      &quot;wet&quot;: 0,
+      &quot;dry&quot;: 633,
+      &quot;missing_or_future&quot;: 7
+    },
+    &quot;30&quot;: {
+      &quot;wet&quot;: 0,
+      &quot;dry&quot;: 630,
+      &quot;missing_or_future&quot;: 10
+    },
+    &quot;60&quot;: {
+      &quot;wet&quot;: 0,
+      &quot;dry&quot;: 624,
+      &quot;missing_or_future&quot;: 16
+    }
+  },
+  &quot;input_sha256&quot;: &quot;2fd7ca05f56c0e9c3b6199f64507cda5f8550fca23006bea8652656a8334f741&quot;
+}</pre></details></main></html>

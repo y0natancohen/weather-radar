@@ -1,0 +1,35 @@
+{
+  "as_of_utc": "2026-12-12T21:22:04+00:00",
+  "first_slot_utc": "2026-12-10T16:05:00+00:00",
+  "slots": 640,
+  "first_receipt_minimum_lag_seconds": {
+    "coast_minute": 905,
+    "radar": 337
+  },
+  "eligible_slots": {
+    "baseline_radar": 229,
+    "newer_radar": 0,
+    "newer_radar_frame": 0,
+    "baseline_gauge_block": 43,
+    "newer_gauge_block": 0,
+    "any_gauge_newer_than_20min": 0
+  },
+  "verified_as_of_snapshot": {
+    "15": {
+      "wet": 0,
+      "dry": 633,
+      "missing_or_future": 7
+    },
+    "30": {
+      "wet": 0,
+      "dry": 630,
+      "missing_or_future": 10
+    },
+    "60": {
+      "wet": 0,
+      "dry": 624,
+      "missing_or_future": 16
+    }
+  },
+  "input_sha256": "2fd7ca05f56c0e9c3b6199f64507cda5f8550fca23006bea8652656a8334f741"
+}

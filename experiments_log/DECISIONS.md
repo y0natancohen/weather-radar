@@ -31,3 +31,4 @@
 | 27 | 2026-12-12 | Coast production selection | Select the full-strength Phase 51 correction for direct production release on overall historical error. Retain the Phase 49 baseline for quiet leads and rollback. | [Fit and production contract](../research/51-coast-aux-replay/README.md) |
 | 52 | 2026-12-12 | Regime-dependent Coast blend | Retain Phase 51. The selector raised Brier error by 1.7% and missed 30 more one-hour wet windows at 30%. | [Evidence](../research/52-coast-regime/RESULTS.md) |
 | 54 | 2026-12-12 | Spatial municipal gauge discrepancies | Retain Phase 51. The one-storm Coast score worsened slightly and the 30% alert counts were unchanged. | [Evidence](../research/54-municipal-residuals/RESULTS.md) |
+| 53 | 2026-12-12 | Earlier observation receipts | Hold. The receipt ledger supplied zero complete earlier radar or gauge inputs at 640 issue times. | [Evidence](../research/53-input-freshness/RESULTS.md) |

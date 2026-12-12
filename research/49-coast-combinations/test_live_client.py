@@ -125,6 +125,20 @@ class LiveClientTest(unittest.TestCase):
                 # IMS has no test endpoint. Both paths receive the same archived radar and station fixture.
                 with patch.object(live_client, "download", side_effect=ims_packet):
                     direct = live_client.issue_forecast(issue, endpoint, Path(folder))
+                    with patch.object(live_client, "time") as clock:
+                        clock.time.return_value = issue_at + 5
+                        production = Path(folder) / "production.json"
+                        live_client.refresh(production, endpoint, auxiliary_cache=store.root)
+                        snapshot = json.loads(production.read_bytes())
+                        self.assertEqual(snapshot["model"], "coast_phase51_full_strength")
+                        for row, base in zip(snapshot["leads"], direct["leads"], strict=True):
+                            lead = str(row["lead_minutes"])
+                            self.assertEqual(snapshot["phase51"]["packet"]["champion"]["probability"][lead],
+                                             base["wet_probability"])
+                            self.assertEqual(row["active"], wet)
+                            self.assertEqual(row["wet_probability"] == base["wet_probability"], not wet)
+                        live_client.refresh(production, "http://127.0.0.1:1", auxiliary_cache=store.root)
+                        self.assertEqual(json.loads(production.read_bytes()), snapshot)
                 with patch.object(live_client, "time") as clock:
                     clock.time.return_value = issue_at + 5
                     path = Path(folder) / "coast.json"

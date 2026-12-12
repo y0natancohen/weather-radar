@@ -1,6 +1,12 @@
 # Do the new feeds improve Tel Aviv Coast rain forecasts?
 
-A March-trained correction lowered the historical Brier score of the serving Coast binary model by 1.38%. Using the correction at full strength lowered it by 2.30%. Both raised error on the first 480 verifiable forecasts archived by the Jetson. Every one of those outcomes was dry. Keep the current champion serving and use the frozen fits to compare overall error as new wet weather enters the archive.
+A March-trained correction lowered the historical Brier score of the serving Coast binary model by 1.38%. Using the correction at full strength lowered it by 2.30%. Both raised error on the first 480 verifiable forecasts archived by the Jetson. Every one of those outcomes was dry. The initial study recommended retaining the champion pending new wet weather. The production decision below promotes the full correction based on its lower overall historical error.
+
+## Production release
+
+The production policy uses the full correction on active leads and the Phase 49 probability on quiet leads. The existing direct radar and station publisher obtains the baseline from the Phase 49 scorer. In the same job it reads auxiliary inputs received by the issue time, applies the frozen March weights and writes the three leads atomically to `coast.json`. The public publisher reads that file. If the source database is missing, the publisher records the fallback reason and retains the Phase 49 identity. Missing individual features use the indicators learned in training.
+
+Install the release at `~/.local/share/weather-radar/coast-phase51` and use [the Coast cron entry](../../serving/coast-client.cron). The collector must continue writing to the existing source archive. The scorer endpoint reports the baseline identity. Check the issued snapshot's model, fit SHA-256 and timestamp to identify the production model. Recompute its probabilities with `forecast(snapshot["phase51"]["packet"], snapshot["phase51"]["active"], load_fit(), full_strength=True)`. Match the resulting values and issue time to the public API. Restore the previous Coast cron entry for rollback.
 
 ## Matched comparisons
 

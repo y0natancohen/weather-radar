@@ -1,105 +1,132 @@
-import {createRemoteJWKSet, errors, jwtVerify, SignJWT} from "jose";
+import {apiError, readBody} from "./private-api";
 
 export type OwnerEnv = {
-  ACCESS_ISSUER?: string;
-  ACCESS_AUD?: string;
-  OWNER_EMAIL?: string;
   OWNER_SESSION_KEY?: string;
+  WEATHER_OWNER?: {getByName(name: string): {fetch(request: Request): Promise<Response>}};
 };
 
-const cookieName = "__Host-radar-owner";
-const sessionType = "radar-owner+jwt";
 const encoder = new TextEncoder();
-let accessKeys: {issuer: string; get: ReturnType<typeof createRemoteJWKSet>} | undefined;
+const cookieName = "__Host-radar-owner";
+const lifetime = {p1: 15 * 60, s1: 30 * 86400};
+type TokenKind = keyof typeof lifetime;
 
-function configured(env: OwnerEnv): env is Required<OwnerEnv> {
-  return typeof env.ACCESS_ISSUER === "string" &&
-    /^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(env.ACCESS_ISSUER) &&
-    Boolean(env.ACCESS_AUD && env.OWNER_EMAIL) &&
-    typeof env.OWNER_SESSION_KEY === "string" && env.OWNER_SESSION_KEY.length >= 32;
+function base64url(bytes: Uint8Array): string {
+  return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 
-function keysFor(issuer: string) {
-  if (accessKeys?.issuer !== issuer) {
-    accessKeys = {issuer, get: createRemoteJWKSet(new URL("/cdn-cgi/access/certs", issuer))};
-  }
-  return accessKeys.get;
+function validKey(key: string | undefined): key is string {
+  return typeof key === "string" && /^[!-~]{32,256}$/.test(key);
 }
 
-function sessionAudience(request: Request, env: Required<OwnerEnv>) {
-  return new URL(request.url).origin + "#" + env.ACCESS_AUD;
+async function signOrVerifyKey(secret: string) {
+  return crypto.subtle.importKey("raw", encoder.encode(secret), {name: "HMAC", hash: "SHA-256"}, false, ["sign", "verify"]);
 }
 
-function authorizationError(status: number, message: string) {
-  return new Response(message, {
-    status, headers: {"Cache-Control": "private, no-store", "Content-Type": "text/plain; charset=utf-8"}
-  });
+async function verify(token: string, kind: TokenKind, origin: string, secret: string) {
+  const match = /^([ps]1)\.(\d{10})\.([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/.exec(token);
+  if (!match || match[1] !== kind) return null;
+  const expires = Number(match[2]);
+  const now = Math.floor(Date.now() / 1000);
+  if (expires <= now || expires > now + lifetime[kind]) return null;
+  const signature = Uint8Array.from(atob(match[4].replaceAll("-", "+").replaceAll("_", "/")), char => char.charCodeAt(0));
+  const message = encoder.encode(origin + "\n" + token.slice(0, token.lastIndexOf(".")));
+  if (!await crypto.subtle.verify("HMAC", await signOrVerifyKey(secret), signature, message)) return null;
+  return {nonce: match[3], expires};
 }
 
-function invalidToken(error: unknown) {
-  return error instanceof errors.JWSInvalid || error instanceof errors.JWTInvalid ||
-    error instanceof errors.JWTClaimValidationFailed || error instanceof errors.JWTExpired ||
-    error instanceof errors.JWSSignatureVerificationFailed || error instanceof errors.JOSEAlgNotAllowed ||
-    error instanceof errors.JWKSNoMatchingKey || error instanceof errors.JOSENotSupported;
+function pairingPage(): Response {
+  const nonce = base64url(crypto.getRandomValues(new Uint8Array(16)));
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pair this browser · Tel Aviv Radar</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>Pair this browser</h1>
+<form id="pair"><label for="code">One-time pairing link or code</label>
+<input id="code" type="password" autocomplete="off" spellcheck="false" required>
+<button type="submit">Enable weather tagging</button></form>
+<p id="status" role="status">Use the private pairing link from your Mac. It expires in 15 minutes.</p>
+<a href="/">Back to forecast</a></main>
+<script nonce="${nonce}">
+const field = document.getElementById("code");
+const form = document.getElementById("pair");
+const status = document.getElementById("status");
+if (location.hash) {
+  field.value = location.hash.slice(1);
+  history.replaceState(null, "", location.pathname);
+}
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = form.querySelector("button");
+  button.disabled = true;
+  try {
+    const input = field.value.trim();
+    const code = input.slice(input.lastIndexOf("#") + 1);
+    const result = await fetch("/owner", {method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({code})});
+    if (result.ok) { location.replace("/"); return; }
+    status.textContent = (await result.json()).error.message;
+  } catch {
+    status.textContent = "Could not confirm pairing. Check your connection and try again.";
+  } finally { button.disabled = false; }
+});
+</script></body></html>`;
+  return new Response(html, {headers: {
+    "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'`
+  }});
 }
 
 export async function openOwnerSession(request: Request, env: OwnerEnv): Promise<Response> {
-  if (!configured(env)) return authorizationError(503, "Owner access has not been configured.");
-  if (request.method !== "GET" || new URL(request.url).protocol !== "https:") {
-    return authorizationError(403, "Open Owner access from the HTTPS forecast page.");
+  const url = new URL(request.url);
+  if (url.protocol !== "https:" || url.search) return apiError(400, "Open the HTTPS pairing link.");
+  if (!validKey(env.OWNER_SESSION_KEY) || !env.WEATHER_OWNER) return apiError(503, "Owner pairing is unavailable.");
+  if (request.method === "GET") return pairingPage();
+  if (request.method !== "POST") return apiError(405, "Pair from the forecast page.");
+  if (request.headers.get("Origin") !== url.origin || request.headers.get("Sec-Fetch-Site") === "cross-site") {
+    return apiError(403, "Open the pairing page on this site.");
   }
-  const assertion = request.headers.get("Cf-Access-Jwt-Assertion");
-  if (!assertion || assertion.length > 16384) return authorizationError(403, "Sign in with the owner account.");
-  let expiration: number;
-  try {
-    const {payload} = await jwtVerify(assertion, keysFor(env.ACCESS_ISSUER), {
-      algorithms: ["RS256"], issuer: env.ACCESS_ISSUER, audience: env.ACCESS_AUD,
-      requiredClaims: ["exp", "iat", "sub", "type", "email"]
-    });
-    if (payload.type !== "app" || typeof payload.sub !== "string" || !payload.sub ||
-        typeof payload.iat !== "number" || payload.iat > Math.floor(Date.now() / 1000) ||
-        typeof payload.email !== "string" ||
-        payload.email.toLowerCase() !== env.OWNER_EMAIL.toLowerCase() ||
-        !Number.isSafeInteger(payload.exp) || typeof payload.exp !== "number") {
-      return authorizationError(403, "Sign in with the owner account.");
-    }
-    expiration = payload.exp;
-  } catch (error) {
-    if (invalidToken(error)) return authorizationError(403, "Sign in with the owner account.");
-    if (error instanceof errors.JOSEError || error instanceof TypeError) {
-      return authorizationError(503, "The identity service is unavailable. Try again.");
-    }
+  if (request.headers.get("Content-Type")?.split(";")[0].trim() !== "application/json") {
+    return apiError(415, "Send the pairing code as JSON.");
+  }
+  const body = await readBody(request, 1024);
+  if (body instanceof Response) return body;
+  let payload;
+  try { payload = JSON.parse(new TextDecoder().decode(body)); }
+  catch (error) {
+    if (error instanceof SyntaxError) return apiError(400, "Invalid pairing request.");
     throw error;
   }
+  const pairing = typeof payload?.code === "string" &&
+    await verify(payload.code, "p1", url.origin, env.OWNER_SESSION_KEY);
+  if (!pairing) return apiError(403, "This pairing code is invalid or expired. Get a new link from your Mac.");
+  let consumed: Response;
+  try {
+    consumed = await env.WEATHER_OWNER.getByName("owner").fetch(new Request("https://internal/consume", {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(pairing)
+    }));
+  } catch {
+    return apiError(503, "Pairing could not be confirmed. Please try again.");
+  }
+  if (consumed.status === 409) return apiError(409, "This code has already been used. Get a new link from your Mac.");
+  if (consumed.status !== 204) return apiError(503, "Pairing could not be confirmed. Please try again.");
 
-  const session = await new SignJWT({})
-    .setProtectedHeader({alg: "HS256", typ: sessionType})
-    .setIssuer(env.ACCESS_ISSUER).setAudience(sessionAudience(request, env))
-    .setSubject(env.OWNER_EMAIL.toLowerCase()).setExpirationTime(expiration)
-    .sign(encoder.encode(env.OWNER_SESSION_KEY));
-  const maxAge = expiration - Math.floor(Date.now() / 1000);
-  if (maxAge <= 0) return authorizationError(403, "Your session expired. Sign in again.");
-  return new Response(null, {status: 303, headers: {
-    Location: "/", "Cache-Control": "private, no-store",
-    "Set-Cookie": `${cookieName}=${session}; Path=/; Max-Age=${maxAge}; Secure; HttpOnly; SameSite=Lax`
+  const expires = Math.floor(Date.now() / 1000) + lifetime.s1;
+  const fields = `s1.${expires}.${base64url(crypto.getRandomValues(new Uint8Array(16)))}`;
+  const mac = await crypto.subtle.sign("HMAC", await signOrVerifyKey(env.OWNER_SESSION_KEY),
+    encoder.encode(url.origin + "\n" + fields));
+  const cookie = `${cookieName}=${fields}.${base64url(new Uint8Array(mac))}`;
+  return new Response(null, {status: 204, headers: {
+    "Cache-Control": "private, no-store",
+    "Set-Cookie": `${cookie}; Path=/; Max-Age=${lifetime.s1}; Secure; HttpOnly; SameSite=Lax`
   }});
 }
 
 export async function isOwner(request: Request, env: OwnerEnv): Promise<boolean> {
-  if (!configured(env) || new URL(request.url).protocol !== "https:") return false;
+  const url = new URL(request.url);
+  if (!validKey(env.OWNER_SESSION_KEY) || url.protocol !== "https:") return false;
   const cookie = request.headers.get("Cookie");
   if (!cookie || cookie.length > 16384) return false;
   const prefix = cookieName + "=";
   const matches = cookie.split(";").map(item => item.trim()).filter(item => item.startsWith(prefix));
-  if (matches.length !== 1 || matches[0].length > 2048) return false;
-  try {
-    await jwtVerify(matches[0].slice(prefix.length), encoder.encode(env.OWNER_SESSION_KEY), {
-      algorithms: ["HS256"], typ: sessionType, issuer: env.ACCESS_ISSUER, audience: sessionAudience(request, env),
-      subject: env.OWNER_EMAIL.toLowerCase(), requiredClaims: ["exp"]
-    });
-    return true;
-  } catch (error) {
-    if (invalidToken(error)) return false;
-    throw error;
-  }
+  return matches.length === 1 && Boolean(await verify(matches[0].slice(prefix.length), "s1", url.origin, env.OWNER_SESSION_KEY));
 }

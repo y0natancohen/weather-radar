@@ -1,107 +1,101 @@
-import {afterEach, expect, setSystemTime, spyOn, test} from "bun:test";
-import {exportJWK, generateKeyPair, SignJWT} from "jose";
+import {afterEach, expect, setSystemTime, test} from "bun:test";
+import {Database} from "bun:sqlite";
+import {execFileSync} from "node:child_process";
+import {chmodSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {isOwner, openOwnerSession} from "./owner";
+import {WeatherOwner} from "./weather-owner";
 
-const origin = "https://weather.example.test";
-const env = {
-  ACCESS_ISSUER: "https://example.cloudflareaccess.com", ACCESS_AUD: "weather-audience",
-  OWNER_EMAIL: "owner@example.test", OWNER_SESSION_KEY: "fixture-only-session-key-of-at-least-32-bytes"
-};
-const keys = await generateKeyPair("RS256");
-const otherKeys = await generateKeyPair("RS256");
-const jwk = {...await exportJWK(keys.publicKey), alg: "RS256", use: "sig", kid: "first"};
-const otherJwk = {...await exportJWK(otherKeys.publicKey), alg: "RS256", use: "sig", kid: "second"};
+const site = "https://weather.example.test";
+const key = "test-owner-session-key-with-32-or-more-characters";
 
-async function assertion(claims: Record<string, unknown> = {}, key = keys.privateKey, kid = "first") {
-  const now = Math.floor(Date.now() / 1000);
-  return new SignJWT({
-    iss: env.ACCESS_ISSUER, aud: [env.ACCESS_AUD], email: env.OWNER_EMAIL, type: "app",
-    sub: "test-user", iat: now, nbf: now - 1, exp: now + 3600, ...claims
-  }).setProtectedHeader({alg: "RS256", kid}).sign(key);
+function setup() {
+  const db = new Database(":memory:");
+  const state = {storage: {sql: {exec(query: string, ...args: (string | number)[]) {
+    const rows = db.query(query).all(...args);
+    return {toArray: () => rows};
+  }}}};
+  const durable = new WeatherOwner(state as unknown as DurableObjectState);
+  const env = {OWNER_SESSION_KEY: key, WEATHER_OWNER: {getByName(name: string) {
+    expect(name).toBe("owner");
+    return durable;
+  }}};
+  const post = (code: string, origin = site) => openOwnerSession(new Request(site + "/owner", {
+    method: "POST", headers: {Origin: origin, "Content-Type": "application/json"}, body: JSON.stringify({code})
+  }), env);
+  const read = (cookie: string, base = site) => isOwner(new Request(base + "/api/observations/status", {
+    headers: {Cookie: cookie}
+  }), env);
+  return {env, post, read, db};
 }
 
-function signIn(token: string, config = env) {
-  return openOwnerSession(new Request(origin + "/owner", {headers: {"Cf-Access-Jwt-Assertion": token}}), config);
+function issueCode() {
+  const dir = mkdtempSync(join(tmpdir(), "weather-owner-test-"));
+  try {
+    const output = join(dir, "pair.link");
+    writeFileSync(join(dir, "origin"), site + "\n");
+    writeFileSync(join(dir, "key"), key + "\n", {mode: 0o600});
+    const args = [join(import.meta.dir, "pair_owner.py"), "--origin-file", join(dir, "origin"),
+      "--key-file", join(dir, "key"), "--output", output];
+    expect(execFileSync("python3", args, {encoding: "utf8"})).toBe("");
+    expect(statSync(output).mode & 0o777).toBe(0o600);
+    const enrollment = new URL(readFileSync(output, "utf8").trim());
+    expect(enrollment.origin + enrollment.pathname).toBe(site + "/owner");
+    expect(enrollment.search).toBe("");
+    expect(enrollment.hash).toMatch(/^#p1\./);
+    expect(() => execFileSync("python3", args, {stdio: "ignore"})).toThrow();
+    rmSync(output);
+    chmodSync(join(dir, "key"), 0o644);
+    expect(() => execFileSync("python3", args, {stdio: "ignore"})).toThrow();
+    return enrollment.hash.slice(1);
+  } finally {rmSync(dir, {recursive: true});}
 }
 
-function read(cookie: string, base = origin, config = env) {
-  return isOwner(new Request(base + "/api/observations/status", {headers: {Cookie: cookie}}), config);
-}
-
-// MOCK: Cloudflare's certificate service has no sandbox for locally signed assertions.
-function keyService(published = [jwk], status = 200) {
-  return spyOn(globalThis, "fetch").mockImplementation((async (url: string | URL) => {
-    expect(new URL(url).pathname).toBe("/cdn-cgi/access/certs");
-    return Response.json({keys: published}, {status});
-  }) as typeof fetch);
-}
 afterEach(() => {setSystemTime();});
 
-test("verified owner gets a host-only session tied to the host, Access identity, app and expiration", async () => {
-  const remote = keyService();
+test("private issuer link pairs one browser atomically and the session survives subsequent visits", async () => {
+  const {env, post, read, db} = setup();
   try {
-    const response = await signIn(await assertion());
-    expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe("/");
-    expect(response.headers.get("cache-control")).toContain("no-store");
-    const set = response.headers.get("set-cookie")!;
-    for (const flag of ["Path=/", "Secure", "HttpOnly", "SameSite=Lax"]) expect(set).toContain(flag);
+    const code = issueCode();
+    const page = await openOwnerSession(new Request(site + "/owner#" + code), env);
+    expect(page.status).toBe(200);
+    expect(page.headers.get("cache-control")).toContain("no-store");
+    expect(page.headers.get("referrer-policy")).toBe("no-referrer");
+    expect(await page.text()).not.toContain(code);
+    const responses = await Promise.all([post(code), post(code)]);
+    expect(responses.map(r => r.status).sort()).toEqual([204, 409]);
+    const set = responses.find(r => r.ok)!.headers.get("set-cookie")!;
+    for (const flag of ["Path=/", "Secure", "HttpOnly", "SameSite=Lax", "Max-Age=2592000"]) {
+      expect(set).toContain(flag);
+    }
     expect(set).not.toContain("Domain=");
     const cookie = set.split(";")[0];
     expect(await read("other=cookie; " + cookie)).toBe(true);
-    expect(await read(cookie, "https://another.example.test")).toBe(false);
+    expect(await read(cookie, "https://other.example.test")).toBe(false);
     expect(await read(cookie, "http://weather.example.test")).toBe(false);
-    expect(await read(cookie, origin, {...env, OWNER_EMAIL: "other@example.test"})).toBe(false);
-    expect(await read(cookie, origin, {...env, ACCESS_AUD: "other-audience"})).toBe(false);
-    expect(await read(cookie, origin, {...env, OWNER_SESSION_KEY: env.OWNER_SESSION_KEY + "new"})).toBe(false);
     expect(await read(cookie + "; " + cookie)).toBe(false);
-    expect(await read(cookie.slice(0, -12) + "invalid")).toBe(false);
-    setSystemTime(new Date(Date.now() + 3_601_000));
+    expect(await read(cookie.slice(0, -9) + "tampered!")).toBe(false);
+    expect(await read("__Host-radar-owner=" + code)).toBe(false);
+    expect((await post(cookie.split("=")[1])).status).toBe(403);
+    expect(await isOwner(new Request(site, {headers: {Cookie: cookie}}), {...env, OWNER_SESSION_KEY: key + "new"})).toBe(false);
+    setSystemTime(new Date(Date.now() + 30 * 86400_000 + 1000));
     expect(await read(cookie)).toBe(false);
-  } finally {remote.mockRestore();}
+  } finally {db.close();}
 });
 
-test("Access assertion must be an original, current owner application token for this audience", async () => {
-  const remote = keyService();
+test("pairing rejects foreign origins, expired, tampered, and oversized submissions before consumption", async () => {
+  const {env, post, db} = setup();
   try {
-    const now = Math.floor(Date.now() / 1000);
-    for (const changes of [
-      {sub: ""}, {sub: 5}, {email: "guest@example.test"}, {type: "org"}, {iss: origin},
-      {aud: ["other"]}, {exp: undefined}, {exp: now}, {nbf: now + 90}, {iat: now + 90}
-    ]) {
-      const response = await signIn(await assertion(changes));
-      expect(response.status).toBe(403);
-      expect(response.headers.get("set-cookie")).toBeNull();
-    }
-    expect((await signIn(await assertion({}, otherKeys.privateKey))).status).toBe(403);
-    expect((await signIn("malformed")).status).toBe(403);
-    expect((await signIn("x".repeat(16385))).status).toBe(403);
-    const unsignedIdentity = new Request(origin + "/owner", {headers: {"Cf-Access-Authenticated-User-Email": env.OWNER_EMAIL}});
-    expect((await openOwnerSession(unsignedIdentity, env)).status).toBe(403);
-    expect((await openOwnerSession(unsignedIdentity, {})).status).toBe(503);
-    expect(await isOwner(unsignedIdentity, {})).toBe(false);
-  } finally {remote.mockRestore();}
-});
-
-test("a rotating key becomes eligible after the JWKS cooldown; identity service outages fail closed", async () => {
-  const changing = {...env, ACCESS_ISSUER: "https://rotation.cloudflareaccess.com"};
-  const published = [jwk];
-  const remote = keyService(published);
-  try {
-    const claims = {iss: changing.ACCESS_ISSUER};
-    expect((await signIn(await assertion(claims), changing)).status).toBe(303);
-    published.push(otherJwk);
-    const rotated = await assertion(claims, otherKeys.privateKey, otherJwk.kid);
-    expect((await signIn(rotated, changing)).status).toBe(403);
-    setSystemTime(new Date(Date.now() + 31_000));
-    expect((await signIn(rotated, changing)).status).toBe(303);
-    expect(remote).toHaveBeenCalledTimes(2);
-  } finally {remote.mockRestore();}
-  const offline = keyService([], 503);
-  try {
-    const config = {...env, ACCESS_ISSUER: "https://unavailable.cloudflareaccess.com"};
-    const result = await signIn(await assertion({iss: config.ACCESS_ISSUER}), config);
-    expect(result.status).toBe(503);
-    expect(result.headers.get("set-cookie")).toBeNull();
-  } finally {offline.mockRestore();}
+    const code = issueCode();
+    expect((await post(code, "https://other.example.test")).status).toBe(403);
+    expect((await post(code.slice(0, -10) + "invalidSig")).status).toBe(403);
+    expect((await post("x".repeat(1500))).status).toBe(413);
+    expect((await openOwnerSession(new Request(site + "/owner?code=" + code), env)).status).toBe(400);
+    expect((await openOwnerSession(new Request(site + "/owner"), {})).status).toBe(503);
+    expect((await openOwnerSession(new Request(site + "/owner", {method:"POST", headers:{Origin:site}, body:code}), env)).status).toBe(415);
+    setSystemTime(new Date(Date.now() + 901_000));
+    expect((await post(code)).status).toBe(403);
+    expect(db.query("SELECT count(*) AS n FROM used_pairings").get()).toEqual({n:0});
+  } finally {db.close();}
 });

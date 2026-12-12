@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -23,6 +24,9 @@ from panel import blank, minute
 from radar_panel import extract, initialize
 from sources import IDS, SITES
 from serving.source_store import SourceStore
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "51-coast-aux-replay"))
+from challenger import production_forecast
 
 MODEL = "coast_learned_eight_group_blend"
 ENDPOINT = "http://127.0.0.1:8766/predict/coast"
@@ -234,20 +238,22 @@ def issue_forecast(issue, endpoint, folder, store=None):
     }
 
 
-def refresh(path, endpoint, source_cache=None):
+def refresh(path, endpoint, source_cache=None, auxiliary_cache=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.with_name(path.name + ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return publish(path, endpoint, source_cache)
+        return publish(path, endpoint, source_cache, auxiliary_cache)
 
 
-def publish(path, endpoint, source_cache):
+def publish(path, endpoint, source_cache, auxiliary_cache=None):
     issue = int(time.time()) // 300 * 5
     if path.exists():
         prior = json.loads(path.read_bytes())
         if prior["issue_time"] > issue * 60:
             raise ValueError("Stored Coast forecast is ahead of the current clock")
-        if prior["issue_time"] == issue * 60 and (source_cache or all(prior["subset_fields"].values())):
+        if prior["issue_time"] == issue * 60 and (
+            source_cache is not None or auxiliary_cache is not None or all(prior["subset_fields"].values())
+        ):
             return
     store = SourceStore(source_cache) if source_cache is not None else None
     forecast = None if store is None else store.get_issue("coast", issue * 60)
@@ -260,6 +266,8 @@ def publish(path, endpoint, source_cache):
                 reason = "missing_radar" if isinstance(exc, FileNotFoundError) else type(exc).__name__
                 store.record_skip("coast", issue * 60, reason)
             raise
+        if auxiliary_cache is not None:
+            forecast = production_forecast(forecast, auxiliary_cache)
         forecast["published_at"] = int(time.time())
         if forecast["published_at"] >= issue * 60 + 300:
             if store is not None:
@@ -283,7 +291,7 @@ def publish(path, endpoint, source_cache):
                 "subset_counts": {
                     k: len(v) for k, v in forecast["subset_fields"].items()
                 },
-                "model": MODEL,
+                "model": forecast["model"],
             }
         )
     )
@@ -317,10 +325,12 @@ if __name__ == "__main__":
     mode.add_argument("--output", type=Path)
     mode.add_argument("--compare-issue", type=int, metavar="EPOCH_SECONDS")
     parser.add_argument("--endpoint", default=ENDPOINT)
-    parser.add_argument("--source-cache", type=Path)
+    cache = parser.add_mutually_exclusive_group()
+    cache.add_argument("--source-cache", type=Path, help="Read core inputs from the receipt archive")
+    cache.add_argument("--auxiliary-cache", type=Path, help="Apply the Phase 51 fit to direct core inputs")
     args = parser.parse_args()
     if args.compare_issue is None:
-        refresh(args.output, args.endpoint, args.source_cache)
+        refresh(args.output, args.endpoint, args.source_cache, args.auxiliary_cache)
     elif args.source_cache is None:
         parser.error("--compare-issue requires --source-cache")
     else:

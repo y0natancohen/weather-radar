@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 import export_live
 import numpy as np
-from challenger import auxiliary, forecast, load_fit
+from challenger import FIT_SHA256, MODEL, auxiliary, forecast, load_fit, production_forecast
 from check_live import FORWARD_START, run
 from replay import forecasts, physical_features
 from source_store import Record, SourceStore
@@ -34,6 +34,42 @@ class ChallengerTest(unittest.TestCase):
         )["full"]
         np.testing.assert_allclose(list(output.values()), expected, rtol=0, atol=1e-14)
         self.assertEqual(output["15"], 0.2)
+        full = forecast(fixture, active, load_fit(), full_strength=True)
+        unshrunk = forecasts(cases, json.loads(Path(__file__).with_name("fit.json").read_text()))["unshrunk"]
+        np.testing.assert_allclose(list(full.values()), unshrunk, rtol=0, atol=1e-14)
+
+    def test_production_snapshot_uses_received_inputs_and_records_fallback(self):
+        issue = 1760000400
+        snapshot = {
+            "model": auxiliary.CHAMPION, "issue_time": issue,
+            "leads": [
+                {"lead_minutes": h, "active": h != 60, "wet_probability": 0.2,
+                 "model": auxiliary.CHAMPION, "lock_sha256": "base-digest"}
+                for h in (15, 30, 60)
+            ],
+        }
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            fallback = production_forecast(snapshot, cache)
+            self.assertEqual(fallback["model"], auxiliary.CHAMPION)
+            self.assertEqual(fallback["leads"], snapshot["leads"])
+            self.assertEqual(fallback["phase51"]["fallback_reason"], "auxiliary_cache_missing")
+            store = SourceStore(cache)
+            first = {"relh": 80, "vsby": 10, "sknt": 5, "rain": 0}
+            stamp = issue - 30 * 60
+            store.put("metar", [Record("LLBG", stamp, first)], received=issue)
+            store.put("metar", [Record("LLBG", stamp, dict(first, relh=99))], received=issue+1)
+            out = production_forecast(snapshot, cache)
+        meta = out["phase51"]
+        self.assertEqual(meta["fit_sha256"], FIT_SHA256)
+        self.assertEqual(meta["packet"]["features"]["15"]["metar"][0], 0.8)
+        self.assertEqual([ref["received"] for ref in meta["input_revisions"]], [issue])
+        self.assertEqual(out["model"], MODEL)
+        self.assertEqual([r["model"] for r in out["leads"]], [MODEL] * 3)
+        expected = forecast(meta["packet"], meta["active"], load_fit(), full_strength=True)
+        self.assertEqual([r["wet_probability"] for r in out["leads"]], list(expected.values()))
+        self.assertNotEqual(expected["15"], 0.2)
+        self.assertEqual(expected["60"], 0.2)
 
     def test_prospective_window_and_missing_fallback(self):
         t = FORWARD_START

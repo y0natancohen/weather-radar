@@ -1,0 +1,890 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Regime-dependent Coast blend</title><style>body{max-width:65rem;margin:3rem auto;padding:0 1rem;font:1rem/1.55 system-ui}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.4rem}pre{overflow:auto}</style><main><h1>Choosing the Coast blend from radar and gauge agreement</h1>
+<p><strong>Decision: retain Phase 51.</strong> The weather-conditioned selector increased overall Brier error from 0.055619 to 0.056584, a 1.7% loss. It reduced error on December 7–8 but increased error on the longer November 23–December 6 block. The unconditional 50/50 mixture also beat the selector overall. The selector met the one-hour detection gate and missed the probability-score gate. Registration · Banked results</p>
+<h2>Verification at the Coast gauge</h2>
+<p>The archive supplied 13,524 gauge-labeled forecast/lead pairs across the two study panels. The three controls and the selector shared the 12,156 pairs with complete matched forecasts, including 1,314 wet outcomes. Each lead counts equally in overall Brier error. The Phase 51 score reproduced its published value on each panel and the combined evaluation within 0.000000000001. The fixed Phase 49 recipe used the same official-station inputs available to the production baseline. Its historical all-source configuration had different inputs.</p>
+<table>
+<thead>
+<tr>
+<th>Forecast</th>
+<th style="text-align:right">+15 Brier</th>
+<th style="text-align:right">+30 Brier</th>
+<th style="text-align:right">+60 Brier</th>
+<th style="text-align:right">Overall Brier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 51</td>
+<td style="text-align:right">0.042890</td>
+<td style="text-align:right">0.054422</td>
+<td style="text-align:right">0.069546</td>
+<td style="text-align:right">0.055619</td>
+</tr>
+<tr>
+<td>Fixed Phase 49 recipe</td>
+<td style="text-align:right">0.045241</td>
+<td style="text-align:right">0.056322</td>
+<td style="text-align:right">0.071770</td>
+<td style="text-align:right">0.057778</td>
+</tr>
+<tr>
+<td>Unconditional 50/50 mixture</td>
+<td style="text-align:right">0.043691</td>
+<td style="text-align:right">0.054911</td>
+<td style="text-align:right">0.070157</td>
+<td style="text-align:right">0.056253</td>
+</tr>
+<tr>
+<td>Weather-conditioned selector</td>
+<td style="text-align:right">0.044076</td>
+<td style="text-align:right">0.055591</td>
+<td style="text-align:right">0.070085</td>
+<td style="text-align:right">0.056584</td>
+</tr>
+</tbody>
+</table>
+<p>The paired 95% interval for the selector's overall Brier improvement over Phase 51 was −0.003087 to +0.000901. The 3,000 draws resampled whole UTC issue dates. The 16 dates include overlapping verification windows and storms that may span midnight. On the 14-day panel, the selector scored 0.058734 against Phase 51's 0.057167. On the final two days, it scored 0.042053 against 0.045162.</p>
+<h2>Misses and false alarms</h2>
+<p>At the fixed 30% rain-call threshold, the selector removed 51 one-hour false alarms and lost 30 hits. It detected 22 of 78 onsets and 175 of 360 continuing wet windows. Phase 51 detected 26 onsets and 201 continuing wet windows. On the first dry window after rain, the selector issued 24 rain calls and Phase 51 issued 30.</p>
+<table>
+<thead>
+<tr>
+<th>+60 forecast at 30%</th>
+<th style="text-align:right">Hits</th>
+<th style="text-align:right">False alarms</th>
+<th style="text-align:right">Misses</th>
+<th style="text-align:right">Correct dry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 51</td>
+<td style="text-align:right">227</td>
+<td style="text-align:right">239</td>
+<td style="text-align:right">211</td>
+<td style="text-align:right">3,365</td>
+</tr>
+<tr>
+<td>Fixed Phase 49 recipe</td>
+<td style="text-align:right">167</td>
+<td style="text-align:right">157</td>
+<td style="text-align:right">271</td>
+<td style="text-align:right">3,447</td>
+</tr>
+<tr>
+<td>Unconditional 50/50 mixture</td>
+<td style="text-align:right">197</td>
+<td style="text-align:right">191</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">3,413</td>
+</tr>
+<tr>
+<td>Weather-conditioned selector</td>
+<td style="text-align:right">197</td>
+<td style="text-align:right">188</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">3,416</td>
+</tr>
+</tbody>
+</table>
+<p>At the same budget of 239 false positives, the selector and the unconditional mixture each detected 235 wet windows. Under the same threshold-selection procedure Phase 51 detected 229. The diagnostic selects a separate threshold for each forecast on the labeled evaluation sample. These counts compare probability rankings. They do not establish a new operating threshold.</p>
+<p>The selector used the fixed forecast on 3,977 active cases, chose Phase 51 on 1,727 active cases, and fell back to Phase 51 on 159 active cases with missing measurements. The remaining 6,293 cases were quiet. Both test panels appeared in prior research, and historical inputs use assumed publication delays. This comparison provides no fresh-weather or home-location validation.</p>
+<h2>Reproduce</h2>
+<p>In the locked research environment, set the cache path to the archive used for Phase 51. The command reads the archived inputs and the checked-in frozen fits and writes the banked score file. Phase 51 archive description</p>
+<pre><code class="language-sh">uv run --locked python research/52-coast-regime/run.py --cache &quot;$RADAR_CACHE&quot;
+</code></pre>
+<details><summary>Registered experiment</summary><h1>Does recent rain identify when to change the Coast blend?</h1>
+<p>Registered December 12, 2026 before scoring the candidate. The champion is the frozen full-strength Phase 51 model. Both historical November–December blocks have been examined in earlier work.</p>
+<h2>Forecasts</h2>
+<p>Use the existing Phase 51 replay at +15, +30 and +60 minutes. Reconstruct Phase 49's fixed 75/25 recipe from the same five official stations and radar used by the production baseline. The fixed recipe assigns 75% to the Phase 47 reference correction and 25% to the equally weighted mean of eight expert groups. As a control for merely mixing two forecasts, take the arithmetic mean of Phase 51 and the fixed recipe.</p>
+<p>The candidate selects Phase 51 when at least two of three independent measurements favor continuing or approaching rain, and selects the fixed recipe otherwise. The measurements are increasing western-sector radar coverage over the ten minutes ending ten minutes before issue, any positive Coast minute in the fifteen minutes ending twenty minutes before issue, and at least two of the four other official gauges reporting positive rates for the thirty minutes ending thirty minutes before issue. Require both radar samples, all fifteen Coast minutes, and rates from at least two peer gauges. When the gate lacks any required input, use Phase 51. Quiet forecasts retain Phase 51. All source timestamps use the Phase 51 historical delay assumptions. This deterministic experiment fits zero parameters.</p>
+<h2>Evaluation and decision</h2>
+<p>Score every matched Phase 51 forecast in the November 23–December 6 and December 7–8 panels. Count the wet outcomes and correct rain calls, false positives, false negatives and correct dry calls at 30%. Score both historical panels separately and together. Use mean Brier error with equal weight for the three leads, pairing on issue and lead. Report changes against the champion with 95% paired intervals from 3,000 resamples of whole UTC issue dates, seed 5201. Cross-midnight storms can span adjacent resampling units. Report onset, continuing rain, cessation and continuing dry classifications by comparing complete gauge windows five minutes apart.</p>
+<p>Also assess +60 detection at the champion's 30% false-positive count. For each arm, lower its threshold as far as possible without exceeding that many dry-outcome alerts; ties move together. This diagnostic uses verification labels to compare rankings and does not set an operational threshold.</p>
+<p>Stop after one untuned candidate and the three frozen controls. A candidate advances to a fresh-storm comparison if it improves overall Brier against both individual forecasts and the unconditional mixture, and catches more +60 wet windows at the fixed false-positive budget than the champion. An improvement needs prospective corroboration with actual source receipts to change production. If the historical gates fail, retain Phase 51 and record the failed conditions.</p>
+</details><details><summary>Measured results</summary><pre>{
+  &quot;periods&quot;: {
+    &quot;test&quot;: {
+      &quot;scores&quot;: {
+        &quot;phase51&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.04507406883921036,
+              &quot;cases&quot;: 3534,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 295,
+              &quot;false_alarms&quot;: 106,
+              &quot;misses&quot;: 115,
+              &quot;correct_dry&quot;: 3018
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.05555837268931384,
+              &quot;cases&quot;: 3531,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 281,
+              &quot;false_alarms&quot;: 185,
+              &quot;misses&quot;: 129,
+              &quot;correct_dry&quot;: 2936
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.07086940450838768,
+              &quot;cases&quot;: 3525,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 219,
+              &quot;false_alarms&quot;: 185,
+              &quot;misses&quot;: 191,
+              &quot;correct_dry&quot;: 2930
+            }
+          },
+          &quot;brier&quot;: 0.057167282012303956,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 221,
+            &quot;false_alarms&quot;: 185,
+            &quot;threshold&quot;: 0.29889774426258886
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 71,
+              &quot;calls&quot;: 27
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 3044,
+              &quot;calls&quot;: 158
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 339,
+              &quot;calls&quot;: 194
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 71,
+              &quot;calls&quot;: 25
+            }
+          }
+        },
+        &quot;fixed49&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.04792986126225544,
+              &quot;cases&quot;: 3534,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 269,
+              &quot;false_alarms&quot;: 74,
+              &quot;misses&quot;: 141,
+              &quot;correct_dry&quot;: 3050
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.05858624254176514,
+              &quot;cases&quot;: 3531,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 248,
+              &quot;false_alarms&quot;: 116,
+              &quot;misses&quot;: 162,
+              &quot;correct_dry&quot;: 3005
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.07430780624613868,
+              &quot;cases&quot;: 3525,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 160,
+              &quot;false_alarms&quot;: 121,
+              &quot;misses&quot;: 250,
+              &quot;correct_dry&quot;: 2994
+            }
+          },
+          &quot;brier&quot;: 0.060274636683386416,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 238,
+            &quot;false_alarms&quot;: 185,
+            &quot;threshold&quot;: 0.21169246199027816
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 71,
+              &quot;calls&quot;: 15
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 3044,
+              &quot;calls&quot;: 106
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 339,
+              &quot;calls&quot;: 141
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 71,
+              &quot;calls&quot;: 19
+            }
+          }
+        },
+        &quot;unconditional&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.046096470834215315,
+              &quot;cases&quot;: 3534,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 283,
+              &quot;false_alarms&quot;: 90,
+              &quot;misses&quot;: 127,
+              &quot;correct_dry&quot;: 3034
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.05660171518523494,
+              &quot;cases&quot;: 3531,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 263,
+              &quot;false_alarms&quot;: 153,
+              &quot;misses&quot;: 147,
+              &quot;correct_dry&quot;: 2968
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.07205412779376959,
+              &quot;cases&quot;: 3525,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 190,
+              &quot;false_alarms&quot;: 150,
+              &quot;misses&quot;: 220,
+              &quot;correct_dry&quot;: 2965
+            }
+          },
+          &quot;brier&quot;: 0.05825077127107328,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 231,
+            &quot;false_alarms&quot;: 185,
+            &quot;threshold&quot;: 0.2533291625702518
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 71,
+              &quot;calls&quot;: 19
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 3044,
+              &quot;calls&quot;: 131
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 339,
+              &quot;calls&quot;: 169
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 71,
+              &quot;calls&quot;: 21
+            }
+          }
+        },
+        &quot;regime&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.04649682162777064,
+              &quot;cases&quot;: 3534,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 282,
+              &quot;false_alarms&quot;: 90,
+              &quot;misses&quot;: 128,
+              &quot;correct_dry&quot;: 3034
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.05759833496232963,
+              &quot;cases&quot;: 3531,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 258,
+              &quot;false_alarms&quot;: 148,
+              &quot;misses&quot;: 152,
+              &quot;correct_dry&quot;: 2973
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.07210596144405979,
+              &quot;cases&quot;: 3525,
+              &quot;wet&quot;: 410,
+              &quot;hits&quot;: 190,
+              &quot;false_alarms&quot;: 147,
+              &quot;misses&quot;: 220,
+              &quot;correct_dry&quot;: 2968
+            }
+          },
+          &quot;brier&quot;: 0.05873370601138669,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 229,
+            &quot;false_alarms&quot;: 185,
+            &quot;threshold&quot;: 0.2464567318123144
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 71,
+              &quot;calls&quot;: 22
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 3044,
+              &quot;calls&quot;: 125
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 339,
+              &quot;calls&quot;: 169
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 71,
+              &quot;calls&quot;: 21
+            }
+          }
+        }
+      },
+      &quot;routes&quot;: {
+        &quot;quiet&quot;: 5800,
+        &quot;fixed49&quot;: 3210,
+        &quot;phase51&quot;: 1580
+      },
+      &quot;paired&quot;: {
+        &quot;dates&quot;: 14,
+        &quot;valid_draws&quot;: 3000,
+        &quot;overall_gain_95&quot;: [
+          -0.003870283991285664,
+          -2.4863838540701864e-05
+        ],
+        &quot;by_lead_gain_95&quot;: {
+          &quot;15&quot;: [
+            -0.0035260923328162084,
+            3.701566384145549e-05
+          ],
+          &quot;30&quot;: [
+            -0.004632766619225078,
+            -0.00012580938217410885
+          ],
+          &quot;60&quot;: [
+            -0.0036570477404026156,
+            0.000614127688110195
+          ]
+        }
+      },
+      &quot;gauge_labeled&quot;: 11946,
+      &quot;matched&quot;: 10590
+    },
+    &quot;city&quot;: {
+      &quot;scores&quot;: {
+        &quot;phase51&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.028219281592632237,
+              &quot;cases&quot;: 526,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 21,
+              &quot;false_alarms&quot;: 21,
+              &quot;misses&quot;: 7,
+              &quot;correct_dry&quot;: 477
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.04674609195486339,
+              &quot;cases&quot;: 523,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 19,
+              &quot;false_alarms&quot;: 50,
+              &quot;misses&quot;: 9,
+              &quot;correct_dry&quot;: 445
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.060520609984782606,
+              &quot;cases&quot;: 517,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 8,
+              &quot;false_alarms&quot;: 54,
+              &quot;misses&quot;: 20,
+              &quot;correct_dry&quot;: 435
+            }
+          },
+          &quot;brier&quot;: 0.04516199451075942,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 8,
+            &quot;false_alarms&quot;: 54,
+            &quot;threshold&quot;: 0.3007685103281375
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 7,
+              &quot;calls&quot;: 3
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 482,
+              &quot;calls&quot;: 51
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 21,
+              &quot;calls&quot;: 7
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 7,
+              &quot;calls&quot;: 1
+            }
+          }
+        },
+        &quot;fixed49&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.027176055062806816,
+              &quot;cases&quot;: 526,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 22,
+              &quot;false_alarms&quot;: 16,
+              &quot;misses&quot;: 6,
+              &quot;correct_dry&quot;: 482
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.04103329197926349,
+              &quot;cases&quot;: 523,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 15,
+              &quot;false_alarms&quot;: 33,
+              &quot;misses&quot;: 13,
+              &quot;correct_dry&quot;: 462
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.05446599650922989,
+              &quot;cases&quot;: 517,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 7,
+              &quot;false_alarms&quot;: 36,
+              &quot;misses&quot;: 21,
+              &quot;correct_dry&quot;: 453
+            }
+          },
+          &quot;brier&quot;: 0.04089178118376673,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 9,
+            &quot;false_alarms&quot;: 54,
+            &quot;threshold&quot;: 0.2503768248544733
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 7,
+              &quot;calls&quot;: 2
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 482,
+              &quot;calls&quot;: 34
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 21,
+              &quot;calls&quot;: 6
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 7,
+              &quot;calls&quot;: 1
+            }
+          }
+        },
+        &quot;unconditional&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.027529564547089203,
+              &quot;cases&quot;: 526,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 22,
+              &quot;false_alarms&quot;: 20,
+              &quot;misses&quot;: 6,
+              &quot;correct_dry&quot;: 478
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.04349967188446302,
+              &quot;cases&quot;: 523,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 16,
+              &quot;false_alarms&quot;: 39,
+              &quot;misses&quot;: 12,
+              &quot;correct_dry&quot;: 456
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.05722172103693523,
+              &quot;cases&quot;: 517,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 7,
+              &quot;false_alarms&quot;: 41,
+              &quot;misses&quot;: 21,
+              &quot;correct_dry&quot;: 448
+            }
+          },
+          &quot;brier&quot;: 0.04275031915616248,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 8,
+            &quot;false_alarms&quot;: 54,
+            &quot;threshold&quot;: 0.27844700565615876
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 7,
+              &quot;calls&quot;: 3
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 482,
+              &quot;calls&quot;: 38
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 21,
+              &quot;calls&quot;: 6
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 7,
+              &quot;calls&quot;: 1
+            }
+          }
+        },
+        &quot;regime&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.027812305840847085,
+              &quot;cases&quot;: 526,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 22,
+              &quot;false_alarms&quot;: 20,
+              &quot;misses&quot;: 6,
+              &quot;correct_dry&quot;: 478
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.04203983372329611,
+              &quot;cases&quot;: 523,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 15,
+              &quot;false_alarms&quot;: 36,
+              &quot;misses&quot;: 13,
+              &quot;correct_dry&quot;: 459
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.056307829958156065,
+              &quot;cases&quot;: 517,
+              &quot;wet&quot;: 28,
+              &quot;hits&quot;: 7,
+              &quot;false_alarms&quot;: 41,
+              &quot;misses&quot;: 21,
+              &quot;correct_dry&quot;: 448
+            }
+          },
+          &quot;brier&quot;: 0.04205332317409976,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 9,
+            &quot;false_alarms&quot;: 54,
+            &quot;threshold&quot;: 0.25926472025768316
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 7,
+              &quot;calls&quot;: 2
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 482,
+              &quot;calls&quot;: 39
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 21,
+              &quot;calls&quot;: 6
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 7,
+              &quot;calls&quot;: 1
+            }
+          }
+        }
+      },
+      &quot;routes&quot;: {
+        &quot;fixed49&quot;: 767,
+        &quot;quiet&quot;: 493,
+        &quot;phase51&quot;: 147,
+        &quot;missing&quot;: 159
+      },
+      &quot;paired&quot;: {
+        &quot;dates&quot;: 2,
+        &quot;valid_draws&quot;: 3000,
+        &quot;overall_gain_95&quot;: [
+          -0.0009903308418374797,
+          0.006924724407780881
+        ],
+        &quot;by_lead_gain_95&quot;: {
+          &quot;15&quot;: [
+            -0.0010750081742100103,
+            0.0018121160668027906
+          ],
+          &quot;30&quot;: [
+            -0.0020111614364083557,
+            0.011000729253781497
+          ],
+          &quot;60&quot;: [
+            0.00011517708510592681,
+            0.007961327902758355
+          ]
+        }
+      },
+      &quot;gauge_labeled&quot;: 1578,
+      &quot;matched&quot;: 1566
+    },
+    &quot;confirmation&quot;: {
+      &quot;scores&quot;: {
+        &quot;phase51&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.04289041906292955,
+              &quot;cases&quot;: 4060,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 316,
+              &quot;false_alarms&quot;: 127,
+              &quot;misses&quot;: 122,
+              &quot;correct_dry&quot;: 3495
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.05442151456792321,
+              &quot;cases&quot;: 4054,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 300,
+              &quot;false_alarms&quot;: 235,
+              &quot;misses&quot;: 138,
+              &quot;correct_dry&quot;: 3381
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.06954572148792657,
+              &quot;cases&quot;: 4042,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 227,
+              &quot;false_alarms&quot;: 239,
+              &quot;misses&quot;: 211,
+              &quot;correct_dry&quot;: 3365
+            }
+          },
+          &quot;brier&quot;: 0.05561921837292644,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 229,
+            &quot;false_alarms&quot;: 239,
+            &quot;threshold&quot;: 0.29889774426258886
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 78,
+              &quot;calls&quot;: 30
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 3526,
+              &quot;calls&quot;: 209
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 360,
+              &quot;calls&quot;: 201
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 78,
+              &quot;calls&quot;: 26
+            }
+          }
+        },
+        &quot;fixed49&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.04524106765119388,
+              &quot;cases&quot;: 4060,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 291,
+              &quot;false_alarms&quot;: 90,
+              &quot;misses&quot;: 147,
+              &quot;correct_dry&quot;: 3532
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.056321764706494214,
+              &quot;cases&quot;: 4054,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 263,
+              &quot;false_alarms&quot;: 149,
+              &quot;misses&quot;: 175,
+              &quot;correct_dry&quot;: 3467
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.07176990034955733,
+              &quot;cases&quot;: 4042,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 167,
+              &quot;false_alarms&quot;: 157,
+              &quot;misses&quot;: 271,
+              &quot;correct_dry&quot;: 3447
+            }
+          },
+          &quot;brier&quot;: 0.057777577569081806,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 232,
+            &quot;false_alarms&quot;: 239,
+            &quot;threshold&quot;: 0.22763895833289605
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 78,
+              &quot;calls&quot;: 17
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 3526,
+              &quot;calls&quot;: 140
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 360,
+              &quot;calls&quot;: 147
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 78,
+              &quot;calls&quot;: 20
+            }
+          }
+        },
+        &quot;unconditional&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.04369100465021819,
+              &quot;cases&quot;: 4060,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 305,
+              &quot;false_alarms&quot;: 110,
+              &quot;misses&quot;: 133,
+              &quot;correct_dry&quot;: 3512
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.05491144171550043,
+              &quot;cases&quot;: 4054,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 279,
+              &quot;false_alarms&quot;: 192,
+              &quot;misses&quot;: 159,
+              &quot;correct_dry&quot;: 3424
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.07015695948766287,
+              &quot;cases&quot;: 4042,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 197,
+              &quot;false_alarms&quot;: 191,
+              &quot;misses&quot;: 241,
+              &quot;correct_dry&quot;: 3413
+            }
+          },
+          &quot;brier&quot;: 0.0562531352844605,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 235,
+            &quot;false_alarms&quot;: 239,
+            &quot;threshold&quot;: 0.2610741994175036
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 78,
+              &quot;calls&quot;: 22
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 3526,
+              &quot;calls&quot;: 169
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 360,
+              &quot;calls&quot;: 175
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 78,
+              &quot;calls&quot;: 22
+            }
+          }
+        },
+        &quot;regime&quot;: {
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: {
+              &quot;brier&quot;: 0.04407611835094262,
+              &quot;cases&quot;: 4060,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 304,
+              &quot;false_alarms&quot;: 110,
+              &quot;misses&quot;: 134,
+              &quot;correct_dry&quot;: 3512
+            },
+            &quot;30&quot;: {
+              &quot;brier&quot;: 0.05559115781679077,
+              &quot;cases&quot;: 4054,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 273,
+              &quot;false_alarms&quot;: 184,
+              &quot;misses&quot;: 165,
+              &quot;correct_dry&quot;: 3432
+            },
+            &quot;60&quot;: {
+              &quot;brier&quot;: 0.0700852702074907,
+              &quot;cases&quot;: 4042,
+              &quot;wet&quot;: 438,
+              &quot;hits&quot;: 197,
+              &quot;false_alarms&quot;: 188,
+              &quot;misses&quot;: 241,
+              &quot;correct_dry&quot;: 3416
+            }
+          },
+          &quot;brier&quot;: 0.05658418212507469,
+          &quot;at_60_fp_budget&quot;: {
+            &quot;hits&quot;: 235,
+            &quot;false_alarms&quot;: 239,
+            &quot;threshold&quot;: 0.2506072367881431
+          },
+          &quot;states_60&quot;: {
+            &quot;cessation&quot;: {
+              &quot;cases&quot;: 78,
+              &quot;calls&quot;: 24
+            },
+            &quot;continuing_dry&quot;: {
+              &quot;cases&quot;: 3526,
+              &quot;calls&quot;: 164
+            },
+            &quot;continuing_wet&quot;: {
+              &quot;cases&quot;: 360,
+              &quot;calls&quot;: 175
+            },
+            &quot;onset&quot;: {
+              &quot;cases&quot;: 78,
+              &quot;calls&quot;: 22
+            }
+          }
+        }
+      },
+      &quot;routes&quot;: {
+        &quot;quiet&quot;: 6293,
+        &quot;fixed49&quot;: 3977,
+        &quot;phase51&quot;: 1727,
+        &quot;missing&quot;: 159
+      },
+      &quot;paired&quot;: {
+        &quot;dates&quot;: 16,
+        &quot;valid_draws&quot;: 3000,
+        &quot;overall_gain_95&quot;: [
+          -0.003087098051584629,
+          0.0009013802849673617
+        ],
+        &quot;by_lead_gain_95&quot;: {
+          &quot;15&quot;: [
+            -0.0030412839414956623,
+            0.00013361894552288986
+          ],
+          &quot;30&quot;: [
+            -0.0037392690645050805,
+            0.0013712765177745611
+          ],
+          &quot;60&quot;: [
+            -0.0027620338967788045,
+            0.0015612561494870842
+          ]
+        }
+      },
+      &quot;gauge_labeled&quot;: 13524,
+      &quot;matched&quot;: 12156
+    }
+  },
+  &quot;decision&quot;: {
+    &quot;beats_controls&quot;: false,
+    &quot;detects_more&quot;: true,
+    &quot;verdict&quot;: &quot;retain_phase51&quot;
+  },
+  &quot;sha256&quot;: {
+    &quot;panel.npz&quot;: &quot;bc11661d1d5ea5f26611998f57617ba058ecfd29b3d5d2e5ddafc2ff615081d6&quot;,
+    &quot;coast-20261206-09.json&quot;: &quot;86fdbc08779e62dcb00971eea760ee6f7336e435aa4506fc133210ec493d005d&quot;,
+    &quot;reference-spring.npz&quot;: &quot;0cad70af790c8d881f213f623d403a6d0845451d2afe5a2ddfb7b1ddea76fb82&quot;,
+    &quot;reference-city.npz&quot;: &quot;96a7afeddb5464a8b1bafcdf573be452c4e87cdf0b7824b0481b19e2f1c069ac&quot;,
+    &quot;experts-spring.npz&quot;: &quot;52f016da48f973ade299ad4e6eb77ed74048836b386e5cb7f63f7a93ae8e2550&quot;,
+    &quot;experts-test.npz&quot;: &quot;4b9332e783caca8ff996099475d4d7766d47b9364dade9dd01eafe9c0744e7c0&quot;,
+    &quot;experts-city.npz&quot;: &quot;de97a84d2ddf26da6b08b00fe0af7155f7aaf4af766ced6a73fd838b326c4125&quot;,
+    &quot;PROTOCOL.md&quot;: &quot;2416ee2cfae88782aff79043a392dc8203be6cb49380e7b9869036fd74b662e3&quot;,
+    &quot;run.py&quot;: &quot;1c9dded847ca5e4a91d433cb3ed8db1ee74576a6b459f67a28f60e3131052e09&quot;,
+    &quot;fit.json&quot;: &quot;398754e6c914ae81ccc19073b0bbadc5d15bf1a77c5e6985c19a0ce345f19c43&quot;,
+    &quot;coast-blend.json.gz&quot;: &quot;9effbd898741d35bef88a37d9ece29c1a74741c6c76a261c5b87f96623c4a20a&quot;,
+    &quot;coast-correction-fit.json&quot;: &quot;709f66c26bf8d53fd8dbdcfd079a9121fd5cc889b3011ffa6ed0c65d0fd4b14c&quot;,
+    &quot;gauge.csv.gz&quot;: &quot;7f1a01da7061130795b603837457cec1a5acbd0577aa67f52ebb104cf3dc18b5&quot;,
+    &quot;pairs.csv.gz&quot;: &quot;93db980d38e3368acbffff7d645f9faa278e0aab47d409c80bc895f799d46065&quot;
+  }
+}</pre></details></main></html>

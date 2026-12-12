@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "Tel Aviv Rain Forecast",
+  "short_name": "Rain forecast",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#112f32",
+  "background_color": "#f5f6f1",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

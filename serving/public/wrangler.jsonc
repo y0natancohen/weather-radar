@@ -1,0 +1,11 @@
+{
+  "name": "tel-aviv-rain",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "kv_namespaces": [{ "binding": "FORECASTS" }],
+  "build": { "command": "python3 prepare_assets.py" },
+  "assets": { "directory": ".assets" }
+}

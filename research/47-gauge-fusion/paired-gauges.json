@@ -1,0 +1,78 @@
+{
+  "kfar-to-coast-test": {
+    "cases": 4433,
+    "wet": 1199,
+    "blocks": 7,
+    "wet_blocks": 3,
+    "unique_wet_windows": 410,
+    "cells": 3,
+    "model": 0.15900988028777124,
+    "gain": 0.005583674284558427,
+    "ci": [
+      0.0006949719885285882,
+      0.007540643394821258
+    ],
+    "wet_probability": 0.19124324366545967,
+    "wet_frequency": 0.2704714640198511,
+    "dry_probability": 0.13737797423949336,
+    "wet_case_probability": 0.33653121808045144,
+    "same_model_all_gauges_hidden": 0.1645935545723297
+  },
+  "kfar-to-coast-spring": {
+    "cases": 2988,
+    "wet": 716,
+    "blocks": 19,
+    "wet_blocks": 9,
+    "unique_wet_windows": 256,
+    "cells": 3,
+    "model": 0.13547573346299369,
+    "gain": -0.0004056674928736166,
+    "ci": [
+      -0.005298020907896182,
+      0.005513631175430256
+    ],
+    "wet_probability": 0.18419944932393484,
+    "wet_frequency": 0.23962516733601072,
+    "dry_probability": 0.12547118108418898,
+    "wet_case_probability": 0.3705550714478211,
+    "same_model_all_gauges_hidden": 0.13507006597012
+  },
+  "coast-to-kfar-test": {
+    "cases": 4311,
+    "wet": 1298,
+    "blocks": 8,
+    "wet_blocks": 2,
+    "unique_wet_windows": 444,
+    "cells": 3,
+    "model": 0.17222010890802442,
+    "gain": 0.008561997970752043,
+    "ci": [
+      0.0002848141037571698,
+      0.009486170859623
+    ],
+    "wet_probability": 0.21763619256949557,
+    "wet_frequency": 0.30109023428438875,
+    "dry_probability": 0.15369198471988194,
+    "wet_case_probability": 0.3660675471541535,
+    "same_model_all_gauges_hidden": 0.18078210687877647
+  },
+  "coast-to-kfar-spring": {
+    "cases": 3000,
+    "wet": 696,
+    "blocks": 21,
+    "wet_blocks": 10,
+    "unique_wet_windows": 254,
+    "cells": 3,
+    "model": 0.12719094285372723,
+    "gain": 0.005243247940459103,
+    "ci": [
+      -0.001462403492067524,
+      0.010335606991243246
+    ],
+    "wet_probability": 0.1915366021746924,
+    "wet_frequency": 0.232,
+    "dry_probability": 0.12632890022950777,
+    "wet_case_probability": 0.40739658102771725,
+    "same_model_all_gauges_hidden": 0.13243419079418628
+  }
+}

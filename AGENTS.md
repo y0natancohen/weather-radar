@@ -9,3 +9,7 @@ Fix required findings and have the agent review the updated diff. Repeat until t
 # Autonomous releases
 
 When asked to release a change, the agent owns the process from review through production verification. Run the review loop, fix findings, run the relevant checks, merge the reviewed changes into the default branch, and deploy the merged revision. Proceed through routine release decisions and recoverable failures autonomously. Verify the public forecast in a signed-out browser and observe a newer forecast issue arrive through the scheduled publisher. Report any outstanding blocker that requires access or a decision outside the authorized scope.
+
+# Research sessions
+
+Read [the research roadmap](RESEARCH_ROADMAP.md) before choosing a baseline, interpreting a score or opening a new experiment. It links the frozen fits, the evaluation contract and the next research question. Record each completed decision in [the ledger](experiments_log/DECISIONS.md). Update the roadmap when the decision changes what the next session should do.

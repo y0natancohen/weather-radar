@@ -1,0 +1,249 @@
+{
+  "fusion": "all_deep",
+  "weight": 0,
+  "selection_grid": {
+    "0": 0.046848177865793594,
+    "0.25": 0.046855844200607955,
+    "0.5": 0.04928660671012772,
+    "0.75": 0.05414046539435291,
+    "1": 0.06141742025328354
+  },
+  "select": {
+    "matched": 19134,
+    "active": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.046848177865793594,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wet_probability": 0.09425357879660812,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.0607639300424258,
+      "wet_case_probability": 0.4301844956435795,
+      "incumbent": 0.046848177865793594
+    },
+    "fusion_alone": {
+      "cases": 2857,
+      "wet": 259,
+      "blocks": 19,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.06141742025328354,
+      "gain": -0.014569242387489923,
+      "ci": [
+        -0.027356231817799333,
+        0.0018386466580554836
+      ],
+      "wet_probability": 0.06440975026800473,
+      "wet_frequency": 0.09065453272663633,
+      "dry_probability": 0.043892191424127446,
+      "wet_case_probability": 0.2702190856980943,
+      "incumbent": 0.046848177865793594
+    },
+    "all_matched": {
+      "cases": 19134,
+      "wet": 261,
+      "blocks": 29,
+      "wet_blocks": 3,
+      "unique_wet_windows": 90,
+      "cells": 3,
+      "model": 0.007934755224920648,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wet_probability": 0.03939563200047676,
+      "wet_frequency": 0.013640639698965193,
+      "dry_probability": 0.034033674213316815,
+      "wet_case_probability": 0.4271206485409731,
+      "incumbent": 0.007934755224920648
+    },
+    "leads": {
+      "15": {
+        "cases": 839,
+        "wet": 86,
+        "blocks": 14,
+        "wet_blocks": 3,
+        "unique_wet_windows": 86,
+        "cells": 1,
+        "model": 0.04217580267729536,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wet_probability": 0.10448147849473981,
+        "wet_frequency": 0.10250297973778308,
+        "dry_probability": 0.05608674785486109,
+        "wet_case_probability": 0.5282167363067013,
+        "incumbent": 0.04217580267729536
+      },
+      "30": {
+        "cases": 944,
+        "wet": 87,
+        "blocks": 17,
+        "wet_blocks": 3,
+        "unique_wet_windows": 87,
+        "cells": 1,
+        "model": 0.043721898763741836,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wet_probability": 0.094207391523992,
+        "wet_frequency": 0.09216101694915255,
+        "dry_probability": 0.056302269383267316,
+        "wet_case_probability": 0.46759462916308464,
+        "incumbent": 0.043721898763741836
+      },
+      "60": {
+        "cases": 1074,
+        "wet": 86,
+        "blocks": 19,
+        "wet_blocks": 3,
+        "unique_wet_windows": 86,
+        "cells": 1,
+        "model": 0.05464683215634359,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wet_probability": 0.08630422399085118,
+        "wet_frequency": 0.08007448789571694,
+        "dry_probability": 0.06819870875916169,
+        "wet_case_probability": 0.2943071199084003,
+        "incumbent": 0.05464683215634359
+      }
+    }
+  },
+  "test": {
+    "matched": 10590,
+    "active": {
+      "cases": 4790,
+      "wet": 1223,
+      "blocks": 10,
+      "wet_blocks": 3,
+      "unique_wet_windows": 410,
+      "cells": 3,
+      "model": 0.13782918085490445,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wet_probability": 0.17224728027953978,
+      "wet_frequency": 0.25532359081419626,
+      "dry_probability": 0.10248017233665846,
+      "wet_case_probability": 0.37572992462316834,
+      "incumbent": 0.13782918085490445
+    },
+    "fusion_alone": {
+      "cases": 4790,
+      "wet": 1223,
+      "blocks": 10,
+      "wet_blocks": 3,
+      "unique_wet_windows": 410,
+      "cells": 3,
+      "model": 0.15397780869247377,
+      "gain": -0.016148627837569155,
+      "ci": [
+        -0.017823466490720724,
+        0.005400024232240317
+      ],
+      "wet_probability": 0.19224370292888895,
+      "wet_frequency": 0.25532359081419626,
+      "dry_probability": 0.14034542241195802,
+      "wet_case_probability": 0.3436101515011642,
+      "incumbent": 0.13782918085490445
+    },
+    "all_matched": {
+      "cases": 10590,
+      "wet": 1230,
+      "blocks": 12,
+      "wet_blocks": 3,
+      "unique_wet_windows": 410,
+      "cells": 3,
+      "model": 0.06360281809607828,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wet_probability": 0.09422066285088733,
+      "wet_frequency": 0.11614730878186968,
+      "dry_probability": 0.0574841355305007,
+      "wet_case_probability": 0.3737766756304148,
+      "incumbent": 0.06360281809607828
+    },
+    "leads": {
+      "15": {
+        "cases": 1570,
+        "wet": 410,
+        "blocks": 8,
+        "wet_blocks": 3,
+        "unique_wet_windows": 410,
+        "cells": 1,
+        "model": 0.11462885661709085,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wet_probability": 0.18938254940977522,
+        "wet_frequency": 0.2611464968152866,
+        "dry_probability": 0.08869753582868621,
+        "wet_case_probability": 0.47424746588310024,
+        "incumbent": 0.11462885661709085
+      },
+      "30": {
+        "cases": 1595,
+        "wet": 408,
+        "blocks": 8,
+        "wet_blocks": 3,
+        "unique_wet_windows": 408,
+        "cells": 1,
+        "model": 0.13111947824281872,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wet_probability": 0.18477704985076662,
+        "wet_frequency": 0.25579937304075234,
+        "dry_probability": 0.10938241226287508,
+        "wet_case_probability": 0.40412370381357865,
+        "incumbent": 0.13111947824281872
+      },
+      "60": {
+        "cases": 1625,
+        "wet": 405,
+        "blocks": 10,
+        "wet_blocks": 3,
+        "unique_wet_windows": 405,
+        "cells": 1,
+        "model": 0.16773920770480377,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wet_probability": 0.1433935233561081,
+        "wet_frequency": 0.24923076923076923,
+        "dry_probability": 0.10886943426848526,
+        "wet_case_probability": 0.24739201394104604,
+        "incumbent": 0.16773920770480377
+      }
+    }
+  }
+}

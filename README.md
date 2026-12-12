@@ -1,8 +1,10 @@
 # Tel Aviv rain nowcast
 
-A five-minute CLI and a prospective test for the probability of rain at a **specific timestamp 15 minutes ahead**. The official champion converts motion-adjusted radar coverage at a location into a probability of measurable rain and splits the wet probability among four intensities. The challenger adjusts this distribution with radar and delayed gauge observations. Both report dry, very light, light, moderate and heavy rain as percentages. IMS Tel Aviv Coast provides the verification gauge.
+A five-minute CLI and a prospective test for the probability of rain at a **specific timestamp 15 minutes ahead**. The five-class champion converts motion-adjusted radar coverage at a location into a probability of measurable rain and splits the wet probability among four intensities. The challenger adjusts this distribution with radar and delayed gauge observations. Both report dry, very light, light, moderate and heavy rain as percentages. IMS Tel Aviv Coast provides the verification gauge.
 
-[Research guide](RESEARCH_GUIDE.md) · [Serving notes](serving/README.md) · [Model decision](experiments_log/CURRENT_STATE.md) · [Experiment ledger](experiments_log/DECISIONS.md) · [Archive and attribution](research/ARTIFACTS.md)
+The official binary champion for **Tel Aviv Coast at +15, +30 and +60 minutes** uses the phase 43 reference and its frozen all-source correction. Use the Coast inference route for the probability of measurable rain in the ten-minute target window. [Serving contract](serving/README.md)
+
+[Start the next research session](RESEARCH_ROADMAP.md) · [Research guide](RESEARCH_GUIDE.md) · [Serving notes](serving/README.md) · [Model decision](experiments_log/CURRENT_STATE.md) · [Experiment ledger](experiments_log/DECISIONS.md) · [Archive and attribution](research/ARTIFACTS.md)
 
 ## Run a paired forecast
 
@@ -30,14 +32,14 @@ uv run --locked python research/38-forward/preview.py --location .location.json
 
 The output includes the five-minute issue slot, actual generation time, target in Israel time, active-weather flag, and both probability vectors. The preview makes a live request and keeps the forward-test database separate. A missing radar scan produces an unavailable forecast. Preview percentages are rounded for display.
 
-## Verify the release and replay the latest experiment
+## Verify the original release and replay its disagreement study
 
 ```sh
 uv run --locked python -m unittest discover -s research/38-forward
 uv run --locked python research/39-ambiguity/evaluate.py
 ```
 
-The replay fits the radar-neighborhood and radar/gauge disagreement candidates on the historical training split and writes `research/39-ambiguity/results.json`. Compare active-weather ranked probability score (lower is better) and the dry/wet error checks. The primary model parameters and candidate protocol are frozen. [Parameters](research/37-transitions/lock.json) · [Latest experiment](research/39-ambiguity/RESULTS.md)
+The replay fits the radar-neighborhood and radar/gauge disagreement candidates on the historical training split and writes `research/39-ambiguity/results.json`. Compare active-weather ranked probability score (lower is better) and the dry/wet error checks. The primary model parameters and candidate protocol are frozen. [Parameters](research/37-transitions/lock.json) · [Disagreement study](research/39-ambiguity/RESULTS.md)
 
 ## Run the forward test on macOS
 

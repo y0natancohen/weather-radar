@@ -1,0 +1,92 @@
+{
+  "spring": {
+    "loss_increase_without_role": {
+      "radar": -8.81556800617217e-05,
+      "network": 1.3701950505873306e-06,
+      "strict": 2.7957162210004438e-05,
+      "location": 3.3616972089062225e-05,
+      "donor": -6.95216346438543e-06,
+      "all_inputs": 3.341202852726044e-05,
+      "distillation": -0.00021727867112952826,
+      "auxiliary": 0.00013054135250402388
+    },
+    "conditional_active_error": {
+      "champion": {
+        "dry_brier": 0.047836993572372755,
+        "wet_brier": 0.2876639055876828
+      },
+      "signed_roles": {
+        "dry_brier": 0.05458535752714816,
+        "wet_brier": 0.2598435356492165
+      },
+      "equal_roles": {
+        "dry_brier": 0.04023736756940912,
+        "wet_brier": 0.30968267284359313
+      },
+      "recalibrate": {
+        "dry_brier": 0.05711484589020748,
+        "wet_brier": 0.25876347511571096
+      }
+    }
+  },
+  "test": {
+    "loss_increase_without_role": {
+      "radar": -2.6409897190798892e-05,
+      "network": -7.75116698041034e-05,
+      "strict": 1.4319855007410842e-05,
+      "location": -1.0687531324188315e-05,
+      "donor": 6.3149911402882175e-06,
+      "all_inputs": 0.00013300602945585938,
+      "distillation": -0.00024098653160291306,
+      "auxiliary": 0.00012398196273560869
+    },
+    "conditional_active_error": {
+      "champion": {
+        "dry_brier": 0.0356775914138824,
+        "wet_brier": 0.40029042030256634
+      },
+      "signed_roles": {
+        "dry_brier": 0.04259099070683728,
+        "wet_brier": 0.36226582915275535
+      },
+      "equal_roles": {
+        "dry_brier": 0.032213971455348114,
+        "wet_brier": 0.4070543897777998
+      },
+      "recalibrate": {
+        "dry_brier": 0.043307258687348076,
+        "wet_brier": 0.36962196944192655
+      }
+    }
+  },
+  "city": {
+    "loss_increase_without_role": {
+      "radar": 0.0006557320450889526,
+      "network": -9.0961644402629e-05,
+      "strict": 2.9801542936219727e-05,
+      "location": 0.00025911198180092465,
+      "donor": 6.253934960724628e-05,
+      "all_inputs": -0.0003502522058619756,
+      "distillation": -0.00041124771780451375,
+      "auxiliary": -5.3922565162650704e-05
+    },
+    "conditional_active_error": {
+      "champion": {
+        "dry_brier": 0.036096163410481254,
+        "wet_brier": 0.4368157619020572
+      },
+      "signed_roles": {
+        "dry_brier": 0.04041221472483495,
+        "wet_brier": 0.39520262056245725
+      },
+      "equal_roles": {
+        "dry_brier": 0.027290684381900358,
+        "wet_brier": 0.44358311787576427
+      },
+      "recalibrate": {
+        "dry_brier": 0.044384223375640096,
+        "wet_brier": 0.40387881360691
+      }
+    }
+  }
+}

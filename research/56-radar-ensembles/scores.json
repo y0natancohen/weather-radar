@@ -1,0 +1,430 @@
+{
+  "issues": 289,
+  "input_scans": 1156,
+  "scan_sha256": "3c11001424c594b1d6c37b94ee5a7e4f43529a7ef15374bfa0901f44f63c666f",
+  "cases_sha256": "b3964e55461a02f9102c796a51210b915cfb75f0b4533bf6138cfdd98c93bf6a",
+  "issue_status": {
+    "usable_computed": 96,
+    "usable_blank": 58,
+    "nonfinite Coast member": 121,
+    "x contains non-finite values": 14
+  },
+  "march_fit": {
+    "15": {
+      "n": 70,
+      "wet": 2,
+      "coef": [
+        -3.596631722032722,
+        1.3506446421065212
+      ]
+    },
+    "30": {
+      "n": 70,
+      "wet": 2,
+      "coef": [
+        -3.5705577306723284,
+        1.1466523367674408
+      ]
+    },
+    "60": {
+      "n": 70,
+      "wet": 2,
+      "coef": [
+        -3.573413307081144,
+        1.12872611264551
+      ]
+    }
+  },
+  "steps": {
+    "test": {
+      "leads": {
+        "15": {
+          "cases": 140,
+          "wet": 21,
+          "usable": 78,
+          "usable_wet": 4,
+          "usable_dry": 74,
+          "phase51": {
+            "brier": 0.05457019284237794,
+            "hits": 14,
+            "misses": 7,
+            "false_alarms": 4,
+            "dry_brier": 0.008771090913878132,
+            "wet_brier": 0.31409843710387697
+          },
+          "blend": {
+            "brier": 0.05538720294421813,
+            "hits": 14,
+            "misses": 7,
+            "false_alarms": 4,
+            "dry_brier": 0.007767378621460488,
+            "wet_brier": 0.3252328741065115
+          },
+          "phase51_supported": {
+            "brier": 0.02959022287482174,
+            "hits": 2,
+            "misses": 2,
+            "false_alarms": 1,
+            "dry_brier": 0.004807987931618184,
+            "wet_brier": 0.48806156932408756
+          },
+          "expert": {
+            "brier": 0.0463352249462783,
+            "hits": 0,
+            "misses": 4,
+            "false_alarms": 0,
+            "dry_brier": 0.0007722939365663645,
+            "wet_brier": 0.8892494486259492
+          }
+        },
+        "30": {
+          "cases": 140,
+          "wet": 21,
+          "usable": 78,
+          "usable_wet": 5,
+          "usable_dry": 73,
+          "phase51": {
+            "brier": 0.04992696981747141,
+            "hits": 17,
+            "misses": 4,
+            "false_alarms": 4,
+            "dry_brier": 0.011068489158448647,
+            "wet_brier": 0.27012502688526696
+          },
+          "blend": {
+            "brier": 0.053277575850077974,
+            "hits": 17,
+            "misses": 4,
+            "false_alarms": 4,
+            "dry_brier": 0.010235129783455267,
+            "wet_brier": 0.2971847702276066
+          },
+          "phase51_supported": {
+            "brier": 0.013421696314455766,
+            "hits": 5,
+            "misses": 0,
+            "false_alarms": 1,
+            "dry_brier": 0.004090977901085015,
+            "wet_brier": 0.14965018514966869
+          },
+          "expert": {
+            "brier": 0.057330891953879914,
+            "hits": 0,
+            "misses": 5,
+            "false_alarms": 0,
+            "dry_brier": 0.0007567325993168246,
+            "wet_brier": 0.883313618530501
+          }
+        },
+        "60": {
+          "cases": 140,
+          "wet": 13,
+          "usable": 78,
+          "usable_wet": 3,
+          "usable_dry": 75,
+          "phase51": {
+            "brier": 0.07011197144503079,
+            "hits": 6,
+            "misses": 7,
+            "false_alarms": 11,
+            "dry_brier": 0.03142616730602599,
+            "wet_brier": 0.4480425195722314
+          },
+          "blend": {
+            "brier": 0.07028717853240368,
+            "hits": 5,
+            "misses": 8,
+            "false_alarms": 11,
+            "dry_brier": 0.029175339995883093,
+            "wet_brier": 0.47191821654302785
+          },
+          "phase51_supported": {
+            "brier": 0.02632503318500367,
+            "hits": 2,
+            "misses": 1,
+            "false_alarms": 2,
+            "dry_brier": 0.010545670482203718,
+            "wet_brier": 0.4208091007550025
+          },
+          "expert": {
+            "brier": 0.035731433278184274,
+            "hits": 0,
+            "misses": 3,
+            "false_alarms": 0,
+            "dry_brier": 0.0008337550382873216,
+            "wet_brier": 0.9081733892756083
+          }
+        }
+      },
+      "dates": 14,
+      "mean_brier": {
+        "phase51": 0.05820304470162671,
+        "blend": 0.059650652442233255
+      },
+      "paired_day_interval": [
+        -0.001247898608117142,
+        0.005017191586648604
+      ]
+    },
+    "city": {
+      "leads": {
+        "15": {
+          "cases": 22,
+          "wet": 1,
+          "usable": 6,
+          "usable_wet": 0,
+          "usable_dry": 6,
+          "phase51": {
+            "brier": 0.010761895247476764,
+            "hits": 1,
+            "misses": 0,
+            "false_alarms": 1,
+            "dry_brier": 0.010950123231633531,
+            "wet_brier": 0.006809107580184687
+          },
+          "blend": {
+            "brier": 0.010761883988023512,
+            "hits": 1,
+            "misses": 0,
+            "false_alarms": 1,
+            "dry_brier": 0.010950111436015838,
+            "wet_brier": 0.006809107580184687
+          },
+          "phase51_supported": {
+            "brier": 0.000712218925312293,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "dry_brier": 0.000712218925312293,
+            "wet_brier": null
+          },
+          "expert": {
+            "brier": 0.0007120537938441698,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "dry_brier": 0.0007120537938441698,
+            "wet_brier": null
+          }
+        },
+        "30": {
+          "cases": 22,
+          "wet": 0,
+          "usable": 6,
+          "usable_wet": 0,
+          "usable_dry": 6,
+          "phase51": {
+            "brier": 0.024969858169277482,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 3,
+            "dry_brier": 0.024969858169277482,
+            "wet_brier": null
+          },
+          "blend": {
+            "brier": 0.02496442768224779,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 3,
+            "dry_brier": 0.02496442768224779,
+            "wet_brier": null
+          },
+          "phase51_supported": {
+            "brier": 0.0008273065517147744,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "dry_brier": 0.0008273065517147744,
+            "wet_brier": null
+          },
+          "expert": {
+            "brier": 0.0007491146980256959,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "dry_brier": 0.0007491146980256959,
+            "wet_brier": null
+          }
+        },
+        "60": {
+          "cases": 22,
+          "wet": 2,
+          "usable": 6,
+          "usable_wet": 0,
+          "usable_dry": 6,
+          "phase51": {
+            "brier": 0.07550909903884251,
+            "hits": 1,
+            "misses": 1,
+            "false_alarms": 3,
+            "dry_brier": 0.025731803057765644,
+            "wet_brier": 0.5732820588496109
+          },
+          "blend": {
+            "brier": 0.07547868132019765,
+            "hits": 1,
+            "misses": 1,
+            "false_alarms": 3,
+            "dry_brier": 0.02569834356725629,
+            "wet_brier": 0.5732820588496109
+          },
+          "phase51_supported": {
+            "brier": 0.0011571880888155209,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "dry_brier": 0.0011571880888155209,
+            "wet_brier": null
+          },
+          "expert": {
+            "brier": 0.0007449648611307006,
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "dry_brier": 0.0007449648611307006,
+            "wet_brier": null
+          }
+        }
+      },
+      "dates": 2,
+      "mean_brier": {
+        "phase51": 0.03708028415186559,
+        "blend": 0.03706833099682299
+      },
+      "paired_day_interval": [
+        -2.3906310085210694e-05,
+        0.0
+      ]
+    },
+    "combined": {
+      "leads": {
+        "15": {
+          "cases": 162,
+          "wet": 22,
+          "usable": 84,
+          "usable_wet": 4,
+          "usable_dry": 80,
+          "phase51": {
+            "brier": 0.048620917860354336,
+            "hits": 15,
+            "misses": 7,
+            "false_alarms": 5,
+            "dry_brier": 0.009097945761541439,
+            "wet_brier": 0.3001307403073455
+          },
+          "blend": {
+            "brier": 0.049326974443994184,
+            "hits": 15,
+            "misses": 7,
+            "false_alarms": 5,
+            "dry_brier": 0.00824478854364379,
+            "wet_brier": 0.31075906653713303
+          },
+          "phase51_supported": {
+            "brier": 0.02752750830699963,
+            "hits": 2,
+            "misses": 2,
+            "false_alarms": 1,
+            "dry_brier": 0.004500805256145242,
+            "wet_brier": 0.48806156932408756
+          },
+          "expert": {
+            "brier": 0.04307642700681872,
+            "hits": 0,
+            "misses": 4,
+            "false_alarms": 0,
+            "dry_brier": 0.0007677759258621999,
+            "wet_brier": 0.8892494486259492
+          }
+        },
+        "30": {
+          "cases": 162,
+          "wet": 21,
+          "usable": 84,
+          "usable_wet": 5,
+          "usable_dry": 79,
+          "phase51": {
+            "brier": 0.04653773243314877,
+            "hits": 17,
+            "misses": 4,
+            "false_alarms": 7,
+            "dry_brier": 0.013237497089216265,
+            "wet_brier": 0.27012502688526696
+          },
+          "blend": {
+            "brier": 0.04943258041987881,
+            "hits": 17,
+            "misses": 4,
+            "false_alarms": 7,
+            "dry_brier": 0.012533318108089558,
+            "wet_brier": 0.2971847702276066
+          },
+          "phase51_supported": {
+            "brier": 0.012522097045688553,
+            "hits": 5,
+            "misses": 0,
+            "false_alarms": 1,
+            "dry_brier": 0.003843104127715122,
+            "wet_brier": 0.14965018514966869
+          },
+          "expert": {
+            "brier": 0.05328933643560463,
+            "hits": 0,
+            "misses": 5,
+            "false_alarms": 0,
+            "dry_brier": 0.0007561540245352198,
+            "wet_brier": 0.883313618530501
+          }
+        },
+        "60": {
+          "cases": 162,
+          "wet": 15,
+          "usable": 84,
+          "usable_wet": 3,
+          "usable_dry": 81,
+          "phase51": {
+            "brier": 0.0708449146985114,
+            "hits": 7,
+            "misses": 8,
+            "false_alarms": 14,
+            "dry_brier": 0.03065142387088853,
+            "wet_brier": 0.4647411248092153
+          },
+          "blend": {
+            "brier": 0.0709921974295115,
+            "hits": 6,
+            "misses": 9,
+            "false_alarms": 14,
+            "dry_brier": 0.028702279257294416,
+            "wet_brier": 0.4854333955172389
+          },
+          "phase51_supported": {
+            "brier": 0.024527329963847384,
+            "hits": 2,
+            "misses": 1,
+            "false_alarms": 2,
+            "dry_brier": 0.009850227341952742,
+            "wet_brier": 0.4208091007550025
+          },
+          "expert": {
+            "brier": 0.03323239981982331,
+            "hits": 0,
+            "misses": 3,
+            "false_alarms": 0,
+            "dry_brier": 0.000827177988127572,
+            "wet_brier": 0.9081733892756083
+          }
+        }
+      },
+      "dates": 16,
+      "mean_brier": {
+        "phase51": 0.05533452166400484,
+        "blend": 0.05658391743112817
+      },
+      "paired_day_interval": [
+        -0.0010863557447502823,
+        0.004399891230388827
+      ]
+    }
+  }
+}

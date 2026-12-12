@@ -1,0 +1,492 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radar ensembles</title><style>body{max-width:65rem;margin:3rem auto;padding:0 1rem;font:1rem/1.55 system-ui}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.4rem}pre{overflow:auto}</style><main><h1>Four-member radar ensembles for Tel Aviv Coast</h1>
+<p><strong>Retain Phase 51.</strong> Adding the calibrated STEPS probability raised mean Brier loss from 0.055335 to 0.056584 on 486 matched forecasts. It missed one more wet window at +60 with the same 14 false alarms. The registration required lower loss and fewer misses. The paired 95% interval for candidate minus incumbent Brier was −0.001086 to +0.004400, resampling the 16 UTC issue dates. These previously studied dates provide retrospective evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Lead</th>
+<th style="text-align:right">Wet / verified</th>
+<th style="text-align:right">Usable ensemble forecasts</th>
+<th style="text-align:right">Phase 51 Brier</th>
+<th style="text-align:right">Blend Brier</th>
+<th style="text-align:right">Phase 51 misses / false alarms</th>
+<th style="text-align:right">Blend misses / false alarms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+15</td>
+<td style="text-align:right">22 / 162</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">0.048621</td>
+<td style="text-align:right">0.049327</td>
+<td style="text-align:right">7 / 5</td>
+<td style="text-align:right">7 / 5</td>
+</tr>
+<tr>
+<td>+30</td>
+<td style="text-align:right">21 / 162</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">0.046538</td>
+<td style="text-align:right">0.049433</td>
+<td style="text-align:right">4 / 7</td>
+<td style="text-align:right">4 / 7</td>
+</tr>
+<tr>
+<td>+60</td>
+<td style="text-align:right">15 / 162</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">0.070845</td>
+<td style="text-align:right">0.070992</td>
+<td style="text-align:right">8 / 14</td>
+<td style="text-align:right">9 / 14</td>
+</tr>
+</tbody>
+</table>
+<p>The 30% alert threshold matches the registration. The November 23–December 6 score worsened from 0.058203 to 0.059651. December 7–8 improved from 0.037080 to 0.037068. Both calendar scores include the Phase 51 fallback on unusable issues.</p>
+<p><strong>Availability and calibration.</strong> The archive supplied 1,156 scans for all 289 sampled train and test issue times. STEPS yielded 96 usable forecasts on nonblank fields. Another 58 blank fields yielded zero ensemble rain frequency. For 121 issues at least one Coast member value was nonfinite within the fifteen forecast steps. STEPS reported nonfinite input to its temporal autocorrelation calculation on 14 further issues. We abstained on the entire ensemble for these 135 issues. Missing numerical forecasts were never scored as dry.</p>
+<p>March provided 70 usable calibration forecasts at each lead, with just two wet cases each. At +60, only 3 of the 15 wet test windows had a usable ensemble. Across the 84 usable +60 forecasts, Phase 51 scored 0.024527 and the standalone calibrated ensemble scored 0.033232. This sample does not resolve whether a different field size, availability policy or a longer calibration archive could improve skill.</p>
+<p><strong>Radar input.</strong> The IMS radar colorbar pairs all 16 RGB colors used by the archive decoder with numerical marks in mm/h. We used those discrete marks and spatially averaged a crop onto a 96 × 96 approximately one-kilometer grid. The graphic has quantized intensities. The input is an estimate of rain aloft at five-minute intervals. The Coast gauge measures the target at ground level. <a href="https://ims.gov.il/en/color_bars/0">IMS color table</a></p>
+<h2>Pretrained LDCast status</h2>
+<p><strong>No paired LDCast score is available.</strong> The published checkpoint archive is 4,939,636,073 bytes and contains two entries. The 1,617,490-byte autoencoder was extracted from the official archive and verified against its ZIP CRC. The denoiser checkpoint is 5,345,469,521 bytes uncompressed. The official ZIP and a mirror of the uncompressed weights were both probed. The complete forecasting checkpoint was unavailable at this checkpoint of the experiment. <a href="https://zenodo.org/records/7780914">Published model files</a> · <a href="https://github.com/MeteoSwiss/ldcast/tree/267ef65619a7b19c9bfaa60cff7739f7a0415674">Model revision</a></p>
+<p>A resource check exercised the upstream forecast architecture with the official autoencoder and initialized denoiser on a four-frame blank 96 × 96 input. On Apple M5 Pro, one ten-iteration member took 27.28 seconds with four CPU threads and 14.65 seconds on Metal. One member at the published fifty-iteration default took 46.14 seconds on Metal. Each generated 20 five-minute frames. At that measured rate, evaluating four members at 289 origins would take about 14.8 hours of sequential inference, excluding download and model setup. The timings describe this device and input shape. They provide no evidence about forecast quality. The STEPS result above only adjudicates its own arm.</p>
+<h2>Reproduction</h2>
+<p>Use the locked project environment and supply the phase 49 cache containing the frozen phase 47/48 inputs. Pass the parent directory of the original archived IMS radar imagery and the phase 47 supplemental scan directory. The script inventories timestamped PNG files recursively and rejects conflicting copies. The scores include digests of the selected scans and matched reference rows, the March calibration coefficients and both test panels.</p>
+<pre><code class="language-sh">OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  uv run --locked python research/56-radar-ensembles/run.py \
+  &quot;$COAST_CACHE&quot; &quot;$ORIGINAL_RADAR_ROOT&quot; &quot;$SUPPLEMENTAL_SCANS&quot; --output /tmp/steps-coast.json
+</code></pre>
+<details><summary>Registered experiment</summary><h1>Ensemble radar forecasts at Tel Aviv Coast</h1>
+<p>Registered December 12, 2026 before running the ensemble comparison. Test whether the fraction of ensemble members carrying rain over Coast improves the released Phase 51 wet probability. Compare two independent arms, stochastic STEPS and pretrained MeteoSwiss LDCast. Each uses the same four IMS scans at issue minus 25, 20, 15 and 10 minutes. Use the complete ten-minute Coast gauge outcome and the released Phase 51 scorer.</p>
+<p>Sample every second UTC hour on the hour within the Phase 51 March, November–December and December 7–8 panels. Choose issues by clock before observing ensemble scores or outcomes. Interpret the IMS legend marks as discrete rain rates, average on an approximately 1 km grid centered at Coast, and use a 96 × 96 km field. Run four members per issue. For each lead use the fraction crossing 0.1 mm/h in either of the two five-minute frames ending at the target and five minutes later. Check all arrays for finite values. Report input or member failures as missing. Dry inputs that contain no echo in the entire field can yield a zero STEPS signal.</p>
+<p>Fit a two-coefficient logistic calibration of the ensemble fraction for each lead on March only, penalizing the slope with a unit L2 penalty. Blend 25% of this calibrated probability with 75% of Phase 51. Carry forward the baseline on missing inputs. Record the ensemble alone as a diagnostic. Compare Brier loss by lead and its equal-lead mean, paired confusion counts at 30%, wet and dry support, input coverage, and a paired interval resampling UTC dates. Report the two test periods separately and combined. These reused dates support screening. A lower paired loss and fewer +60 misses without more +60 false alarms qualify an arm for independent prospective confirmation. Production promotion needs corroborating evidence on new storms.</p>
+<p>Stop each arm after this fixed comparison. Use the maintained implementations and archive weights. If fetching weights or running an ensemble cannot complete in the workstation trial, report the observed resource or access limit and keep its skill unresolved. Make no substitution of another generative model. Frozen seed 56. Source observation times on the historical calendar approximate first receipt. Timing and resource budgets here describe offline research.</p>
+</details><details><summary>Measured results</summary><pre>{
+  &quot;issues&quot;: 289,
+  &quot;input_scans&quot;: 1156,
+  &quot;scan_sha256&quot;: &quot;3c11001424c594b1d6c37b94ee5a7e4f43529a7ef15374bfa0901f44f63c666f&quot;,
+  &quot;cases_sha256&quot;: &quot;b3964e55461a02f9102c796a51210b915cfb75f0b4533bf6138cfdd98c93bf6a&quot;,
+  &quot;issue_status&quot;: {
+    &quot;usable_computed&quot;: 96,
+    &quot;usable_blank&quot;: 58,
+    &quot;nonfinite Coast member&quot;: 121,
+    &quot;x contains non-finite values&quot;: 14
+  },
+  &quot;march_fit&quot;: {
+    &quot;15&quot;: {
+      &quot;n&quot;: 70,
+      &quot;wet&quot;: 2,
+      &quot;coef&quot;: [
+        -3.596631722032722,
+        1.3506446421065212
+      ]
+    },
+    &quot;30&quot;: {
+      &quot;n&quot;: 70,
+      &quot;wet&quot;: 2,
+      &quot;coef&quot;: [
+        -3.5705577306723284,
+        1.1466523367674408
+      ]
+    },
+    &quot;60&quot;: {
+      &quot;n&quot;: 70,
+      &quot;wet&quot;: 2,
+      &quot;coef&quot;: [
+        -3.573413307081144,
+        1.12872611264551
+      ]
+    }
+  },
+  &quot;steps&quot;: {
+    &quot;test&quot;: {
+      &quot;leads&quot;: {
+        &quot;15&quot;: {
+          &quot;cases&quot;: 140,
+          &quot;wet&quot;: 21,
+          &quot;usable&quot;: 78,
+          &quot;usable_wet&quot;: 4,
+          &quot;usable_dry&quot;: 74,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.05457019284237794,
+            &quot;hits&quot;: 14,
+            &quot;misses&quot;: 7,
+            &quot;false_alarms&quot;: 4,
+            &quot;dry_brier&quot;: 0.008771090913878132,
+            &quot;wet_brier&quot;: 0.31409843710387697
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.05538720294421813,
+            &quot;hits&quot;: 14,
+            &quot;misses&quot;: 7,
+            &quot;false_alarms&quot;: 4,
+            &quot;dry_brier&quot;: 0.007767378621460488,
+            &quot;wet_brier&quot;: 0.3252328741065115
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.02959022287482174,
+            &quot;hits&quot;: 2,
+            &quot;misses&quot;: 2,
+            &quot;false_alarms&quot;: 1,
+            &quot;dry_brier&quot;: 0.004807987931618184,
+            &quot;wet_brier&quot;: 0.48806156932408756
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.0463352249462783,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 4,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0007722939365663645,
+            &quot;wet_brier&quot;: 0.8892494486259492
+          }
+        },
+        &quot;30&quot;: {
+          &quot;cases&quot;: 140,
+          &quot;wet&quot;: 21,
+          &quot;usable&quot;: 78,
+          &quot;usable_wet&quot;: 5,
+          &quot;usable_dry&quot;: 73,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.04992696981747141,
+            &quot;hits&quot;: 17,
+            &quot;misses&quot;: 4,
+            &quot;false_alarms&quot;: 4,
+            &quot;dry_brier&quot;: 0.011068489158448647,
+            &quot;wet_brier&quot;: 0.27012502688526696
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.053277575850077974,
+            &quot;hits&quot;: 17,
+            &quot;misses&quot;: 4,
+            &quot;false_alarms&quot;: 4,
+            &quot;dry_brier&quot;: 0.010235129783455267,
+            &quot;wet_brier&quot;: 0.2971847702276066
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.013421696314455766,
+            &quot;hits&quot;: 5,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 1,
+            &quot;dry_brier&quot;: 0.004090977901085015,
+            &quot;wet_brier&quot;: 0.14965018514966869
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.057330891953879914,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 5,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0007567325993168246,
+            &quot;wet_brier&quot;: 0.883313618530501
+          }
+        },
+        &quot;60&quot;: {
+          &quot;cases&quot;: 140,
+          &quot;wet&quot;: 13,
+          &quot;usable&quot;: 78,
+          &quot;usable_wet&quot;: 3,
+          &quot;usable_dry&quot;: 75,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.07011197144503079,
+            &quot;hits&quot;: 6,
+            &quot;misses&quot;: 7,
+            &quot;false_alarms&quot;: 11,
+            &quot;dry_brier&quot;: 0.03142616730602599,
+            &quot;wet_brier&quot;: 0.4480425195722314
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.07028717853240368,
+            &quot;hits&quot;: 5,
+            &quot;misses&quot;: 8,
+            &quot;false_alarms&quot;: 11,
+            &quot;dry_brier&quot;: 0.029175339995883093,
+            &quot;wet_brier&quot;: 0.47191821654302785
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.02632503318500367,
+            &quot;hits&quot;: 2,
+            &quot;misses&quot;: 1,
+            &quot;false_alarms&quot;: 2,
+            &quot;dry_brier&quot;: 0.010545670482203718,
+            &quot;wet_brier&quot;: 0.4208091007550025
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.035731433278184274,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 3,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0008337550382873216,
+            &quot;wet_brier&quot;: 0.9081733892756083
+          }
+        }
+      },
+      &quot;dates&quot;: 14,
+      &quot;mean_brier&quot;: {
+        &quot;phase51&quot;: 0.05820304470162671,
+        &quot;blend&quot;: 0.059650652442233255
+      },
+      &quot;paired_day_interval&quot;: [
+        -0.001247898608117142,
+        0.005017191586648604
+      ]
+    },
+    &quot;city&quot;: {
+      &quot;leads&quot;: {
+        &quot;15&quot;: {
+          &quot;cases&quot;: 22,
+          &quot;wet&quot;: 1,
+          &quot;usable&quot;: 6,
+          &quot;usable_wet&quot;: 0,
+          &quot;usable_dry&quot;: 6,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.010761895247476764,
+            &quot;hits&quot;: 1,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 1,
+            &quot;dry_brier&quot;: 0.010950123231633531,
+            &quot;wet_brier&quot;: 0.006809107580184687
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.010761883988023512,
+            &quot;hits&quot;: 1,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 1,
+            &quot;dry_brier&quot;: 0.010950111436015838,
+            &quot;wet_brier&quot;: 0.006809107580184687
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.000712218925312293,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.000712218925312293,
+            &quot;wet_brier&quot;: null
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.0007120537938441698,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0007120537938441698,
+            &quot;wet_brier&quot;: null
+          }
+        },
+        &quot;30&quot;: {
+          &quot;cases&quot;: 22,
+          &quot;wet&quot;: 0,
+          &quot;usable&quot;: 6,
+          &quot;usable_wet&quot;: 0,
+          &quot;usable_dry&quot;: 6,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.024969858169277482,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 3,
+            &quot;dry_brier&quot;: 0.024969858169277482,
+            &quot;wet_brier&quot;: null
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.02496442768224779,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 3,
+            &quot;dry_brier&quot;: 0.02496442768224779,
+            &quot;wet_brier&quot;: null
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.0008273065517147744,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0008273065517147744,
+            &quot;wet_brier&quot;: null
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.0007491146980256959,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0007491146980256959,
+            &quot;wet_brier&quot;: null
+          }
+        },
+        &quot;60&quot;: {
+          &quot;cases&quot;: 22,
+          &quot;wet&quot;: 2,
+          &quot;usable&quot;: 6,
+          &quot;usable_wet&quot;: 0,
+          &quot;usable_dry&quot;: 6,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.07550909903884251,
+            &quot;hits&quot;: 1,
+            &quot;misses&quot;: 1,
+            &quot;false_alarms&quot;: 3,
+            &quot;dry_brier&quot;: 0.025731803057765644,
+            &quot;wet_brier&quot;: 0.5732820588496109
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.07547868132019765,
+            &quot;hits&quot;: 1,
+            &quot;misses&quot;: 1,
+            &quot;false_alarms&quot;: 3,
+            &quot;dry_brier&quot;: 0.02569834356725629,
+            &quot;wet_brier&quot;: 0.5732820588496109
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.0011571880888155209,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0011571880888155209,
+            &quot;wet_brier&quot;: null
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.0007449648611307006,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0007449648611307006,
+            &quot;wet_brier&quot;: null
+          }
+        }
+      },
+      &quot;dates&quot;: 2,
+      &quot;mean_brier&quot;: {
+        &quot;phase51&quot;: 0.03708028415186559,
+        &quot;blend&quot;: 0.03706833099682299
+      },
+      &quot;paired_day_interval&quot;: [
+        -2.3906310085210694e-05,
+        0.0
+      ]
+    },
+    &quot;combined&quot;: {
+      &quot;leads&quot;: {
+        &quot;15&quot;: {
+          &quot;cases&quot;: 162,
+          &quot;wet&quot;: 22,
+          &quot;usable&quot;: 84,
+          &quot;usable_wet&quot;: 4,
+          &quot;usable_dry&quot;: 80,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.048620917860354336,
+            &quot;hits&quot;: 15,
+            &quot;misses&quot;: 7,
+            &quot;false_alarms&quot;: 5,
+            &quot;dry_brier&quot;: 0.009097945761541439,
+            &quot;wet_brier&quot;: 0.3001307403073455
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.049326974443994184,
+            &quot;hits&quot;: 15,
+            &quot;misses&quot;: 7,
+            &quot;false_alarms&quot;: 5,
+            &quot;dry_brier&quot;: 0.00824478854364379,
+            &quot;wet_brier&quot;: 0.31075906653713303
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.02752750830699963,
+            &quot;hits&quot;: 2,
+            &quot;misses&quot;: 2,
+            &quot;false_alarms&quot;: 1,
+            &quot;dry_brier&quot;: 0.004500805256145242,
+            &quot;wet_brier&quot;: 0.48806156932408756
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.04307642700681872,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 4,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0007677759258621999,
+            &quot;wet_brier&quot;: 0.8892494486259492
+          }
+        },
+        &quot;30&quot;: {
+          &quot;cases&quot;: 162,
+          &quot;wet&quot;: 21,
+          &quot;usable&quot;: 84,
+          &quot;usable_wet&quot;: 5,
+          &quot;usable_dry&quot;: 79,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.04653773243314877,
+            &quot;hits&quot;: 17,
+            &quot;misses&quot;: 4,
+            &quot;false_alarms&quot;: 7,
+            &quot;dry_brier&quot;: 0.013237497089216265,
+            &quot;wet_brier&quot;: 0.27012502688526696
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.04943258041987881,
+            &quot;hits&quot;: 17,
+            &quot;misses&quot;: 4,
+            &quot;false_alarms&quot;: 7,
+            &quot;dry_brier&quot;: 0.012533318108089558,
+            &quot;wet_brier&quot;: 0.2971847702276066
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.012522097045688553,
+            &quot;hits&quot;: 5,
+            &quot;misses&quot;: 0,
+            &quot;false_alarms&quot;: 1,
+            &quot;dry_brier&quot;: 0.003843104127715122,
+            &quot;wet_brier&quot;: 0.14965018514966869
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.05328933643560463,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 5,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.0007561540245352198,
+            &quot;wet_brier&quot;: 0.883313618530501
+          }
+        },
+        &quot;60&quot;: {
+          &quot;cases&quot;: 162,
+          &quot;wet&quot;: 15,
+          &quot;usable&quot;: 84,
+          &quot;usable_wet&quot;: 3,
+          &quot;usable_dry&quot;: 81,
+          &quot;phase51&quot;: {
+            &quot;brier&quot;: 0.0708449146985114,
+            &quot;hits&quot;: 7,
+            &quot;misses&quot;: 8,
+            &quot;false_alarms&quot;: 14,
+            &quot;dry_brier&quot;: 0.03065142387088853,
+            &quot;wet_brier&quot;: 0.4647411248092153
+          },
+          &quot;blend&quot;: {
+            &quot;brier&quot;: 0.0709921974295115,
+            &quot;hits&quot;: 6,
+            &quot;misses&quot;: 9,
+            &quot;false_alarms&quot;: 14,
+            &quot;dry_brier&quot;: 0.028702279257294416,
+            &quot;wet_brier&quot;: 0.4854333955172389
+          },
+          &quot;phase51_supported&quot;: {
+            &quot;brier&quot;: 0.024527329963847384,
+            &quot;hits&quot;: 2,
+            &quot;misses&quot;: 1,
+            &quot;false_alarms&quot;: 2,
+            &quot;dry_brier&quot;: 0.009850227341952742,
+            &quot;wet_brier&quot;: 0.4208091007550025
+          },
+          &quot;expert&quot;: {
+            &quot;brier&quot;: 0.03323239981982331,
+            &quot;hits&quot;: 0,
+            &quot;misses&quot;: 3,
+            &quot;false_alarms&quot;: 0,
+            &quot;dry_brier&quot;: 0.000827177988127572,
+            &quot;wet_brier&quot;: 0.9081733892756083
+          }
+        }
+      },
+      &quot;dates&quot;: 16,
+      &quot;mean_brier&quot;: {
+        &quot;phase51&quot;: 0.05533452166400484,
+        &quot;blend&quot;: 0.05658391743112817
+      },
+      &quot;paired_day_interval&quot;: [
+        -0.0010863557447502823,
+        0.004399891230388827
+      ]
+    }
+  }
+}</pre></details></main></html>

@@ -1,0 +1,786 @@
+{
+  "periods": {
+    "test": {
+      "scores": {
+        "phase51": {
+          "by_lead": {
+            "15": {
+              "brier": 0.04507406883921036,
+              "cases": 3534,
+              "wet": 410,
+              "hits": 295,
+              "false_alarms": 106,
+              "misses": 115,
+              "correct_dry": 3018
+            },
+            "30": {
+              "brier": 0.05555837268931384,
+              "cases": 3531,
+              "wet": 410,
+              "hits": 281,
+              "false_alarms": 185,
+              "misses": 129,
+              "correct_dry": 2936
+            },
+            "60": {
+              "brier": 0.07086940450838768,
+              "cases": 3525,
+              "wet": 410,
+              "hits": 219,
+              "false_alarms": 185,
+              "misses": 191,
+              "correct_dry": 2930
+            }
+          },
+          "brier": 0.057167282012303956,
+          "at_60_fp_budget": {
+            "hits": 221,
+            "false_alarms": 185,
+            "threshold": 0.29889774426258886
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 71,
+              "calls": 27
+            },
+            "continuing_dry": {
+              "cases": 3044,
+              "calls": 158
+            },
+            "continuing_wet": {
+              "cases": 339,
+              "calls": 194
+            },
+            "onset": {
+              "cases": 71,
+              "calls": 25
+            }
+          }
+        },
+        "fixed49": {
+          "by_lead": {
+            "15": {
+              "brier": 0.04792986126225544,
+              "cases": 3534,
+              "wet": 410,
+              "hits": 269,
+              "false_alarms": 74,
+              "misses": 141,
+              "correct_dry": 3050
+            },
+            "30": {
+              "brier": 0.05858624254176514,
+              "cases": 3531,
+              "wet": 410,
+              "hits": 248,
+              "false_alarms": 116,
+              "misses": 162,
+              "correct_dry": 3005
+            },
+            "60": {
+              "brier": 0.07430780624613868,
+              "cases": 3525,
+              "wet": 410,
+              "hits": 160,
+              "false_alarms": 121,
+              "misses": 250,
+              "correct_dry": 2994
+            }
+          },
+          "brier": 0.060274636683386416,
+          "at_60_fp_budget": {
+            "hits": 238,
+            "false_alarms": 185,
+            "threshold": 0.21169246199027816
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 71,
+              "calls": 15
+            },
+            "continuing_dry": {
+              "cases": 3044,
+              "calls": 106
+            },
+            "continuing_wet": {
+              "cases": 339,
+              "calls": 141
+            },
+            "onset": {
+              "cases": 71,
+              "calls": 19
+            }
+          }
+        },
+        "unconditional": {
+          "by_lead": {
+            "15": {
+              "brier": 0.046096470834215315,
+              "cases": 3534,
+              "wet": 410,
+              "hits": 283,
+              "false_alarms": 90,
+              "misses": 127,
+              "correct_dry": 3034
+            },
+            "30": {
+              "brier": 0.05660171518523494,
+              "cases": 3531,
+              "wet": 410,
+              "hits": 263,
+              "false_alarms": 153,
+              "misses": 147,
+              "correct_dry": 2968
+            },
+            "60": {
+              "brier": 0.07205412779376959,
+              "cases": 3525,
+              "wet": 410,
+              "hits": 190,
+              "false_alarms": 150,
+              "misses": 220,
+              "correct_dry": 2965
+            }
+          },
+          "brier": 0.05825077127107328,
+          "at_60_fp_budget": {
+            "hits": 231,
+            "false_alarms": 185,
+            "threshold": 0.2533291625702518
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 71,
+              "calls": 19
+            },
+            "continuing_dry": {
+              "cases": 3044,
+              "calls": 131
+            },
+            "continuing_wet": {
+              "cases": 339,
+              "calls": 169
+            },
+            "onset": {
+              "cases": 71,
+              "calls": 21
+            }
+          }
+        },
+        "regime": {
+          "by_lead": {
+            "15": {
+              "brier": 0.04649682162777064,
+              "cases": 3534,
+              "wet": 410,
+              "hits": 282,
+              "false_alarms": 90,
+              "misses": 128,
+              "correct_dry": 3034
+            },
+            "30": {
+              "brier": 0.05759833496232963,
+              "cases": 3531,
+              "wet": 410,
+              "hits": 258,
+              "false_alarms": 148,
+              "misses": 152,
+              "correct_dry": 2973
+            },
+            "60": {
+              "brier": 0.07210596144405979,
+              "cases": 3525,
+              "wet": 410,
+              "hits": 190,
+              "false_alarms": 147,
+              "misses": 220,
+              "correct_dry": 2968
+            }
+          },
+          "brier": 0.05873370601138669,
+          "at_60_fp_budget": {
+            "hits": 229,
+            "false_alarms": 185,
+            "threshold": 0.2464567318123144
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 71,
+              "calls": 22
+            },
+            "continuing_dry": {
+              "cases": 3044,
+              "calls": 125
+            },
+            "continuing_wet": {
+              "cases": 339,
+              "calls": 169
+            },
+            "onset": {
+              "cases": 71,
+              "calls": 21
+            }
+          }
+        }
+      },
+      "routes": {
+        "quiet": 5800,
+        "fixed49": 3210,
+        "phase51": 1580
+      },
+      "paired": {
+        "dates": 14,
+        "valid_draws": 3000,
+        "overall_gain_95": [
+          -0.003870283991285664,
+          -2.4863838540701864e-05
+        ],
+        "by_lead_gain_95": {
+          "15": [
+            -0.0035260923328162084,
+            3.701566384145549e-05
+          ],
+          "30": [
+            -0.004632766619225078,
+            -0.00012580938217410885
+          ],
+          "60": [
+            -0.0036570477404026156,
+            0.000614127688110195
+          ]
+        }
+      },
+      "gauge_labeled": 11946,
+      "matched": 10590
+    },
+    "city": {
+      "scores": {
+        "phase51": {
+          "by_lead": {
+            "15": {
+              "brier": 0.028219281592632237,
+              "cases": 526,
+              "wet": 28,
+              "hits": 21,
+              "false_alarms": 21,
+              "misses": 7,
+              "correct_dry": 477
+            },
+            "30": {
+              "brier": 0.04674609195486339,
+              "cases": 523,
+              "wet": 28,
+              "hits": 19,
+              "false_alarms": 50,
+              "misses": 9,
+              "correct_dry": 445
+            },
+            "60": {
+              "brier": 0.060520609984782606,
+              "cases": 517,
+              "wet": 28,
+              "hits": 8,
+              "false_alarms": 54,
+              "misses": 20,
+              "correct_dry": 435
+            }
+          },
+          "brier": 0.04516199451075942,
+          "at_60_fp_budget": {
+            "hits": 8,
+            "false_alarms": 54,
+            "threshold": 0.3007685103281375
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 7,
+              "calls": 3
+            },
+            "continuing_dry": {
+              "cases": 482,
+              "calls": 51
+            },
+            "continuing_wet": {
+              "cases": 21,
+              "calls": 7
+            },
+            "onset": {
+              "cases": 7,
+              "calls": 1
+            }
+          }
+        },
+        "fixed49": {
+          "by_lead": {
+            "15": {
+              "brier": 0.027176055062806816,
+              "cases": 526,
+              "wet": 28,
+              "hits": 22,
+              "false_alarms": 16,
+              "misses": 6,
+              "correct_dry": 482
+            },
+            "30": {
+              "brier": 0.04103329197926349,
+              "cases": 523,
+              "wet": 28,
+              "hits": 15,
+              "false_alarms": 33,
+              "misses": 13,
+              "correct_dry": 462
+            },
+            "60": {
+              "brier": 0.05446599650922989,
+              "cases": 517,
+              "wet": 28,
+              "hits": 7,
+              "false_alarms": 36,
+              "misses": 21,
+              "correct_dry": 453
+            }
+          },
+          "brier": 0.04089178118376673,
+          "at_60_fp_budget": {
+            "hits": 9,
+            "false_alarms": 54,
+            "threshold": 0.2503768248544733
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 7,
+              "calls": 2
+            },
+            "continuing_dry": {
+              "cases": 482,
+              "calls": 34
+            },
+            "continuing_wet": {
+              "cases": 21,
+              "calls": 6
+            },
+            "onset": {
+              "cases": 7,
+              "calls": 1
+            }
+          }
+        },
+        "unconditional": {
+          "by_lead": {
+            "15": {
+              "brier": 0.027529564547089203,
+              "cases": 526,
+              "wet": 28,
+              "hits": 22,
+              "false_alarms": 20,
+              "misses": 6,
+              "correct_dry": 478
+            },
+            "30": {
+              "brier": 0.04349967188446302,
+              "cases": 523,
+              "wet": 28,
+              "hits": 16,
+              "false_alarms": 39,
+              "misses": 12,
+              "correct_dry": 456
+            },
+            "60": {
+              "brier": 0.05722172103693523,
+              "cases": 517,
+              "wet": 28,
+              "hits": 7,
+              "false_alarms": 41,
+              "misses": 21,
+              "correct_dry": 448
+            }
+          },
+          "brier": 0.04275031915616248,
+          "at_60_fp_budget": {
+            "hits": 8,
+            "false_alarms": 54,
+            "threshold": 0.27844700565615876
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 7,
+              "calls": 3
+            },
+            "continuing_dry": {
+              "cases": 482,
+              "calls": 38
+            },
+            "continuing_wet": {
+              "cases": 21,
+              "calls": 6
+            },
+            "onset": {
+              "cases": 7,
+              "calls": 1
+            }
+          }
+        },
+        "regime": {
+          "by_lead": {
+            "15": {
+              "brier": 0.027812305840847085,
+              "cases": 526,
+              "wet": 28,
+              "hits": 22,
+              "false_alarms": 20,
+              "misses": 6,
+              "correct_dry": 478
+            },
+            "30": {
+              "brier": 0.04203983372329611,
+              "cases": 523,
+              "wet": 28,
+              "hits": 15,
+              "false_alarms": 36,
+              "misses": 13,
+              "correct_dry": 459
+            },
+            "60": {
+              "brier": 0.056307829958156065,
+              "cases": 517,
+              "wet": 28,
+              "hits": 7,
+              "false_alarms": 41,
+              "misses": 21,
+              "correct_dry": 448
+            }
+          },
+          "brier": 0.04205332317409976,
+          "at_60_fp_budget": {
+            "hits": 9,
+            "false_alarms": 54,
+            "threshold": 0.25926472025768316
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 7,
+              "calls": 2
+            },
+            "continuing_dry": {
+              "cases": 482,
+              "calls": 39
+            },
+            "continuing_wet": {
+              "cases": 21,
+              "calls": 6
+            },
+            "onset": {
+              "cases": 7,
+              "calls": 1
+            }
+          }
+        }
+      },
+      "routes": {
+        "fixed49": 767,
+        "quiet": 493,
+        "phase51": 147,
+        "missing": 159
+      },
+      "paired": {
+        "dates": 2,
+        "valid_draws": 3000,
+        "overall_gain_95": [
+          -0.0009903308418374797,
+          0.006924724407780881
+        ],
+        "by_lead_gain_95": {
+          "15": [
+            -0.0010750081742100103,
+            0.0018121160668027906
+          ],
+          "30": [
+            -0.0020111614364083557,
+            0.011000729253781497
+          ],
+          "60": [
+            0.00011517708510592681,
+            0.007961327902758355
+          ]
+        }
+      },
+      "gauge_labeled": 1578,
+      "matched": 1566
+    },
+    "confirmation": {
+      "scores": {
+        "phase51": {
+          "by_lead": {
+            "15": {
+              "brier": 0.04289041906292955,
+              "cases": 4060,
+              "wet": 438,
+              "hits": 316,
+              "false_alarms": 127,
+              "misses": 122,
+              "correct_dry": 3495
+            },
+            "30": {
+              "brier": 0.05442151456792321,
+              "cases": 4054,
+              "wet": 438,
+              "hits": 300,
+              "false_alarms": 235,
+              "misses": 138,
+              "correct_dry": 3381
+            },
+            "60": {
+              "brier": 0.06954572148792657,
+              "cases": 4042,
+              "wet": 438,
+              "hits": 227,
+              "false_alarms": 239,
+              "misses": 211,
+              "correct_dry": 3365
+            }
+          },
+          "brier": 0.05561921837292644,
+          "at_60_fp_budget": {
+            "hits": 229,
+            "false_alarms": 239,
+            "threshold": 0.29889774426258886
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 78,
+              "calls": 30
+            },
+            "continuing_dry": {
+              "cases": 3526,
+              "calls": 209
+            },
+            "continuing_wet": {
+              "cases": 360,
+              "calls": 201
+            },
+            "onset": {
+              "cases": 78,
+              "calls": 26
+            }
+          }
+        },
+        "fixed49": {
+          "by_lead": {
+            "15": {
+              "brier": 0.04524106765119388,
+              "cases": 4060,
+              "wet": 438,
+              "hits": 291,
+              "false_alarms": 90,
+              "misses": 147,
+              "correct_dry": 3532
+            },
+            "30": {
+              "brier": 0.056321764706494214,
+              "cases": 4054,
+              "wet": 438,
+              "hits": 263,
+              "false_alarms": 149,
+              "misses": 175,
+              "correct_dry": 3467
+            },
+            "60": {
+              "brier": 0.07176990034955733,
+              "cases": 4042,
+              "wet": 438,
+              "hits": 167,
+              "false_alarms": 157,
+              "misses": 271,
+              "correct_dry": 3447
+            }
+          },
+          "brier": 0.057777577569081806,
+          "at_60_fp_budget": {
+            "hits": 232,
+            "false_alarms": 239,
+            "threshold": 0.22763895833289605
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 78,
+              "calls": 17
+            },
+            "continuing_dry": {
+              "cases": 3526,
+              "calls": 140
+            },
+            "continuing_wet": {
+              "cases": 360,
+              "calls": 147
+            },
+            "onset": {
+              "cases": 78,
+              "calls": 20
+            }
+          }
+        },
+        "unconditional": {
+          "by_lead": {
+            "15": {
+              "brier": 0.04369100465021819,
+              "cases": 4060,
+              "wet": 438,
+              "hits": 305,
+              "false_alarms": 110,
+              "misses": 133,
+              "correct_dry": 3512
+            },
+            "30": {
+              "brier": 0.05491144171550043,
+              "cases": 4054,
+              "wet": 438,
+              "hits": 279,
+              "false_alarms": 192,
+              "misses": 159,
+              "correct_dry": 3424
+            },
+            "60": {
+              "brier": 0.07015695948766287,
+              "cases": 4042,
+              "wet": 438,
+              "hits": 197,
+              "false_alarms": 191,
+              "misses": 241,
+              "correct_dry": 3413
+            }
+          },
+          "brier": 0.0562531352844605,
+          "at_60_fp_budget": {
+            "hits": 235,
+            "false_alarms": 239,
+            "threshold": 0.2610741994175036
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 78,
+              "calls": 22
+            },
+            "continuing_dry": {
+              "cases": 3526,
+              "calls": 169
+            },
+            "continuing_wet": {
+              "cases": 360,
+              "calls": 175
+            },
+            "onset": {
+              "cases": 78,
+              "calls": 22
+            }
+          }
+        },
+        "regime": {
+          "by_lead": {
+            "15": {
+              "brier": 0.04407611835094262,
+              "cases": 4060,
+              "wet": 438,
+              "hits": 304,
+              "false_alarms": 110,
+              "misses": 134,
+              "correct_dry": 3512
+            },
+            "30": {
+              "brier": 0.05559115781679077,
+              "cases": 4054,
+              "wet": 438,
+              "hits": 273,
+              "false_alarms": 184,
+              "misses": 165,
+              "correct_dry": 3432
+            },
+            "60": {
+              "brier": 0.0700852702074907,
+              "cases": 4042,
+              "wet": 438,
+              "hits": 197,
+              "false_alarms": 188,
+              "misses": 241,
+              "correct_dry": 3416
+            }
+          },
+          "brier": 0.05658418212507469,
+          "at_60_fp_budget": {
+            "hits": 235,
+            "false_alarms": 239,
+            "threshold": 0.2506072367881431
+          },
+          "states_60": {
+            "cessation": {
+              "cases": 78,
+              "calls": 24
+            },
+            "continuing_dry": {
+              "cases": 3526,
+              "calls": 164
+            },
+            "continuing_wet": {
+              "cases": 360,
+              "calls": 175
+            },
+            "onset": {
+              "cases": 78,
+              "calls": 22
+            }
+          }
+        }
+      },
+      "routes": {
+        "quiet": 6293,
+        "fixed49": 3977,
+        "phase51": 1727,
+        "missing": 159
+      },
+      "paired": {
+        "dates": 16,
+        "valid_draws": 3000,
+        "overall_gain_95": [
+          -0.003087098051584629,
+          0.0009013802849673617
+        ],
+        "by_lead_gain_95": {
+          "15": [
+            -0.0030412839414956623,
+            0.00013361894552288986
+          ],
+          "30": [
+            -0.0037392690645050805,
+            0.0013712765177745611
+          ],
+          "60": [
+            -0.0027620338967788045,
+            0.0015612561494870842
+          ]
+        }
+      },
+      "gauge_labeled": 13524,
+      "matched": 12156
+    }
+  },
+  "decision": {
+    "beats_controls": false,
+    "detects_more": true,
+    "verdict": "retain_phase51"
+  },
+  "sha256": {
+    "panel.npz": "bc11661d1d5ea5f26611998f57617ba058ecfd29b3d5d2e5ddafc2ff615081d6",
+    "coast-20261206-09.json": "86fdbc08779e62dcb00971eea760ee6f7336e435aa4506fc133210ec493d005d",
+    "reference-spring.npz": "0cad70af790c8d881f213f623d403a6d0845451d2afe5a2ddfb7b1ddea76fb82",
+    "reference-city.npz": "96a7afeddb5464a8b1bafcdf573be452c4e87cdf0b7824b0481b19e2f1c069ac",
+    "experts-spring.npz": "52f016da48f973ade299ad4e6eb77ed74048836b386e5cb7f63f7a93ae8e2550",
+    "experts-test.npz": "4b9332e783caca8ff996099475d4d7766d47b9364dade9dd01eafe9c0744e7c0",
+    "experts-city.npz": "de97a84d2ddf26da6b08b00fe0af7155f7aaf4af766ced6a73fd838b326c4125",
+    "PROTOCOL.md": "2416ee2cfae88782aff79043a392dc8203be6cb49380e7b9869036fd74b662e3",
+    "run.py": "1c9dded847ca5e4a91d433cb3ed8db1ee74576a6b459f67a28f60e3131052e09",
+    "fit.json": "398754e6c914ae81ccc19073b0bbadc5d15bf1a77c5e6985c19a0ce345f19c43",
+    "coast-blend.json.gz": "9effbd898741d35bef88a37d9ece29c1a74741c6c76a261c5b87f96623c4a20a",
+    "coast-correction-fit.json": "709f66c26bf8d53fd8dbdcfd079a9121fd5cc889b3011ffa6ed0c65d0fd4b14c",
+    "gauge.csv.gz": "7f1a01da7061130795b603837457cec1a5acbd0577aa67f52ebb104cf3dc18b5",
+    "pairs.csv.gz": "93db980d38e3368acbffff7d645f9faa278e0aab47d409c80bc895f799d46065"
+  }
+}

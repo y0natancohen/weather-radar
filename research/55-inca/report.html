@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>INCA regional guidance</title><style>body{max-width:65rem;margin:3rem auto;padding:0 1rem;font:1rem/1.55 system-ui}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.4rem}pre{overflow:auto}</style><main><h1>Can the hourly regional forecast add rain guidance at Coast?</h1>
+<p><strong>Decision: hold for gridded INCA access.</strong> The receipt archive through December 12 at 21:22 UTC contained eight source families, including 519 GFS revisions. It contained zero INCA revisions. The frozen historical feature panel also contained GFS as its numerical forecast. Its precipitation observations are verifying gauge data. Neither archive supplied an issue-matched INCA precipitation forecast at Coast or offshore. There were zero eligible pairs for estimation or verification at +15, +30 or +60. The experiment yields no Brier score, misses or false alarms for the candidate.</p>
+<p>The IMS hourly city XML is accessible without requesting the grid. We inspected the file issued at 22:27 Israel time on December 12. Its 790 hourly entries at ten sites contained valid time, temperature, relative humidity, wind direction and wind speed. The file had no precipitation field and included neither a Coast nor an offshore target. This conclusion applies to the inspected vintage. The source page calls the hourly feed isr_cities_1hr.xml and links to IMS_001.xml. <a href="https://ims.gov.il/en/CurrentDataXML">IMS hourly city feed documentation</a> · <a href="https://ims.gov.il/sites/default/files/ims_data/xml_files/IMS_001.xml">Current XML download</a></p>
+<p>IMS separately lists an hourly 1 km gridded INCA forecast with a 72-hour horizon. The provider requires a signed terms-of-use form to grant access and describes a rolling month of availability. To test skill, acquire the gridded precipitation variable, its accumulation interval, original issue time and publication/receipt evidence at Coast and offshore. The public city feed cannot supply the registered comparison. <a href="https://ims.gov.il/en/node/179?parm=1613692800608602eff80b94ed">IMS radar and model products</a></p>
+<h2>Reproduce the inventory</h2>
+<p>Use the Phase 47 panel and the matching saved public XML vintage identified by SHA-256 in the results. The live download changes when IMS publishes another forecast. The source counts in receipt-inventory.json came from grouping source records by source in the local operational revision table at the snapshot cutoff. They contain no individual observations.</p>
+<pre><code class="language-sh">uv run --locked python research/55-inca/inventory.py &quot;$RADAR_CACHE/47/panel.npz&quot; &quot;$IMS_HOURLY_XML&quot; research/55-inca/receipt-inventory.json
+</code></pre>
+<p>Protocol · Machine-readable evidence · Receipt counts</p>
+<details><summary>Registered experiment</summary><h1>Does regional forecast guidance improve the one-hour rain probability?</h1>
+<p>Compare the issued Phase 51 forecast with one regularized correction using IMS INCA precipitation for the target hour at Coast and offshore. Only use a model vintage published and received by issue time. Keep the hourly accumulation as a predictor. Verify the usual ten-minute Coast gauge target at 15, 30 and 60 minutes with +60 the primary lead. Where INCA is unavailable, retain the baseline.</p>
+<p>Inventory the Phase 51 replay cache and live source ledger for matching INCA model vintages. Inspect the official gridded product and the public hourly city forecast for provenance, clocks, precipitation and geographic coverage. A live feed probe can establish format and access only. If eligible historical or live forecast/outcome pairs exist across wet and dry periods, fit on earlier dates and report paired Brier, misses and false calls at 30%, and storm-block uncertainty on later dates. Stop after the inventory if training or verification is unsupported. Record an unscored hold in that case. Champion promotion requires improved paired error on fresh storms without an increase in false positives.</p>
+</details><details><summary>Measured results</summary><pre>{
+  &quot;city_product&quot;: {
+    &quot;issue_time_as_published&quot;: &quot;Sat Dec 12 10:27:21 PM IST 2026&quot;,
+    &quot;locations&quot;: [
+      &quot;AFULA NIR HAEMEQ&quot;,
+      &quot;ASHQELON PORT&quot;,
+      &quot;AVDAT&quot;,
+      &quot;BEER SHEVA&quot;,
+      &quot;EDEN FARM&quot;,
+      &quot;ESHHAR&quot;,
+      &quot;HAKFAR HAYAROK&quot;,
+      &quot;JERUSALEM CENTRE&quot;,
+      &quot;LOD 12 IAA (LLBG12)&quot;,
+      &quot;ZEFAT HAR KENAAN&quot;
+    ],
+    &quot;forecast_rows&quot;: 790,
+    &quot;fields&quot;: [
+      &quot;ForecastTime&quot;,
+      &quot;RelativeHumidity&quot;,
+      &quot;Temperature&quot;,
+      &quot;WindDirection&quot;,
+      &quot;WindSpeed&quot;
+    ],
+    &quot;xml_sha256&quot;: &quot;5df8c47255f6a4a5977861933b106615111c217e5208852314a328d27d92601a&quot;
+  },
+  &quot;historical_panel_fields&quot;: [
+    &quot;airport&quot;,
+    &quot;coarse_coast&quot;,
+    &quot;gfs&quot;,
+    &quot;ir&quot;,
+    &quot;names&quot;,
+    &quot;radar&quot;,
+    &quot;rain&quot;,
+    &quot;steps&quot;,
+    &quot;surface&quot;,
+    &quot;upper&quot;,
+    &quot;xy&quot;
+  ],
+  &quot;panel_sha256&quot;: &quot;bc11661d1d5ea5f26611998f57617ba058ecfd29b3d5d2e5ddafc2ff615081d6&quot;,
+  &quot;receipt_counts_by_source&quot;: {
+    &quot;coast_minute&quot;: 3484,
+    &quot;gfs&quot;: 519,
+    &quot;infrared&quot;: 105,
+    &quot;metar&quot;: 110,
+    &quot;municipal&quot;: 5428,
+    &quot;radar&quot;: 574,
+    &quot;sounding&quot;: 4,
+    &quot;station&quot;: 2087
+  }
+}</pre></details></main></html>

@@ -1,0 +1,50 @@
+{
+  "city_product": {
+    "issue_time_as_published": "Sat Dec 12 10:27:21 PM IST 2026",
+    "locations": [
+      "AFULA NIR HAEMEQ",
+      "ASHQELON PORT",
+      "AVDAT",
+      "BEER SHEVA",
+      "EDEN FARM",
+      "ESHHAR",
+      "HAKFAR HAYAROK",
+      "JERUSALEM CENTRE",
+      "LOD 12 IAA (LLBG12)",
+      "ZEFAT HAR KENAAN"
+    ],
+    "forecast_rows": 790,
+    "fields": [
+      "ForecastTime",
+      "RelativeHumidity",
+      "Temperature",
+      "WindDirection",
+      "WindSpeed"
+    ],
+    "xml_sha256": "5df8c47255f6a4a5977861933b106615111c217e5208852314a328d27d92601a"
+  },
+  "historical_panel_fields": [
+    "airport",
+    "coarse_coast",
+    "gfs",
+    "ir",
+    "names",
+    "radar",
+    "rain",
+    "steps",
+    "surface",
+    "upper",
+    "xy"
+  ],
+  "panel_sha256": "bc11661d1d5ea5f26611998f57617ba058ecfd29b3d5d2e5ddafc2ff615081d6",
+  "receipt_counts_by_source": {
+    "coast_minute": 3484,
+    "gfs": 519,
+    "infrared": 105,
+    "metar": 110,
+    "municipal": 5428,
+    "radar": 574,
+    "sounding": 4,
+    "station": 2087
+  }
+}

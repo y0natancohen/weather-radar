@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#112f32">
   <title>Rain forecast · Tel Aviv Radar</title>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link data-owner-only rel="manifest" href="/manifest.webmanifest">
+  <link data-owner-only rel="apple-touch-icon" href="/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script defer src="/bars.js"></script>
   <script defer src="/app.js"></script>
-  <script defer src="/observations.js"></script>
+  <script data-owner-only defer src="/observations.js"></script>
 </head>
 <body>
   <header class="mast">
@@ -23,11 +23,12 @@
     <div class="intro">
       <h1>Rain forecast</h1>
       <div class="locations" role="group" aria-label="Forecast and observation location">
-        <button type="button" id="home" aria-pressed="true"><span class="house" aria-hidden="true"></span>Home</button>
+        <button type="button" id="home" aria-pressed="true"><span class="house" aria-hidden="true"></span><span id="home-label">Home</span></button>
         <button type="button" id="current" aria-pressed="false"><span class="crosshair" aria-hidden="true"></span>Use my location</button>
         <button type="button" class="retry" id="retry" hidden>Try again</button>
       </div>
     </div>
+    <a data-owner-only id="owner-reconnect" class="page-link" href="/owner" target="_blank" rel="noopener" hidden>Reconnect owner access</a>
     <section class="outlook" aria-labelledby="outlook-heading">
       <div class="outlook-head">
         <div><h2 id="outlook-heading">The next hour</h2><time id="today"></time></div>
@@ -46,7 +47,7 @@
         </div>
       </div>
     </section>
-    <section class="observation" aria-labelledby="observation-heading">
+    <section data-owner-only class="observation" aria-labelledby="observation-heading">
       <div class="observation-head">
         <h2 id="observation-heading">What do you see now?</h2>
         <span id="observation-place"></span>

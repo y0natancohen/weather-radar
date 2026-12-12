@@ -4,11 +4,12 @@ import { runInNewContext } from "node:vm";
 
 const app = readFileSync(new URL("./app.js", import.meta.url), "utf8");
 
-function openPage() {
+function openPage({owner = false, response} = {}) {
   const timers = new Map();
   const nodes = new Map();
   const positions = [];
   const forecasts = [];
+  const paths = [];
 
   function getElementById(id) {
     if (!nodes.has(id)) {
@@ -20,13 +21,14 @@ function openPage() {
     return nodes.get(id);
   }
   runInNewContext(app, {
-    document: {getElementById, addEventListener() {}},
+    document: {getElementById, body: {hasAttribute: key => owner && key === "data-owner"}, addEventListener() {}},
     window: {isSecureContext: true},
     navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
-    fetch: (_, {body}) => {
+    fetch: (path, {body}) => {
+      paths.push(path);
       forecasts.push(JSON.parse(body));
-      return new Promise(() => {});
+      return response ? Promise.resolve(response) : new Promise(() => {});
     },
     setInterval() {},
     setTimeout(callback, delay) { timers.set(callback, delay); return callback; },
@@ -41,7 +43,7 @@ function openPage() {
       }
     }
   }
-  return {getElementById, positions, forecasts, advance};
+  return {getElementById, positions, forecasts, paths, advance};
 }
 
 test("a pending location prompt offers a retry and ignores its late result", async () => {
@@ -60,11 +62,12 @@ test("a pending location prompt offers a retry and ignores its late result", asy
 });
 
 test("switching to Home during a location lookup keeps the home forecast selected", async () => {
-  const {getElementById, positions, forecasts} = openPage();
+  const {getElementById, positions, forecasts, paths} = openPage();
   getElementById("home").click();
   positions[0].success({coords: {latitude: 1, longitude: 2}});
   await Bun.sleep(0);
   expect(forecasts).toEqual([{place: "home"}]);
+  expect(paths).toEqual(["/api/forecast?version=2"]);
   expect(getElementById("notice").textContent).toMatch(/home forecast/i);
 });
 
@@ -111,4 +114,14 @@ test("a late failure after Home or a deadline cannot start another location look
     positions[0].error({code: 2});
     expect(positions).toHaveLength(1);
   }
+});
+
+test("expired owner session offers reauthorization and never fetches the public city as Home", async () => {
+  const {getElementById, paths} = openPage({owner: true, response: new Response(null, {status: 401})});
+  getElementById("home").click();
+  await Bun.sleep(0);
+  expect(paths).toEqual(["/api/owner-forecast"]);
+  expect(getElementById("owner-reconnect").hidden).toBe(false);
+  expect(getElementById("notice").textContent).toContain("Owner access has expired");
+  expect(getElementById("result").hidden).toBe(true);
 });

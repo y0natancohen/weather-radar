@@ -2,6 +2,8 @@
 
 const byId = (id) => document.getElementById(id);
 const defaultPlaceLabel = byId("home").textContent?.trim() || "Home";
+const ownerPage = document.body.hasAttribute("data-owner");
+const forecastEndpoint = ownerPage ? "/api/owner-forecast" : "/api/forecast?version=2";
 const zone = "Asia/Jerusalem";
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: zone, hour: "2-digit", minute: "2-digit"});
 const date = new Intl.DateTimeFormat("en-GB", {timeZone: zone, day: "numeric", month: "short"});
@@ -17,6 +19,15 @@ try {
   if (localStorage.getItem("rain-place") === "current") place = "current";
 } catch {
   // Storage can be disabled. Location requests still work for this visit.
+}
+
+function checkOwnerSession(response) {
+  if (!ownerPage) return;
+  if (response.status === 401) {
+    byId("owner-reconnect").hidden = false;
+    throw new Error("Owner access has expired. Reconnect, then retry here.");
+  }
+  if (response.ok) byId("owner-reconnect").hidden = true;
 }
 
 function localTime(stamp, now) {
@@ -161,11 +172,12 @@ async function load(showLoading) {
     const controller = new AbortController();
     request = controller;
     timeout = setTimeout(() => controller.abort(), 12000);
-    const response = await fetch("/api/forecast?version=2", {
+    const response = await fetch(forecastEndpoint, {
       method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body),
       cache: "no-store", signal: controller.signal
     });
     if (token !== sequence) return;
+    checkOwnerSession(response);
     if (!response.ok && response.status !== 503) {
       let message = "The forecast service is unavailable. Try again shortly.";
       if (response.headers.get("content-type")?.includes("application/json")) {

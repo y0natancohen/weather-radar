@@ -1,0 +1,75 @@
+{
+  "as_of_utc": "2026-12-11T06:32:14+00:00",
+  "issued_slots": 173,
+  "feature_packets": 168,
+  "late_forecasts": 0,
+  "missing_or_future_labels": 39,
+  "finalized_rows": 0,
+  "issue_times_scored": 164,
+  "all": {
+    "rows": 480,
+    "wet": 0,
+    "fallback": 15,
+    "by_lead": {
+      "15": {
+        "rows": 164,
+        "wet": 0,
+        "champion": 0.010492967004612849,
+        "candidate": 0.011309664638532406,
+        "unshrunk": 0.01216701723437535
+      },
+      "30": {
+        "rows": 161,
+        "wet": 0,
+        "champion": 0.011606700155127134,
+        "candidate": 0.012105159629861752,
+        "unshrunk": 0.012640482468689278
+      },
+      "60": {
+        "rows": 155,
+        "wet": 0,
+        "champion": 0.0033835663745753267,
+        "candidate": 0.004924246685649757,
+        "unshrunk": 0.006873622629177526
+      }
+    },
+    "brier": {
+      "champion": 0.008494411178105102,
+      "candidate": 0.009446356984681305,
+      "unshrunk": 0.010560374110747386
+    }
+  },
+  "active": {
+    "rows": 308,
+    "wet": 0,
+    "fallback": 12,
+    "by_lead": {
+      "15": {
+        "rows": 101,
+        "wet": 0,
+        "champion": 0.016593829667938938,
+        "candidate": 0.0179199525586598,
+        "unshrunk": 0.019312089446959235
+      },
+      "30": {
+        "rows": 101,
+        "wet": 0,
+        "champion": 0.01801030031557012,
+        "candidate": 0.018804874329751052,
+        "unshrunk": 0.019658210736198885
+      },
+      "60": {
+        "rows": 106,
+        "wet": 0,
+        "champion": 0.004412741242520897,
+        "candidate": 0.006665622829469358,
+        "unshrunk": 0.009516125388401471
+      }
+    },
+    "brier": {
+      "champion": 0.013005623742009984,
+      "candidate": 0.014463483239293402,
+      "unshrunk": 0.01616214185718653
+    }
+  }
+}

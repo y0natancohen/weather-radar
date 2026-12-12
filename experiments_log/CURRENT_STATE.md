@@ -2,9 +2,13 @@
 
 [Next-session roadmap and current evaluation requirements](../RESEARCH_ROADMAP.md)
 
-## Official Tel Aviv Coast binary champion
+## Selected Tel Aviv Coast model
 
-The official Coast binary model applies the learned eight-group blend to the phase 47 corrected probability on active forecasts at +15, +30 and +60. Quiet forecasts return the phase 43 reference. It verifies measurable rain in the ten minutes around the target. Across 8,760 matched active forecasts the equal-lead pooled Brier fell from 0.114606 to 0.111497. The owner chose overall error as the promotion criterion. Active calls from older clients that omit the station subsets receive the phase 47 anchor and a fallback reason. [Endpoint and inputs](../serving/README.md) · [Blending study](../research/49-coast-combinations/RESULTS.md)
+The selected release applies the full-strength Phase 51 correction at +15, +30 and +60 minutes on active leads. The fit uses observations available at issue time. Its historical equal-lead Brier score was 0.055619 across 12,156 matched forecasts, compared with 0.056927 for Phase 49. The first 480 provisional outcomes were dry and favored the baseline. [Model evaluation](../research/51-coast-aux-replay/README.md)
+
+## Phase 49 baseline
+
+The Phase 49 Coast binary model applies the learned eight-group blend to the phase 47 corrected probability on active forecasts at +15, +30 and +60. Quiet forecasts return the phase 43 reference. It verifies measurable rain in the ten minutes around the target. Across 8,760 matched active forecasts the equal-lead pooled Brier fell from 0.114606 to 0.111497. The owner chose overall error as the promotion criterion. Active calls from older clients that omit the station subsets receive the phase 47 anchor and a fallback reason. [Endpoint and inputs](../serving/README.md) · [Blending study](../research/49-coast-combinations/RESULTS.md)
 
 The [six multisource gauge experiments](../research/46-multisource/RESULTS.md) retained the peak finalist. At +60 the all-input linear correction improved later active RPS by 2.34% and won four of five storms, but increased wet probability on dry active cases by 1.52 percentage points.
 

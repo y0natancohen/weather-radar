@@ -1,0 +1,366 @@
+"""Collect receipt-timed weather observations for the five-minute forecast publishers."""
+
+import argparse
+import hashlib
+import io
+import json
+import logging
+import math
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from threading import Lock
+from urllib.error import HTTPError
+from zoneinfo import ZoneInfo
+
+from source_store import Record, SourceStore
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO / "research/38-forward"), str(REPO)]
+import live_gauge
+
+IMS = "https://ims.gov.il"
+ISRAEL = ZoneInfo("Asia/Jerusalem")
+# The IMS map IDs for the two official gauges (82 and 83) share physical instruments.
+MUNICIPAL = frozenset("224 556 557 558 559 560 562 563 564 565 636 647".split())
+INTERVALS = {"radar": 60, "coast_minute": 300, "kfar": 300, "stations": 600, "municipal": 600}
+STATIONS = {
+    "kfar": ("275", ("Rain", "RH", "WS", "WD", "TD")),
+    "stations": ("178&54&124&46", ("Rain", "WS", "WD", "RH", "BP")),
+}
+RADAR_PREFIX = "/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_"
+
+
+class ProviderError(RuntimeError):
+    def __init__(self, status, retry_at=None):
+        super().__init__(f"Provider HTTP {status}")
+        self.status = status
+        self.retry_at = retry_at
+
+
+class Deferred(Exception):
+    """Work remains due on a later tick after a shared deadline or provider cooldown."""
+
+
+class DataUnavailable(RuntimeError):
+    """A valid feed has not supplied the requested observation yet."""
+
+
+def retry_time(value, now):
+    if value is None:
+        return None
+    if value.isdecimal():
+        return now + int(value)
+    try:
+        return int(parsedate_to_datetime(value).timestamp())
+    except (ValueError, OverflowError, TypeError):
+        return None
+
+
+def download(url, timeout=15):
+    # Headers are separated from the response body so binary tiles stay byte-for-byte intact.
+    with tempfile.TemporaryDirectory() as tmp:
+        headers_file = Path(tmp) / "headers"
+        response = subprocess.run(
+            ["curl", "--silent", "--show-error", "--location", "--compressed",
+             "--connect-timeout", "7", "--max-time", str(timeout), "--dump-header", str(headers_file),
+             "--user-agent", "weather-radar-collector/1.0", url],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+        )
+        if response.returncode:
+            # Paths can contain provider credentials. Record only the transport result.
+            raise ConnectionError(f"curl transport failure {response.returncode}")
+        last = headers_file.read_bytes().strip().split(b"\r\n\r\n")[-1]
+        status, *lines = last.decode("iso-8859-1").splitlines()
+        code = int(status.split()[1])
+        headers = {k.lower(): v.strip() for k, v in (line.split(":", 1) for line in lines if ":" in line)}
+        if not 200 <= code < 300:
+            raise ProviderError(code, retry_time(headers.get("retry-after"), int(time.time())))
+        return response.stdout, headers
+
+
+def rain_amount(value):
+    if isinstance(value, bool):
+        raise ValueError("Invalid Boolean rain amount")
+    amount = float(value)
+    if not math.isfinite(amount) or not 0 <= amount <= 200:
+        raise ValueError("Invalid rain amount")
+    return amount
+
+
+def station_records(body, group, start, now):
+    ids, fields = STATIONS[group]
+    sites = ids.split("&")
+    result = {}
+    for row in json.loads(body)["data"]["records"]:
+        station = row["sid"]
+        if station not in sites:
+            raise ValueError("Unexpected IMS station")
+        stamp = row["date_for_sort"]
+        moment = datetime.strptime(stamp, "%Y%m%d%H%M").replace(tzinfo=live_gauge.WINTER)
+        observed = int(moment.timestamp())
+        if observed % (300 if group == "kfar" else 600):
+            raise ValueError("Unexpected native station interval")
+        # IMS rounds multi-station endpoint queries to whole hours.
+        if not start <= observed <= now:
+            continue
+        data = {"sid": station, "date_for_sort": stamp}
+        for field in fields:
+            if row.get(field) in (None, "", "-"):
+                continue
+            value = row[field]
+            if isinstance(value, bool) or not math.isfinite(float(value)):
+                raise ValueError("Invalid station observation")
+            data[field] = rain_amount(value) if field == "Rain" else float(value)
+        if len(data) > 2:
+            key = (station, observed)
+            if key in result and result[key] != data:
+                raise ValueError("Conflicting records in one station response")
+            result[key] = data
+    return [Record(site, end, value) for (site, end), value in result.items()]
+
+
+def municipal_records(body, now):
+    result = []
+    for stamp, stations in json.loads(body)["data"]["hourly_observations_map"].items():
+        moment = datetime.fromisoformat(stamp)
+        if moment.tzinfo is not None or moment.second or moment.microsecond or moment.minute % 10:
+            raise ValueError("Unexpected municipal observation clock")
+        observed = int(moment.replace(tzinfo=live_gauge.WINTER).timestamp())
+        if observed > now:
+            raise ValueError("Municipal observation dated after collection")
+        for site in MUNICIPAL.intersection(stations):
+            value = stations[site].get("Rain")
+            if value not in (None, "", "-"):
+                result.append(Record(site, observed, rain_amount(value)))
+    return result
+
+
+def store_records(store, source, records):
+    if not records:
+        raise DataUnavailable(f"No usable {source} observations")
+    return store.put(source, records)
+
+
+def validate_frame(body):
+    # Use the production decoder, including its checks for an opaque grey radar overlay.
+    from research.models import image_fields
+    image_fields(io.BytesIO(body))
+
+
+def collect_radar(store, now, get):
+    slot = now // 300 * 300
+    start, end = slot - 1500, slot - 300
+    cached = set()
+    validated = {}
+    for record in store.rows("radar", start, end, now):
+        if record.key != "ims":
+            continue
+        digest = record.value
+        if digest not in validated:
+            try:
+                with store.tile_path(digest).open("rb") as stream:
+                    validated[digest] = hashlib.file_digest(stream, "sha256").hexdigest() == digest
+            except FileNotFoundError:
+                validated[digest] = False
+            if not validated[digest]:
+                logging.warning("Reacquiring missing or corrupt IMS radar tile %s", digest)
+        if validated[digest]:
+            cached.add(record.observed)
+    wanted = set(range(start, end + 1, 300)) - cached
+    if not wanted:
+        return 0
+    body, _ = get(IMS + "/he/radar_satellite")
+    frames = json.loads(body)["data"]["types"]["IMSRadar"]
+    available = {}
+    for row in frames:
+        moment = datetime.fromisoformat(row["forecast_time"])
+        if moment.tzinfo is not None:
+            raise ValueError("Unexpected IMS radar clock")
+        local = moment.replace(tzinfo=ISRAEL)
+        if local.replace(fold=0).utcoffset() != local.replace(fold=1).utcoffset():
+            continue
+        stamp = int(local.timestamp())
+        if stamp not in wanted:
+            continue
+        expected = RADAR_PREFIX + local.strftime("%Y%m%d%H%M") + "_0.png"
+        if row["type"] != "IMSRadar4GIS" or row["file_name"] != expected:
+            raise ValueError("Unexpected radar product or scan identifier")
+        available[stamp] = expected
+    invalid = []
+    for stamp, path in sorted(available.items(), reverse=True):
+        try:
+            body, _ = get(IMS + path)
+        except ProviderError as exc:
+            if exc.status != 404:
+                raise
+            invalid.append(stamp)
+            logging.warning("Published IMS frame %d is not downloadable yet", stamp)
+            continue
+        try:
+            validate_frame(body)
+        except (OSError, ValueError) as exc:
+            invalid.append(stamp)
+            logging.error("Unsupported radar frame %d: %s", stamp, type(exc).__name__)
+            continue
+        store.tile("radar", "ims", stamp, body)
+    if invalid or not available:
+        raise DataUnavailable("Waiting for usable radar frames")
+    return len(available)
+
+
+def collect_core(name, store, now, get, previous):
+    if name == "radar":
+        return collect_radar(store, now, get)
+    if name == "municipal":
+        body, _ = get(IMS + "/en/hourly_observations_full/", timeout=30)
+        return store_records(store, name, municipal_records(body, now))
+
+    # Poll along the actual observation frontier. A successful HTTP fetch can contain stale gauges.
+    group_ids = STATIONS[name][0].split("&") if name in STATIONS else [live_gauge.STATION]
+    source = "station" if name in STATIONS else name
+    earliest = now // 60 * 60 - 300 * 60
+    start = earliest
+    if previous and previous["last_success"]:
+        rows = store.rows(source, earliest, now, now)
+        newest = {key: max((r.observed for r in rows if r.key == key), default=earliest) for key in group_ids}
+        start = max(earliest, min(newest.values()) - 1800)
+    if name == "coast_minute":
+        first, last = start // 60, now // 60 - 1
+        readings, _ = live_gauge.fetch(first, last, downloader=lambda url: get(url)[0])
+        return store_records(store, name, [Record("299", minute * 60, mm) for minute, mm in readings.items()])
+    ids, fields = STATIONS[name]
+    lo = datetime.fromtimestamp(start, live_gauge.WINTER).replace(minute=0, second=0)
+    hi = datetime.fromtimestamp(now, live_gauge.WINTER).replace(minute=0, second=0) + timedelta(hours=1)
+    url = f"{IMS}/en/envista_station_all_data_time_range/{ids}/{'&'.join(fields)}/{lo:%Y%m%d%H%M}/{hi:%Y%m%d%H%M}/1/W/C/M/W"
+    body, _ = get(url)
+    return store_records(store, source, station_records(body, name, start, now))
+
+
+def run_tick(root, sources, *, get=download, clock=time.time):
+    optional = None
+    intervals = dict(INTERVALS)
+    providers = dict.fromkeys(INTERVALS, "ims.gov.il")
+    if set(sources) - INTERVALS.keys():
+        import optional_sources as optional
+        intervals.update(optional.INTERVALS)
+        providers.update(optional.PROVIDERS)
+    unknown = set(sources) - intervals.keys()
+    if unknown:
+        raise ValueError(f"Unknown sources: {sorted(unknown)}")
+    started = int(clock())
+    control = SourceStore(root)
+    cooldown_lock = Lock()
+
+    def lane(names):
+        store = SourceStore(root)
+        errors = 0
+        for name in names:
+            now = int(clock())
+            if now >= started + 50:
+                break
+            state = store.poll(name)
+            host = "provider:" + providers[name]
+            cooldown = store.poll(host)
+            if ((state and state["next_due"] > now) or (cooldown and cooldown["next_due"] > now)):
+                continue
+            previous = state["last_success"] if state else None
+            # Reserve the final two GiB for core forecasts and the host operating system.
+            if (name == "municipal" or name not in INTERVALS) and shutil.disk_usage(root).free < 2 * 1024**3:
+                store.set_poll(name, now + 600, 0, previous, "Low disk space")
+                logging.error("%s deferred: less than two GiB free", name)
+                errors += 1
+                continue
+            requests = 0
+            bytes_received = 0
+
+            def request(url, timeout=15, *, transport=None):
+                nonlocal requests, bytes_received
+                current = int(clock())
+                gate = store.poll(host)
+                if gate and gate["next_due"] > current:
+                    raise Deferred
+                remaining = started + 55 - current
+                if remaining <= 0:
+                    raise Deferred
+                requests += 1
+                try:
+                    body, headers = (transport or get)(url, timeout=min(timeout, remaining))
+                except HTTPError as exc:
+                    retry = retry_time(exc.headers.get("Retry-After"), int(clock()))
+                    raise ProviderError(exc.code, retry) from None
+                bytes_received += len(body)
+                return body, headers
+
+            try:
+                if name in INTERVALS:
+                    count = collect_core(name, store, now, request, state)
+                else:
+                    count = optional.collect(name, store, now, request)
+            except Deferred:
+                logging.info("%s deferred until provider or tick budget permits acquisition", name)
+                continue
+            except (ProviderError, ConnectionError, TimeoutError, DataUnavailable, KeyError, ValueError, OSError) as exc:
+                failed = int(clock())
+                failures = (state["failures"] if state else 0) + 1
+                delay = min(1800, 60 * 2 ** min(5, failures - 1))
+                if name in INTERVALS:
+                    delay = min(delay, 120 if name == "radar" else 300)
+                # Radar absence is common shortly before the next frame is published.
+                if name == "radar" and isinstance(exc, DataUnavailable):
+                    delay = 60
+                if isinstance(exc, ProviderError):
+                    if exc.status in (401, 403):
+                        delay = 3600
+                    if exc.status == 429 or exc.retry_at is not None:
+                        until = max(exc.retry_at or 0, failed + delay)
+                        with cooldown_lock:
+                            current = store.poll(host)
+                            store.set_poll(host, max(until, current["next_due"] if current else 0), 1, None, str(exc))
+                        delay = until - failed
+                if isinstance(exc, (KeyError, ValueError)):
+                    delay = 900
+                message = str(exc) if isinstance(exc, (ProviderError, ConnectionError, DataUnavailable)) else type(exc).__name__
+                jitter = random.randint(0, 15) if delay > 60 else 0
+                store.set_poll(name, failed + delay + jitter, failures, previous, message)
+                logging.error("%s: %s; next retry in %ds", name, message, delay + jitter)
+                errors += 1
+            else:
+                success = int(clock())
+                interval = intervals[name]
+                due = (success // interval + 1) * interval
+                store.set_poll(name, due, 0, success, None)
+                logging.info("%s count=%s requests=%d bytes=%d elapsed=%ds", name, count, requests, bytes_received, success - now)
+        return errors
+
+    # IMS radar and station traffic have independent slots. Optional providers share a third slot.
+    lanes = [
+        [name for name in sources if name == "radar"],
+        [name for name in ("coast_minute", "kfar", "stations", "municipal") if name in sources],
+        sorted((n for n in sources if n not in INTERVALS),
+               key=lambda n: (control.poll(n) or {"next_due": 0})["next_due"]),
+    ]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = [pool.submit(lane, names) for names in lanes if names]
+        return sum(job.result() for job in results)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--sources", default=",".join(INTERVALS))
+    args = parser.parse_args()
+    sources = list(dict.fromkeys(args.sources.split(",")))
+    logging.basicConfig(format="%(asctime)s %(levelname)s %(message)s", level=logging.INFO)
+    return 1 if run_tick(args.root, sources) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

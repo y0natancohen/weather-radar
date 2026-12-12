@@ -105,10 +105,29 @@ Deploy the full release at an immutable revision. Start the compatible phone rea
 
 ### Public forecast
 
-The Cloudflare Worker in `serving/public` serves the regional and Coast forecasts. The default location is Tel Aviv city center. A visitor can choose their device location for the regional grid. The public API excludes observations, subscriptions, and the private Home location.
+The Cloudflare Worker in `serving/public` serves the regional and Coast forecasts. The default location is Tel Aviv city center. A visitor can choose their device location for the regional grid. Guest requests can read the forecast for the city center or submitted coordinates. A paired browser can also use the saved Home location, record observations, enable reminders, and open storm replay. Both views use the same page template.
 
 Deploy from `serving/public` with `bunx wrangler@4.173.1 deploy` on the Workers Free plan. Wrangler provisions the `FORECASTS` KV binding and serves the four assets prepared by `prepare_assets.py`. Use a dedicated random publisher credential for the Worker secret `PUBLISH_KEY`.
 
 On the Jetson, install `publish.py` under `~/.local/share/weather-radar/public/`. Store the Worker HTTPS origin in `origin` and the matching credential in `publish-key` in that directory. Restrict the directory to its owner and give the key file mode 600. Add the entry from `publish.cron` to the existing crontab. It checks once a minute and retries failed uploads. Each product has its own receipt. An unchanged issue incurs no additional writes.
 
 Check publication errors with `journalctl -t weather-radar-public`. Open the public page in a signed-out browser and compare the forecast issue times with the source snapshots. The regional forecast expires after 30 minutes and Coast after 15 minutes.
+
+
+### Pair a phone on the public site
+
+The Worker uses a SQLite-backed Durable Object on the Workers Free plan. Use separate random credentials for the existing forecast uploader, the outbound weather connection and browser enrollment. Keep the existing `PUBLISH_KEY` and `FORECASTS` namespace when deploying. Configure `WEATHER_BRIDGE_KEY` and `OWNER_SESSION_KEY` as Worker secrets. Keep the enrollment signing key on the operator’s Mac. Rotating that key invalidates all browser sessions and unredeemed links.
+
+On the Jetson, run Node 22.23.1 or later with the two modules `serving/public/owner-bridge.mjs` and `serving/public/weather-actions.mjs` from the reviewed commit. Pass the public HTTPS origin file and the private bridge key file as positional arguments. The connector reaches the existing weather service on loopback port 8767 and makes one outbound TLS connection. Use a single Docker container with the existing Node image pinned by digest, host networking, a non-root user, read-only release and configuration mounts, and `--restart unless-stopped`. The connector needs only the origin and bridge key. The Jetson remains the source of truth for Home, observations, replay and reminder subscriptions. If connectivity drops, the phone retains unconfirmed tags with their original IDs and times for retry.
+
+On the Mac, issue one private link per browser. With the operator files in a private directory, run this from the repository root:
+
+```sh
+state="$HOME/.config/weather-radar/owner"
+link_dir=$(mktemp -d)
+python3 serving/public/pair_owner.py --origin-file "$state/origin" --key-file "$state/pairing-key" --output "$link_dir/phone-link"
+```
+
+Open the link on the phone within 15 minutes and tap **Enable weather tagging**. The one-use token is carried in the URL fragment and redeemed in a same-origin request. The host-only browser cookie expires after 30 days. Reload the usual bookmark and check the controls below the forecast. To enable expiry notifications, grant permission on the public origin. On iOS, open the installed Home Screen app to enroll in reminders.
+
+Check each release in a signed-out browser and a paired browser. Compare a newly published Coast issue across all three leads. For the paired browser, check the existing tag status, location controls and historical replay. Verify writes and outage retries against a temporary observation database before release. Keep the previous Worker version and Jetson release for rollback.

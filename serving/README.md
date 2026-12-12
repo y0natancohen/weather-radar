@@ -82,3 +82,13 @@ The Jetson marks each product delayed after six minutes. The Coast product expir
 Run the receipt-backed grid alongside the existing publisher with `python serving/grid.py --output /data/receipt-shadow/grid.json --source-cache /data/sources` in the grid image. Mount the same collector data directory as the forecast release. Network access is unnecessary for this job. The local cache stores the first issued grid with the exact scan digests so a retry cannot recalculate an already issued forecast with newer observations. The forecast release supplies the collector, shadow jobs, source health command and cron cutover utility.
 
 Deploy the API and its static assets together. Start a second instance on loopback against the same snapshot and location paths to exercise both API versions. Check one and ten concurrent Home and coordinate requests and verify a grid-only and Coast-only response using an isolated snapshot directory. Switch the web process after these checks pass. The web cutover is independent of either publisher cutover.
+
+### Public forecast
+
+The Cloudflare Worker in `serving/public` serves the regional and Coast forecasts. The default location is Tel Aviv city center. A visitor can choose their device location for the regional grid. The public API excludes observations, subscriptions, and the private Home location.
+
+Deploy from `serving/public` with `bunx wrangler@4.173.1 deploy` on the Workers Free plan. Wrangler provisions the `FORECASTS` KV binding and serves the four assets prepared by `prepare_assets.py`. Use a dedicated random publisher credential for the Worker secret `PUBLISH_KEY`.
+
+On the Jetson, install `publish.py` under `~/.local/share/weather-radar/public/`. Store the Worker HTTPS origin in `origin` and the matching credential in `publish-key` in that directory. Restrict the directory to its owner and give the key file mode 600. Add the entry from `publish.cron` to the existing crontab. It checks once a minute and retries failed uploads. Each product has its own receipt. An unchanged issue incurs no additional writes.
+
+Check publication errors with `journalctl -t weather-radar-public`. Open the public page in a signed-out browser and compare the forecast issue times with the source snapshots. The regional forecast expires after 30 minutes and Coast after 15 minutes.

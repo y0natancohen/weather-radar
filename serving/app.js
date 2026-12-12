@@ -1,6 +1,7 @@
 "use strict";
 
 const byId = (id) => document.getElementById(id);
+const defaultPlaceLabel = byId("home").textContent?.trim() || "Home";
 const zone = "Asia/Jerusalem";
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: zone, hour: "2-digit", minute: "2-digit"});
 const date = new Intl.DateTimeFormat("en-GB", {timeZone: zone, day: "numeric", month: "short"});
@@ -31,17 +32,17 @@ function getLocation(forObservation = false, retryForecast) {
   let expired = false;
   return new Promise((resolve, reject) => {
     if (!window.isSecureContext) {
-      reject(new Error("Phone location needs a secure browser connection. Open this site over HTTPS or choose Home."));
+      reject(new Error(`Phone location needs a secure browser connection. Open this site over HTTPS or choose ${defaultPlaceLabel}.`));
       return;
     }
     if (!navigator.geolocation) {
-      reject(new Error("This browser cannot share your location. Open the forecast in your phone’s browser or choose Home."));
+      reject(new Error(`This browser cannot share your location. Open the forecast in your phone’s browser or choose ${defaultPlaceLabel}.`));
       return;
     }
     // The browser's position timeout starts only after the permission prompt is answered.
     deadline = setTimeout(() => {
       expired = true;
-      reject(new Error("Your phone hasn’t shared a location yet. Check location access, then try again or choose Home."));
+      reject(new Error(`Your phone hasn’t shared a location yet. Check location access, then try again or choose ${defaultPlaceLabel}.`));
     }, 30000);
 
     function readPosition(highAccuracy) {
@@ -51,11 +52,11 @@ function getLocation(forObservation = false, retryForecast) {
           return;
         }
         const reasons = {
-          1: "Location permission is blocked. Check this site’s permission in your browser settings, then try again or choose Home.",
-          2: "Your phone couldn’t find its location. Check that location services are on, then try again or choose Home.",
-          3: "Your phone needed more time to find its location. Try again or choose Home."
+          1: `Location permission is blocked. Check this site’s permission in your browser settings, then try again or choose ${defaultPlaceLabel}.`,
+          2: `Your phone couldn’t find its location. Check that location services are on, then try again or choose ${defaultPlaceLabel}.`,
+          3: `Your phone needed more time to find its location. Try again or choose ${defaultPlaceLabel}.`
         };
-        reject(new Error(reasons[error.code] || "Your phone’s location is unavailable. Try again or choose Home."));
+        reject(new Error(reasons[error.code] || `Your phone’s location is unavailable. Try again or choose ${defaultPlaceLabel}.`));
       }, {enableHighAccuracy: highAccuracy, maximumAge: highAccuracy ? 0 : 60000, timeout: highAccuracy ? 20000 : 10000});
     }
     readPosition(forObservation);
@@ -94,7 +95,8 @@ function renderGrid(data, now) {
 
 function productStatus(label, product, now) {
   if (product.reason === "outside_coverage") return "This location is outside regional radar coverage.";
-  const state = {fresh: "updated", delayed: "delayed", unavailable: "unavailable"}[product.status];
+  const state = product.reason === "expired" ? "expired" :
+    {fresh: "updated", delayed: "delayed", unavailable: "unavailable"}[product.status];
   const issued = product.issued_at && localTime(product.issued_at, now);
   if (product.status === "fresh") return label + " updated " + issued;
   return label + " " + state + (issued ? " · last forecast " + issued : "");
@@ -135,7 +137,7 @@ async function load(showLoading) {
     byId("freshness").hidden = true;
     byId("result").hidden = true;
     byId("notice").hidden = false;
-    byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : "Loading home forecast…";
+    byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : `Loading ${defaultPlaceLabel} forecast…`;
   }
   let timeout;
   try {

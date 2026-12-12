@@ -46,11 +46,11 @@ test("expired forecasts keep the issue time and hide expired values", async () =
   expect(result.grid.issued_at).toBeTruthy();
 });
 
-test("only the publisher can write and observation routes are absent", async () => {
+test("only the publisher can upload and observations require an owner session", async () => {
   const {request} = setup();
   expect((await request("/publish/grid", {method: "PUT"})).status).toBe(403);
   expect((await request("/publish/grid", {method: "PUT", body: JSON.stringify(grid), headers: {Authorization: "Bearer test-only"}})).status).toBe(204);
-  expect((await request("/api/observations", {method: "POST"})).status).toBe(404);
+  expect((await request("/api/observations", {method: "POST"})).status).toBe(401);
 });
 
 test.each([["grid"], ["coast"]])("a failed %s read preserves the other forecast", async kind => {

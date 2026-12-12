@@ -1,3 +1,8 @@
+import {isOwner, openOwnerSession, type OwnerEnv} from "./owner";
+export {WeatherOwner} from "./weather-owner";
+import {renderPage} from "./page";
+import {apiError, isPrivateApi, privateApi} from "./private-api";
+
 type Bounds = {
   west: number; east: number; north: number; south: number; image_size: number;
   x0: number; y0: number; width: number; height: number;
@@ -12,7 +17,8 @@ type Store = {
   get(key: string, type: "json"): Promise<unknown>;
   put(key: string, value: string): Promise<void>;
 };
-type Env = {FORECASTS: Store; PUBLISH_KEY?: string};
+type FetchBinding = {fetch(request: Request): Promise<Response>};
+type Env = OwnerEnv & {FORECASTS: Store; PUBLISH_KEY?: string; ASSETS: FetchBinding; WEATHER_BRIDGE_KEY?: string};
 
 const cityCentre = {latitude: 32.08, longitude: 34.78};
 const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
@@ -87,7 +93,40 @@ export default {
       await env.FORECASTS.put(key, body);
       return new Response(null, {status: 204});
     }
-    if (path !== "/api/forecast") return new Response(null, {status: 404});
+    if (path === "/_weather/connect") {
+      if (request.method !== "GET" || request.headers.get("Upgrade")?.toLowerCase() !== "websocket"
+          || !env.WEATHER_OWNER || !env.WEATHER_BRIDGE_KEY || request.headers.get("Authorization") !== "Bearer " + env.WEATHER_BRIDGE_KEY)
+        return new Response(null, {status: 403});
+      return env.WEATHER_OWNER.getByName("owner").fetch(new Request("https://weather.internal/connect", {
+        headers: {Upgrade: "websocket"}
+      }));
+    }
+    if (path === "/owner") return openOwnerSession(request, env);
+    if (path === "/" || path === "/index.html") {
+      if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, {status: 405});
+      const canonical = new Request(new URL("/", request.url));
+      const page = renderPage(await env.ASSETS.fetch(canonical), await isOwner(request, env));
+      if (request.method === "HEAD") return new Response(null, {status: page.status, headers: page.headers});
+      return page;
+    }
+    if (isPrivateApi(path)) {
+      if (!await isOwner(request, env)) return apiError(401, "Open Owner access to authorize this phone.");
+      return privateApi(request, env.WEATHER_OWNER?.getByName("owner"));
+    }
+    if (path === "/replay" || path === "/replay/" || path === "/replay.html") {
+      if (!await isOwner(request, env)) return new Response(null, {status: 303, headers: {
+        Location: "/owner", "Cache-Control": "private, no-store"
+      }});
+      const replay = await env.ASSETS.fetch(new Request(new URL("/replay", request.url)));
+      return new Response(replay.body, {status: replay.status, headers: {
+        "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store"
+      }});
+    }
+    if (path !== "/api/forecast") {
+      if (!/^\/(app\.js|bars\.js|style\.css|observations\.js|sw\.js|manifest\.webmanifest|icon-(192|512)\.png|replay\.(css|js))$/.test(path))
+        return new Response(null, {status: 404});
+      return env.ASSETS.fetch(request);
+    }
     if (request.method !== "POST") return new Response(null, {status: 405, headers: {Allow: "POST"}});
     let input: unknown;
     try { input = await request.json(); }

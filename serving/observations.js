@@ -31,6 +31,7 @@
         options.body = JSON.stringify(payload);
       }
       const response = await fetch(path, options);
+      checkOwnerSession(response);
       const result = await response.json();
       if (!response.ok) {
         const error = new Error(result.error?.message || "The server could not complete the request.");

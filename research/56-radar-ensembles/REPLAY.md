@@ -52,12 +52,18 @@ def fields(paths):
 
 
 def steps_signal(rates, seed):
+    if not np.isfinite(rates).all():
+        raise FloatingPointError("nonfinite input rates")
     if rates.max() == 0:
-        return np.zeros(len(LEADS))
+        return np.zeros(len(LEADS)), True
     wet = rates >= 0.1
     db = np.full(rates.shape, -15.0, dtype=float)
     db[wet] = 10 * np.log10(rates[wet])
+    if not np.isfinite(db).all():
+        raise FloatingPointError("nonfinite input dB")
     velocity = dense_lucaskanade(db)
+    if not np.isfinite(velocity).all():
+        raise FloatingPointError("nonfinite velocity")
     with open(os.devnull, "w") as sink, redirect_stdout(sink):
         forecasts = steps_forecast(
             db[-3:],
@@ -72,7 +78,7 @@ def steps_signal(rates, seed):
         )
     if not np.isfinite(forecasts[:, :, 48, 48]).all():
         raise FloatingPointError("nonfinite Coast member")
-    return fractions(forecasts[:, :, 48, 48], -10.0)
+    return fractions(forecasts[:, :, 48, 48], -10.0), bool(np.isfinite(forecasts).all())
 
 
 def fractions(series, threshold):
@@ -177,30 +183,79 @@ def main():
     issues = sorted({r[0] for group in cases.values() for r in group})
     wanted = {scan_stamp(t // 60 - lag) for t in issues for lag in OFFSETS}
     images = scan_inventory(args.radar, wanted)
-    counts = Counter()
-    signals = {}
+    shared_failures = Counter()
+    counts = {"all_cells": Counter(), "coast_only_sensitivity": Counter()}
+    signals = {name: {} for name in counts}
     digest = sha256()
     for stamp, path in sorted(images.items()):
         digest.update(stamp.encode() + sha256(path.read_bytes()).digest())
     for t in issues:
         keys = [scan_stamp(t // 60 - lag) for lag in OFFSETS]
         if any(k not in images for k in keys):
-            counts["missing_scans"] += 1
+            shared_failures["missing_scans"] += 1
             continue
         rates = fields([images[k] for k in keys])
         if rates is None:
-            counts["unsupported_scan"] += 1
+            shared_failures["unsupported_scan"] += 1
             continue
         try:
-            signals[t] = steps_signal(rates, t // 300 + 56)
+            signal, finite = steps_signal(rates, t // 300 + 56)
         except ValueError as exc:
             if str(exc) != "x contains non-finite values":
                 raise
-            counts[str(exc)] += 1
+            shared_failures[str(exc)] += 1
         except (np.linalg.LinAlgError, FloatingPointError) as exc:
-            counts[str(exc)] += 1
+            shared_failures[str(exc)] += 1
         else:
-            counts["usable_blank" if rates.max() == 0 else "usable_computed"] += 1
+            kind = "usable_blank" if rates.max() == 0 else "usable_computed"
+            signals["coast_only_sensitivity"][t] = signal
+            counts["coast_only_sensitivity"][kind] += 1
+            if finite:
+                signals["all_cells"][t] = signal
+                counts["all_cells"][kind] += 1
+            else:
+                counts["all_cells"]["nonfinite outside Coast"] += 1
+    report = {
+        "issues": len(issues),
+        "input_scans": len(images),
+        "scan_sha256": digest.hexdigest(),
+        "cases_sha256": sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest(),
+    }
+    for name in counts:
+        report[name] = assess(cases, signals[name])
+        report[name]["issue_status"] = dict(counts[name] + shared_failures)
+    args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+
+
+def baseline_panel(rows, signals):
+    by_lead = {}
+    for lead in LEADS:
+        panel = [r for r in rows if r[1] == lead]
+        y = np.array([r[2] for r in panel], dtype=int)
+        p = np.array([r[3] for r in panel])
+        support = np.array([r[0] in signals for r in panel])
+        call = p >= 0.3
+        by_lead[lead] = {
+            "cases": len(panel),
+            "wet": int(y.sum()),
+            "ensemble_available": int(support.sum()),
+            "ensemble_available_wet": int(y[support].sum()),
+            "phase51_brier": float(np.mean((p - y) ** 2)),
+            "phase51_supported_brier": float(np.mean((p[support] - y[support]) ** 2))
+            if support.any()
+            else None,
+            "phase51_misses": int(np.count_nonzero((y == 1) & ~call)),
+            "phase51_false_alarms": int(np.count_nonzero((y == 0) & call)),
+        }
+    return {
+        "leads": by_lead,
+        "phase51_mean_brier": float(
+            np.mean([r["phase51_brier"] for r in by_lead.values()])
+        ),
+    }
+
+
+def assess(cases, signals):
     fits = {}
     for i, lead in enumerate(LEADS):
         chosen = [
@@ -208,15 +263,27 @@ def main():
             for t, h, y, _ in cases["spring"]
             if h == lead and t in signals
         ]
-        x, y = np.array(chosen).T
+        x, y = np.asarray(chosen).reshape(-1, 2).T
         fits[lead] = {
             "n": len(x),
             "wet": int(y.sum()),
-            "coef": calibrate(x, y).tolist(),
+            "coef": calibrate(x, y).tolist() if len(np.unique(y)) == 2 else None,
+        }
+    if any(fit["coef"] is None for fit in fits.values()):
+        return {
+            "status": "incomplete calibration support",
+            "march_fit": fits,
+            "baseline": {
+                name: baseline_panel(rows, signals)
+                for name, rows in [
+                    ("test", cases["test"]),
+                    ("city", cases["city"]),
+                    ("combined", cases["test"] + cases["city"]),
+                ]
+            },
         }
     results = {}
     predictions = []
-    digest_cases = sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest()
     for split in ("test", "city"):
         rows = []
         for t, lead, y, base in cases[split]:
@@ -230,16 +297,7 @@ def main():
         results[split] = evaluate(rows)
         predictions.extend(rows)
     results["combined"] = evaluate(predictions)
-    report = {
-        "issues": len(issues),
-        "input_scans": len(images),
-        "scan_sha256": digest.hexdigest(),
-        "cases_sha256": digest_cases,
-        "issue_status": dict(counts),
-        "march_fit": fits,
-        "steps": results,
-    }
-    args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    return {"status": "scored", "march_fit": fits, "steps": results}
 
 
 if __name__ == "__main__":

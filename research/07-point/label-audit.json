@@ -1,0 +1,66 @@
+{
+ "february/coast": {
+  "raw": {
+   "clear_dry": 175,
+   "missing": 117,
+   "echo_dry": 22,
+   "clear_wet": 2,
+   "echo_wet": 18
+  },
+  "weighted": {
+   "clear_dry": 3800,
+   "missing": 2930,
+   "echo_dry": 22,
+   "clear_wet": 2,
+   "echo_wet": 18
+  }
+ },
+ "february/inland": {
+  "raw": {
+   "clear_dry": 181,
+   "missing": 117,
+   "echo_dry": 22,
+   "echo_wet": 9,
+   "clear_wet": 5
+  },
+  "weighted": {
+   "clear_dry": 3806,
+   "missing": 2930,
+   "echo_dry": 22,
+   "echo_wet": 9,
+   "clear_wet": 5
+  }
+ },
+ "november/coast": {
+  "raw": {
+   "missing": 152,
+   "clear_dry": 230,
+   "echo_dry": 120,
+   "clear_wet": 42,
+   "echo_wet": 85
+  },
+  "weighted": {
+   "missing": 2414,
+   "clear_dry": 781,
+   "echo_dry": 120,
+   "clear_wet": 42,
+   "echo_wet": 85
+  }
+ },
+ "november/inland": {
+  "raw": {
+   "missing": 152,
+   "clear_dry": 200,
+   "echo_dry": 149,
+   "echo_wet": 96,
+   "clear_wet": 32
+  },
+  "weighted": {
+   "missing": 2414,
+   "clear_dry": 751,
+   "echo_dry": 149,
+   "echo_wet": 96,
+   "clear_wet": 32
+  }
+ }
+}

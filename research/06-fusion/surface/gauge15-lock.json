@@ -1,0 +1,98 @@
+{
+  "probability": "log_spacetime",
+  "categorical": "time_max",
+  "models": {
+    "fixed_point_035": {
+      "type": "fixed",
+      "column": 0,
+      "threshold": 0.35
+    },
+    "point": {
+      "type": "fixed",
+      "column": 0,
+      "threshold": 0.30000000000000004
+    },
+    "spatial_mean3": {
+      "type": "fixed",
+      "column": 1,
+      "threshold": 0.30000000000000004
+    },
+    "spatial_max5": {
+      "type": "fixed",
+      "column": 2,
+      "threshold": 0.5500000000000002
+    },
+    "time_max": {
+      "type": "fixed",
+      "column": 3,
+      "threshold": 0.6000000000000001
+    },
+    "space_time_mean": {
+      "type": "fixed",
+      "column": 4,
+      "threshold": 0.5000000000000001
+    },
+    "log_point": {
+      "type": "logistic",
+      "columns": [
+        0
+      ],
+      "beta": [
+        -0.6920404971100156,
+        0.8233030939546674
+      ],
+      "threshold": 0.20000000000000004
+    },
+    "log_spacetime": {
+      "type": "logistic",
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beta": [
+        -1.189278517468447,
+        -0.37727606008392234,
+        -0.23165143125414708,
+        0.5287453974391633,
+        0.2722200308165661,
+        0.601905462367996
+      ],
+      "threshold": 0.3500000000000001
+    },
+    "log_spacetime_stations": {
+      "type": "logistic",
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "beta": [
+        -1.3889640694461542,
+        -0.3253792332023793,
+        -0.19637310373243907,
+        0.4197343626199507,
+        0.20930247075688088,
+        0.6197247759197785,
+        0.06910701213158368,
+        0.37022974279381315,
+        0.4138071042146756,
+        0.1506891193400693,
+        -0.02348707855648528,
+        0.06788455293857032
+      ],
+      "threshold": 0.20000000000000004
+    }
+  },
+  "target": "station 299 (origin+10m,origin+15m]"
+}

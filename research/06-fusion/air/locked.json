@@ -1,0 +1,1 @@
+{"name": "joint", "terms": [["airport_drytail", 0.65], ["upper_humidity", 0.03]], "selection": {"gain15": 0.0019392777541105133, "central15": 0.003061596587567661, "gain30": 0.00018835516778331618, "gain60": -0.001069382458689705}, "signal_hash": "87f30e38c12a45626325bbd1556f4f482bb2d8912d08837835004d3e57cac659"}

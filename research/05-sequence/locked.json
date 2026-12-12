@@ -1,0 +1,26 @@
+{
+  "chain": [
+    [
+      "intensity",
+      0.12
+    ],
+    [
+      "arrival",
+      0.15
+    ],
+    [
+      "fading_tail",
+      1.0
+    ]
+  ],
+  "frozen_utc": "2026-12-07T14:14:42.711374+00:00",
+  "reason": "Eight sequential development decisions; separate learned challenger failed development comparison",
+  "sha256": {
+    "loop.py": "7eb6e9b3cc7a10e3933ebf8c93b4b56bdf020ca94fb112e5302cd34dc8ea0474",
+    "features.py": "d18bb6f6332c26a89aca62e1c143deccf111d85f0c83c469f5f930f85cce03fb",
+    "rounds/08.json": "dae9f9cf26a56e424698fc826b6fc53a2d00a1a9f3e8d3e56b60d3e2d8c6174d",
+    "archive/manifest.json": "f2bdb06aaa24eec87f5967db4845b087bef1ba2c60c8b18cd2925fa0649f4d6d",
+    "archive/supplemental-manifest.json": "a0a16e1ed940ef51fa90f13d3563d3188b3a246b57462031135ea2313ae1108e",
+    "learned/dev.json": "b8e664a0efccd169ff69564ae769fec2ad3c9e9a452c49842bf10069a901b95e"
+  }
+}

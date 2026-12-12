@@ -1,0 +1,21 @@
+# Independent exact-minute replication
+
+Registered 7 December 2026 before reading new gauge outcomes or scoring. Use 19–31 January and 1–14 March 2026, inclusive, chosen as fixed 27 calendar days unused for choosing either point model. Earlier radar research covered some of the same weather with different targets. Test the locked 15-minute coastal growth model, the locked phase-radar model, and calibrated live radar at the coastal gauge. For each five-minute scan starting at least 15 minutes after the period opens, require four past scans and five individual minutes (scan+23…27) within the period. Include all origins with any positive minute, plus a deterministic one-in-thirty sample from the remaining origins. Score individual minutes with origin-level inverse sampling weights. Observe native one-minute gauge timestamps. Interpret the five targets as requests made 8–12 minutes after the scan, each with a 15-minute horizon. Use the age-10 calibration mappings that define the frozen off-grid models. Report 2-day paired calendar-block uncertainty stratified by period, per-phase scores and coverage by target stratum. Do not substitute dates or change the models after inspecting these outcomes.
+
+## Results
+
+The phase-trained model improved the pooled Brier score by 1.44% relative to the interpolated growth champion. The two-day block interval ranged from 11.81% worse to 2.63% better. Only three dates contributed any wet minute. The 14 March-panel days contained 20,160 explicitly dry gauge minutes and all 2,016 corresponding station-178 ten-minute observations were also dry. This period tested forecast behaviour during dry weather. It supplied no estimate of performance during rain. [Ten-minute archive check](cache/replication/station178-mar01-mar15.json)
+
+| Matched query minutes | Wet minutes / rainy dates | Calibrated live Brier | Growth Brier | Phase Brier | Phase gain vs growth |
+|---|---:|---:|---:|---:|---:|
+| January, all five phases (610) | 52 / 3 | .0028613 | .0028390 | .0027996 | 1.39% |
+| March, all five phases (455) | 0 / 0 | .00001365 | .00001308 | .00001124 | 14.07% |
+| Pooled on-grid (213) | 9 / 2 | .0012679 | .0012645 | .0012404 | 1.91% |
+| Pooled off-grid (852) | 43 / 3 | .0016036 | .0015892 | .0015678 | 1.35% |
+| Pooled all (1,065) | 52 / 3 | .0015365 | .0015243 | .0015023 | 1.44% |
+
+The individual phase gains were +1.65%, +0.85%, +1.91%, +1.69% and +1.34% relative to interpolated growth, in order from two minutes early to two minutes late. For the four off-grid phases together the paired interval for absolute Brier improvement was −.0000139 to +.0000704. Propagating the nearest on-grid growth probability unchanged across the four off-grid minute queries gave .0015677 Brier, essentially tied with phase training at .0015678. This transfer does not establish a reliable advantage over nearest-time forecasting at this gauge. Pooled log loss favoured phase training (.00914 versus .00947 for interpolated growth).
+
+All 20 January calendar origins with any positive target were sampled and 18 had supported radar. For all-dry origins, 104 of 113 sampled in January and 91 of 145 sampled in March had usable radar. March supplied zero wet origins. A total of 213 scans produced 1,065 verifying minutes. Scores use the frozen inverse sampling weights and describe cases with all four supported input scans. Uncertainty resamples two-day calendar blocks independently by period, grouping related minute queries and conditioning on the drawn sample of dry origins.
+
+The network collector used the IMS graphic radar archive and the IMS 299 one-minute station export. It first checked existing locally archived files for each required input; additional downloads were limited to a single simultaneous request. The ranking was frozen before selecting new dates; the registration text and lock hashes were saved before reading the new observations. All forecast fields come from the four scans ending at the origin. To reproduce, run phase_replication.py collect, followed by phase_replication.py score. [Full results, hashes and intervals by phase](phase-replication.json) · [Original registration](cache/replication/protocol.md) · [Radar availability and digests](cache/replication/transfers.jsonl)

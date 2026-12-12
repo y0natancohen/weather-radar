@@ -1,0 +1,379 @@
+{
+  "attempts": 20,
+  "start_counts": {
+    "8": 7,
+    "9": 19,
+    "10": 20,
+    "11": 20,
+    "12": 20
+  },
+  "receipt_counts": {
+    "8": 3,
+    "9": 17,
+    "10": 18,
+    "11": 18,
+    "12": 18
+  },
+  "issues": [
+    {
+      "issue": "2026-12-08T01:50:00+02:00",
+      "latest_receipt": "2026-12-07T23:48:30.408901+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T02:15:00+02:00",
+      "latest_receipt": null,
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": false,
+        "10": false,
+        "11": false,
+        "12": false
+      }
+    },
+    {
+      "issue": "2026-12-08T02:45:00+02:00",
+      "latest_receipt": "2026-12-08T00:43:34.154949+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T02:50:00+02:00",
+      "latest_receipt": "2026-12-08T00:48:04.315598+00:00",
+      "requests_started": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T03:15:00+02:00",
+      "latest_receipt": "2026-12-08T01:13:37.152492+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T03:45:00+02:00",
+      "latest_receipt": "2026-12-08T01:43:38.207557+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T04:15:00+02:00",
+      "latest_receipt": "2026-12-08T02:13:37.683374+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T04:25:00+02:00",
+      "latest_receipt": "2026-12-08T02:21:49.627448+00:00",
+      "requests_started": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T04:45:00+02:00",
+      "latest_receipt": "2026-12-08T02:43:37.109229+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T04:50:00+02:00",
+      "latest_receipt": "2026-12-08T02:48:55.729537+00:00",
+      "requests_started": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T05:15:00+02:00",
+      "latest_receipt": "2026-12-08T03:13:37.705864+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T05:20:00+02:00",
+      "latest_receipt": "2026-12-08T03:18:41.713122+00:00",
+      "requests_started": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T05:25:00+02:00",
+      "latest_receipt": "2026-12-08T03:21:16.010402+00:00",
+      "requests_started": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T05:45:00+02:00",
+      "latest_receipt": "2026-12-08T03:43:41.537883+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T06:15:00+02:00",
+      "latest_receipt": "2026-12-08T04:14:43.132028+00:00",
+      "requests_started": {
+        "8": false,
+        "9": false,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": false,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T06:25:00+02:00",
+      "latest_receipt": "2026-12-08T04:21:35.755807+00:00",
+      "requests_started": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T06:45:00+02:00",
+      "latest_receipt": "2026-12-08T04:43:38.483686+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T06:50:00+02:00",
+      "latest_receipt": "2026-12-08T04:48:51.896597+00:00",
+      "requests_started": {
+        "8": true,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T07:15:00+02:00",
+      "latest_receipt": "2026-12-08T05:13:36.804174+00:00",
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      }
+    },
+    {
+      "issue": "2026-12-08T07:45:00+02:00",
+      "latest_receipt": null,
+      "requests_started": {
+        "8": false,
+        "9": true,
+        "10": true,
+        "11": true,
+        "12": true
+      },
+      "availability": {
+        "8": false,
+        "9": false,
+        "10": false,
+        "11": false,
+        "12": false
+      }
+    }
+  ]
+}

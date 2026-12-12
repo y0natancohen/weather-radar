@@ -1,0 +1,58 @@
+{
+  "issue": "2026-12-08T02:15:00+02:00",
+  "scan": "202612080205",
+  "model_sha256": {
+    "07-point": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+    "12-departure": "cd9f059e5f0ca8c08ed1ebe404cb2ce70a23e7d4d49f984f47aea5a8d1e18446",
+    "14-dense": "72b0de4e99ae2cbb72bc74cf3b051c43c646855a303c871039cd8d79f0e06f6e"
+  },
+  "receipts": {
+    "202612080150": {
+      "request": "2026-12-08T00:13:33.124521+00:00",
+      "receipt": "2026-12-08T00:13:33.429887+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "00a868ef2573c5930bcdc3b25499851f0f04e2b7672b430abf2369a1dc03f7b0"
+    },
+    "202612080155": {
+      "request": "2026-12-08T00:13:33.124599+00:00",
+      "receipt": "2026-12-08T00:13:33.353568+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "ceed299bc5c27186f836c29814dfca08db2b9ff7b2943e86a7abc51e0f6a8203"
+    },
+    "202612080200": {
+      "request": "2026-12-08T00:13:33.354008+00:00",
+      "receipt": "2026-12-08T00:13:33.599984+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "1cf782459a702ae72b5ffa3557295f4d3241bcd2da6f2368822cbdf4dad12fdf"
+    },
+    "202612080205": {
+      "request": "2026-12-08T00:13:33.430251+00:00",
+      "receipt": "2026-12-08T00:13:33.584224+00:00",
+      "http": "404",
+      "exit_code": 0,
+      "error": "",
+      "ok": false,
+      "sha256": null
+    },
+    "gauge": {
+      "request": "2026-12-08T00:13:33.584329+00:00",
+      "receipt": "2026-12-08T00:13:33.986458+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "9300205f5cce423900db54927db2559186c62db7487df9d0881d678a493a4eb0"
+    }
+  },
+  "status": "radar unavailable at collection",
+  "recorded_at": "2026-12-08T00:13:33.987799+00:00"
+}

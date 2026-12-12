@@ -1,0 +1,67 @@
+{
+  "5": {
+    "arm": "observed",
+    "weight": 0.31508303393227866,
+    "older_weights": {
+      "fixed": 0.063247983730807,
+      "observed": 0.31508303393227866
+    },
+    "development_brier": {
+      "fixed": 0.016254218687231984,
+      "observed": 0.016097170103114542
+    },
+    "anchor_brier": 0.016315377419530066
+  },
+  "10": {
+    "arm": "fixed",
+    "weight": 0.4032408031472978,
+    "older_weights": {
+      "fixed": 0.4032408031472978,
+      "observed": 0.28679999212179647
+    },
+    "development_brier": {
+      "fixed": 0.016795785121327154,
+      "observed": 0.016924099415694407
+    },
+    "anchor_brier": 0.017071191763824035
+  },
+  "15": {
+    "arm": "fixed",
+    "weight": 0.4000618219443077,
+    "older_weights": {
+      "fixed": 0.5176501648593633,
+      "observed": 0.4805608470030389
+    },
+    "development_brier": {
+      "fixed": 0.017087631431061543,
+      "observed": 0.017120795122022005
+    },
+    "anchor_brier": 0.017170319776606286
+  },
+  "30": {
+    "arm": "fixed",
+    "weight": 0.3378638400569245,
+    "older_weights": {
+      "fixed": 0.3378638400569245,
+      "observed": 0.09283519780465967
+    },
+    "development_brier": {
+      "fixed": 0.018119252345379634,
+      "observed": 0.01819900318672063
+    },
+    "anchor_brier": 0.018238122773039548
+  },
+  "60": {
+    "arm": "observed",
+    "weight": 0.07193032745336553,
+    "older_weights": {
+      "fixed": 0.025907401388818665,
+      "observed": 0.07193032745336553
+    },
+    "development_brier": {
+      "fixed": 0.020122261558529704,
+      "observed": 0.020085447579180907
+    },
+    "anchor_brier": 0.020162280228979965
+  }
+}

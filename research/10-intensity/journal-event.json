@@ -1,0 +1,20 @@
+{
+  "id": "10/rank/conditional",
+  "time": "2026-12-07T22:47:04+02:00",
+  "stage": "selection",
+  "panel": "coast_20251222_20260118_point15_age10_ipw",
+  "model": "Normalized echo intensity",
+  "hypothesis": "Advected color rank distinguishes dry from wet ground for similar radar echo coverage.",
+  "finding": "All four adjustments lost on development. The finalist increased weighted selection Brier 0.36% versus growth. All 20 highest-probability dry minutes had a gauge increment within five minutes.",
+  "decision": "HOLD",
+  "brier": 0.010476876833043922,
+  "reference": "Calibrated growth",
+  "reference_brier": 0.010439775425829561,
+  "gain_ci": [
+    -8.368725159864962e-05,
+    -3.841314125734306e-06
+  ],
+  "n": 788,
+  "source": "research/10-intensity/RESULTS.md",
+  "next_question": "Can the recent spacing of gauge increments improve exact-minute probabilities with realistic reporting delays?"
+}

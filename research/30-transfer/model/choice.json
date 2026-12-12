@@ -1,0 +1,10 @@
+{
+  "rule": "unchanged",
+  "losses": {
+    "unchanged": 0.026713855783461714,
+    "discordant_half": 0.026881138604770143,
+    "discordant_zero": 0.027114122748961425,
+    "all_half": 0.026838437366382563,
+    "all_zero": 0.02703697388899547
+  }
+}

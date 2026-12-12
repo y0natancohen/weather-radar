@@ -1,0 +1,62 @@
+{
+  "0.05": {
+    "trajectory": {
+      "wet_hits": 16,
+      "dry_alerts": 124,
+      "missed_wet": 21
+    },
+    "adjusted": {
+      "wet_hits": 16,
+      "dry_alerts": 124,
+      "missed_wet": 21
+    }
+  },
+  "0.1": {
+    "trajectory": {
+      "wet_hits": 14,
+      "dry_alerts": 85,
+      "missed_wet": 23
+    },
+    "adjusted": {
+      "wet_hits": 14,
+      "dry_alerts": 85,
+      "missed_wet": 23
+    }
+  },
+  "0.2": {
+    "trajectory": {
+      "wet_hits": 11,
+      "dry_alerts": 58,
+      "missed_wet": 26
+    },
+    "adjusted": {
+      "wet_hits": 0,
+      "dry_alerts": 0,
+      "missed_wet": 37
+    }
+  },
+  "0.3": {
+    "trajectory": {
+      "wet_hits": 6,
+      "dry_alerts": 40,
+      "missed_wet": 31
+    },
+    "adjusted": {
+      "wet_hits": 0,
+      "dry_alerts": 0,
+      "missed_wet": 37
+    }
+  },
+  "0.5": {
+    "trajectory": {
+      "wet_hits": 0,
+      "dry_alerts": 0,
+      "missed_wet": 37
+    },
+    "adjusted": {
+      "wet_hits": 0,
+      "dry_alerts": 0,
+      "missed_wet": 37
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Final fallback calendar window
+
+The already-registered 2023–24 window cannot reach the 80% completeness threshold. The first 640 archive requests returned 639 HTTP 404 responses; no forecast scores or rainfall outcomes informed this decision. This is a different, separately reported calendar block. Fix 2 February through 29 March 2025 inclusive, immediately following the January holdout. Sample 00, 06, 12 and 18 local archive-label hours per day, dropping only the opening midnight, using all nine supported frames for each common case. The spring DST transition takes place between sampled hours. This yields 223 origins. Apply the original completeness, minimum wet days, and performance requirements. Do not replace this window. Freeze statuses and accepted file hashes before scoring.
+
+Before any fallback retrieval, reserve +20 and +25 minute scans for all 223 scheduled origins. These let the team evaluate effective lead times for delayed live data. Freeze a separate manifest and report the intersection with the core nine-frame cases. The supplemental observations cannot add cases to the primary study.

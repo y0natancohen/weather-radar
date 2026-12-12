@@ -1,0 +1,544 @@
+{
+  "frozen": "point",
+  "population": {
+    "dry": 11986,
+    "sample_dry": 380,
+    "missing": 16,
+    "wet": 73,
+    "sample_wet": 73,
+    "ambiguous": 27
+  },
+  "models": {
+    "all": {
+      "point": {
+        "csi": 0.42105263157894735,
+        "precision": 0.4827586206896552,
+        "recall": 0.7671232876712328,
+        "first_recall": 0.7333333333333333,
+        "ongoing_recall": 0.7758620689655172,
+        "hits": 56.0,
+        "FP_weighted": 60.0,
+        "misses": 17.0,
+        "fp_sample": 2,
+        "first_hits": 11,
+        "first_total": 15,
+        "CIs_csi_first_recall_precision": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "n": 400,
+        "wet": 73
+      },
+      "upstream:0:0.3:0.5": {
+        "csi": 0.3803680981595092,
+        "precision": 0.40789473684210525,
+        "recall": 0.8493150684931506,
+        "first_recall": 0.8,
+        "ongoing_recall": 0.8620689655172413,
+        "hits": 62.0,
+        "FP_weighted": 90.0,
+        "misses": 11.0,
+        "fp_sample": 3,
+        "first_hits": 12,
+        "first_total": 15,
+        "CIs_csi_first_recall_precision": [
+          [
+            -0.04899809858124904,
+            0.5
+          ],
+          [
+            0.0,
+            0.09090909090909083
+          ],
+          [
+            -0.07976071784646066,
+            0.0
+          ]
+        ],
+        "n": 400,
+        "wet": 73
+      },
+      "pooled": {
+        "csi": 0.5922330097087378,
+        "precision": 0.6703296703296703,
+        "recall": 0.8356164383561644,
+        "first_recall": 0.8,
+        "ongoing_recall": 0.8448275862068966,
+        "hits": 61.0,
+        "FP_weighted": 30.0,
+        "misses": 12.0,
+        "fp_sample": 1,
+        "first_hits": 12,
+        "first_total": 15,
+        "CIs_csi_first_recall_precision": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.09090909090909083
+          ],
+          [
+            0.0,
+            0.19298245614035087
+          ]
+        ],
+        "n": 400,
+        "wet": 73
+      },
+      "union": {
+        "csi": 0.46616541353383456,
+        "precision": 0.5081967213114754,
+        "recall": 0.8493150684931506,
+        "first_recall": 0.8,
+        "ongoing_recall": 0.8620689655172413,
+        "hits": 62.0,
+        "FP_weighted": 60.0,
+        "misses": 11.0,
+        "fp_sample": 2,
+        "first_hits": 12,
+        "first_total": 15,
+        "CIs_csi_first_recall_precision": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.09090909090909083
+          ],
+          [
+            0.0,
+            0.032015708503417825
+          ]
+        ],
+        "n": 400,
+        "wet": 73
+      }
+    },
+    "exclude_prior_3h": {
+      "point": {
+        "csi": 0.4122137404580153,
+        "precision": 0.47368421052631576,
+        "recall": 0.7605633802816901,
+        "first_recall": 0.7142857142857143,
+        "ongoing_recall": 0.7719298245614035,
+        "hits": 54.0,
+        "FP_weighted": 60.0,
+        "misses": 17.0,
+        "fp_sample": 2,
+        "first_hits": 10,
+        "first_total": 14,
+        "CIs_csi_first_recall_precision": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "n": 387,
+        "wet": 71
+      },
+      "upstream:0:0.3:0.5": {
+        "csi": 0.37267080745341613,
+        "precision": 0.4,
+        "recall": 0.8450704225352113,
+        "first_recall": 0.7857142857142857,
+        "ongoing_recall": 0.8596491228070176,
+        "hits": 60.0,
+        "FP_weighted": 90.0,
+        "misses": 11.0,
+        "fp_sample": 3,
+        "first_hits": 11,
+        "first_total": 14,
+        "CIs_csi_first_recall_precision": [
+          [
+            -0.04789608305331261,
+            0.5
+          ],
+          [
+            0.0,
+            0.09999999999999998
+          ],
+          [
+            -0.07878511075588035,
+            0.0
+          ]
+        ],
+        "n": 387,
+        "wet": 71
+      },
+      "pooled": {
+        "csi": 0.5841584158415841,
+        "precision": 0.6629213483146067,
+        "recall": 0.8309859154929577,
+        "first_recall": 0.7857142857142857,
+        "ongoing_recall": 0.8421052631578947,
+        "hits": 59.0,
+        "FP_weighted": 30.0,
+        "misses": 12.0,
+        "fp_sample": 1,
+        "first_hits": 11,
+        "first_total": 14,
+        "CIs_csi_first_recall_precision": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.09999999999999998
+          ],
+          [
+            0.0,
+            0.19480519480519476
+          ]
+        ],
+        "n": 387,
+        "wet": 71
+      },
+      "union": {
+        "csi": 0.4580152671755725,
+        "precision": 0.5,
+        "recall": 0.8450704225352113,
+        "first_recall": 0.7857142857142857,
+        "ongoing_recall": 0.8596491228070176,
+        "hits": 60.0,
+        "FP_weighted": 60.0,
+        "misses": 11.0,
+        "fp_sample": 2,
+        "first_hits": 11,
+        "first_total": 14,
+        "CIs_csi_first_recall_precision": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.09999999999999998
+          ],
+          [
+            0.0,
+            0.033034620346383735
+          ]
+        ],
+        "n": 387,
+        "wet": 71
+      }
+    }
+  },
+  "reliability": {
+    "point": [
+      {
+        "bounds": [
+          0,
+          0.05
+        ],
+        "observations": 320,
+        "dates": 42,
+        "wet": 2,
+        "forecast": 0.0004490996207706505,
+        "observed": 0.00020959966464053657
+      },
+      {
+        "bounds": [
+          0.05,
+          0.15
+        ],
+        "observations": 7,
+        "dates": 4,
+        "wet": 3,
+        "forecast": 0.08897603921047072,
+        "observed": 0.024390243902439025
+      },
+      {
+        "bounds": [
+          0.15,
+          0.3
+        ],
+        "observations": 11,
+        "dates": 3,
+        "wet": 9,
+        "forecast": 0.17372377346391263,
+        "observed": 0.13043478260869565
+      },
+      {
+        "bounds": [
+          0.3,
+          0.5
+        ],
+        "observations": 8,
+        "dates": 2,
+        "wet": 7,
+        "forecast": 0.3311088576510146,
+        "observed": 0.1891891891891892
+      },
+      {
+        "bounds": [
+          0.5,
+          0.75
+        ],
+        "observations": 19,
+        "dates": 2,
+        "wet": 18,
+        "forecast": 0.6305618546903133,
+        "observed": 0.375
+      },
+      {
+        "bounds": [
+          0.75,
+          1
+        ],
+        "observations": 35,
+        "dates": 2,
+        "wet": 34,
+        "forecast": 0.8810836877673864,
+        "observed": 0.53125
+      }
+    ],
+    "pooled": [
+      {
+        "bounds": [
+          0,
+          0.05
+        ],
+        "observations": 321,
+        "dates": 42,
+        "wet": 2,
+        "forecast": 0.008285311393658826,
+        "observed": 0.0002089427496865859
+      },
+      {
+        "bounds": [
+          0.05,
+          0.15
+        ],
+        "observations": 8,
+        "dates": 4,
+        "wet": 4,
+        "forecast": 0.0868064861968234,
+        "observed": 0.03225806451612903
+      },
+      {
+        "bounds": [
+          0.15,
+          0.3
+        ],
+        "observations": 6,
+        "dates": 2,
+        "wet": 4,
+        "forecast": 0.19516150998122017,
+        "observed": 0.0625
+      },
+      {
+        "bounds": [
+          0.3,
+          0.5
+        ],
+        "observations": 12,
+        "dates": 2,
+        "wet": 11,
+        "forecast": 0.33377213473767264,
+        "observed": 0.2682926829268293
+      },
+      {
+        "bounds": [
+          0.5,
+          0.75
+        ],
+        "observations": 31,
+        "dates": 2,
+        "wet": 30,
+        "forecast": 0.6648668232012818,
+        "observed": 0.5
+      },
+      {
+        "bounds": [
+          0.75,
+          1
+        ],
+        "observations": 22,
+        "dates": 1,
+        "wet": 22,
+        "forecast": 0.8879607862447361,
+        "observed": 1.0
+      }
+    ]
+  },
+  "all_first": 15,
+  "changed": {
+    "point": [],
+    "upstream:0:0.3:0.5": [
+      {
+        "stamp": "202610292345",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611070525",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 19.6
+      },
+      {
+        "stamp": "202611070800",
+        "wet": false,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.1
+      },
+      {
+        "stamp": "202611071020",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611072020",
+        "wet": true,
+        "onset": true,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611072120",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.1
+      },
+      {
+        "stamp": "202611072325",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.5
+      }
+    ],
+    "pooled": [
+      {
+        "stamp": "202610292345",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611070245",
+        "wet": true,
+        "onset": false,
+        "alert": false,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611070525",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 19.6
+      },
+      {
+        "stamp": "202611071020",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611072020",
+        "wet": true,
+        "onset": true,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611072055",
+        "wet": false,
+        "onset": false,
+        "alert": false,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611072120",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.1
+      },
+      {
+        "stamp": "202611072325",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.5
+      }
+    ],
+    "union": [
+      {
+        "stamp": "202610292345",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611070525",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 19.6
+      },
+      {
+        "stamp": "202611071020",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611072020",
+        "wet": true,
+        "onset": true,
+        "alert": true,
+        "prior_coast_rain30mm": 0.0
+      },
+      {
+        "stamp": "202611072120",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.1
+      },
+      {
+        "stamp": "202611072325",
+        "wet": true,
+        "onset": false,
+        "alert": true,
+        "prior_coast_rain30mm": 0.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "end_exclusive": "2025-04-01T00:00:00+03:00",
+  "fetched_status": {
+    "404": 45,
+    "ok": 6342,
+    "unsupported": 189
+  },
+  "possible_sequences": {
+    "final_named_quartets": 8118,
+    "initial_named_quartets": 1288,
+    "possible_origins_within_month": 8910
+  },
+  "preexisting": 2340,
+  "publicly_documented": "Last month via permissioned product download; historical bulk on request.",
+  "schedule": 8916,
+  "sha256_records": "external-cache/receipts.jsonl",
+  "source": "https://ims.gov.il/en/node/179",
+  "standalone_png_metadata": {
+    "202101151200": "000",
+    "202103151200": "404",
+    "202110151200": "404",
+    "202201151200": "404",
+    "202203151200": "404",
+    "202210151200": "404",
+    "202301151200": "000",
+    "202303151200": "000",
+    "202310151200": "404",
+    "202401151200": "404",
+    "202403151200": "000",
+    "202410151200": "000",
+    "202501151200": "200",
+    "202503151200": "200",
+    "202510151200": "000",
+    "202601151200": "200",
+    "202603151200": "000",
+    "202610151200": "000"
+  },
+  "start": "2025-03-01T00:00:00+02:00",
+  "valid_new": 6342,
+  "validated_metadata": {
+    "202101151200": {
+      "exit": 0,
+      "status": "404"
+    },
+    "202103151200": {
+      "exit": 28,
+      "status": "000"
+    },
+    "202110151200": {
+      "exit": 28,
+      "status": "000"
+    },
+    "202201151200": {
+      "exit": 0,
+      "status": "404"
+    },
+    "202203151200": {
+      "exit": 28,
+      "status": "000"
+    },
+    "202210151200": {
+      "exit": 0,
+      "status": "404"
+    },
+    "202301151200": {
+      "exit": 0,
+      "status": "404"
+    },
+    "202303151200": {
+      "exit": 0,
+      "status": "404"
+    },
+    "202310151200": {
+      "exit": 0,
+      "status": "404"
+    },
+    "202401151200": {
+      "exit": 0,
+      "status": "404"
+    },
+    "202403151200": {
+      "exit": 28,
+      "status": "000"
+    },
+    "202410151200": {
+      "exit": 0,
+      "sha256": "045fa34fde0cc92be196760ac09794ff4b8ba997c8f7df3a3efe4cefc2f32cba",
+      "status": "ok"
+    },
+    "202501151200": {
+      "exit": 0,
+      "sha256": "e2c8e78f0cfd943fffbfa27c6dbdc1c1f673da2547aaca7354309155259de4f5",
+      "status": "ok"
+    },
+    "202503151200": {
+      "exit": 0,
+      "sha256": "a163ac696f89f3b735da10595f2a6c755cb0663524e99de124a12dcd0dd0a0ef",
+      "status": "ok"
+    },
+    "202510151200": {
+      "exit": 0,
+      "sha256": "27531f81cdf1a87543e06affaf9c6d727e5f0051a7d085cac3225ef0c7fab3f3",
+      "status": "ok"
+    },
+    "202601151200": {
+      "exit": 0,
+      "sha256": "0df0da404dcc31720c14ddad803daebae59217b8fd9f5362ae19ceca7a1dc56e",
+      "status": "ok"
+    },
+    "202603151200": {
+      "exit": 0,
+      "sha256": "64b059c5834935aa249b815b914d3c6fef98f5b1d24c1ad42556bd5bed6bc2b7",
+      "status": "ok"
+    },
+    "202610151200": {
+      "exit": 0,
+      "sha256": "bb5f2ee82412b3f9aa526df74fbfbb2a0e86f6a0336c45dcdcf54a9dbd95f37d",
+      "status": "ok"
+    }
+  }
+}

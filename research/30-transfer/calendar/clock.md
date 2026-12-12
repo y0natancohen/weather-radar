@@ -1,0 +1,3 @@
+## Identical radar filenames during the clock change
+
+The frozen first eligible calendar spans October 7 through November 3, 2024 (inclusive). Jerusalem clocks turned back on October 27. Both occurrences of a repeated civil timestamp produce the same IMS radar filename. Before inspecting any gauge outcomes for this calendar, exclude scheduled origins whenever any required radar file has an ambiguous local label, or the +15 verification time reconstructed by the evaluator differs from the UTC target. Record affected counts separately. Exact-minute gauge outcomes are decoded using fixed UTC+2 and retain their identity.

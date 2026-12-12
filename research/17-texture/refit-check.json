@@ -1,0 +1,56 @@
+{
+  "train_old": {
+    "older_fit": {
+      "brier": 0.008141735122651667,
+      "skill": 0.04844480802429052,
+      "worst_day": "20241220",
+      "best_day": "20241231",
+      "dates_worse": 7,
+      "dates_better": 11
+    },
+    "combined_fit": {
+      "brier": 0.008164025475843249,
+      "skill": 0.045839650648019425,
+      "worst_day": "20241220",
+      "best_day": "20241231",
+      "dates_worse": 7,
+      "dates_better": 11
+    }
+  },
+  "train": {
+    "older_fit": {
+      "brier": 0.0166899062956591,
+      "skill": 0.027979297252327617,
+      "worst_day": "20251211",
+      "best_day": "20251125",
+      "dates_worse": 4,
+      "dates_better": 8
+    },
+    "combined_fit": {
+      "brier": 0.01669154538601412,
+      "skill": 0.027883836575045895,
+      "worst_day": "20251211",
+      "best_day": "20251125",
+      "dates_worse": 5,
+      "dates_better": 7
+    }
+  },
+  "selection": {
+    "older_fit": {
+      "brier": 0.010686159610591434,
+      "skill": -0.02360052536688495,
+      "worst_day": "20260112",
+      "best_day": "20251227",
+      "dates_worse": 10,
+      "dates_better": 3
+    },
+    "combined_fit": {
+      "brier": 0.010694019667624826,
+      "skill": -0.02435342058855272,
+      "worst_day": "20260101",
+      "best_day": "20251227",
+      "dates_worse": 10,
+      "dates_better": 3
+    }
+  }
+}

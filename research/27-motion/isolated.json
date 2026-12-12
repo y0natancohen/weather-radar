@@ -1,0 +1,47 @@
+{
+  "periods": [
+    "winter",
+    "january",
+    "february",
+    "march"
+  ],
+  "dropped_incomplete_21_min_from_three_min_support": 368,
+  "strata": {
+    "neither": {
+      "n": 26117,
+      "wet": 7,
+      "wet_dates": 5,
+      "observed": 0.0002680246582685607,
+      "mean_probability": 0.004537726516066281,
+      "wet_mean_probability": 0.12400645796450482,
+      "growth_brier": 0.00043796514713723936
+    },
+    "after": {
+      "n": 207,
+      "wet": 16,
+      "wet_dates": 13,
+      "observed": 0.07729468599033816,
+      "mean_probability": 0.09514474580561605,
+      "wet_mean_probability": 0.1656269782263762,
+      "growth_brier": 0.07753597722601441
+    },
+    "both": {
+      "n": 300,
+      "wet": 148,
+      "wet_dates": 21,
+      "observed": 0.49333333333333335,
+      "mean_probability": 0.2575313475156893,
+      "wet_mean_probability": 0.28060109349407136,
+      "growth_brier": 0.3166260759114734
+    },
+    "before": {
+      "n": 202,
+      "wet": 10,
+      "wet_dates": 7,
+      "observed": 0.04950495049504951,
+      "mean_probability": 0.04955779624036087,
+      "wet_mean_probability": 0.056271451390357795,
+      "growth_brier": 0.05541088458003285
+    }
+  }
+}

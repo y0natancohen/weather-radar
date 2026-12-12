@@ -1,0 +1,76 @@
+{
+ "february": {
+  "5": {
+   "weighted_coverage": 0.7980202686778223,
+   "fallback_wet": 1,
+   "reference_brier": 0.0019425009217679712,
+   "growth_brier": 0.0018014139494958552,
+   "skill": 0.07263161149169772
+  },
+  "10": {
+   "weighted_coverage": 0.7980202686778223,
+   "fallback_wet": 1,
+   "reference_brier": 0.0020774114293743732,
+   "growth_brier": 0.0019239310584109883,
+   "skill": 0.07388058465125824
+  },
+  "15": {
+   "weighted_coverage": 0.7980202686778223,
+   "fallback_wet": 1,
+   "reference_brier": 0.002218925726490896,
+   "growth_brier": 0.002072987034122451,
+   "skill": 0.06576997626650571
+  },
+  "30": {
+   "weighted_coverage": 0.7980202686778223,
+   "fallback_wet": 0,
+   "reference_brier": 0.0023145913197030106,
+   "growth_brier": 0.0021863852740043955,
+   "skill": 0.05539035967484118
+  },
+  "60": {
+   "weighted_coverage": 0.7980202686778223,
+   "fallback_wet": 0,
+   "reference_brier": 0.003407369829373833,
+   "growth_brier": 0.003940366910055469,
+   "skill": -0.1564247813920403
+  }
+ },
+ "november": {
+  "5": {
+   "weighted_coverage": 0.9120296767355591,
+   "fallback_wet": 1,
+   "reference_brier": 0.030991843822537172,
+   "growth_brier": 0.028975914081806418,
+   "skill": 0.06504710569252337
+  },
+  "10": {
+   "weighted_coverage": 0.9120296767355591,
+   "fallback_wet": 0,
+   "reference_brier": 0.029394910350076766,
+   "growth_brier": 0.029177086379109048,
+   "skill": 0.007410261449127042
+  },
+  "15": {
+   "weighted_coverage": 0.9120296767355591,
+   "fallback_wet": 0,
+   "reference_brier": 0.02907269099414053,
+   "growth_brier": 0.0283272175656549,
+   "skill": 0.025641707148329584
+  },
+  "30": {
+   "weighted_coverage": 0.9120296767355591,
+   "fallback_wet": 0,
+   "reference_brier": 0.03259678821932179,
+   "growth_brier": 0.03193167043428971,
+   "skill": 0.020404396303002503
+  },
+  "60": {
+   "weighted_coverage": 0.9120296767355591,
+   "fallback_wet": 0,
+   "reference_brier": 0.03758912832967197,
+   "growth_brier": 0.03656897938137525,
+   "skill": 0.02713946807570533
+  }
+ }
+}

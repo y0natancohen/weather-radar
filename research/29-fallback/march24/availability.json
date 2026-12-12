@@ -1,0 +1,16 @@
+{
+  "files": {
+    "minute-202403040000-202403110000.json.gz": "133df79186aa039234adc51cd29df656bdf12643e2b16536d8c4ef08eae8c51e",
+    "minute-202403110000-202403180000.json.gz": "a8fe1b5ba514faa17ff2bcf125bd4dc261ae429ee1a86b693160b772b0093fe8",
+    "minute-202403180000-202403250000.json.gz": "f2cbf4dd8feb3be64896561a17653f2daeb0c4c29b699cd57e6e230ffa2767c9",
+    "minute-202403250000-202403312300.json.gz": "4486687794b7d5dd70d7b3be42d2bd84daf2724fe4f496bff8260f6b4380f63a"
+  },
+  "planned": 8044,
+  "known": 8042,
+  "wet": 17,
+  "wet_dates": [
+    "2024-03-18",
+    "2024-03-19"
+  ],
+  "sampled": 289
+}

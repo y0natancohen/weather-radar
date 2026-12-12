@@ -1,0 +1,115 @@
+{
+  "period": "2026-02-01 through 2026-02-28 Asia/Jerusalem",
+  "known_minutes": 40320,
+  "all_wet_minutes": 129,
+  "all_wet_five_minute_timestamps": [
+    "202602030530",
+    "202602030535",
+    "202602030545",
+    "202602030550",
+    "202602030555",
+    "202602030600",
+    "202602030610",
+    "202602030615",
+    "202602030625",
+    "202602031045",
+    "202602032020",
+    "202602231855",
+    "202602231910",
+    "202602232255",
+    "202602232300",
+    "202602232305",
+    "202602232310",
+    "202602232315",
+    "202602240025",
+    "202602240035",
+    "202602240045",
+    "202602240050",
+    "202602240055",
+    "202602240440",
+    "202602240550",
+    "202602240555",
+    "202602241345"
+  ],
+  "episodes_six_hour_gap": [
+    {
+      "first": "202602030530",
+      "last": "202602031104",
+      "wet_minutes": 47,
+      "wet_grid": 10
+    },
+    {
+      "first": "202602032020",
+      "last": "202602032021",
+      "wet_minutes": 2,
+      "wet_grid": 1
+    },
+    {
+      "first": "202602231851",
+      "last": "202602240601",
+      "wet_minutes": 62,
+      "wet_grid": 15
+    },
+    {
+      "first": "202602241343",
+      "last": "202602241357",
+      "wet_minutes": 9,
+      "wet_grid": 1
+    },
+    {
+      "first": "202602242047",
+      "last": "202602242102",
+      "wet_minutes": 3,
+      "wet_grid": 0
+    },
+    {
+      "first": "202602270221",
+      "last": "202602270649",
+      "wet_minutes": 6,
+      "wet_grid": 0
+    }
+  ],
+  "clock": "Replicate phase07 eligibility over all leads: scan plus 10m issue age, +15 target; 15m earlier radar and all original target horizons inside February.",
+  "eligible": 8047,
+  "sampled": 395,
+  "previous_exact15_scored": 334,
+  "previous_scored_wet": 26,
+  "prior_dense_supported_scans": {
+    "15-census": 0,
+    "16-forward": 0
+  },
+  "prior_development_selection_supported_scans": {
+    "train": 0,
+    "train_old": 0,
+    "selection": 0
+  },
+  "frame_counts": {
+    "unresolved": 3028,
+    "available": 4262,
+    "previously_unavailable": 760
+  },
+  "clock_counts": {
+    "all": {
+      "previously_unavailable": 1340,
+      "available": 2173,
+      "unresolved": 4534
+    },
+    "wet": {
+      "available": 26,
+      "previously_unavailable": 1
+    },
+    "prior_scored": {
+      "available": 334
+    },
+    "additional": {
+      "previously_unavailable": 1340,
+      "available": 1839,
+      "unresolved": 4534
+    },
+    "additional_wet": {
+      "previously_unavailable": 1
+    }
+  },
+  "bytes_per_local_frame_median": 2397.0,
+  "estimated_unresolved_bytes_at_local_median": 7258116.0
+}

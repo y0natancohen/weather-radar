@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "winter_2023": {
+      "missing": 8058,
+      "checked": 6,
+      "matched": 6,
+      "wet_ten_minute": 6
+    }
+  },
+  "reconstruction": {
+    "matched_dry": 7801,
+    "matched_wet": 263,
+    "missing": 0,
+    "mismatch": 0,
+    "imputed_zero": 79819
+  },
+  "files": {
+    "ten-minute-202301020000-202301090000.json.gz": "c00ed96e34d6b67e2875bee339ede549f61ea288af3cfa5783959fdbaa58d19e",
+    "ten-minute-202301090000-202301160000.json.gz": "5924f3e0ce507fba8318df5904c51c99acb2ec6040a5780bb9a48b95bd0a6a3f",
+    "ten-minute-202301160000-202301230000.json.gz": "9a456cdb760fe166864d8420b700b93f45b519bd59939ebc1058074ce86276c9",
+    "ten-minute-202301230000-202301300000.json.gz": "1e6d731c3d2c58a44fbe35f7b268a0bdda542d5c9fafa6412a858c866e481c72",
+    "ten-minute-202301300000-202302060000.json.gz": "2dabf267b98b1505fbcce4b68aec5425b6c25f7b573411270deda22b6b6663fd",
+    "ten-minute-202302060000-202302130000.json.gz": "e52eb7584a3eb371eb25b5bdbba8072281ec081f71df08a81cd15538750deda3",
+    "ten-minute-202302130000-202302200000.json.gz": "5e2e7a6ef650ff537c5f5d6303dfb01c21b7aa31b98ed1fd86f0c4ffd7490f36",
+    "ten-minute-202302200000-202302270000.json.gz": "79d8da36d38c9dea91cda3245e2beafc6d1c959638ccbc2f1dbd5d572d8baf61"
+  }
+}

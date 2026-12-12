@@ -1,0 +1,4228 @@
+{
+  "predictions_sha256": "d3122d9badd06c1f408f00e7c4f1ff1fdf28fe24781e1c1b226fa284d85fa1f1",
+  "manifest_sha256": "e0ce10ea483d33c99ea35b2b3495e9488ca44dafd33a344520712b6ae3feae05",
+  "earlier_manifest_sha256": "7ba2ff36f8c6f5b4f08027e4d0e20900b7776648f6f7a9f6949f8b1933831929",
+  "model_sha256": "cd9f059e5f0ca8c08ed1ebe404cb2ce70a23e7d4d49f984f47aea5a8d1e18446",
+  "radar_calibration_sha256": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+  "coverage": {
+    "scheduled": 16111,
+    "observed": 16110,
+    "radar": 14625,
+    "paired": 14624,
+    "complete_gauge_history": 14757,
+    "wet_observed": 154,
+    "wet_paired": 147
+  },
+  "by_stratum": {
+    "dry_missing_history": {
+      "scheduled": 1348,
+      "observed": 1348,
+      "radar": 1196,
+      "paired": 1196,
+      "complete_gauge_history": 0,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "dry_no_recent_rain": {
+      "scheduled": 13677,
+      "observed": 13677,
+      "radar": 12382,
+      "paired": 12382,
+      "complete_gauge_history": 13677,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "dry_recent_rain": {
+      "scheduled": 931,
+      "observed": 931,
+      "radar": 899,
+      "paired": 899,
+      "complete_gauge_history": 931,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "missing_target": {
+      "scheduled": 1,
+      "observed": 0,
+      "radar": 1,
+      "paired": 0,
+      "complete_gauge_history": 1,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "wet": {
+      "scheduled": 154,
+      "observed": 154,
+      "radar": 147,
+      "paired": 147,
+      "complete_gauge_history": 148,
+      "wet_observed": 154,
+      "wet_paired": 147
+    }
+  },
+  "by_date": {
+    "2025-01-05": {
+      "scheduled": 271,
+      "observed": 271,
+      "radar": 267,
+      "paired": 267,
+      "complete_gauge_history": 262,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-06": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 272,
+      "paired": 272,
+      "complete_gauge_history": 242,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-07": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 240,
+      "paired": 240,
+      "complete_gauge_history": 217,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-08": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 255,
+      "paired": 255,
+      "complete_gauge_history": 252,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-09": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 237,
+      "paired": 237,
+      "complete_gauge_history": 248,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-10": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 257,
+      "paired": 257,
+      "complete_gauge_history": 288,
+      "wet_observed": 5,
+      "wet_paired": 5
+    },
+    "2025-01-11": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 288,
+      "paired": 288,
+      "complete_gauge_history": 220,
+      "wet_observed": 1,
+      "wet_paired": 1
+    },
+    "2025-01-12": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 276,
+      "paired": 276,
+      "complete_gauge_history": 276,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-13": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 268,
+      "paired": 268,
+      "complete_gauge_history": 276,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-14": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 261,
+      "paired": 261,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-15": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 239,
+      "paired": 239,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-16": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 255,
+      "paired": 255,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-17": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 276,
+      "paired": 276,
+      "complete_gauge_history": 276,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-18": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 227,
+      "paired": 227,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-19": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 247,
+      "paired": 247,
+      "complete_gauge_history": 228,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-20": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 253,
+      "paired": 253,
+      "complete_gauge_history": 253,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-21": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 244,
+      "paired": 244,
+      "complete_gauge_history": 263,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-22": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 279,
+      "paired": 279,
+      "complete_gauge_history": 216,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-23": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 288,
+      "paired": 288,
+      "complete_gauge_history": 276,
+      "wet_observed": 14,
+      "wet_paired": 14
+    },
+    "2025-01-24": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 284,
+      "paired": 284,
+      "complete_gauge_history": 258,
+      "wet_observed": 11,
+      "wet_paired": 11
+    },
+    "2025-01-25": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 288,
+      "paired": 288,
+      "complete_gauge_history": 236,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-26": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 280,
+      "paired": 280,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-27": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 280,
+      "paired": 280,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-28": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 264,
+      "paired": 264,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-29": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 219,
+      "paired": 219,
+      "complete_gauge_history": 264,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-30": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 231,
+      "paired": 231,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-01-31": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 267,
+      "paired": 267,
+      "complete_gauge_history": 276,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-01": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 275,
+      "paired": 275,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-02": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 244,
+      "paired": 244,
+      "complete_gauge_history": 264,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-03": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 274,
+      "paired": 274,
+      "complete_gauge_history": 196,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-04": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 252,
+      "paired": 252,
+      "complete_gauge_history": 252,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-05": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 271,
+      "paired": 271,
+      "complete_gauge_history": 200,
+      "wet_observed": 8,
+      "wet_paired": 8
+    },
+    "2025-02-06": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 282,
+      "paired": 282,
+      "complete_gauge_history": 264,
+      "wet_observed": 13,
+      "wet_paired": 13
+    },
+    "2025-02-07": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 284,
+      "paired": 284,
+      "complete_gauge_history": 288,
+      "wet_observed": 12,
+      "wet_paired": 12
+    },
+    "2025-02-08": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 259,
+      "paired": 259,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-09": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 225,
+      "paired": 225,
+      "complete_gauge_history": 279,
+      "wet_observed": 11,
+      "wet_paired": 4
+    },
+    "2025-02-10": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 288,
+      "paired": 288,
+      "complete_gauge_history": 285,
+      "wet_observed": 20,
+      "wet_paired": 20
+    },
+    "2025-02-11": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 288,
+      "paired": 288,
+      "complete_gauge_history": 288,
+      "wet_observed": 17,
+      "wet_paired": 17
+    },
+    "2025-02-12": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 284,
+      "paired": 284,
+      "complete_gauge_history": 288,
+      "wet_observed": 23,
+      "wet_paired": 23
+    },
+    "2025-02-13": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 269,
+      "paired": 269,
+      "complete_gauge_history": 240,
+      "wet_observed": 1,
+      "wet_paired": 1
+    },
+    "2025-02-14": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 227,
+      "paired": 227,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-15": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 241,
+      "paired": 241,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-16": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 271,
+      "paired": 271,
+      "complete_gauge_history": 238,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-17": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 256,
+      "paired": 256,
+      "complete_gauge_history": 252,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-18": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 219,
+      "paired": 219,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-19": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 276,
+      "paired": 276,
+      "complete_gauge_history": 288,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-20": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 288,
+      "paired": 288,
+      "complete_gauge_history": 276,
+      "wet_observed": 4,
+      "wet_paired": 4
+    },
+    "2025-02-21": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 284,
+      "paired": 284,
+      "complete_gauge_history": 276,
+      "wet_observed": 4,
+      "wet_paired": 4
+    },
+    "2025-02-22": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 288,
+      "paired": 288,
+      "complete_gauge_history": 276,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-23": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 284,
+      "paired": 284,
+      "complete_gauge_history": 276,
+      "wet_observed": 4,
+      "wet_paired": 4
+    },
+    "2025-02-24": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 284,
+      "paired": 284,
+      "complete_gauge_history": 264,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-25": {
+      "scheduled": 288,
+      "observed": 287,
+      "radar": 251,
+      "paired": 250,
+      "complete_gauge_history": 220,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-26": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 247,
+      "paired": 247,
+      "complete_gauge_history": 184,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-27": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 158,
+      "paired": 158,
+      "complete_gauge_history": 264,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-02-28": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 250,
+      "paired": 250,
+      "complete_gauge_history": 264,
+      "wet_observed": 0,
+      "wet_paired": 0
+    },
+    "2025-03-01": {
+      "scheduled": 288,
+      "observed": 288,
+      "radar": 264,
+      "paired": 264,
+      "complete_gauge_history": 264,
+      "wet_observed": 6,
+      "wet_paired": 6
+    }
+  },
+  "census": {
+    "n": 14624,
+    "wet": 147,
+    "n_supported": 13422,
+    "n_onset": 11,
+    "wet_days": 16,
+    "observed": 0.010051969365426695,
+    "scores": {
+      "growth": {
+        "brier": 0.0071195630901412475,
+        "nll": 0.02637446663149613,
+        "mean_p": 0.01139525732613988,
+        "wet_contribution": 0.00520890193484034,
+        "dry_contribution": 0.0019106611553009077,
+        "onset_brier": 0.6795342982263309,
+        "calibration": [
+          {
+            "lo": 0.0,
+            "hi": 0.01,
+            "n": 13887,
+            "mass": 13887.0,
+            "forecast": 0.0029148233668589074,
+            "observed": 0.0005760783466551451
+          },
+          {
+            "lo": 0.01,
+            "hi": 0.025,
+            "n": 208,
+            "mass": 208.0,
+            "forecast": 0.015675104093950922,
+            "observed": 0.038461538461538464
+          },
+          {
+            "lo": 0.025,
+            "hi": 0.05,
+            "n": 110,
+            "mass": 110.0,
+            "forecast": 0.03591581836818885,
+            "observed": 0.03636363636363636
+          },
+          {
+            "lo": 0.05,
+            "hi": 0.1,
+            "n": 88,
+            "mass": 88.0,
+            "forecast": 0.07202152469777423,
+            "observed": 0.125
+          },
+          {
+            "lo": 0.1,
+            "hi": 0.2,
+            "n": 101,
+            "mass": 101.0,
+            "forecast": 0.15183444842058305,
+            "observed": 0.24752475247524752
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 113,
+            "mass": 113.0,
+            "forecast": 0.28939367780916336,
+            "observed": 0.3274336283185841
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 76,
+            "mass": 76.0,
+            "forecast": 0.5040761062206629,
+            "observed": 0.40789473684210525
+          },
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "n": 41,
+            "mass": 41.0,
+            "forecast": 0.6407435668480128,
+            "observed": 0.5609756097560976
+          }
+        ]
+      },
+      "live": {
+        "brier": 0.007168743721232488,
+        "nll": 0.027449486959754417,
+        "mean_p": 0.012202154582203388,
+        "wet_contribution": 0.0051019939743228776,
+        "dry_contribution": 0.0020667497469096094,
+        "onset_brier": 0.6302512311629035,
+        "calibration": [
+          {
+            "lo": 0.0,
+            "hi": 0.01,
+            "n": 13979,
+            "mass": 13979.0,
+            "forecast": 0.003276259874549205,
+            "observed": 0.0009299663781386366
+          },
+          {
+            "lo": 0.01,
+            "hi": 0.025,
+            "n": 135,
+            "mass": 135.0,
+            "forecast": 0.016060465364531106,
+            "observed": 0.02962962962962963
+          },
+          {
+            "lo": 0.025,
+            "hi": 0.05,
+            "n": 87,
+            "mass": 87.0,
+            "forecast": 0.03557000938691935,
+            "observed": 0.12643678160919541
+          },
+          {
+            "lo": 0.05,
+            "hi": 0.1,
+            "n": 73,
+            "mass": 73.0,
+            "forecast": 0.07111971198547369,
+            "observed": 0.0684931506849315
+          },
+          {
+            "lo": 0.1,
+            "hi": 0.2,
+            "n": 71,
+            "mass": 71.0,
+            "forecast": 0.15064337562911628,
+            "observed": 0.15492957746478872
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 130,
+            "mass": 130.0,
+            "forecast": 0.3045635960440097,
+            "observed": 0.2923076923076923
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 149,
+            "mass": 149.0,
+            "forecast": 0.48256397350749847,
+            "observed": 0.436241610738255
+          }
+        ]
+      },
+      "challenger": {
+        "brier": 0.006819582448936091,
+        "nll": 0.024772770476700966,
+        "mean_p": 0.012375376779991096,
+        "wet_contribution": 0.0045603783131882274,
+        "dry_contribution": 0.002259204135747864,
+        "onset_brier": 0.6908525375930478,
+        "calibration": [
+          {
+            "lo": 0.0,
+            "hi": 0.01,
+            "n": 13930,
+            "mass": 13930.0,
+            "forecast": 0.0029163370435111857,
+            "observed": 0.00043072505384063173
+          },
+          {
+            "lo": 0.01,
+            "hi": 0.025,
+            "n": 163,
+            "mass": 163.0,
+            "forecast": 0.016958563447506396,
+            "observed": 0.05521472392638037
+          },
+          {
+            "lo": 0.025,
+            "hi": 0.05,
+            "n": 97,
+            "mass": 97.0,
+            "forecast": 0.03608819264102844,
+            "observed": 0.030927835051546393
+          },
+          {
+            "lo": 0.05,
+            "hi": 0.1,
+            "n": 85,
+            "mass": 85.0,
+            "forecast": 0.07209382389684661,
+            "observed": 0.09411764705882353
+          },
+          {
+            "lo": 0.1,
+            "hi": 0.2,
+            "n": 85,
+            "mass": 85.0,
+            "forecast": 0.14431691298365368,
+            "observed": 0.15294117647058825
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 125,
+            "mass": 125.0,
+            "forecast": 0.291048131243655,
+            "observed": 0.352
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 80,
+            "mass": 80.0,
+            "forecast": 0.5102630634119153,
+            "observed": 0.4125
+          },
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "n": 59,
+            "mass": 59.0,
+            "forecast": 0.6523925486966626,
+            "observed": 0.5254237288135594
+          }
+        ]
+      }
+    },
+    "gain_vs_growth": {
+      "brier_gain": 0.000299980641205162,
+      "ci": [
+        7.203568763503202e-05,
+        0.0005792784838540926
+      ],
+      "brier_skill": 0.04213469807164927,
+      "skill_ci": [
+        0.013828721791495843,
+        0.0710544967814204
+      ],
+      "resamples": 5000
+    },
+    "gain_vs_live": {
+      "brier_gain": 0.00034916127229636803,
+      "ci": [
+        2.419813891924343e-05,
+        0.0007283163637794931
+      ],
+      "brier_skill": 0.04870606146265444,
+      "skill_ci": [
+        0.004930078710495757,
+        0.08435499878795409
+      ],
+      "resamples": 5000
+    },
+    "cases": {
+      "largest_gain": {
+        "target": "2025-02-11T03:10:00+02:00",
+        "scan": "202502110255",
+        "y": 1,
+        "weight": 1.0,
+        "growth": 0.28282692394521225,
+        "challenger": 0.5722774482154418,
+        "gauge_trace": [
+          0.0,
+          0.1,
+          0.1,
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.1
+        ],
+        "stratum": "wet",
+        "history": true,
+        "live": 0.32631270558953956
+      },
+      "largest_loss": {
+        "target": "2025-02-11T03:05:00+02:00",
+        "scan": "202502110250",
+        "y": 0,
+        "weight": 1.0,
+        "growth": 0.4365064788767927,
+        "challenger": 0.660781470693845,
+        "gauge_trace": [
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.1,
+          0.0,
+          0.1,
+          0.1,
+          0.0,
+          0.0,
+          0.1
+        ],
+        "stratum": "dry_recent_rain",
+        "history": true,
+        "live": 0.49106158089282637
+      }
+    },
+    "daily": {
+      "2025-01-05": {
+        "n": 267,
+        "wet": 0,
+        "brier": {
+          "growth": 8.272032660683172e-06,
+          "live": 1.1486592406239596e-05,
+          "challenger": 8.205575502247357e-06
+        },
+        "absolute_gain_vs_growth": 6.645715843581448e-08
+      },
+      "2025-01-06": {
+        "n": 272,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332735e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332735e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-07": {
+        "n": 240,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-08": {
+        "n": 255,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332747e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332747e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-09": {
+        "n": 237,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-10": {
+        "n": 257,
+        "wet": 5,
+        "brier": {
+          "growth": 0.010231042445614754,
+          "live": 0.007778053087638327,
+          "challenger": 0.008868226944842912
+        },
+        "absolute_gain_vs_growth": 0.0013628155007718423
+      },
+      "2025-01-11": {
+        "n": 288,
+        "wet": 1,
+        "brier": {
+          "growth": 0.004956797061050709,
+          "live": 0.005221354378322378,
+          "challenger": 0.0048834566408764
+        },
+        "absolute_gain_vs_growth": 7.334042017430927e-05
+      },
+      "2025-01-12": {
+        "n": 276,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332733e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332733e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-13": {
+        "n": 268,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332738e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332738e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-14": {
+        "n": 261,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332743e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332743e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-15": {
+        "n": 239,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-16": {
+        "n": 255,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332747e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332747e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-17": {
+        "n": 276,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332733e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332733e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-18": {
+        "n": 227,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.028188116685044e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-19": {
+        "n": 247,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-20": {
+        "n": 253,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332748e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332748e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-21": {
+        "n": 244,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-22": {
+        "n": 279,
+        "wet": 0,
+        "brier": {
+          "growth": 9.271006188370462e-06,
+          "live": 1.1993802843199638e-05,
+          "challenger": 9.842350569272215e-06
+        },
+        "absolute_gain_vs_growth": -5.713443809017525e-07
+      },
+      "2025-01-23": {
+        "n": 288,
+        "wet": 14,
+        "brier": {
+          "growth": 0.040767317240413735,
+          "live": 0.04177832454933165,
+          "challenger": 0.039191929020493704
+        },
+        "absolute_gain_vs_growth": 0.0015753882199200306
+      },
+      "2025-01-24": {
+        "n": 284,
+        "wet": 11,
+        "brier": {
+          "growth": 0.019294339126637527,
+          "live": 0.022715734803616452,
+          "challenger": 0.021879176208676177
+        },
+        "absolute_gain_vs_growth": -0.0025848370820386497
+      },
+      "2025-01-25": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 8.180896420816665e-06,
+          "live": 1.0618137901085298e-05,
+          "challenger": 8.043857565500936e-06
+        },
+        "absolute_gain_vs_growth": 1.3703885531572956e-07
+      },
+      "2025-01-26": {
+        "n": 280,
+        "wet": 0,
+        "brier": {
+          "growth": 7.860169587849215e-06,
+          "live": 1.0284235911329844e-05,
+          "challenger": 7.853150981424748e-06
+        },
+        "absolute_gain_vs_growth": 7.018606424467736e-09
+      },
+      "2025-01-27": {
+        "n": 280,
+        "wet": 0,
+        "brier": {
+          "growth": 7.84484148933273e-06,
+          "live": 1.0281881166850437e-05,
+          "challenger": 7.84484148933273e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-28": {
+        "n": 264,
+        "wet": 0,
+        "brier": {
+          "growth": 7.84484148933274e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.84484148933274e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-29": {
+        "n": 219,
+        "wet": 0,
+        "brier": {
+          "growth": 7.84484148933275e-06,
+          "live": 1.028188116685044e-05,
+          "challenger": 7.84484148933275e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-30": {
+        "n": 231,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.028188116685044e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-31": {
+        "n": 267,
+        "wet": 0,
+        "brier": {
+          "growth": 7.901219594563998e-06,
+          "live": 1.0284914845721483e-05,
+          "challenger": 7.898261608643134e-06
+        },
+        "absolute_gain_vs_growth": 2.9579859208639034e-09
+      },
+      "2025-02-01": {
+        "n": 275,
+        "wet": 0,
+        "brier": {
+          "growth": 9.17086111365474e-06,
+          "live": 1.2960827048546352e-05,
+          "challenger": 9.63137955181035e-06
+        },
+        "absolute_gain_vs_growth": -4.6051843815560953e-07
+      },
+      "2025-02-02": {
+        "n": 244,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-03": {
+        "n": 274,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332733e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332733e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-04": {
+        "n": 252,
+        "wet": 0,
+        "brier": {
+          "growth": 7.84484148933275e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.84484148933275e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-05": {
+        "n": 271,
+        "wet": 8,
+        "brier": {
+          "growth": 0.024642715882467445,
+          "live": 0.022709423165256076,
+          "challenger": 0.024488069301156393
+        },
+        "absolute_gain_vs_growth": 0.00015464658131105272
+      },
+      "2025-02-06": {
+        "n": 282,
+        "wet": 13,
+        "brier": {
+          "growth": 0.03610546021379989,
+          "live": 0.03633891572515256,
+          "challenger": 0.03599677511229775
+        },
+        "absolute_gain_vs_growth": 0.00010868510150214422
+      },
+      "2025-02-07": {
+        "n": 284,
+        "wet": 12,
+        "brier": {
+          "growth": 0.03905435075851915,
+          "live": 0.043635708281372136,
+          "challenger": 0.03640053985999778
+        },
+        "absolute_gain_vs_growth": 0.002653810898521375
+      },
+      "2025-02-08": {
+        "n": 259,
+        "wet": 0,
+        "brier": {
+          "growth": 8.57028765139274e-06,
+          "live": 1.8889347247167532e-05,
+          "challenger": 1.0215735671489667e-05
+        },
+        "absolute_gain_vs_growth": -1.6454480200969265e-06
+      },
+      "2025-02-09": {
+        "n": 225,
+        "wet": 4,
+        "brier": {
+          "growth": 0.01325078099177998,
+          "live": 0.012909584267926603,
+          "challenger": 0.012437529821652993
+        },
+        "absolute_gain_vs_growth": 0.0008132511701269864
+      },
+      "2025-02-10": {
+        "n": 288,
+        "wet": 20,
+        "brier": {
+          "growth": 0.03235789592407161,
+          "live": 0.031884924208306506,
+          "challenger": 0.03270887711009121
+        },
+        "absolute_gain_vs_growth": -0.0003509811860196027
+      },
+      "2025-02-11": {
+        "n": 288,
+        "wet": 17,
+        "brier": {
+          "growth": 0.029072702186199093,
+          "live": 0.03029266404408361,
+          "challenger": 0.026110520584004766
+        },
+        "absolute_gain_vs_growth": 0.002962181602194327
+      },
+      "2025-02-12": {
+        "n": 284,
+        "wet": 23,
+        "brier": {
+          "growth": 0.06051507613852932,
+          "live": 0.053361834821778885,
+          "challenger": 0.05496357253978016
+        },
+        "absolute_gain_vs_growth": 0.005551503598749161
+      },
+      "2025-02-13": {
+        "n": 269,
+        "wet": 1,
+        "brier": {
+          "growth": 0.0039376888738099965,
+          "live": 0.00410749426402562,
+          "challenger": 0.0037439121138236543
+        },
+        "absolute_gain_vs_growth": 0.0001937767599863422
+      },
+      "2025-02-14": {
+        "n": 227,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841690606814e-06,
+          "live": 1.028188116685044e-05,
+          "challenger": 7.844841595411655e-06
+        },
+        "absolute_gain_vs_growth": 9.519515980615373e-14
+      },
+      "2025-02-15": {
+        "n": 241,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-16": {
+        "n": 271,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332736e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332736e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-17": {
+        "n": 256,
+        "wet": 0,
+        "brier": {
+          "growth": 7.86181943447509e-06,
+          "live": 1.0282081724238309e-05,
+          "challenger": 7.85358870193993e-06
+        },
+        "absolute_gain_vs_growth": 8.230732535159939e-09
+      },
+      "2025-02-18": {
+        "n": 219,
+        "wet": 0,
+        "brier": {
+          "growth": 7.850291026366495e-06,
+          "live": 1.0281906807700229e-05,
+          "challenger": 7.847685191244747e-06
+        },
+        "absolute_gain_vs_growth": 2.605835121747302e-09
+      },
+      "2025-02-19": {
+        "n": 276,
+        "wet": 0,
+        "brier": {
+          "growth": 4.755359299787845e-05,
+          "live": 0.00021404026070915704,
+          "challenger": 0.0001018591936360867
+        },
+        "absolute_gain_vs_growth": -5.430560063820825e-05
+      },
+      "2025-02-20": {
+        "n": 288,
+        "wet": 4,
+        "brier": {
+          "growth": 0.015005915172927799,
+          "live": 0.015279373429380766,
+          "challenger": 0.014235036680793144
+        },
+        "absolute_gain_vs_growth": 0.0007708784921346551
+      },
+      "2025-02-21": {
+        "n": 284,
+        "wet": 4,
+        "brier": {
+          "growth": 0.011307953332221954,
+          "live": 0.011510543233818789,
+          "challenger": 0.011140111237528314
+        },
+        "absolute_gain_vs_growth": 0.00016784209469363973
+      },
+      "2025-02-22": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 0.000801466459322473,
+          "live": 0.002059244458305437,
+          "challenger": 0.0009895410329301673
+        },
+        "absolute_gain_vs_growth": -0.00018807457360769432
+      },
+      "2025-02-23": {
+        "n": 284,
+        "wet": 4,
+        "brier": {
+          "growth": 0.011735994434062228,
+          "live": 0.012918105828549008,
+          "challenger": 0.010740319709003337
+        },
+        "absolute_gain_vs_growth": 0.0009956747250588916
+      },
+      "2025-02-24": {
+        "n": 284,
+        "wet": 0,
+        "brier": {
+          "growth": 0.004325693847767788,
+          "live": 0.005082924055416045,
+          "challenger": 0.004638266720364582
+        },
+        "absolute_gain_vs_growth": -0.000312572872596794
+      },
+      "2025-02-25": {
+        "n": 250,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-26": {
+        "n": 247,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-27": {
+        "n": 158,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332745e-06,
+          "live": 1.0281881166850444e-05,
+          "challenger": 7.844841489332745e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-28": {
+        "n": 250,
+        "wet": 0,
+        "brier": {
+          "growth": 7.844841489332752e-06,
+          "live": 1.0281881166850439e-05,
+          "challenger": 7.844841489332752e-06
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-03-01": {
+        "n": 264,
+        "wet": 6,
+        "brier": {
+          "growth": 0.013467869351989598,
+          "live": 0.013067658267105084,
+          "challenger": 0.011528268646655673
+        },
+        "absolute_gain_vs_growth": 0.0019396007053339246
+      }
+    },
+    "gain_by_stratum": {
+      "dry_missing_history": {
+        "n": 1196,
+        "mean_gain": 0.00011966902346137393,
+        "total_contribution": 9.786935999713021e-06
+      },
+      "dry_no_recent_rain": {
+        "n": 12382,
+        "mean_gain": -0.000117715062534254,
+        "total_contribution": -9.966821008610043e-05
+      },
+      "dry_recent_rain": {
+        "n": 899,
+        "mean_gain": -0.0042076404825550084,
+        "total_contribution": -0.00025866170636056843
+      },
+      "wet": {
+        "n": 147,
+        "mean_gain": 0.06451707104109175,
+        "total_contribution": 0.0006485236216521122
+      }
+    },
+    "largest_probability_errors_context": {
+      "growth_dry_high": {
+        "n": 20,
+        "complete": 20,
+        "other_wet": 18,
+        "probability_cutoff": 0.5965058595145208
+      },
+      "growth_wet_low": {
+        "n": 20,
+        "complete": 20,
+        "other_wet": 15,
+        "probability_cutoff": 0.04506458680536426
+      },
+      "challenger_dry_high": {
+        "n": 20,
+        "complete": 20,
+        "other_wet": 20,
+        "probability_cutoff": 0.6331934970143401
+      },
+      "challenger_wet_low": {
+        "n": 20,
+        "complete": 20,
+        "other_wet": 14,
+        "probability_cutoff": 0.06583022273944426
+      }
+    },
+    "omit_one_date": {
+      "sign_flips": 0,
+      "minimum": 0.032328115933975964,
+      "maximum": 0.051917798669616294,
+      "minimum_omitted": "2025-02-12",
+      "maximum_omitted": "2025-01-24"
+    }
+  },
+  "fallback_probability": 0.014478565617477587,
+  "fallback": {
+    "n": 16110,
+    "wet": 154,
+    "n_supported": 14756,
+    "n_onset": 12,
+    "wet_days": 16,
+    "observed": 0.009559279950341403,
+    "scores": {
+      "growth": {
+        "brier": 0.006904115406642928,
+        "nll": 0.027120802828185474,
+        "mean_p": 0.011679664285849864,
+        "wet_contribution": 0.005150449992457904,
+        "dry_contribution": 0.0017536654141850246,
+        "onset_brier": 0.7038441481764187,
+        "calibration": [
+          {
+            "lo": 0.0,
+            "hi": 0.01,
+            "n": 13887,
+            "mass": 13887.0,
+            "forecast": 0.0029148233668589074,
+            "observed": 0.0005760783466551451
+          },
+          {
+            "lo": 0.01,
+            "hi": 0.025,
+            "n": 1694,
+            "mass": 1694.0,
+            "forecast": 0.014625484155320832,
+            "observed": 0.00885478158205431
+          },
+          {
+            "lo": 0.025,
+            "hi": 0.05,
+            "n": 110,
+            "mass": 110.0,
+            "forecast": 0.03591581836818885,
+            "observed": 0.03636363636363636
+          },
+          {
+            "lo": 0.05,
+            "hi": 0.1,
+            "n": 88,
+            "mass": 88.0,
+            "forecast": 0.07202152469777423,
+            "observed": 0.125
+          },
+          {
+            "lo": 0.1,
+            "hi": 0.2,
+            "n": 101,
+            "mass": 101.0,
+            "forecast": 0.15183444842058305,
+            "observed": 0.24752475247524752
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 113,
+            "mass": 113.0,
+            "forecast": 0.28939367780916336,
+            "observed": 0.3274336283185841
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 76,
+            "mass": 76.0,
+            "forecast": 0.5040761062206629,
+            "observed": 0.40789473684210525
+          },
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "n": 41,
+            "mass": 41.0,
+            "forecast": 0.6407435668480128,
+            "observed": 0.5609756097560976
+          }
+        ]
+      },
+      "live": {
+        "brier": 0.006948759574804212,
+        "nll": 0.0280966623738372,
+        "mean_p": 0.012412132657834517,
+        "wet_contribution": 0.005053403312469861,
+        "dry_contribution": 0.0018953562623343517,
+        "onset_brier": 0.6586680033682769,
+        "calibration": [
+          {
+            "lo": 0.0,
+            "hi": 0.01,
+            "n": 13979,
+            "mass": 13979.0,
+            "forecast": 0.003276259874549205,
+            "observed": 0.0009299663781386366
+          },
+          {
+            "lo": 0.01,
+            "hi": 0.025,
+            "n": 1621,
+            "mass": 1621.0,
+            "forecast": 0.014610309273154471,
+            "observed": 0.006785934608266502
+          },
+          {
+            "lo": 0.025,
+            "hi": 0.05,
+            "n": 87,
+            "mass": 87.0,
+            "forecast": 0.03557000938691935,
+            "observed": 0.12643678160919541
+          },
+          {
+            "lo": 0.05,
+            "hi": 0.1,
+            "n": 73,
+            "mass": 73.0,
+            "forecast": 0.07111971198547369,
+            "observed": 0.0684931506849315
+          },
+          {
+            "lo": 0.1,
+            "hi": 0.2,
+            "n": 71,
+            "mass": 71.0,
+            "forecast": 0.15064337562911628,
+            "observed": 0.15492957746478872
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 130,
+            "mass": 130.0,
+            "forecast": 0.3045635960440097,
+            "observed": 0.2923076923076923
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 149,
+            "mass": 149.0,
+            "forecast": 0.48256397350749847,
+            "observed": 0.436241610738255
+          }
+        ]
+      },
+      "challenger": {
+        "brier": 0.006631805233025038,
+        "nll": 0.02566684847885435,
+        "mean_p": 0.012569376693864773,
+        "wet_contribution": 0.004561746737148128,
+        "dry_contribution": 0.0020700584958769108,
+        "onset_brier": 0.7142192009292425,
+        "calibration": [
+          {
+            "lo": 0.0,
+            "hi": 0.01,
+            "n": 13930,
+            "mass": 13930.0,
+            "forecast": 0.0029163370435111857,
+            "observed": 0.00043072505384063173
+          },
+          {
+            "lo": 0.01,
+            "hi": 0.025,
+            "n": 1649,
+            "mass": 1649.0,
+            "forecast": 0.014723707913593235,
+            "observed": 0.009702850212249849
+          },
+          {
+            "lo": 0.025,
+            "hi": 0.05,
+            "n": 97,
+            "mass": 97.0,
+            "forecast": 0.03608819264102844,
+            "observed": 0.030927835051546393
+          },
+          {
+            "lo": 0.05,
+            "hi": 0.1,
+            "n": 85,
+            "mass": 85.0,
+            "forecast": 0.07209382389684661,
+            "observed": 0.09411764705882353
+          },
+          {
+            "lo": 0.1,
+            "hi": 0.2,
+            "n": 85,
+            "mass": 85.0,
+            "forecast": 0.14431691298365368,
+            "observed": 0.15294117647058825
+          },
+          {
+            "lo": 0.2,
+            "hi": 0.4,
+            "n": 125,
+            "mass": 125.0,
+            "forecast": 0.291048131243655,
+            "observed": 0.352
+          },
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "n": 80,
+            "mass": 80.0,
+            "forecast": 0.5102630634119153,
+            "observed": 0.4125
+          },
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "n": 59,
+            "mass": 59.0,
+            "forecast": 0.6523925486966626,
+            "observed": 0.5254237288135594
+          }
+        ]
+      }
+    },
+    "gain_vs_growth": {
+      "brier_gain": 0.0002723101736178959,
+      "ci": [
+        6.487799230331117e-05,
+        0.0005310323209936939
+      ],
+      "brier_skill": 0.03944171810278341,
+      "skill_ci": [
+        0.012885735597460077,
+        0.0663147073495943
+      ],
+      "resamples": 5000
+    },
+    "gain_vs_live": {
+      "brier_gain": 0.00031695434177914696,
+      "ci": [
+        2.164394601275598e-05,
+        0.0006707325232865336
+      ],
+      "brier_skill": 0.04561308221519189,
+      "skill_ci": [
+        0.004291424472544173,
+        0.07930353582122489
+      ],
+      "resamples": 5000
+    },
+    "cases": {
+      "largest_gain": {
+        "target": "2025-02-11T03:10:00+02:00",
+        "scan": "202502110255",
+        "y": 1,
+        "weight": 1.0,
+        "growth": 0.28282692394521225,
+        "challenger": 0.5722774482154418,
+        "gauge_trace": [
+          0.0,
+          0.1,
+          0.1,
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.1
+        ],
+        "stratum": "wet",
+        "history": true,
+        "live": 0.32631270558953956
+      },
+      "largest_loss": {
+        "target": "2025-02-11T03:05:00+02:00",
+        "scan": "202502110250",
+        "y": 0,
+        "weight": 1.0,
+        "growth": 0.4365064788767927,
+        "challenger": 0.660781470693845,
+        "gauge_trace": [
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.1,
+          0.0,
+          0.1,
+          0.1,
+          0.0,
+          0.0,
+          0.1
+        ],
+        "stratum": "dry_recent_rain",
+        "history": true,
+        "live": 0.49106158089282637
+      }
+    },
+    "daily": {
+      "2025-01-05": {
+        "n": 271,
+        "wet": 0,
+        "brier": {
+          "growth": 1.1244089187309257e-05,
+          "live": 1.4411201556547555e-05,
+          "challenger": 1.1178612946341129e-05
+        },
+        "absolute_gain_vs_growth": 6.5476240968128e-08
+      },
+      "2025-01-06": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.90550648699034e-05,
+          "live": 2.1356713454225644e-05,
+          "challenger": 1.90550648699034e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-07": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 4.147551163104478e-05,
+          "live": 4.350637802897605e-05,
+          "challenger": 4.147551163104478e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-08": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.096592721175984e-05,
+          "live": 3.3123722759561796e-05,
+          "challenger": 3.096592721175984e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-09": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 4.3577428514901636e-05,
+          "live": 4.558290908285891e-05,
+          "challenger": 4.3577428514901636e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-10": {
+        "n": 288,
+        "wet": 5,
+        "brier": {
+          "growth": 0.009152348622415001,
+          "live": 0.0069633963133874256,
+          "challenger": 0.007936225067906791
+        },
+        "absolute_gain_vs_growth": 0.0012161235545082097
+      },
+      "2025-01-11": {
+        "n": 288,
+        "wet": 1,
+        "brier": {
+          "growth": 0.004956797061050709,
+          "live": 0.005221354378322378,
+          "challenger": 0.0048834566408764
+        },
+        "absolute_gain_vs_growth": 7.334042017430927e-05
+      },
+      "2025-01-12": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.625250902476066e-05,
+          "live": 1.8588005382381842e-05,
+          "challenger": 1.625250902476066e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-13": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 2.1857620715046183e-05,
+          "live": 2.4125421526069445e-05,
+          "challenger": 2.1857620715046183e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-14": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 2.676209344404571e-05,
+          "live": 2.8970660651796103e-05,
+          "challenger": 2.676209344404571e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-15": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 4.2176150592330405e-05,
+          "live": 4.4198555046937e-05,
+          "challenger": 4.2176150592330405e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-16": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.096592721175971e-05,
+          "live": 3.31237227595618e-05,
+          "challenger": 3.096592721175971e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-17": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.625250902476068e-05,
+          "live": 1.8588005382381842e-05,
+          "challenger": 1.625250902476068e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-18": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 5.0583818127758445e-05,
+          "live": 5.25046792624684e-05,
+          "challenger": 5.0583818127758445e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-19": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.657103890204516e-05,
+          "live": 3.866113890324939e-05,
+          "challenger": 3.657103890204516e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-20": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.236720513433112e-05,
+          "live": 3.450807679548369e-05,
+          "challenger": 3.236720513433112e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-21": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.867295578590211e-05,
+          "live": 4.0737669957132245e-05,
+          "challenger": 3.867295578590211e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-22": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.5532189193096526e-05,
+          "live": 1.8169898452462285e-05,
+          "challenger": 1.6085679062095098e-05
+        },
+        "absolute_gain_vs_growth": -5.534898689985722e-07
+      },
+      "2025-01-23": {
+        "n": 288,
+        "wet": 14,
+        "brier": {
+          "growth": 0.040767317240413735,
+          "live": 0.04177832454933165,
+          "challenger": 0.039191929020493704
+        },
+        "absolute_gain_vs_growth": 0.0015753882199200306
+      },
+      "2025-01-24": {
+        "n": 288,
+        "wet": 11,
+        "brier": {
+          "growth": 0.01902927370630006,
+          "live": 0.0224031499988765,
+          "challenger": 0.021578210273310396
+        },
+        "absolute_gain_vs_growth": -0.002548936567010336
+      },
+      "2025-01-25": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 8.180896420816665e-06,
+          "live": 1.0618137901085298e-05,
+          "challenger": 8.043857565500936e-06
+        },
+        "absolute_gain_vs_growth": 1.3703885531572956e-07
+      },
+      "2025-01-26": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.346485549762011e-05,
+          "live": 1.5821586645448575e-05,
+          "challenger": 1.3458031852485209e-05
+        },
+        "absolute_gain_vs_growth": 6.823645134901635e-09
+      },
+      "2025-01-27": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.344995317961802e-05,
+          "live": 1.581929731053804e-05,
+          "challenger": 1.344995317961802e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-28": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 2.466017656018867e-05,
+          "live": 2.6894129597913242e-05,
+          "challenger": 2.466017656018867e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-29": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 5.618892981804375e-05,
+          "live": 5.8042095406156294e-05,
+          "challenger": 5.618892981804375e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-30": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 4.778126228261575e-05,
+          "live": 4.97359711906246e-05,
+          "challenger": 4.778126228261575e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-01-31": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 2.2610526878056624e-05,
+          "live": 2.482041101715042e-05,
+          "challenger": 2.2607784578609155e-05
+        },
+        "absolute_gain_vs_growth": 2.7422994474690947e-09
+      },
+      "2025-02-01": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.8219312557881662e-05,
+          "live": 2.1838203641545487e-05,
+          "challenger": 1.8659043705426118e-05
+        },
+        "absolute_gain_vs_growth": -4.3973114754445564e-07
+      },
+      "2025-02-02": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.867295578590211e-05,
+          "live": 4.0737669957132245e-05,
+          "challenger": 3.867295578590211e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-03": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.765378694733211e-05,
+          "live": 1.9972359418303735e-05,
+          "challenger": 1.765378694733211e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-04": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.306784409561678e-05,
+          "live": 3.520025381344464e-05,
+          "challenger": 3.306784409561678e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-05": {
+        "n": 288,
+        "wet": 8,
+        "brier": {
+          "growth": 0.023200485051418234,
+          "live": 0.02138131030709781,
+          "challenger": 0.0230549669141429
+        },
+        "absolute_gain_vs_growth": 0.0001455181372753342
+      },
+      "2025-02-06": {
+        "n": 288,
+        "wet": 13,
+        "brier": {
+          "growth": 0.03535763039397781,
+          "live": 0.03558622224884397,
+          "challenger": 0.03525120956542363
+        },
+        "absolute_gain_vs_growth": 0.00010642082855417956
+      },
+      "2025-02-07": {
+        "n": 288,
+        "wet": 12,
+        "brier": {
+          "growth": 0.03851484073218333,
+          "live": 0.04303256828944113,
+          "challenger": 0.03589788831836364
+        },
+        "absolute_gain_vs_growth": 0.0026169524138196926
+      },
+      "2025-02-08": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 2.8815769130414127e-05,
+          "live": 3.8095756753003164e-05,
+          "challenger": 3.0295529676265265e-05
+        },
+        "absolute_gain_vs_growth": -1.4797605458511378e-06
+      },
+      "2025-02-09": {
+        "n": 288,
+        "wet": 11,
+        "brier": {
+          "growth": 0.03399976535705978,
+          "live": 0.033733205416549346,
+          "challenger": 0.03336441288039806
+        },
+        "absolute_gain_vs_growth": 0.0006353524766617158
+      },
+      "2025-02-10": {
+        "n": 288,
+        "wet": 20,
+        "brier": {
+          "growth": 0.03235789592407161,
+          "live": 0.031884924208306506,
+          "challenger": 0.03270887711009121
+        },
+        "absolute_gain_vs_growth": -0.0003509811860196027
+      },
+      "2025-02-11": {
+        "n": 288,
+        "wet": 17,
+        "brier": {
+          "growth": 0.029072702186199093,
+          "live": 0.03029266404408361,
+          "challenger": 0.026110520584004766
+        },
+        "absolute_gain_vs_growth": 0.002962181602194327
+      },
+      "2025-02-12": {
+        "n": 288,
+        "wet": 23,
+        "brier": {
+          "growth": 0.059677500481915585,
+          "live": 0.0526236097390089,
+          "challenger": 0.054203101099815715
+        },
+        "absolute_gain_vs_growth": 0.00547439938209987
+      },
+      "2025-02-13": {
+        "n": 288,
+        "wet": 1,
+        "brier": {
+          "growth": 0.003691740470275495,
+          "live": 0.0038503434215532823,
+          "challenger": 0.0035107475937604746
+        },
+        "absolute_gain_vs_growth": 0.00018099287651502033
+      },
+      "2025-02-14": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 5.058381828640153e-05,
+          "live": 5.25046792624684e-05,
+          "challenger": 5.058381821136922e-05
+        },
+        "absolute_gain_vs_growth": 7.503230621454943e-14
+      },
+      "2025-02-15": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 4.077487266975908e-05,
+          "live": 4.28142010110151e-05,
+          "challenger": 4.077487266975908e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-16": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 1.9755703831188958e-05,
+          "live": 2.2048890472186595e-05,
+          "challenger": 1.9755703831188958e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-17": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.0280379757267358e-05,
+          "live": 3.2431724014834504e-05,
+          "challenger": 3.027306355056944e-05
+        },
+        "absolute_gain_vs_growth": 7.316206697919193e-09
+      },
+      "2025-02-18": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 5.619307373682984e-05,
+          "live": 5.804211490388568e-05,
+          "challenger": 5.6191092216372665e-05
+        },
+        "absolute_gain_vs_growth": 1.9815204571775927e-09
+      },
+      "2025-02-19": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 5.43067292204503e-05,
+          "live": 0.00021385645244375898,
+          "challenger": 0.00010634959649873321
+        },
+        "absolute_gain_vs_growth": -5.2042867278282916e-05
+      },
+      "2025-02-20": {
+        "n": 288,
+        "wet": 4,
+        "brier": {
+          "growth": 0.015005915172927799,
+          "live": 0.015279373429380766,
+          "challenger": 0.014235036680793144
+        },
+        "absolute_gain_vs_growth": 0.0007708784921346551
+      },
+      "2025-02-21": {
+        "n": 288,
+        "wet": 4,
+        "brier": {
+          "growth": 0.01115380993680692,
+          "live": 0.011353586089770464,
+          "challenger": 0.010988298982317356
+        },
+        "absolute_gain_vs_growth": 0.0001655109544895627
+      },
+      "2025-02-22": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 0.000801466459322473,
+          "live": 0.002059244458305437,
+          "challenger": 0.0009895410329301673
+        },
+        "absolute_gain_vs_growth": -0.00018807457360769432
+      },
+      "2025-02-23": {
+        "n": 288,
+        "wet": 4,
+        "brier": {
+          "growth": 0.011575906023343857,
+          "live": 0.012741599204018319,
+          "challenger": 0.010594060113910782
+        },
+        "absolute_gain_vs_growth": 0.0009818459094330743
+      },
+      "2025-02-24": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 0.004268526278525729,
+          "live": 0.005015239399956651,
+          "challenger": 0.004576757861225345
+        },
+        "absolute_gain_vs_growth": -0.00030823158269961595
+      },
+      "2025-02-25": {
+        "n": 287,
+        "wet": 0,
+        "brier": {
+          "growth": 3.38588093341413e-05,
+          "live": 3.598166619609047e-05,
+          "challenger": 3.38588093341413e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-26": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.657103890204515e-05,
+          "live": 3.866113890324939e-05,
+          "challenger": 3.657103890204515e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-27": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 9.892790645646957e-05,
+          "live": 0.00010026489350177451,
+          "challenger": 9.892790645646957e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-02-28": {
+        "n": 288,
+        "wet": 0,
+        "brier": {
+          "growth": 3.446912201818818e-05,
+          "live": 3.6584607849366545e-05,
+          "challenger": 3.446912201818818e-05
+        },
+        "absolute_gain_vs_growth": 0.0
+      },
+      "2025-03-01": {
+        "n": 288,
+        "wet": 6,
+        "brier": {
+          "growth": 0.012363015977852089,
+          "live": 0.011996155816707947,
+          "challenger": 0.010585048664629323
+        },
+        "absolute_gain_vs_growth": 0.0017779673132227655
+      }
+    },
+    "gain_by_stratum": {
+      "dry_missing_history": {
+        "n": 1348,
+        "mean_gain": 0.00010617518698798459,
+        "total_contribution": 8.884180761005783e-06
+      },
+      "dry_no_recent_rain": {
+        "n": 13677,
+        "mean_gain": -0.00010656926989099459,
+        "total_contribution": -9.047473024823916e-05
+      },
+      "dry_recent_rain": {
+        "n": 931,
+        "mean_gain": -0.004063016964357629,
+        "total_contribution": -0.0002348025322046526
+      },
+      "wet": {
+        "n": 154,
+        "mean_gain": 0.0615844769028603,
+        "total_contribution": 0.0005887032553097758
+      }
+    },
+    "largest_probability_errors_context": {
+      "growth_dry_high": {
+        "n": 20,
+        "complete": 20,
+        "other_wet": 18,
+        "probability_cutoff": 0.5965058595145208
+      },
+      "growth_wet_low": {
+        "n": 20,
+        "complete": 20,
+        "other_wet": 14,
+        "probability_cutoff": 0.014478565617477587
+      },
+      "challenger_dry_high": {
+        "n": 20,
+        "complete": 20,
+        "other_wet": 20,
+        "probability_cutoff": 0.6331934970143401
+      },
+      "challenger_wet_low": {
+        "n": 20,
+        "complete": 20,
+        "other_wet": 14,
+        "probability_cutoff": 0.021861756434508273
+      }
+    },
+    "omit_one_date": {
+      "sign_flips": 0,
+      "minimum": 0.029884562876102645,
+      "maximum": 0.048427982435894884,
+      "minimum_omitted": "2025-02-12",
+      "maximum_omitted": "2025-01-24"
+    }
+  },
+  "previous_samples": {
+    "weighted": {
+      "supported_in_both": 532,
+      "support_changed": [],
+      "n_original": 532,
+      "original_growth_skill": -0.0462290031186634,
+      "intersection": {
+        "n": 532,
+        "wet": 147,
+        "n_supported": 477,
+        "n_onset": 11,
+        "wet_days": 16,
+        "observed": 0.00958966664492139,
+        "scores": {
+          "growth": {
+            "brier": 0.008888258277381137,
+            "nll": 0.031082179578196714,
+            "mean_p": 0.015253496717438976,
+            "wet_contribution": 0.0049693379799794594,
+            "dry_contribution": 0.003918920297401677,
+            "onset_brier": 0.6795342982263309,
+            "calibration": [
+              {
+                "lo": 0.0,
+                "hi": 0.01,
+                "n": 352,
+                "mass": 14454.0,
+                "forecast": 0.0028988217087671827,
+                "observed": 0.0005534800055348
+              },
+              {
+                "lo": 0.01,
+                "hi": 0.025,
+                "n": 22,
+                "mass": 246.0,
+                "forecast": 0.013792682064401417,
+                "observed": 0.032520325203252036
+              },
+              {
+                "lo": 0.025,
+                "hi": 0.05,
+                "n": 9,
+                "mass": 118.0,
+                "forecast": 0.033215446009076395,
+                "observed": 0.03389830508474576
+              },
+              {
+                "lo": 0.05,
+                "hi": 0.1,
+                "n": 15,
+                "mass": 43.0,
+                "forecast": 0.07445346881547005,
+                "observed": 0.2558139534883721
+              },
+              {
+                "lo": 0.1,
+                "hi": 0.2,
+                "n": 31,
+                "mass": 73.0,
+                "forecast": 0.1390615953435341,
+                "observed": 0.3424657534246575
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "n": 43,
+                "mass": 137.0,
+                "forecast": 0.29721315707392315,
+                "observed": 0.27007299270072993
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "n": 35,
+                "mass": 219.0,
+                "forecast": 0.48270742954766654,
+                "observed": 0.1415525114155251
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "n": 25,
+                "mass": 39.0,
+                "forecast": 0.6365316558199431,
+                "observed": 0.5897435897435898
+              }
+            ]
+          },
+          "live": {
+            "brier": 0.008711614478409712,
+            "nll": 0.0315082117302874,
+            "mean_p": 0.0155442363708458,
+            "wet_contribution": 0.004867346851099079,
+            "dry_contribution": 0.0038442676273106324,
+            "onset_brier": 0.6302512311629035,
+            "calibration": [
+              {
+                "lo": 0.0,
+                "hi": 0.01,
+                "n": 362,
+                "mass": 14603.0,
+                "forecast": 0.0032895369772272935,
+                "observed": 0.0008902280353352051
+              },
+              {
+                "lo": 0.01,
+                "hi": 0.025,
+                "n": 15,
+                "mass": 166.0,
+                "forecast": 0.015548609878424097,
+                "observed": 0.024096385542168676
+              },
+              {
+                "lo": 0.025,
+                "hi": 0.05,
+                "n": 14,
+                "mass": 57.0,
+                "forecast": 0.042350794309007914,
+                "observed": 0.19298245614035087
+              },
+              {
+                "lo": 0.05,
+                "hi": 0.1,
+                "n": 7,
+                "mass": 21.0,
+                "forecast": 0.08105313229381711,
+                "observed": 0.23809523809523808
+              },
+              {
+                "lo": 0.1,
+                "hi": 0.2,
+                "n": 17,
+                "mass": 59.0,
+                "forecast": 0.1381235691787856,
+                "observed": 0.1864406779661017
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "n": 44,
+                "mass": 190.0,
+                "forecast": 0.3183429967616311,
+                "observed": 0.2
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "n": 73,
+                "mass": 233.0,
+                "forecast": 0.4931710325767587,
+                "observed": 0.27896995708154504
+              }
+            ]
+          },
+          "challenger": {
+            "brier": 0.009299153740434442,
+            "nll": 0.030996871879570773,
+            "mean_p": 0.016915278178453622,
+            "wet_contribution": 0.004350640775788678,
+            "dry_contribution": 0.004948512964645764,
+            "onset_brier": 0.6908525375930478,
+            "calibration": [
+              {
+                "lo": 0.0,
+                "hi": 0.01,
+                "n": 354,
+                "mass": 14484.0,
+                "forecast": 0.0029121366307210054,
+                "observed": 0.00041425020712510354
+              },
+              {
+                "lo": 0.01,
+                "hi": 0.025,
+                "n": 19,
+                "mass": 245.0,
+                "forecast": 0.015961075452794602,
+                "observed": 0.036734693877551024
+              },
+              {
+                "lo": 0.025,
+                "hi": 0.05,
+                "n": 7,
+                "mass": 57.0,
+                "forecast": 0.03527174686249511,
+                "observed": 0.05263157894736842
+              },
+              {
+                "lo": 0.05,
+                "hi": 0.1,
+                "n": 13,
+                "mass": 70.0,
+                "forecast": 0.07043699595565552,
+                "observed": 0.11428571428571428
+              },
+              {
+                "lo": 0.1,
+                "hi": 0.2,
+                "n": 17,
+                "mass": 45.0,
+                "forecast": 0.14304928364061745,
+                "observed": 0.28888888888888886
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "n": 49,
+                "mass": 136.0,
+                "forecast": 0.28809596720611425,
+                "observed": 0.3235294117647059
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "n": 39,
+                "mass": 237.0,
+                "forecast": 0.525272456985562,
+                "observed": 0.13924050632911392
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "n": 34,
+                "mass": 55.0,
+                "forecast": 0.6573732337222223,
+                "observed": 0.5636363636363636
+              }
+            ]
+          }
+        },
+        "gain_vs_growth": {
+          "brier_gain": -0.00041089546305330516,
+          "ci": [
+            -0.0015708749712865728,
+            0.00030977485441260725
+          ],
+          "brier_skill": -0.04622901925554457,
+          "skill_ci": [
+            -0.11866816123003417,
+            0.0741853284358432
+          ],
+          "resamples": 5000
+        },
+        "gain_vs_live": {
+          "brier_gain": -0.0005875392620247318,
+          "ci": [
+            -0.002681012066657296,
+            0.0007309363223048143
+          ],
+          "brier_skill": -0.06744321198795578,
+          "skill_ci": [
+            -0.22499190140470135,
+            0.1340731396644814
+          ],
+          "resamples": 5000
+        },
+        "cases": {
+          "largest_gain": {
+            "target": "2025-02-20T08:10:00+02:00",
+            "scan": "202502200755",
+            "y": 0,
+            "weight": 8.0,
+            "growth": 0.26195640396818815,
+            "challenger": 0.1468886661834765,
+            "gauge_trace": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "stratum": "dry_recent_rain",
+            "history": true,
+            "live": 0.4584032760368087
+          },
+          "largest_loss": {
+            "target": "2025-02-12T13:05:00+02:00",
+            "scan": "202502121250",
+            "y": 0,
+            "weight": 60.0,
+            "growth": 0.475123226884682,
+            "challenger": 0.5664180554065945,
+            "gauge_trace": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "stratum": "dry_no_recent_rain",
+            "history": true,
+            "live": 0.3908504188003011
+          }
+        },
+        "daily": {
+          "2025-01-05": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.845558601310465e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84521939777984e-06
+            },
+            "absolute_gain_vs_growth": 3.3920353062530763e-10
+          },
+          "2025-01-06": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-07": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-08": {
+            "n": 1,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-09": {
+            "n": 3,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-10": {
+            "n": 15,
+            "wet": 5,
+            "brier": {
+              "growth": 0.004737548434626016,
+              "live": 0.003590493056114395,
+              "challenger": 0.004112550955041591
+            },
+            "absolute_gain_vs_growth": 0.0006249974795844247
+          },
+          "2025-01-11": {
+            "n": 9,
+            "wet": 1,
+            "brier": {
+              "growth": 0.0028486210401212657,
+              "live": 0.0023528174577766617,
+              "challenger": 0.00256208184071838
+            },
+            "absolute_gain_vs_growth": 0.00028653919940288585
+          },
+          "2025-01-12": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-13": {
+            "n": 3,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-14": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-15": {
+            "n": 2,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-16": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-17": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-18": {
+            "n": 2,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-19": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-20": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-21": {
+            "n": 9,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-22": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-23": {
+            "n": 31,
+            "wet": 14,
+            "brier": {
+              "growth": 0.04150429555674836,
+              "live": 0.04069259450257815,
+              "challenger": 0.03953282219413669
+            },
+            "absolute_gain_vs_growth": 0.0019714733626116712
+          },
+          "2025-01-24": {
+            "n": 20,
+            "wet": 11,
+            "brier": {
+              "growth": 0.013582378644693367,
+              "live": 0.015379768041506694,
+              "challenger": 0.012548638511601738
+            },
+            "absolute_gain_vs_growth": 0.0010337401330916297
+          },
+          "2025-01-25": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-26": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.844979208466939e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.844914070723506e-06
+            },
+            "absolute_gain_vs_growth": 6.513774343347401e-11
+          },
+          "2025-01-27": {
+            "n": 2,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-28": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-29": {
+            "n": 1,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-30": {
+            "n": 4,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-31": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 8.178948215351805e-06,
+              "live": 1.0284242466189347e-05,
+              "challenger": 8.013950518489785e-06
+            },
+            "absolute_gain_vs_growth": 1.6499769686201973e-07
+          },
+          "2025-02-01": {
+            "n": 4,
+            "wet": 0,
+            "brier": {
+              "growth": 7.847471804411376e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.846227326165295e-06
+            },
+            "absolute_gain_vs_growth": 1.2444782460807212e-09
+          },
+          "2025-02-02": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-03": {
+            "n": 9,
+            "wet": 0,
+            "brier": {
+              "growth": 7.844841489332721e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.844841489332721e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-04": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-05": {
+            "n": 26,
+            "wet": 8,
+            "brier": {
+              "growth": 0.01213836918496221,
+              "live": 0.012327127506609664,
+              "challenger": 0.01210284624649082
+            },
+            "absolute_gain_vs_growth": 3.5522938471390514e-05
+          },
+          "2025-02-06": {
+            "n": 37,
+            "wet": 13,
+            "brier": {
+              "growth": 0.04202024779822144,
+              "live": 0.040354032985720725,
+              "challenger": 0.048159950976044245
+            },
+            "absolute_gain_vs_growth": -0.006139703177822808
+          },
+          "2025-02-07": {
+            "n": 30,
+            "wet": 12,
+            "brier": {
+              "growth": 0.0951743353532505,
+              "live": 0.08725029293915457,
+              "challenger": 0.0953812878177512
+            },
+            "absolute_gain_vs_growth": -0.00020695246450069815
+          },
+          "2025-02-08": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-09": {
+            "n": 10,
+            "wet": 4,
+            "brier": {
+              "growth": 0.0061860466919307295,
+              "live": 0.0065490898629871,
+              "challenger": 0.005879620677196046
+            },
+            "absolute_gain_vs_growth": 0.00030642601473468336
+          },
+          "2025-02-10": {
+            "n": 28,
+            "wet": 20,
+            "brier": {
+              "growth": 0.018074229733664595,
+              "live": 0.01866433990808958,
+              "challenger": 0.015682423730055857
+            },
+            "absolute_gain_vs_growth": 0.002391806003608738
+          },
+          "2025-02-11": {
+            "n": 25,
+            "wet": 17,
+            "brier": {
+              "growth": 0.051190880824159714,
+              "live": 0.05965485017223533,
+              "challenger": 0.04916999990594494
+            },
+            "absolute_gain_vs_growth": 0.0020208809182147708
+          },
+          "2025-02-12": {
+            "n": 37,
+            "wet": 23,
+            "brier": {
+              "growth": 0.16807732299587577,
+              "live": 0.14528507858102133,
+              "challenger": 0.19904348460846852
+            },
+            "absolute_gain_vs_growth": -0.030966161612592746
+          },
+          "2025-02-13": {
+            "n": 6,
+            "wet": 1,
+            "brier": {
+              "growth": 0.004628444148798529,
+              "live": 0.004645052350829049,
+              "challenger": 0.004147119946732035
+            },
+            "absolute_gain_vs_growth": 0.00048132420206649373
+          },
+          "2025-02-14": {
+            "n": 1,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-15": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-16": {
+            "n": 4,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-17": {
+            "n": 2,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-18": {
+            "n": 1,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-19": {
+            "n": 2,
+            "wet": 0,
+            "brier": {
+              "growth": 1.8459216143907826e-05,
+              "live": 1.1203262824429962e-05,
+              "challenger": 1.1775756515588697e-05
+            },
+            "absolute_gain_vs_growth": 6.683459628319129e-06
+          },
+          "2025-02-20": {
+            "n": 12,
+            "wet": 4,
+            "brier": {
+              "growth": 0.016142886879751298,
+              "live": 0.02168937735595195,
+              "challenger": 0.014072803720158844
+            },
+            "absolute_gain_vs_growth": 0.002070083159592454
+          },
+          "2025-02-21": {
+            "n": 16,
+            "wet": 4,
+            "brier": {
+              "growth": 0.005149245033643507,
+              "live": 0.005102133536212904,
+              "challenger": 0.004793872929777639
+            },
+            "absolute_gain_vs_growth": 0.0003553721038658678
+          },
+          "2025-02-22": {
+            "n": 3,
+            "wet": 0,
+            "brier": {
+              "growth": 1.462887513863564e-05,
+              "live": 1.3741116214450069e-05,
+              "challenger": 1.0675932473404791e-05
+            },
+            "absolute_gain_vs_growth": 3.9529426652308495e-06
+          },
+          "2025-02-23": {
+            "n": 18,
+            "wet": 4,
+            "brier": {
+              "growth": 0.006994537082378066,
+              "live": 0.00734965803617072,
+              "challenger": 0.005579498936183602
+            },
+            "absolute_gain_vs_growth": 0.001415038146194464
+          },
+          "2025-02-24": {
+            "n": 12,
+            "wet": 0,
+            "brier": {
+              "growth": 0.00010291886056015512,
+              "live": 2.487986035060316e-05,
+              "challenger": 6.596755436251133e-05
+            },
+            "absolute_gain_vs_growth": 3.69513061976438e-05
+          },
+          "2025-02-25": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-26": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-27": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-28": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-03-01": {
+            "n": 20,
+            "wet": 6,
+            "brier": {
+              "growth": 0.03623111079950654,
+              "live": 0.04037142614349234,
+              "challenger": 0.03761585144776788
+            },
+            "absolute_gain_vs_growth": -0.0013847406482613359
+          }
+        },
+        "gain_by_stratum": {
+          "dry_missing_history": {
+            "n": 49,
+            "mean_gain": -7.22204281072583e-05,
+            "total_contribution": -6.925698305021182e-06
+          },
+          "dry_no_recent_rain": {
+            "n": 212,
+            "mean_gain": -0.0007334213388534334,
+            "total_contribution": -0.0006085928260301176
+          },
+          "dry_recent_rain": {
+            "n": 124,
+            "mean_gain": -0.006398530782914576,
+            "total_contribution": -0.0004140741429089477
+          },
+          "wet": {
+            "n": 147,
+            "mean_gain": 0.06451707104109175,
+            "total_contribution": 0.0006186972041907814
+          }
+        },
+        "largest_probability_errors_context": {
+          "growth_dry_high": {
+            "n": 20,
+            "complete": 19,
+            "other_wet": 12,
+            "probability_cutoff": 0.08903482001178228
+          },
+          "growth_wet_low": {
+            "n": 20,
+            "complete": 20,
+            "other_wet": 15,
+            "probability_cutoff": 0.04506458680536426
+          },
+          "challenger_dry_high": {
+            "n": 20,
+            "complete": 19,
+            "other_wet": 14,
+            "probability_cutoff": 0.0690408963277449
+          },
+          "challenger_wet_low": {
+            "n": 20,
+            "complete": 20,
+            "other_wet": 14,
+            "probability_cutoff": 0.06583022273944426
+          }
+        },
+        "omit_one_date": {
+          "sign_flips": 1,
+          "minimum": -0.05483278134959513,
+          "maximum": 0.011472973068802293,
+          "minimum_omitted": "2025-01-23",
+          "maximum_omitted": "2025-02-12"
+        }
+      }
+    },
+    "calendar": {
+      "supported_in_both": 408,
+      "support_changed": [],
+      "n_original": 408,
+      "original_growth_skill": 0.06897721726555406,
+      "intersection": {
+        "n": 408,
+        "wet": 2,
+        "n_supported": 379,
+        "n_onset": 0,
+        "wet_days": 2,
+        "observed": 0.004901960784313725,
+        "scores": {
+          "growth": {
+            "brier": 0.00455200927899167,
+            "nll": 0.016200616076005248,
+            "mean_p": 0.010342685901551274,
+            "wet_contribution": 0.002244379535039439,
+            "dry_contribution": 0.002307629743952232,
+            "onset_brier": null,
+            "calibration": [
+              {
+                "lo": 0.0,
+                "hi": 0.01,
+                "n": 391,
+                "mass": 391.0,
+                "forecast": 0.0029288922671404267,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.01,
+                "hi": 0.025,
+                "n": 3,
+                "mass": 3.0,
+                "forecast": 0.01500699753862987,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.025,
+                "hi": 0.05,
+                "n": 5,
+                "mass": 5.0,
+                "forecast": 0.035439169209091785,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.1,
+                "hi": 0.2,
+                "n": 3,
+                "mass": 3.0,
+                "forecast": 0.13059408952779128,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "n": 3,
+                "mass": 3.0,
+                "forecast": 0.30430854284148756,
+                "observed": 0.3333333333333333
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "n": 2,
+                "mass": 2.0,
+                "forecast": 0.4525560710991633,
+                "observed": 0.5
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "n": 1,
+                "mass": 1.0,
+                "forecast": 0.6425820934135018,
+                "observed": 0.0
+              }
+            ]
+          },
+          "live": {
+            "brier": 0.004752004158921126,
+            "nll": 0.017148914602705,
+            "mean_p": 0.012130995019134906,
+            "wet_contribution": 0.0018965210172354166,
+            "dry_contribution": 0.0028554831416857094,
+            "onset_brier": null,
+            "calibration": [
+              {
+                "lo": 0.0,
+                "hi": 0.01,
+                "n": 391,
+                "mass": 391.0,
+                "forecast": 0.003241923483985337,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.01,
+                "hi": 0.025,
+                "n": 6,
+                "mass": 6.0,
+                "forecast": 0.017011209319779796,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.025,
+                "hi": 0.05,
+                "n": 2,
+                "mass": 2.0,
+                "forecast": 0.033802272450792516,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "n": 4,
+                "mass": 4.0,
+                "forecast": 0.27987655570995906,
+                "observed": 0.25
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "n": 5,
+                "mass": 5.0,
+                "forecast": 0.4785351723817349,
+                "observed": 0.2
+              }
+            ]
+          },
+          "challenger": {
+            "brier": 0.004238024345945748,
+            "nll": 0.015651534219707684,
+            "mean_p": 0.011551653812464577,
+            "wet_contribution": 0.0015417773632396474,
+            "dry_contribution": 0.0026962469827061003,
+            "onset_brier": null,
+            "calibration": [
+              {
+                "lo": 0.0,
+                "hi": 0.01,
+                "n": 389,
+                "mass": 389.0,
+                "forecast": 0.002934540331877732,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.01,
+                "hi": 0.025,
+                "n": 6,
+                "mass": 6.0,
+                "forecast": 0.015491141641379052,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.025,
+                "hi": 0.05,
+                "n": 2,
+                "mass": 2.0,
+                "forecast": 0.036489896306615775,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.05,
+                "hi": 0.1,
+                "n": 2,
+                "mass": 2.0,
+                "forecast": 0.07796753371288773,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.1,
+                "hi": 0.2,
+                "n": 3,
+                "mass": 3.0,
+                "forecast": 0.1548490015742384,
+                "observed": 0.0
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "n": 2,
+                "mass": 2.0,
+                "forecast": 0.3131083790774566,
+                "observed": 0.5
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "n": 3,
+                "mass": 3.0,
+                "forecast": 0.5012305496237371,
+                "observed": 0.3333333333333333
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "n": 1,
+                "mass": 1.0,
+                "forecast": 0.6552214447489898,
+                "observed": 0.0
+              }
+            ]
+          }
+        },
+        "gain_vs_growth": {
+          "brier_gain": 0.00031398493304592455,
+          "ci": [
+            -0.000553445341522195,
+            0.0012843146984661876
+          ],
+          "brier_skill": 0.06897721726865114,
+          "skill_ci": [
+            -0.3252990717553267,
+            0.21317271216898395
+          ],
+          "resamples": 5000
+        },
+        "gain_vs_live": {
+          "brier_gain": 0.0005139798129753808,
+          "ci": [
+            -0.00034016703259102,
+            0.001573560991712779
+          ],
+          "brier_skill": 0.10816064039221562,
+          "skill_ci": [
+            -0.09820880528353791,
+            0.4222000458286003
+          ],
+          "resamples": 5000
+        },
+        "cases": {
+          "largest_gain": {
+            "target": "2025-02-11T03:15:00+02:00",
+            "scan": "202502110300",
+            "y": 1,
+            "weight": 1.0,
+            "growth": 0.23855074414175476,
+            "challenger": 0.39754500110523044,
+            "gauge_trace": [
+              0.1,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.1
+            ],
+            "stratum": "wet",
+            "history": true,
+            "live": 0.30395016143014447
+          },
+          "largest_loss": {
+            "target": "2025-02-23T03:15:00+02:00",
+            "scan": "202502230300",
+            "y": 0,
+            "weight": 1.0,
+            "growth": 0.3507225989187045,
+            "challenger": 0.4691767426008473,
+            "gauge_trace": [
+              0.0,
+              0.1,
+              0.1,
+              0.0,
+              0.1,
+              0.0,
+              0.1,
+              0.1,
+              0.0,
+              0.0,
+              0.1
+            ],
+            "stratum": "dry_no_recent_rain",
+            "history": true,
+            "live": 0.46435947694373736
+          }
+        },
+        "daily": {
+          "2025-01-05": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.920496065676916e-06,
+              "live": 1.028197264835322e-05,
+              "challenger": 7.884098916989912e-06
+            },
+            "absolute_gain_vs_growth": 3.639714868700345e-08
+          },
+          "2025-01-06": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-07": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-08": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-09": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-10": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-11": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 0.013100714472062258,
+              "live": 0.02826311995087804,
+              "challenger": 0.006543210795326807
+            },
+            "absolute_gain_vs_growth": 0.006557503676735452
+          },
+          "2025-01-12": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-13": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-14": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-15": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-16": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-17": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-18": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-19": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-20": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-21": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-22": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 8.403463684134875e-06,
+              "live": 1.0291592853127032e-05,
+              "challenger": 8.17139013153483e-06
+            },
+            "absolute_gain_vs_growth": 2.3207355260004455e-07
+          },
+          "2025-01-23": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 0.001354813634195176,
+              "live": 0.007554827486137752,
+              "challenger": 0.003941497999140023
+            },
+            "absolute_gain_vs_growth": -0.0025866843649448466
+          },
+          "2025-01-24": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 0.00021808564619628666,
+              "live": 0.00018287386838581915,
+              "challenger": 0.0009517002609883625
+            },
+            "absolute_gain_vs_growth": -0.0007336146147920758
+          },
+          "2025-01-25": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 8.072248388299392e-06,
+              "live": 1.0284619734663678e-05,
+              "challenger": 7.958903156988035e-06
+            },
+            "absolute_gain_vs_growth": 1.1334523131135629e-07
+          },
+          "2025-01-26": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.845251919776106e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.845057783006026e-06
+            },
+            "absolute_gain_vs_growth": 1.9413677008034674e-10
+          },
+          "2025-01-27": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-28": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-29": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-30": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-01-31": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.845782112969124e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.845337135371126e-06
+            },
+            "absolute_gain_vs_growth": 4.449775979985086e-10
+          },
+          "2025-02-01": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 8.056728520285612e-06,
+              "live": 1.0285572264588006e-05,
+              "challenger": 7.951351516889743e-06
+            },
+            "absolute_gain_vs_growth": 1.0537700339586973e-07
+          },
+          "2025-02-02": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-03": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-04": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-05": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 0.00010467075317763488,
+              "live": 3.4528350006627975e-05,
+              "challenger": 3.803500509925537e-05
+            },
+            "absolute_gain_vs_growth": 6.663574807837952e-05
+          },
+          "2025-02-06": {
+            "n": 8,
+            "wet": 1,
+            "brier": {
+              "growth": 0.043539501337136764,
+              "live": 0.04517167339608435,
+              "challenger": 0.03752310436502747
+            },
+            "absolute_gain_vs_growth": 0.006016396972109296
+          },
+          "2025-02-07": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 0.00016717296112250376,
+              "live": 1.8369383350908624e-05,
+              "challenger": 0.00021457534785579462
+            },
+            "absolute_gain_vs_growth": -4.740238673329086e-05
+          },
+          "2025-02-08": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 8.053927951409012e-06,
+              "live": 1.0282251031277609e-05,
+              "challenger": 7.95191333722018e-06
+            },
+            "absolute_gain_vs_growth": 1.020146141888315e-07
+          },
+          "2025-02-09": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 1.6115656266047772e-05,
+              "live": 1.0973357151821882e-05,
+              "challenger": 2.4652820496636173e-05
+            },
+            "absolute_gain_vs_growth": -8.537164230588401e-06
+          },
+          "2025-02-10": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 0.029377703719990378,
+              "live": 0.02804544259985903,
+              "challenger": 0.037891831629622015
+            },
+            "absolute_gain_vs_growth": -0.008514127909631637
+          },
+          "2025-02-11": {
+            "n": 8,
+            "wet": 1,
+            "brier": {
+              "growth": 0.0724827762760666,
+              "live": 0.06056967009854956,
+              "challenger": 0.04537618166296228
+            },
+            "absolute_gain_vs_growth": 0.027106594613104322
+          },
+          "2025-02-12": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 0.055833311866675533,
+              "live": 0.04497959996052205,
+              "challenger": 0.05517908322274697
+            },
+            "absolute_gain_vs_growth": 0.000654228643928563
+          },
+          "2025-02-13": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.860366753966997e-06,
+              "live": 1.0281881336201184e-05,
+              "challenger": 7.853008193663434e-06
+            },
+            "absolute_gain_vs_growth": 7.35856030356279e-09
+          },
+          "2025-02-14": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-15": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-16": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-17": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.949675266540882e-06,
+              "live": 1.0282843501462275e-05,
+              "challenger": 7.89892539206633e-06
+            },
+            "absolute_gain_vs_growth": 5.074987447455155e-08
+          },
+          "2025-02-18": {
+            "n": 5,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-19": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.860277006458864e-06,
+              "live": 1.0281881219766603e-05,
+              "challenger": 7.852954577656919e-06
+            },
+            "absolute_gain_vs_growth": 7.322428801944915e-09
+          },
+          "2025-02-20": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 8.426204952265925e-06,
+              "live": 1.0766277207579394e-05,
+              "challenger": 1.1841504667814004e-05
+            },
+            "absolute_gain_vs_growth": -3.4152997155480787e-06
+          },
+          "2025-02-21": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 0.00026849414690653434,
+              "live": 0.00011186678327293771,
+              "challenger": 0.0006160925067353812
+            },
+            "absolute_gain_vs_growth": -0.0003475983598288469
+          },
+          "2025-02-22": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 8.334525497159393e-06,
+              "live": 1.0288297282809288e-05,
+              "challenger": 8.18222062659002e-06
+            },
+            "absolute_gain_vs_growth": 1.5230487056937331e-07
+          },
+          "2025-02-23": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 0.015383730067662351,
+              "live": 0.026962789759959797,
+              "challenger": 0.027523192082610587
+            },
+            "absolute_gain_vs_growth": -0.012139462014948236
+          },
+          "2025-02-24": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 4.314699120657687e-05,
+              "live": 6.649739007286993e-05,
+              "challenger": 5.188564929184385e-05
+            },
+            "absolute_gain_vs_growth": -8.738658085266982e-06
+          },
+          "2025-02-25": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-26": {
+            "n": 8,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850473e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-27": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-02-28": {
+            "n": 6,
+            "wet": 0,
+            "brier": {
+              "growth": 7.84484148933272e-06,
+              "live": 1.0281881166850475e-05,
+              "challenger": 7.84484148933272e-06
+            },
+            "absolute_gain_vs_growth": 0.0
+          },
+          "2025-03-01": {
+            "n": 7,
+            "wet": 0,
+            "brier": {
+              "growth": 8.033721463031631e-06,
+              "live": 1.0283646572488839e-05,
+              "challenger": 8.222793651899776e-06
+            },
+            "absolute_gain_vs_growth": -1.8907218886814517e-07
+          }
+        },
+        "gain_by_stratum": {
+          "dry_missing_history": {
+            "n": 29,
+            "mean_gain": -8.550949651118552e-05,
+            "total_contribution": -6.077880879471519e-06
+          },
+          "dry_no_recent_rain": {
+            "n": 353,
+            "mean_gain": -0.0005720392685315512,
+            "total_contribution": -0.000494926131842249
+          },
+          "dry_recent_rain": {
+            "n": 24,
+            "mean_gain": 0.001910575157453494,
+            "total_contribution": 0.00011238677396785258
+          },
+          "wet": {
+            "n": 2,
+            "mean_gain": 0.14333084304715743,
+            "total_contribution": 0.0007026021717997913
+          }
+        },
+        "largest_probability_errors_context": {
+          "growth_dry_high": {
+            "n": 20,
+            "complete": 19,
+            "other_wet": 8,
+            "probability_cutoff": 0.006566597347463943
+          },
+          "growth_wet_low": {
+            "n": 2,
+            "complete": 2,
+            "other_wet": 2,
+            "probability_cutoff": 0.42042957196815545
+          },
+          "challenger_dry_high": {
+            "n": 20,
+            "complete": 19,
+            "other_wet": 9,
+            "probability_cutoff": 0.008947040203646868
+          },
+          "challenger_wet_low": {
+            "n": 2,
+            "complete": 2,
+            "other_wet": 2,
+            "probability_cutoff": 0.4841578356624196
+          }
+        },
+        "omit_one_date": {
+          "sign_flips": 1,
+          "minimum": -0.06947694671871148,
+          "maximum": 0.1298743222374634,
+          "minimum_omitted": "2025-02-11",
+          "maximum_omitted": "2025-02-23"
+        }
+      }
+    }
+  }
+}

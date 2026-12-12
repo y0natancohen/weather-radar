@@ -1,0 +1,3 @@
+# Additional daytime cloud-type test
+
+The IMS website's named winter JPEG samples returned 404. Before viewing any colour scores, reserve all radar-complete local noon origins only. At that daylight hour use the MSG natural-colour composite at least 45 minutes old and the FCI Cloud Phase RGB at least 30 minutes old. Fit red-versus-green and blue-versus-green normalized colour contrasts as possible indicators of differences in cloud texture/phase across scenes. Use the previous week-block development fitting and choose one family before checking its selection and reused historical holdout. This is a small diagnostic; keep all incomplete images as neutral adjustments. Keep these analyses separate from the previously frozen primary satellite finalist.

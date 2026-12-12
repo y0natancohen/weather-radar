@@ -1,0 +1,8 @@
+backfill-cache/*
+!backfill-cache/202402051825.png
+!backfill-cache/202402051830.png
+!backfill-cache/202402051835.png
+!backfill-cache/202402051840.png
+external-cache/
+gauge-cache/
+*.part

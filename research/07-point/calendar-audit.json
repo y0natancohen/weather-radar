@@ -1,0 +1,4591 @@
+{
+  "matched_forecasts": 1290,
+  "model": "growth",
+  "schedule": "hourly calendar scans at :00 from both original confirmation panels, primary age 10 minutes",
+  "scores": {
+    "february": {
+      "5": {
+        "coverage": {
+          "scheduled": 670,
+          "supported_inputs": 528,
+          "gauge_available": 670,
+          "gauge_dry": 668,
+          "scored_dry": 526,
+          "gauge_wet": 2,
+          "scored_wet": 2
+        },
+        "summary": {
+          "gain_on_wet_minutes": 0.10622619043644266,
+          "gain_on_dry_minutes": -1.7096601072264966e-05,
+          "daily_gain": {
+            "2026-02-01": 2.437039677517755e-06,
+            "2026-02-02": 2.4370396775177556e-06,
+            "2026-02-03": 0.006702698085060552,
+            "2026-02-04": 2.437039677517755e-06,
+            "2026-02-05": 2.437039677517756e-06,
+            "2026-02-06": 2.437039677517755e-06,
+            "2026-02-07": 2.4370396775177556e-06,
+            "2026-02-08": 2.4370396775177556e-06,
+            "2026-02-09": 2.4370396775177556e-06,
+            "2026-02-10": 2.437039677517756e-06,
+            "2026-02-11": 2.4384117573280787e-06,
+            "2026-02-12": 2.437039677517756e-06,
+            "2026-02-13": 2.4370396775177556e-06,
+            "2026-02-14": 2.437039677517756e-06,
+            "2026-02-15": 2.437039677517755e-06,
+            "2026-02-16": 2.437039677517755e-06,
+            "2026-02-17": 2.437039677517755e-06,
+            "2026-02-18": 2.4369691689092425e-06,
+            "2026-02-19": 7.0270314713605855e-06,
+            "2026-02-20": 2.437039677517755e-06,
+            "2026-02-21": 2.437039677517755e-06,
+            "2026-02-22": 2.437039677517755e-06,
+            "2026-02-23": 0.005592324391541423,
+            "2026-02-24": -0.0036438985388615956,
+            "2026-02-25": 2.436890805474086e-06,
+            "2026-02-26": 3.908886685820261e-05,
+            "2026-02-27": -0.00028124400305291154,
+            "2026-02-28": 2.4368086273183016e-06
+          },
+          "wet_dates_better": 2,
+          "wet_dates_worse": 0,
+          "n": 528,
+          "wet": 2,
+          "wet_days": 2,
+          "weight": 528.0,
+          "observed": 0.003787878787878788,
+          "models": {
+            "reference": {
+              "brier": 0.004517048307359384,
+              "nll": 0.018893938934418028,
+              "mean_probability": 0.00676514881760583,
+              "mean_probability_when_wet": 0.07892906493479941,
+              "mean_probability_when_dry": 0.006490761303852242,
+              "nll_infinite_cases": 0,
+              "wet_hits": 1,
+              "wet_misses": 1,
+              "false_alarms": 4,
+              "weighted_false_alarms": 4.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.8
+            },
+            "climatology": {
+              "brier": 0.003887821547055681,
+              "nll": 0.030571151181118632,
+              "mean_probability": 0.014478565617477589,
+              "mean_probability_when_wet": 0.014478565617477587,
+              "mean_probability_when_dry": 0.014478565617477589,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 2,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.004131708215107728,
+              "nll": 0.01446342555315372,
+              "mean_probability": 0.00619860924151632,
+              "mean_probability_when_wet": 0.13695335438957404,
+              "mean_probability_when_dry": 0.005701442910154884,
+              "nll_infinite_cases": 0,
+              "wet_hits": 2,
+              "wet_misses": 0,
+              "false_alarms": 3,
+              "weighted_false_alarms": 3.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.6
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 518,
+            "wet": 0,
+            "dates": 28,
+            "wet_dates": 0,
+            "weight": 518.0,
+            "mean_p": 0.003243481044688849,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 3,
+            "wet": 1,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 3.0,
+            "mean_p": 0.014002435431355514,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.048392759177057924,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.056213101429854244,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 1,
+            "wet": 1,
+            "dates": 1,
+            "wet_dates": 1,
+            "weight": 1.0,
+            "mean_p": 0.14157343930145252,
+            "observed": 1.0
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.3279358351866739,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.4739085589856377,
+            "observed": 0.0
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 528,
+            "wet": 2,
+            "dates": 28,
+            "wet_dates": 2,
+            "weight": 528.0,
+            "mean_p": 0.014478565617477589,
+            "observed": 0.003787878787878788
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 518,
+            "wet": 0,
+            "dates": 28,
+            "wet_dates": 0,
+            "weight": 518.0,
+            "mean_p": 0.0028299596459425576,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.019962895584948993,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.03782367331896269,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 2,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.07777164098225486,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 3,
+            "wet": 2,
+            "dates": 2,
+            "wet_dates": 2,
+            "weight": 3.0,
+            "mean_p": 0.15791541197793446,
+            "observed": 0.6666666666666666
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.4378420295142668,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.6,
+            "high": 0.8,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.6620655710209318,
+            "observed": 0.0
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 0.0003853400922516558,
+            "ci": [
+              -1.991834071095867e-05,
+              0.001029669716567156
+            ],
+            "brier_skill": 0.0853079413881499,
+            "skill_ci": [
+              -0.027085901340580865,
+              0.2719150348597435
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": -0.00024388666805205095,
+            "ci": [
+              -0.0014151861302113594,
+              0.0008721564154449724
+            ],
+            "brier_skill": -0.06273093173135758,
+            "skill_ci": [
+              -2.5822596163828466,
+              0.933153417877669
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "10": {
+        "coverage": {
+          "scheduled": 670,
+          "supported_inputs": 528,
+          "gauge_available": 670,
+          "gauge_dry": 669,
+          "scored_dry": 527,
+          "gauge_wet": 1,
+          "scored_wet": 1
+        },
+        "summary": {
+          "gain_on_wet_minutes": 0.000332013510156437,
+          "gain_on_dry_minutes": -0.00038089985659161093,
+          "daily_gain": {
+            "2026-02-01": 2.6445130251383764e-06,
+            "2026-02-02": 2.644513025138376e-06,
+            "2026-02-03": -0.0007267003295342106,
+            "2026-02-04": 2.6445130251383764e-06,
+            "2026-02-05": 2.6445130251383755e-06,
+            "2026-02-06": 2.6445130251383764e-06,
+            "2026-02-07": 2.644513025138376e-06,
+            "2026-02-08": 2.644513025138376e-06,
+            "2026-02-09": 2.644513025138376e-06,
+            "2026-02-10": 2.6445130251383755e-06,
+            "2026-02-11": 2.704302098756411e-06,
+            "2026-02-12": 2.6445130251383755e-06,
+            "2026-02-13": 2.644513025138376e-06,
+            "2026-02-14": 2.6445130251383755e-06,
+            "2026-02-15": 2.6445130251383764e-06,
+            "2026-02-16": 2.6445130251383764e-06,
+            "2026-02-17": 2.5314181291065216e-06,
+            "2026-02-18": 2.644512710842775e-06,
+            "2026-02-19": 2.478620086400219e-06,
+            "2026-02-20": 2.6445130251383764e-06,
+            "2026-02-21": 2.6445130251383764e-06,
+            "2026-02-22": 2.6445130251383764e-06,
+            "2026-02-23": 0.0007618725409283741,
+            "2026-02-24": -0.0028479352391783566,
+            "2026-02-25": 2.640394278698416e-06,
+            "2026-02-26": -1.5971538906575164e-05,
+            "2026-02-27": -0.0060724209480758845,
+            "2026-02-28": 2.6444124869332573e-06
+          },
+          "wet_dates_better": 0,
+          "wet_dates_worse": 1,
+          "n": 528,
+          "wet": 1,
+          "wet_days": 1,
+          "weight": 528.0,
+          "observed": 0.001893939393939394,
+          "models": {
+            "reference": {
+              "brier": 0.00289239405840876,
+              "nll": 0.017447446110171475,
+              "mean_probability": 0.0064493108842456305,
+              "mean_probability_when_wet": 0.004338545877470695,
+              "mean_probability_when_dry": 0.006453316130937804,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 1,
+              "false_alarms": 4,
+              "weighted_false_alarms": 4.0,
+              "onset_hits": 0,
+              "onsets": 1,
+              "false_share": 1.0
+            },
+            "climatology": {
+              "brier": 0.002048725204697642,
+              "nll": 0.02257777702652427,
+              "mean_probability": 0.014478565617477589,
+              "mean_probability_when_wet": 0.014478565617477587,
+              "mean_probability_when_dry": 0.014478565617477587,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 1,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 1,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.0032719437002906213,
+              "nll": 0.017910250014938504,
+              "mean_probability": 0.006577849513164358,
+              "mean_probability_when_wet": 0.004505289961200713,
+              "mean_probability_when_dry": 0.006581782263737343,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 1,
+              "false_alarms": 4,
+              "weighted_false_alarms": 4.0,
+              "onset_hits": 0,
+              "onsets": 1,
+              "false_share": 1.0
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 517,
+            "wet": 1,
+            "dates": 28,
+            "wet_dates": 1,
+            "weight": 517.0,
+            "mean_p": 0.0035642608386633142,
+            "observed": 0.0019342359767891683
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 3,
+            "wet": 0,
+            "dates": 3,
+            "wet_dates": 0,
+            "weight": 3.0,
+            "mean_p": 0.013125491735067066,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 3,
+            "wet": 0,
+            "dates": 3,
+            "wet_dates": 0,
+            "weight": 3.0,
+            "mean_p": 0.03201719579584632,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.05491693088950931,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.1578845101553061,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.34106961573868816,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.4366070869582579,
+            "observed": 0.0
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 528,
+            "wet": 1,
+            "dates": 28,
+            "wet_dates": 1,
+            "weight": 528.0,
+            "mean_p": 0.014478565617477589,
+            "observed": 0.001893939393939394
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 517,
+            "wet": 1,
+            "dates": 28,
+            "wet_dates": 1,
+            "weight": 517.0,
+            "mean_p": 0.0031824654988859224,
+            "observed": 0.0019342359767891683
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.01631066745449966,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 3,
+            "wet": 0,
+            "dates": 3,
+            "wet_dates": 0,
+            "weight": 3.0,
+            "mean_p": 0.037952482622815226,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.0853327646687165,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.1318408400990441,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.2589352923021476,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.5599247177553446,
+            "observed": 0.0
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": -0.0003795496418818617,
+            "ci": [
+              -0.0009064155069615813,
+              1.0041029460086132e-06
+            ],
+            "brier_skill": -0.13122335138894226,
+            "skill_ci": [
+              -0.684454213998979,
+              0.06283153503014766
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": -0.0012232184955929797,
+            "ci": [
+              -0.003032554501832527,
+              0.0001945753345851197
+            ],
+            "brier_skill": -0.5970632336577844,
+            "skill_ci": [
+              -12.244536074395077,
+              0.928189622428531
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "15": {
+        "coverage": {
+          "scheduled": 670,
+          "supported_inputs": 528,
+          "gauge_available": 670,
+          "gauge_dry": 668,
+          "scored_dry": 526,
+          "gauge_wet": 2,
+          "scored_wet": 2
+        },
+        "summary": {
+          "gain_on_wet_minutes": 0.02430030266744293,
+          "gain_on_dry_minutes": -0.00014565247439167448,
+          "daily_gain": {
+            "2026-02-01": 1.1892335163740654e-06,
+            "2026-02-02": 1.1892335163740654e-06,
+            "2026-02-03": 0.00018574321691726487,
+            "2026-02-04": 1.1892335163740654e-06,
+            "2026-02-05": 1.1892335163740654e-06,
+            "2026-02-06": 1.1890570315554406e-06,
+            "2026-02-07": 1.1892074471170227e-06,
+            "2026-02-08": 1.1892335163740654e-06,
+            "2026-02-09": 1.1892335163740654e-06,
+            "2026-02-10": 1.1892335163740654e-06,
+            "2026-02-11": 1.2239566543379754e-06,
+            "2026-02-12": 1.1892335163740654e-06,
+            "2026-02-13": 1.1892335163740654e-06,
+            "2026-02-14": 1.1892335163740654e-06,
+            "2026-02-15": 1.1892335163740654e-06,
+            "2026-02-16": 1.1892335163740654e-06,
+            "2026-02-17": 3.2058058849049052e-06,
+            "2026-02-18": 1.1892335163740654e-06,
+            "2026-02-19": 1.151752677824936e-06,
+            "2026-02-20": 1.1892335163740654e-06,
+            "2026-02-21": 1.1892335163740654e-06,
+            "2026-02-22": 1.1892335163740654e-06,
+            "2026-02-23": 0.00019824870441902356,
+            "2026-02-24": 0.004191075650118025,
+            "2026-02-25": 1.1505422248290402e-06,
+            "2026-02-26": -2.435631731810853e-07,
+            "2026-02-27": -0.0062877046580085225,
+            "2026-02-28": 1.1891689380069621e-06
+          },
+          "wet_dates_better": 2,
+          "wet_dates_worse": 0,
+          "n": 528,
+          "wet": 2,
+          "wet_days": 2,
+          "weight": 528.0,
+          "observed": 0.003787878787878788,
+          "models": {
+            "reference": {
+              "brier": 0.003733982699717666,
+              "nll": 0.014397041152694983,
+              "mean_probability": 0.006866891781472871,
+              "mean_probability_when_wet": 0.1418417940488007,
+              "mean_probability_when_dry": 0.006353679225323336,
+              "nll_infinite_cases": 0,
+              "wet_hits": 2,
+              "wet_misses": 0,
+              "false_alarms": 4,
+              "weighted_false_alarms": 4.0,
+              "onset_hits": 1,
+              "onsets": 1,
+              "false_share": 0.6666666666666666
+            },
+            "climatology": {
+              "brier": 0.0038867225235460455,
+              "nll": 0.030532572505486966,
+              "mean_probability": 0.014427040473788113,
+              "mean_probability_when_wet": 0.014427040473788113,
+              "mean_probability_when_dry": 0.014427040473788117,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 2,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 1,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.00378703685917815,
+              "nll": 0.014096496098655013,
+              "mean_probability": 0.006825656623684575,
+              "mean_probability_when_wet": 0.1560074355753414,
+              "mean_probability_when_dry": 0.006258425525009073,
+              "nll_infinite_cases": 0,
+              "wet_hits": 2,
+              "wet_misses": 0,
+              "false_alarms": 4,
+              "weighted_false_alarms": 4.0,
+              "onset_hits": 1,
+              "onsets": 1,
+              "false_share": 0.6666666666666666
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 519,
+            "wet": 0,
+            "dates": 28,
+            "wet_dates": 0,
+            "weight": 519.0,
+            "mean_p": 0.0036564611891332956,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.017044756565841247,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.03294196370424677,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.07797474255124669,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 3,
+            "wet": 2,
+            "dates": 2,
+            "wet_dates": 2,
+            "weight": 3.0,
+            "mean_p": 0.14022789566111576,
+            "observed": 0.6666666666666666
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 2,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.3802766605941519,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.41881703246450946,
+            "observed": 0.0
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 528,
+            "wet": 2,
+            "dates": 28,
+            "wet_dates": 2,
+            "weight": 528.0,
+            "mean_p": 0.014427040473788113,
+            "observed": 0.003787878787878788
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 518,
+            "wet": 0,
+            "dates": 28,
+            "wet_dates": 0,
+            "weight": 518.0,
+            "mean_p": 0.0035034876598762413,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.014630884229899794,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.03362742426061131,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 3,
+            "wet": 2,
+            "dates": 2,
+            "wet_dates": 2,
+            "weight": 3.0,
+            "mean_p": 0.15856967662940877,
+            "observed": 0.6666666666666666
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 2,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.328384890747652,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.56014466112501,
+            "observed": 0.0
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": -5.3054159460488356e-05,
+            "ci": [
+              -0.0007619413931821303,
+              0.0005642673613124359
+            ],
+            "brier_skill": -0.014208464186108882,
+            "skill_ci": [
+              -0.7686475663906204,
+              0.09903367256267123
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 9.968566436789238e-05,
+            "ci": [
+              -0.0015103739880012819,
+              0.001598499393504136
+            ],
+            "brier_skill": 0.025647744021856322,
+            "skill_ci": [
+              -4.8907327866219275,
+              0.9203824938319978
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "30": {
+        "coverage": {
+          "scheduled": 670,
+          "supported_inputs": 528,
+          "gauge_available": 670,
+          "gauge_dry": 669,
+          "scored_dry": 527,
+          "gauge_wet": 1,
+          "scored_wet": 1
+        },
+        "summary": {
+          "gain_on_wet_minutes": -0.14636497979286733,
+          "gain_on_dry_minutes": -0.00010506307967262778,
+          "daily_gain": {
+            "2026-02-01": 2.4087655758025356e-06,
+            "2026-02-02": 2.4087655758025356e-06,
+            "2026-02-03": -0.004591354768453093,
+            "2026-02-04": 2.4087655758025356e-06,
+            "2026-02-05": 2.4087655758025356e-06,
+            "2026-02-06": 2.673075317371837e-06,
+            "2026-02-07": 2.3800710512858715e-06,
+            "2026-02-08": 2.4087655758025356e-06,
+            "2026-02-09": 2.4087655758025356e-06,
+            "2026-02-10": 2.4087655758025356e-06,
+            "2026-02-11": 2.4085688521680287e-06,
+            "2026-02-12": 2.4087655758025356e-06,
+            "2026-02-13": 1.6803206729468412e-06,
+            "2026-02-14": 2.4089034964961986e-06,
+            "2026-02-15": 2.4087655758025356e-06,
+            "2026-02-16": 2.4087655758025356e-06,
+            "2026-02-17": 2.4087655758025356e-06,
+            "2026-02-18": 2.333326642638843e-06,
+            "2026-02-19": 1.974871021144717e-06,
+            "2026-02-20": 2.4087655758025356e-06,
+            "2026-02-21": 2.4087655758025356e-06,
+            "2026-02-22": 2.4087655758025356e-06,
+            "2026-02-23": 0.0023489532684541604,
+            "2026-02-24": -0.007537335759209324,
+            "2026-02-25": 2.2106636644136174e-06,
+            "2026-02-26": 0.0006358038527500912,
+            "2026-02-27": 0.0007615859251247124,
+            "2026-02-28": 2.407980042154405e-06
+          },
+          "wet_dates_better": 0,
+          "wet_dates_worse": 1,
+          "n": 528,
+          "wet": 1,
+          "wet_days": 1,
+          "weight": 528.0,
+          "observed": 0.001893939393939394,
+          "models": {
+            "reference": {
+              "brier": 0.00239789060422533,
+              "nll": 0.01199120844780077,
+              "mean_probability": 0.008589154408528034,
+              "mean_probability_when_wet": 0.20780646309814554,
+              "mean_probability_when_dry": 0.00821113294991396,
+              "nll_infinite_cases": 0,
+              "wet_hits": 1,
+              "wet_misses": 0,
+              "false_alarms": 5,
+              "weighted_false_alarms": 5.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.8333333333333334
+            },
+            "climatology": {
+              "brier": 0.0020448585502153105,
+              "nll": 0.022441568722231728,
+              "mean_probability": 0.014323990186427427,
+              "mean_probability_when_wet": 0.014323990186427427,
+              "mean_probability_when_dry": 0.014323990186427427,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 1,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.002779961101915373,
+              "nll": 0.01280981778813905,
+              "mean_probability": 0.008059179930487348,
+              "mean_probability_when_wet": 0.12026391474378116,
+              "mean_probability_when_dry": 0.007846267720215443,
+              "nll_infinite_cases": 0,
+              "wet_hits": 1,
+              "wet_misses": 0,
+              "false_alarms": 4,
+              "weighted_false_alarms": 4.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.8
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 518,
+            "wet": 0,
+            "dates": 28,
+            "wet_dates": 0,
+            "weight": 518.0,
+            "mean_p": 0.004717721861699716,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.01609246077580928,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.048901858262031146,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.06999638400744598,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.15597371909260668,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 3,
+            "wet": 1,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 3.0,
+            "mean_p": 0.2958972876732872,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.42132046708857407,
+            "observed": 0.0
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 528,
+            "wet": 1,
+            "dates": 28,
+            "wet_dates": 1,
+            "weight": 528.0,
+            "mean_p": 0.014323990186427427,
+            "observed": 0.001893939393939394
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 518,
+            "wet": 0,
+            "dates": 28,
+            "wet_dates": 0,
+            "weight": 518.0,
+            "mean_p": 0.004476299305907862,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 4,
+            "wet": 0,
+            "dates": 3,
+            "wet_dates": 0,
+            "weight": 4.0,
+            "mean_p": 0.03703312346466284,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.0954197471727508,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 1,
+            "wet": 1,
+            "dates": 1,
+            "wet_dates": 1,
+            "weight": 1.0,
+            "mean_p": 0.12026391474378116,
+            "observed": 1.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.28768226002002883,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.4986716435109029,
+            "observed": 0.0
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": -0.00038207049769004443,
+            "ci": [
+              -0.0010169379016244464,
+              0.0001006021794517912
+            ],
+            "brier_skill": -0.15933608356311035,
+            "skill_ci": [
+              -0.5342622551513123,
+              0.4544453261934331
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": -0.0007351025517000637,
+            "ci": [
+              -0.0019292118181184015,
+              0.00015197647395432182
+            ],
+            "brier_skill": -0.3594882157607733,
+            "skill_ci": [
+              -7.584902704344667,
+              0.7407102159306025
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "60": {
+        "coverage": {
+          "scheduled": 670,
+          "supported_inputs": 528,
+          "gauge_available": 670,
+          "gauge_dry": 667,
+          "scored_dry": 525,
+          "gauge_wet": 3,
+          "scored_wet": 3
+        },
+        "summary": {
+          "gain_on_wet_minutes": 0.04559136745026395,
+          "gain_on_dry_minutes": -1.2435509732831938e-05,
+          "daily_gain": {
+            "2026-02-01": 8.329802293457372e-06,
+            "2026-02-02": 8.329802293457372e-06,
+            "2026-02-03": -0.000698937298113071,
+            "2026-02-04": 8.329802293457372e-06,
+            "2026-02-05": 8.329802293457372e-06,
+            "2026-02-06": 8.329802293457372e-06,
+            "2026-02-07": 8.329802293457372e-06,
+            "2026-02-08": 1.3609084156973482e-05,
+            "2026-02-09": 8.329802293457372e-06,
+            "2026-02-10": 8.329802293457372e-06,
+            "2026-02-11": 8.227407466413435e-06,
+            "2026-02-12": 8.329802293457372e-06,
+            "2026-02-13": 8.329802293457372e-06,
+            "2026-02-14": 0.00013500211675344318,
+            "2026-02-15": 8.329802293457372e-06,
+            "2026-02-16": 8.329802293457372e-06,
+            "2026-02-17": 6.5082553123518716e-06,
+            "2026-02-18": 8.107451772525524e-06,
+            "2026-02-19": 6.884151393626689e-06,
+            "2026-02-20": 8.329802293457372e-06,
+            "2026-02-21": 8.329802293457372e-06,
+            "2026-02-22": 8.329802293457372e-06,
+            "2026-02-23": 0.006658760177434078,
+            "2026-02-24": -0.0007182190880877167,
+            "2026-02-25": 8.309498499399293e-06,
+            "2026-02-26": -7.130410702626161e-05,
+            "2026-02-27": 3.2642527939525377e-06,
+            "2026-02-28": 7.78788373353091e-06
+          },
+          "wet_dates_better": 1,
+          "wet_dates_worse": 1,
+          "n": 528,
+          "wet": 3,
+          "wet_days": 2,
+          "weight": 528.0,
+          "observed": 0.005681818181818182,
+          "models": {
+            "reference": {
+              "brier": 0.00470137929740148,
+              "nll": 0.022080462686226928,
+              "mean_probability": 0.010580083612101412,
+              "mean_probability_when_wet": 0.16097654181297535,
+              "mean_probability_when_dry": 0.009720675279524988,
+              "nll_infinite_cases": 0,
+              "wet_hits": 2,
+              "wet_misses": 1,
+              "false_alarms": 4,
+              "weighted_false_alarms": 4.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.6666666666666666
+            },
+            "climatology": {
+              "brier": 0.005728741523478257,
+              "nll": 0.038628204133267625,
+              "mean_probability": 0.0145816159048744,
+              "mean_probability_when_wet": 0.014581615904874404,
+              "mean_probability_when_dry": 0.014581615904874399,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 3,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.0044547022903161475,
+              "nll": 0.020399181659851575,
+              "mean_probability": 0.010415233848256636,
+              "mean_probability_when_wet": 0.191964326014771,
+              "mean_probability_when_dry": 0.009377810464447986,
+              "nll_infinite_cases": 0,
+              "wet_hits": 2,
+              "wet_misses": 1,
+              "false_alarms": 4,
+              "weighted_false_alarms": 4.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.6666666666666666
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 513,
+            "wet": 0,
+            "dates": 28,
+            "wet_dates": 0,
+            "weight": 513.0,
+            "mean_p": 0.007592148185969357,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 7,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 7.0,
+            "mean_p": 0.015152120218387263,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 1,
+            "wet": 1,
+            "dates": 1,
+            "wet_dates": 1,
+            "weight": 1.0,
+            "mean_p": 0.03893100469395817,
+            "observed": 1.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.05674788602971945,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 3,
+            "wet": 1,
+            "dates": 2,
+            "wet_dates": 1,
+            "weight": 3.0,
+            "mean_p": 0.17564163166326852,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 2,
+            "wet": 1,
+            "dates": 2,
+            "wet_dates": 1,
+            "weight": 2.0,
+            "mean_p": 0.2797390333138011,
+            "observed": 0.5
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 1,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 1.0,
+            "mean_p": 0.403365433917468,
+            "observed": 0.0
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 528,
+            "wet": 3,
+            "dates": 28,
+            "wet_dates": 2,
+            "weight": 528.0,
+            "mean_p": 0.0145816159048744,
+            "observed": 0.005681818181818182
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 512,
+            "wet": 0,
+            "dates": 28,
+            "wet_dates": 0,
+            "weight": 512.0,
+            "mean_p": 0.007046804805097166,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 5,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 5.0,
+            "mean_p": 0.016446618917725125,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 4,
+            "wet": 0,
+            "dates": 3,
+            "wet_dates": 0,
+            "weight": 4.0,
+            "mean_p": 0.03708978478626486,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 1,
+            "wet": 1,
+            "dates": 1,
+            "wet_dates": 1,
+            "weight": 1.0,
+            "mean_p": 0.06783607630711622,
+            "observed": 1.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 2,
+            "wet": 1,
+            "dates": 1,
+            "wet_dates": 1,
+            "weight": 2.0,
+            "mean_p": 0.15326983639459096,
+            "observed": 0.5
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 4,
+            "wet": 1,
+            "dates": 2,
+            "wet_dates": 1,
+            "weight": 4.0,
+            "mean_p": 0.32157785720994325,
+            "observed": 0.25
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 0.00024667700708533134,
+            "ci": [
+              -7.918741414731585e-05,
+              0.0008122861900383544
+            ],
+            "brier_skill": 0.05246907162365588,
+            "skill_ci": [
+              -0.02186181449235678,
+              0.2116550227021899
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.0012740392331621138,
+            "ci": [
+              0.00015313367767661273,
+              0.002864335884611995
+            ],
+            "brier_skill": 0.22239426022987474,
+            "skill_ci": [
+              0.20484500669203023,
+              0.7584720131028015
+            ],
+            "resamples": 5000
+          }
+        }
+      }
+    },
+    "november": {
+      "5": {
+        "coverage": {
+          "scheduled": 334,
+          "supported_inputs": 296,
+          "gauge_available": 334,
+          "gauge_dry": 323,
+          "scored_dry": 285,
+          "gauge_wet": 11,
+          "scored_wet": 11
+        },
+        "summary": {
+          "gain_on_wet_minutes": 0.03616876070464346,
+          "gain_on_dry_minutes": 0.000698097633649357,
+          "daily_gain": {
+            "2026-11-23": 2.11692364402702e-06,
+            "2026-11-24": 2.4370396775177556e-06,
+            "2026-11-25": 0.00012938652670924582,
+            "2026-11-26": 2.4370396775177556e-06,
+            "2026-11-27": 2.4370396775177556e-06,
+            "2026-11-28": 2.4370396775177556e-06,
+            "2026-11-29": 6.458172858980489e-06,
+            "2026-11-30": 5.3394414679814925e-05,
+            "2026-12-01": 2.5545858816374224e-06,
+            "2026-12-02": 0.003823556932131513,
+            "2026-12-03": 0.0030009689346396453,
+            "2026-12-04": -0.0011313153371412844,
+            "2026-12-05": 0.0006560301666489419,
+            "2026-12-06": 0.019116885520044938
+          },
+          "wet_dates_better": 3,
+          "wet_dates_worse": 1,
+          "n": 296,
+          "wet": 11,
+          "wet_days": 4,
+          "weight": 296.0,
+          "observed": 0.037162162162162164,
+          "models": {
+            "reference": {
+              "brier": 0.030773019470825967,
+              "nll": 0.11694155857331794,
+              "mean_probability": 0.036379581992763636,
+              "mean_probability_when_wet": 0.2579454559173506,
+              "mean_probability_when_dry": 0.027827916683393614,
+              "nll_infinite_cases": 0,
+              "wet_hits": 8,
+              "wet_misses": 3,
+              "false_alarms": 17,
+              "weighted_false_alarms": 17.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.68
+            },
+            "climatology": {
+              "brier": 0.03629568141779734,
+              "nll": 0.17142736601343014,
+              "mean_probability": 0.014478565617477587,
+              "mean_probability_when_wet": 0.014478565617477589,
+              "mean_probability_when_dry": 0.014478565617477585,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 11,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.028756755304132905,
+              "nll": 0.10215925785735087,
+              "mean_probability": 0.03501887751240538,
+              "mean_probability_when_wet": 0.2976206888517608,
+              "mean_probability_when_dry": 0.02488336900457061,
+              "nll_infinite_cases": 0,
+              "wet_hits": 7,
+              "wet_misses": 4,
+              "false_alarms": 14,
+              "weighted_false_alarms": 14.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.6666666666666666
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 254,
+            "wet": 3,
+            "dates": 14,
+            "wet_dates": 1,
+            "weight": 254.0,
+            "mean_p": 0.0034154028007907966,
+            "observed": 0.011811023622047244
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 5,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 5.0,
+            "mean_p": 0.014261289016550526,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 7,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 7.0,
+            "mean_p": 0.035467517556179814,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 5,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 5.0,
+            "mean_p": 0.08264918031185109,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 2,
+            "wet": 1,
+            "dates": 2,
+            "wet_dates": 1,
+            "weight": 2.0,
+            "mean_p": 0.12139708673056562,
+            "observed": 0.5
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 12,
+            "wet": 4,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 12.0,
+            "mean_p": 0.2993364924603445,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 11,
+            "wet": 3,
+            "dates": 4,
+            "wet_dates": 3,
+            "weight": 11.0,
+            "mean_p": 0.48483517326696757,
+            "observed": 0.2727272727272727
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 296,
+            "wet": 11,
+            "dates": 14,
+            "wet_dates": 4,
+            "weight": 296.0,
+            "mean_p": 0.014478565617477587,
+            "observed": 0.037162162162162164
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 249,
+            "wet": 1,
+            "dates": 14,
+            "wet_dates": 1,
+            "weight": 249.0,
+            "mean_p": 0.0031045436970888363,
+            "observed": 0.004016064257028112
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 10,
+            "wet": 1,
+            "dates": 6,
+            "wet_dates": 1,
+            "weight": 10.0,
+            "mean_p": 0.016590927855533545,
+            "observed": 0.1
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 8,
+            "wet": 1,
+            "dates": 4,
+            "wet_dates": 1,
+            "weight": 8.0,
+            "mean_p": 0.036850564806030994,
+            "observed": 0.125
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 8,
+            "wet": 1,
+            "dates": 5,
+            "wet_dates": 1,
+            "weight": 8.0,
+            "mean_p": 0.07892193664256436,
+            "observed": 0.125
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.12855099606588277,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 7,
+            "wet": 3,
+            "dates": 3,
+            "wet_dates": 2,
+            "weight": 7.0,
+            "mean_p": 0.2656447961303496,
+            "observed": 0.42857142857142855
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 10,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 10.0,
+            "mean_p": 0.5071419354059212,
+            "observed": 0.2
+          },
+          {
+            "model": "finalist",
+            "low": 0.6,
+            "high": 0.8,
+            "n": 2,
+            "wet": 2,
+            "dates": 2,
+            "wet_dates": 2,
+            "weight": 2.0,
+            "mean_p": 0.6562160769246745,
+            "observed": 1.0
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 0.0020162641666930546,
+            "ci": [
+              0.00017735783498550224,
+              0.004882044241485663
+            ],
+            "brier_skill": 0.06552051769260248,
+            "skill_ci": [
+              0.019973870106413934,
+              0.09013312249671102
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.0075389261136644264,
+            "ci": [
+              -0.0034946075113987526,
+              0.019923560609980264
+            ],
+            "brier_skill": 0.20770862590742722,
+            "skill_ci": [
+              -0.5004960995080141,
+              0.4087132878472154
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "10": {
+        "coverage": {
+          "scheduled": 334,
+          "supported_inputs": 296,
+          "gauge_available": 334,
+          "gauge_dry": 318,
+          "scored_dry": 280,
+          "gauge_wet": 16,
+          "scored_wet": 16
+        },
+        "summary": {
+          "gain_on_wet_minutes": 0.010669237543849887,
+          "gain_on_dry_minutes": -2.8506485156496816e-05,
+          "daily_gain": {
+            "2026-11-23": 2.3473760614830545e-06,
+            "2026-11-24": 2.644513025138376e-06,
+            "2026-11-25": 0.000630363804468778,
+            "2026-11-26": 2.644513025138376e-06,
+            "2026-11-27": 2.644513025138376e-06,
+            "2026-11-28": 2.644513025138376e-06,
+            "2026-11-29": 0.0002722881078508683,
+            "2026-11-30": 1.1888085228300126e-06,
+            "2026-12-01": 3.120388810826404e-06,
+            "2026-12-02": 0.00425173995196848,
+            "2026-12-03": -0.0018767964297482056,
+            "2026-12-04": 0.0021450132878130025,
+            "2026-12-05": -0.00016025051896526388,
+            "2026-12-06": 0.0015702329264917895
+          },
+          "wet_dates_better": 3,
+          "wet_dates_worse": 2,
+          "n": 296,
+          "wet": 16,
+          "wet_days": 5,
+          "weight": 296.0,
+          "observed": 0.05405405405405406,
+          "models": {
+            "reference": {
+              "brier": 0.04720756643764949,
+              "nll": 0.19049654989802883,
+              "mean_probability": 0.030096719236186353,
+              "mean_probability_when_wet": 0.1455969254065506,
+              "mean_probability_when_dry": 0.023496707455022674,
+              "nll_infinite_cases": 0,
+              "wet_hits": 7,
+              "wet_misses": 9,
+              "false_alarms": 16,
+              "weighted_false_alarms": 16.0,
+              "onset_hits": 0,
+              "onsets": 1,
+              "false_share": 0.6956521739130435
+            },
+            "climatology": {
+              "brier": 0.05269843257936904,
+              "nll": 0.24271962198683936,
+              "mean_probability": 0.014478565617477587,
+              "mean_probability_when_wet": 0.014478565617477587,
+              "mean_probability_when_dry": 0.014478565617477585,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 16,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 1,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.046657816488805647,
+              "nll": 0.1800462319170265,
+              "mean_probability": 0.030344363327433448,
+              "mean_probability_when_wet": 0.15582679631754393,
+              "mean_probability_when_dry": 0.023173938585141423,
+              "nll_infinite_cases": 0,
+              "wet_hits": 7,
+              "wet_misses": 9,
+              "false_alarms": 16,
+              "weighted_false_alarms": 16.0,
+              "onset_hits": 0,
+              "onsets": 1,
+              "false_share": 0.6956521739130435
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 252,
+            "wet": 4,
+            "dates": 14,
+            "wet_dates": 4,
+            "weight": 252.0,
+            "mean_p": 0.0036669770804812563,
+            "observed": 0.015873015873015872
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 13,
+            "wet": 3,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 13.0,
+            "mean_p": 0.015789288964953237,
+            "observed": 0.23076923076923078
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 2,
+            "wet": 0,
+            "dates": 1,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.03213307854068132,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 6,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 6.0,
+            "mean_p": 0.07123542240365781,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 6,
+            "wet": 3,
+            "dates": 5,
+            "wet_dates": 3,
+            "weight": 6.0,
+            "mean_p": 0.14521143281853596,
+            "observed": 0.5
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 9,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 9.0,
+            "mean_p": 0.33669398300340464,
+            "observed": 0.2222222222222222
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 8,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 8.0,
+            "mean_p": 0.4232620972050404,
+            "observed": 0.25
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 296,
+            "wet": 16,
+            "dates": 14,
+            "wet_dates": 5,
+            "weight": 296.0,
+            "mean_p": 0.014478565617477587,
+            "observed": 0.05405405405405406
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 251,
+            "wet": 4,
+            "dates": 14,
+            "wet_dates": 4,
+            "weight": 251.0,
+            "mean_p": 0.003407355913510836,
+            "observed": 0.01593625498007968
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 5,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 5.0,
+            "mean_p": 0.016717491626067765,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 11,
+            "wet": 3,
+            "dates": 6,
+            "wet_dates": 2,
+            "weight": 11.0,
+            "mean_p": 0.03583232800696094,
+            "observed": 0.2727272727272727
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 6,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 6.0,
+            "mean_p": 0.06804990364587328,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 6,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 1,
+            "weight": 6.0,
+            "mean_p": 0.1422990551872505,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 10,
+            "wet": 3,
+            "dates": 4,
+            "wet_dates": 3,
+            "weight": 10.0,
+            "mean_p": 0.28949811295803374,
+            "observed": 0.3
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 7,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 7.0,
+            "mean_p": 0.4988381802632989,
+            "observed": 0.2857142857142857
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 0.0005497499488438611,
+            "ci": [
+              0.00010915157068841815,
+              0.0011528599770504865
+            ],
+            "brier_skill": 0.011645377856322137,
+            "skill_ci": [
+              0.002632882579700116,
+              0.06758259357097933
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.006040616090563422,
+            "ci": [
+              -0.003473876012713988,
+              0.01654418964565781
+            ],
+            "brier_skill": 0.11462610546273189,
+            "skill_ci": [
+              -0.1008676395649044,
+              0.31465024842255446
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "15": {
+        "coverage": {
+          "scheduled": 334,
+          "supported_inputs": 296,
+          "gauge_available": 334,
+          "gauge_dry": 325,
+          "scored_dry": 287,
+          "gauge_wet": 9,
+          "scored_wet": 9
+        },
+        "summary": {
+          "gain_on_wet_minutes": -0.0040568931992427636,
+          "gain_on_dry_minutes": -0.00024080080611811383,
+          "daily_gain": {
+            "2026-11-23": 1.117312973964887e-06,
+            "2026-11-24": 1.1892335163740654e-06,
+            "2026-11-25": 0.00021993611268140143,
+            "2026-11-26": 1.1892335163740654e-06,
+            "2026-11-27": 1.1892335163740654e-06,
+            "2026-11-28": 1.1892335163740654e-06,
+            "2026-11-29": 4.9760106547892184e-05,
+            "2026-11-30": 7.648260923359069e-07,
+            "2026-12-01": 7.894282451560317e-07,
+            "2026-12-02": 0.006771421184888309,
+            "2026-12-03": -0.0037555371273259607,
+            "2026-12-04": -0.007586518248487459,
+            "2026-12-05": -0.00010051986688793786,
+            "2026-12-06": -5.204947834896178e-06
+          },
+          "wet_dates_better": 1,
+          "wet_dates_worse": 4,
+          "n": 296,
+          "wet": 9,
+          "wet_days": 5,
+          "weight": 296.0,
+          "observed": 0.030405405405405407,
+          "models": {
+            "reference": {
+              "brier": 0.020978255014009545,
+              "nll": 0.07427257467068897,
+              "mean_probability": 0.02784767335904058,
+              "mean_probability_when_wet": 0.2778420422842195,
+              "mean_probability_when_dry": 0.02000812868891301,
+              "nll_infinite_cases": 0,
+              "wet_hits": 8,
+              "wet_misses": 1,
+              "false_alarms": 14,
+              "weighted_false_alarms": 14.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.6363636363636364
+            },
+            "climatology": {
+              "brier": 0.029736224873426285,
+              "nll": 0.14296816977455692,
+              "mean_probability": 0.014427040473788115,
+              "mean_probability_when_wet": 0.014427040473788113,
+              "mean_probability_when_dry": 0.014427040473788112,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 9,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.021335085656405097,
+              "nll": 0.0741449833988113,
+              "mean_probability": 0.02747014738751601,
+              "mean_probability_when_wet": 0.2782626182309276,
+              "mean_probability_when_dry": 0.019605575131102414,
+              "nll_infinite_cases": 0,
+              "wet_hits": 8,
+              "wet_misses": 1,
+              "false_alarms": 13,
+              "weighted_false_alarms": 13.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.6190476190476191
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 257,
+            "wet": 1,
+            "dates": 14,
+            "wet_dates": 1,
+            "weight": 257.0,
+            "mean_p": 0.003868983261224532,
+            "observed": 0.0038910505836575876
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 6,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 6.0,
+            "mean_p": 0.015008510212067712,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 6,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 6.0,
+            "mean_p": 0.03447983688226565,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 5,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 5.0,
+            "mean_p": 0.0681664698460281,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 5,
+            "wet": 2,
+            "dates": 3,
+            "wet_dates": 2,
+            "weight": 5.0,
+            "mean_p": 0.168663819587074,
+            "observed": 0.4
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 12,
+            "wet": 5,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 12.0,
+            "mean_p": 0.31028935815637454,
+            "observed": 0.4166666666666667
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 5,
+            "wet": 1,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 5.0,
+            "mean_p": 0.40880575770666017,
+            "observed": 0.2
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 296,
+            "wet": 9,
+            "dates": 14,
+            "wet_dates": 5,
+            "weight": 296.0,
+            "mean_p": 0.014427040473788115,
+            "observed": 0.030405405405405407
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 250,
+            "wet": 1,
+            "dates": 14,
+            "wet_dates": 1,
+            "weight": 250.0,
+            "mean_p": 0.0037397148581634135,
+            "observed": 0.004
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 9,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 9.0,
+            "mean_p": 0.014952367159645867,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 14,
+            "wet": 0,
+            "dates": 6,
+            "wet_dates": 0,
+            "weight": 14.0,
+            "mean_p": 0.03459777946722524,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.09321196562751598,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 6,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 6.0,
+            "mean_p": 0.1522790962296403,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 9,
+            "wet": 4,
+            "dates": 4,
+            "wet_dates": 3,
+            "weight": 9.0,
+            "mean_p": 0.2989913352159388,
+            "observed": 0.4444444444444444
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 6,
+            "wet": 2,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 6.0,
+            "mean_p": 0.46437902826826627,
+            "observed": 0.3333333333333333
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": -0.00035683064239555584,
+            "ci": [
+              -0.002690605380186557,
+              0.0015655351053384763
+            ],
+            "brier_skill": -0.017009548323121182,
+            "skill_ci": [
+              -0.10354671172714469,
+              0.08915613454899696
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.008401139217021208,
+            "ci": [
+              0.00035323398778058443,
+              0.021893857633232743
+            ],
+            "brier_skill": 0.282522050219255,
+            "skill_ci": [
+              0.026275264128856723,
+              0.5426072068856447
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "30": {
+        "coverage": {
+          "scheduled": 334,
+          "supported_inputs": 296,
+          "gauge_available": 334,
+          "gauge_dry": 323,
+          "scored_dry": 285,
+          "gauge_wet": 11,
+          "scored_wet": 11
+        },
+        "summary": {
+          "gain_on_wet_minutes": 0.03567852465797702,
+          "gain_on_dry_minutes": -0.0005474312923294923,
+          "daily_gain": {
+            "2026-11-23": 2.016516158633639e-06,
+            "2026-11-24": 2.4087655758025356e-06,
+            "2026-11-25": 3.310680218705332e-06,
+            "2026-11-26": 2.4087655758025356e-06,
+            "2026-11-27": 2.4087655758025356e-06,
+            "2026-11-28": 2.4087655758025356e-06,
+            "2026-11-29": 1.2478822774722432e-06,
+            "2026-11-30": 2.380727999735587e-06,
+            "2026-12-01": 2.2829069387143814e-06,
+            "2026-12-02": 0.011536558442578873,
+            "2026-12-03": -0.0039056285845646844,
+            "2026-12-04": -0.001871079682216257,
+            "2026-12-05": 0.004059328931580855,
+            "2026-12-06": 1.6337034747645045e-05
+          },
+          "wet_dates_better": 3,
+          "wet_dates_worse": 2,
+          "n": 296,
+          "wet": 11,
+          "wet_days": 5,
+          "weight": 296.0,
+          "observed": 0.037162162162162164,
+          "models": {
+            "reference": {
+              "brier": 0.037611141783291654,
+              "nll": 0.15682590833470286,
+              "mean_probability": 0.0224611554645021,
+              "mean_probability_when_wet": 0.06958549759350982,
+              "mean_probability_when_dry": 0.020642321206891277,
+              "nll_infinite_cases": 0,
+              "wet_hits": 2,
+              "wet_misses": 9,
+              "false_alarms": 13,
+              "weighted_false_alarms": 13.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.8666666666666667
+            },
+            "climatology": {
+              "brier": 0.03630271796478856,
+              "nll": 0.1716752423922114,
+              "mean_probability": 0.014323990186427424,
+              "mean_probability_when_wet": 0.01432399018642743,
+              "mean_probability_when_dry": 0.014323990186427426,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 11,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.036812338226116514,
+              "nll": 0.1395907520324645,
+              "mean_probability": 0.022697020055672645,
+              "mean_probability_when_wet": 0.09028899782713508,
+              "mean_probability_when_dry": 0.020088206878528476,
+              "nll_infinite_cases": 0,
+              "wet_hits": 2,
+              "wet_misses": 9,
+              "false_alarms": 10,
+              "weighted_false_alarms": 10.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.8333333333333334
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 255,
+            "wet": 3,
+            "dates": 14,
+            "wet_dates": 2,
+            "weight": 255.0,
+            "mean_p": 0.005044111783116586,
+            "observed": 0.011764705882352941
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 10,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 10.0,
+            "mean_p": 0.014227742641986146,
+            "observed": 0.2
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 9,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 9.0,
+            "mean_p": 0.033385196547118016,
+            "observed": 0.2222222222222222
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 7,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 7.0,
+            "mean_p": 0.06818321494583139,
+            "observed": 0.2857142857142857
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 6,
+            "wet": 1,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 6.0,
+            "mean_p": 0.12822591958624316,
+            "observed": 0.16666666666666666
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.3511804704193682,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 7,
+            "wet": 1,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 7.0,
+            "mean_p": 0.4243586220681363,
+            "observed": 0.14285714285714285
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 296,
+            "wet": 11,
+            "dates": 14,
+            "wet_dates": 5,
+            "weight": 296.0,
+            "mean_p": 0.014323990186427424,
+            "observed": 0.037162162162162164
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 249,
+            "wet": 3,
+            "dates": 14,
+            "wet_dates": 2,
+            "weight": 249.0,
+            "mean_p": 0.004928508156870701,
+            "observed": 0.012048192771084338
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 20,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 20.0,
+            "mean_p": 0.017402810556793383,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 7,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 7.0,
+            "mean_p": 0.03477444281123231,
+            "observed": 0.2857142857142857
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 8,
+            "wet": 4,
+            "dates": 4,
+            "wet_dates": 3,
+            "weight": 8.0,
+            "mean_p": 0.0755816496631509,
+            "observed": 0.5
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 3,
+            "wet": 1,
+            "dates": 2,
+            "wet_dates": 1,
+            "weight": 3.0,
+            "mean_p": 0.13161232095589093,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.2769992696370194,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 7,
+            "wet": 1,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 7.0,
+            "mean_p": 0.4780219135938408,
+            "observed": 0.14285714285714285
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 0.0007988035571751344,
+            "ci": [
+              -0.0010456567914619633,
+              0.0029266434680070823
+            ],
+            "brier_skill": 0.021238481984346302,
+            "skill_ci": [
+              -0.04096457616027554,
+              0.04976151356619907
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": -0.0005096202613279597,
+            "ci": [
+              -0.006082425942220015,
+              0.004907553150791401
+            ],
+            "brier_skill": -0.014038074554700408,
+            "skill_ci": [
+              -0.1948904379716809,
+              0.1000276388478889
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "60": {
+        "coverage": {
+          "scheduled": 334,
+          "supported_inputs": 296,
+          "gauge_available": 334,
+          "gauge_dry": 319,
+          "scored_dry": 281,
+          "gauge_wet": 15,
+          "scored_wet": 15
+        },
+        "summary": {
+          "gain_on_wet_minutes": 0.017647278793322122,
+          "gain_on_dry_minutes": 7.51310059112726e-05,
+          "daily_gain": {
+            "2026-11-23": 7.763908676596307e-06,
+            "2026-11-24": 8.315540321991904e-06,
+            "2026-11-25": 7.672593888479319e-06,
+            "2026-11-26": 8.329802293457372e-06,
+            "2026-11-27": 8.329802293457372e-06,
+            "2026-11-28": 8.329802293457372e-06,
+            "2026-11-29": 3.850404399808974e-06,
+            "2026-11-30": 4.784054276079005e-06,
+            "2026-12-01": 8.650172586133307e-06,
+            "2026-12-02": 3.92821364869943e-05,
+            "2026-12-03": 0.0008377328183652444,
+            "2026-12-04": 0.012648901622608897,
+            "2026-12-05": 0.0009010659123474487,
+            "2026-12-06": -0.0025702373831028476
+          },
+          "wet_dates_better": 3,
+          "wet_dates_worse": 1,
+          "n": 296,
+          "wet": 15,
+          "wet_days": 4,
+          "weight": 296.0,
+          "observed": 0.05067567567567568,
+          "models": {
+            "reference": {
+              "brier": 0.046039523039993015,
+              "nll": 0.19963882374151495,
+              "mean_probability": 0.019187894068612776,
+              "mean_probability_when_wet": 0.07507334954726821,
+              "mean_probability_when_dry": 0.016204684701424766,
+              "nll_infinite_cases": 0,
+              "wet_hits": 3,
+              "wet_misses": 12,
+              "false_alarms": 7,
+              "weighted_false_alarms": 7.0,
+              "onset_hits": 1,
+              "onsets": 2,
+              "false_share": 0.7
+            },
+            "climatology": {
+              "brier": 0.04941043272122758,
+              "nll": 0.22820103789113377,
+              "mean_probability": 0.014581615904874402,
+              "mean_probability_when_wet": 0.014581615904874397,
+              "mean_probability_when_dry": 0.014581615904874402,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 15,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 2,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.045073911571881876,
+              "nll": 0.19072535735480337,
+              "mean_probability": 0.01957308682586761,
+              "mean_probability_when_wet": 0.08876030380357264,
+              "mean_probability_when_dry": 0.015879819015669833,
+              "nll_infinite_cases": 0,
+              "wet_hits": 4,
+              "wet_misses": 11,
+              "false_alarms": 7,
+              "weighted_false_alarms": 7.0,
+              "onset_hits": 1,
+              "onsets": 2,
+              "false_share": 0.6363636363636364
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 250,
+            "wet": 5,
+            "dates": 14,
+            "wet_dates": 4,
+            "weight": 250.0,
+            "mean_p": 0.007726570787654254,
+            "observed": 0.02
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 20,
+            "wet": 4,
+            "dates": 6,
+            "wet_dates": 2,
+            "weight": 20.0,
+            "mean_p": 0.01523358915618751,
+            "observed": 0.2
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 9,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 9.0,
+            "mean_p": 0.0344297085816761,
+            "observed": 0.2222222222222222
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 7,
+            "wet": 1,
+            "dates": 4,
+            "wet_dates": 1,
+            "weight": 7.0,
+            "mean_p": 0.06753187490456876,
+            "observed": 0.14285714285714285
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 3,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 3.0,
+            "mean_p": 0.15197707217762424,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 5,
+            "wet": 2,
+            "dates": 3,
+            "wet_dates": 2,
+            "weight": 5.0,
+            "mean_p": 0.271288918694604,
+            "observed": 0.4
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 2,
+            "wet": 1,
+            "dates": 2,
+            "wet_dates": 1,
+            "weight": 2.0,
+            "mean_p": 0.4241679263495548,
+            "observed": 0.5
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 296,
+            "wet": 15,
+            "dates": 14,
+            "wet_dates": 4,
+            "weight": 296.0,
+            "mean_p": 0.014581615904874402,
+            "observed": 0.05067567567567568
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 236,
+            "wet": 3,
+            "dates": 14,
+            "wet_dates": 3,
+            "weight": 236.0,
+            "mean_p": 0.007231583378312724,
+            "observed": 0.012711864406779662
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 34,
+            "wet": 4,
+            "dates": 7,
+            "wet_dates": 1,
+            "weight": 34.0,
+            "mean_p": 0.015348884681787963,
+            "observed": 0.11764705882352941
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 9,
+            "wet": 4,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 9.0,
+            "mean_p": 0.03436310961864925,
+            "observed": 0.4444444444444444
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 6,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 6.0,
+            "mean_p": 0.06538209936838192,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 5,
+            "wet": 2,
+            "dates": 3,
+            "wet_dates": 2,
+            "weight": 5.0,
+            "mean_p": 0.1430743226886292,
+            "observed": 0.4
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 4,
+            "wet": 1,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 4.0,
+            "mean_p": 0.28801855887187233,
+            "observed": 0.25
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 2,
+            "wet": 1,
+            "dates": 2,
+            "wet_dates": 1,
+            "weight": 2.0,
+            "mean_p": 0.4980557561427244,
+            "observed": 0.5
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 0.0009656114681111443,
+            "ci": [
+              -0.0003839444495907842,
+              0.0032195254244112444
+            ],
+            "brier_skill": 0.02097353326776108,
+            "skill_ci": [
+              -0.005042083091610611,
+              0.06747170066243247
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.00433652114934573,
+            "ci": [
+              -0.0007202421413620421,
+              0.0134679952026263
+            ],
+            "brier_skill": 0.08776529389678234,
+            "skill_ci": [
+              -0.009403267967250667,
+              0.2359191770521717
+            ],
+            "resamples": 5000
+          }
+        }
+      }
+    },
+    "pooled": {
+      "5": {
+        "summary": {
+          "gain_on_wet_minutes": 0.04694682681722795,
+          "gain_on_dry_minutes": 0.00023423552826887215,
+          "daily_gain": {
+            "2026-02-01": 2.437039677517755e-06,
+            "2026-02-02": 2.4370396775177556e-06,
+            "2026-02-03": 0.006702698085060552,
+            "2026-02-04": 2.437039677517755e-06,
+            "2026-02-05": 2.437039677517756e-06,
+            "2026-02-06": 2.437039677517755e-06,
+            "2026-02-07": 2.4370396775177556e-06,
+            "2026-02-08": 2.4370396775177556e-06,
+            "2026-02-09": 2.4370396775177556e-06,
+            "2026-02-10": 2.437039677517756e-06,
+            "2026-02-11": 2.4384117573280787e-06,
+            "2026-02-12": 2.437039677517756e-06,
+            "2026-02-13": 2.4370396775177556e-06,
+            "2026-02-14": 2.437039677517756e-06,
+            "2026-02-15": 2.437039677517755e-06,
+            "2026-02-16": 2.437039677517755e-06,
+            "2026-02-17": 2.437039677517755e-06,
+            "2026-02-18": 2.4369691689092425e-06,
+            "2026-02-19": 7.0270314713605855e-06,
+            "2026-02-20": 2.437039677517755e-06,
+            "2026-02-21": 2.437039677517755e-06,
+            "2026-02-22": 2.437039677517755e-06,
+            "2026-02-23": 0.005592324391541423,
+            "2026-02-24": -0.0036438985388615956,
+            "2026-02-25": 2.436890805474086e-06,
+            "2026-02-26": 3.908886685820261e-05,
+            "2026-02-27": -0.00028124400305291154,
+            "2026-02-28": 2.4368086273183016e-06,
+            "2026-11-23": 2.11692364402702e-06,
+            "2026-11-24": 2.4370396775177556e-06,
+            "2026-11-25": 0.00012938652670924582,
+            "2026-11-26": 2.4370396775177556e-06,
+            "2026-11-27": 2.4370396775177556e-06,
+            "2026-11-28": 2.4370396775177556e-06,
+            "2026-11-29": 6.458172858980489e-06,
+            "2026-11-30": 5.3394414679814925e-05,
+            "2026-12-01": 2.5545858816374224e-06,
+            "2026-12-02": 0.003823556932131513,
+            "2026-12-03": 0.0030009689346396453,
+            "2026-12-04": -0.0011313153371412844,
+            "2026-12-05": 0.0006560301666489419,
+            "2026-12-06": 0.019116885520044938
+          },
+          "wet_dates_better": 5,
+          "wet_dates_worse": 1,
+          "n": 824,
+          "wet": 13,
+          "wet_days": 6,
+          "weight": 824.0,
+          "observed": 0.015776699029126214,
+          "models": {
+            "reference": {
+              "brier": 0.013948804938895921,
+              "nll": 0.05411492851344032,
+              "mean_probability": 0.017403343259167373,
+              "mean_probability_when_wet": 0.2304044726892658,
+              "mean_probability_when_dry": 0.013989021825639283,
+              "nll_infinite_cases": 0,
+              "wet_hits": 9,
+              "wet_misses": 4,
+              "false_alarms": 21,
+              "weighted_false_alarms": 21.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.7
+            },
+            "climatology": {
+              "brier": 0.015529479947225016,
+              "nll": 0.08116998563544413,
+              "mean_probability": 0.014478565617477587,
+              "mean_probability_when_wet": 0.014478565617477589,
+              "mean_probability_when_dry": 0.014478565617477587,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 13,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.012977598916990562,
+              "nll": 0.04596581191485561,
+              "mean_probability": 0.016551521144651225,
+              "mean_probability_when_wet": 0.27290263739603976,
+              "mean_probability_when_dry": 0.012442317061706648,
+              "nll_infinite_cases": 0,
+              "wet_hits": 9,
+              "wet_misses": 4,
+              "false_alarms": 17,
+              "weighted_false_alarms": 17.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.6538461538461539
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 772,
+            "wet": 3,
+            "dates": 42,
+            "wet_dates": 1,
+            "weight": 772.0,
+            "mean_p": 0.0033000459748052926,
+            "observed": 0.0038860103626943004
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 8,
+            "wet": 1,
+            "dates": 7,
+            "wet_dates": 1,
+            "weight": 8.0,
+            "mean_p": 0.014164218922102397,
+            "observed": 0.125
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 8,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 8.0,
+            "mean_p": 0.037083172758789584,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 6,
+            "wet": 0,
+            "dates": 6,
+            "wet_dates": 0,
+            "weight": 6.0,
+            "mean_p": 0.07824316716485162,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 3,
+            "wet": 2,
+            "dates": 3,
+            "wet_dates": 2,
+            "weight": 3.0,
+            "mean_p": 0.12812253758752792,
+            "observed": 0.6666666666666666
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 14,
+            "wet": 4,
+            "dates": 6,
+            "wet_dates": 2,
+            "weight": 14.0,
+            "mean_p": 0.30342211284982007,
+            "observed": 0.2857142857142857
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 13,
+            "wet": 3,
+            "dates": 6,
+            "wet_dates": 3,
+            "weight": 13.0,
+            "mean_p": 0.4831541556852245,
+            "observed": 0.23076923076923078
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 824,
+            "wet": 13,
+            "dates": 42,
+            "wet_dates": 6,
+            "weight": 824.0,
+            "mean_p": 0.014478565617477587,
+            "observed": 0.015776699029126214
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 767,
+            "wet": 1,
+            "dates": 42,
+            "wet_dates": 1,
+            "weight": 767.0,
+            "mean_p": 0.0029191010132638396,
+            "observed": 0.001303780964797914
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 12,
+            "wet": 1,
+            "dates": 8,
+            "wet_dates": 1,
+            "weight": 12.0,
+            "mean_p": 0.017152922477102785,
+            "observed": 0.08333333333333333
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 9,
+            "wet": 1,
+            "dates": 5,
+            "wet_dates": 1,
+            "weight": 9.0,
+            "mean_p": 0.03695868797413451,
+            "observed": 0.1111111111111111
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 10,
+            "wet": 1,
+            "dates": 6,
+            "wet_dates": 1,
+            "weight": 10.0,
+            "mean_p": 0.07869187751050245,
+            "observed": 0.1
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 5,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 2,
+            "weight": 5.0,
+            "mean_p": 0.1461696456131138,
+            "observed": 0.4
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 7,
+            "wet": 3,
+            "dates": 3,
+            "wet_dates": 2,
+            "weight": 7.0,
+            "mean_p": 0.2656447961303496,
+            "observed": 0.42857142857142855
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 11,
+            "wet": 2,
+            "dates": 6,
+            "wet_dates": 2,
+            "weight": 11.0,
+            "mean_p": 0.5008419439612255,
+            "observed": 0.18181818181818182
+          },
+          {
+            "model": "finalist",
+            "low": 0.6,
+            "high": 0.8,
+            "n": 3,
+            "wet": 2,
+            "dates": 3,
+            "wet_dates": 2,
+            "weight": 3.0,
+            "mean_p": 0.6581659082900936,
+            "observed": 0.6666666666666666
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 0.0009712060219053621,
+            "ci": [
+              0.00016196384379313738,
+              0.0021422671810897914
+            ],
+            "brier_skill": 0.0696264680852462,
+            "skill_ci": [
+              0.025898442678531024,
+              0.10177568796702477
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.0025518810302344506,
+            "ci": [
+              -0.0014230314084977586,
+              0.007028042945235557
+            ],
+            "brier_skill": 0.16432495092602573,
+            "skill_ci": [
+              -0.3411202388566859,
+              0.32898721352448507
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "10": {
+        "summary": {
+          "gain_on_wet_minutes": 0.010061165541867919,
+          "gain_on_dry_minutes": -0.0002586320201581142,
+          "daily_gain": {
+            "2026-02-01": 2.6445130251383764e-06,
+            "2026-02-02": 2.644513025138376e-06,
+            "2026-02-03": -0.0007267003295342106,
+            "2026-02-04": 2.6445130251383764e-06,
+            "2026-02-05": 2.6445130251383755e-06,
+            "2026-02-06": 2.6445130251383764e-06,
+            "2026-02-07": 2.644513025138376e-06,
+            "2026-02-08": 2.644513025138376e-06,
+            "2026-02-09": 2.644513025138376e-06,
+            "2026-02-10": 2.6445130251383755e-06,
+            "2026-02-11": 2.704302098756411e-06,
+            "2026-02-12": 2.6445130251383755e-06,
+            "2026-02-13": 2.644513025138376e-06,
+            "2026-02-14": 2.6445130251383755e-06,
+            "2026-02-15": 2.6445130251383764e-06,
+            "2026-02-16": 2.6445130251383764e-06,
+            "2026-02-17": 2.5314181291065216e-06,
+            "2026-02-18": 2.644512710842775e-06,
+            "2026-02-19": 2.478620086400219e-06,
+            "2026-02-20": 2.6445130251383764e-06,
+            "2026-02-21": 2.6445130251383764e-06,
+            "2026-02-22": 2.6445130251383764e-06,
+            "2026-02-23": 0.0007618725409283741,
+            "2026-02-24": -0.0028479352391783566,
+            "2026-02-25": 2.640394278698416e-06,
+            "2026-02-26": -1.5971538906575164e-05,
+            "2026-02-27": -0.0060724209480758845,
+            "2026-02-28": 2.6444124869332573e-06,
+            "2026-11-23": 2.3473760614830545e-06,
+            "2026-11-24": 2.644513025138376e-06,
+            "2026-11-25": 0.000630363804468778,
+            "2026-11-26": 2.644513025138376e-06,
+            "2026-11-27": 2.644513025138376e-06,
+            "2026-11-28": 2.644513025138376e-06,
+            "2026-11-29": 0.0002722881078508683,
+            "2026-11-30": 1.1888085228300126e-06,
+            "2026-12-01": 3.120388810826404e-06,
+            "2026-12-02": 0.00425173995196848,
+            "2026-12-03": -0.0018767964297482056,
+            "2026-12-04": 0.0021450132878130025,
+            "2026-12-05": -0.00016025051896526388,
+            "2026-12-06": 0.0015702329264917895
+          },
+          "wet_dates_better": 3,
+          "wet_dates_worse": 3,
+          "n": 824,
+          "wet": 17,
+          "wet_days": 6,
+          "weight": 824.0,
+          "observed": 0.02063106796116505,
+          "models": {
+            "reference": {
+              "brier": 0.018811436563572904,
+              "nll": 0.07961071640289691,
+              "mean_probability": 0.014944010971835986,
+              "mean_probability_when_wet": 0.13728760896366354,
+              "mean_probability_when_dry": 0.012366760456518678,
+              "nll_infinite_cases": 0,
+              "wet_hits": 7,
+              "wet_misses": 10,
+              "false_alarms": 20,
+              "weighted_false_alarms": 20.0,
+              "onset_hits": 0,
+              "onsets": 2,
+              "false_share": 0.7407407407407407
+            },
+            "climatology": {
+              "brier": 0.02024328028103591,
+              "nll": 0.10165785725498695,
+              "mean_probability": 0.014478565617477587,
+              "mean_probability_when_wet": 0.014478565617477587,
+              "mean_probability_when_dry": 0.014478565617477589,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 17,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 2,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.018857160138883396,
+              "nll": 0.07615327263996041,
+              "mean_probability": 0.015115335058095975,
+              "mean_probability_when_wet": 0.14692553123775906,
+              "mean_probability_when_dry": 0.012338664258772216,
+              "nll_infinite_cases": 0,
+              "wet_hits": 7,
+              "wet_misses": 10,
+              "false_alarms": 20,
+              "weighted_false_alarms": 20.0,
+              "onset_hits": 0,
+              "onsets": 2,
+              "false_share": 0.7407407407407407
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 769,
+            "wet": 5,
+            "dates": 42,
+            "wet_dates": 5,
+            "weight": 769.0,
+            "mean_p": 0.003597920777464513,
+            "observed": 0.006501950585175552
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 16,
+            "wet": 3,
+            "dates": 7,
+            "wet_dates": 2,
+            "weight": 16.0,
+            "mean_p": 0.015289826984349577,
+            "observed": 0.1875
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 5,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 5.0,
+            "mean_p": 0.032063548893780325,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 7,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 7.0,
+            "mean_p": 0.06890420933020802,
+            "observed": 0.2857142857142857
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 7,
+            "wet": 3,
+            "dates": 6,
+            "wet_dates": 3,
+            "weight": 7.0,
+            "mean_p": 0.14702187243807455,
+            "observed": 0.42857142857142855
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 10,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 10.0,
+            "mean_p": 0.337131546276933,
+            "observed": 0.2
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 10,
+            "wet": 2,
+            "dates": 6,
+            "wet_dates": 2,
+            "weight": 10.0,
+            "mean_p": 0.4259310951556839,
+            "observed": 0.2
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 824,
+            "wet": 17,
+            "dates": 42,
+            "wet_dates": 6,
+            "weight": 824.0,
+            "mean_p": 0.014478565617477587,
+            "observed": 0.02063106796116505
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 768,
+            "wet": 5,
+            "dates": 42,
+            "wet_dates": 5,
+            "weight": 768.0,
+            "mean_p": 0.0032559648401240125,
+            "observed": 0.006510416666666667
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 7,
+            "wet": 0,
+            "dates": 6,
+            "wet_dates": 0,
+            "weight": 7.0,
+            "mean_p": 0.016601256148476875,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 14,
+            "wet": 3,
+            "dates": 9,
+            "wet_dates": 2,
+            "weight": 14.0,
+            "mean_p": 0.03628664685321543,
+            "observed": 0.21428571428571427
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 8,
+            "wet": 2,
+            "dates": 7,
+            "wet_dates": 2,
+            "weight": 8.0,
+            "mean_p": 0.07237061890158408,
+            "observed": 0.25
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 7,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 1,
+            "weight": 7.0,
+            "mean_p": 0.1408050244603639,
+            "observed": 0.2857142857142857
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 11,
+            "wet": 3,
+            "dates": 5,
+            "wet_dates": 3,
+            "weight": 11.0,
+            "mean_p": 0.28671967471658955,
+            "observed": 0.2727272727272727
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 9,
+            "wet": 2,
+            "dates": 6,
+            "wet_dates": 2,
+            "weight": 9.0,
+            "mean_p": 0.5124129663726423,
+            "observed": 0.2222222222222222
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": -4.5723575310485546e-05,
+            "ci": [
+              -0.00046034234412673544,
+              0.0003116925607305525
+            ],
+            "brier_skill": -0.002430626451944029,
+            "skill_ci": [
+              -0.059659576092923765,
+              0.02230868485551785
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.0013861201421525215,
+            "ci": [
+              -0.0022074168514367655,
+              0.0055739832458589315
+            ],
+            "brier_skill": 0.06847309936478285,
+            "skill_ci": [
+              -0.26735401614116905,
+              0.22018256983841958
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "15": {
+        "summary": {
+          "gain_on_wet_minutes": 0.0010989605947000895,
+          "gain_on_dry_minutes": -0.00017924112286090964,
+          "daily_gain": {
+            "2026-02-01": 1.1892335163740654e-06,
+            "2026-02-02": 1.1892335163740654e-06,
+            "2026-02-03": 0.00018574321691726487,
+            "2026-02-04": 1.1892335163740654e-06,
+            "2026-02-05": 1.1892335163740654e-06,
+            "2026-02-06": 1.1890570315554406e-06,
+            "2026-02-07": 1.1892074471170227e-06,
+            "2026-02-08": 1.1892335163740654e-06,
+            "2026-02-09": 1.1892335163740654e-06,
+            "2026-02-10": 1.1892335163740654e-06,
+            "2026-02-11": 1.2239566543379754e-06,
+            "2026-02-12": 1.1892335163740654e-06,
+            "2026-02-13": 1.1892335163740654e-06,
+            "2026-02-14": 1.1892335163740654e-06,
+            "2026-02-15": 1.1892335163740654e-06,
+            "2026-02-16": 1.1892335163740654e-06,
+            "2026-02-17": 3.2058058849049052e-06,
+            "2026-02-18": 1.1892335163740654e-06,
+            "2026-02-19": 1.151752677824936e-06,
+            "2026-02-20": 1.1892335163740654e-06,
+            "2026-02-21": 1.1892335163740654e-06,
+            "2026-02-22": 1.1892335163740654e-06,
+            "2026-02-23": 0.00019824870441902356,
+            "2026-02-24": 0.004191075650118025,
+            "2026-02-25": 1.1505422248290402e-06,
+            "2026-02-26": -2.435631731810853e-07,
+            "2026-02-27": -0.0062877046580085225,
+            "2026-02-28": 1.1891689380069621e-06,
+            "2026-11-23": 1.117312973964887e-06,
+            "2026-11-24": 1.1892335163740654e-06,
+            "2026-11-25": 0.00021993611268140143,
+            "2026-11-26": 1.1892335163740654e-06,
+            "2026-11-27": 1.1892335163740654e-06,
+            "2026-11-28": 1.1892335163740654e-06,
+            "2026-11-29": 4.9760106547892184e-05,
+            "2026-11-30": 7.648260923359069e-07,
+            "2026-12-01": 7.894282451560317e-07,
+            "2026-12-02": 0.006771421184888309,
+            "2026-12-03": -0.0037555371273259607,
+            "2026-12-04": -0.007586518248487459,
+            "2026-12-05": -0.00010051986688793786,
+            "2026-12-06": -5.204947834896178e-06
+          },
+          "wet_dates_better": 3,
+          "wet_dates_worse": 4,
+          "n": 824,
+          "wet": 11,
+          "wet_days": 7,
+          "weight": 824.0,
+          "observed": 0.013349514563106795,
+          "models": {
+            "reference": {
+              "brier": 0.009928527123298244,
+              "nll": 0.03590572795042099,
+              "mean_probability": 0.014403677396715636,
+              "mean_probability_when_wet": 0.2531147244232342,
+              "mean_probability_when_dry": 0.011173884632519199,
+              "nll_infinite_cases": 0,
+              "wet_hits": 10,
+              "wet_misses": 1,
+              "false_alarms": 18,
+              "weighted_false_alarms": 18.0,
+              "onset_hits": 1,
+              "onsets": 1,
+              "false_share": 0.6428571428571429
+            },
+            "climatology": {
+              "brier": 0.013172466086124384,
+              "nll": 0.07092205890311404,
+              "mean_probability": 0.014427040473788117,
+              "mean_probability_when_wet": 0.014427040473788115,
+              "mean_probability_when_dry": 0.014427040473788115,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 11,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 1,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.010090704873715986,
+              "nll": 0.03566731192492475,
+              "mean_probability": 0.014241638742730817,
+              "mean_probability_when_wet": 0.25603440320263915,
+              "mean_probability_when_dry": 0.01097014992470008,
+              "nll_infinite_cases": 0,
+              "wet_hits": 10,
+              "wet_misses": 1,
+              "false_alarms": 17,
+              "weighted_false_alarms": 17.0,
+              "onset_hits": 1,
+              "onsets": 1,
+              "false_share": 0.6296296296296297
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 776,
+            "wet": 1,
+            "dates": 42,
+            "wet_dates": 1,
+            "weight": 776.0,
+            "mean_p": 0.003726845432081037,
+            "observed": 0.001288659793814433
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 7,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 7.0,
+            "mean_p": 0.015299402548321071,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 7,
+            "wet": 0,
+            "dates": 6,
+            "wet_dates": 0,
+            "weight": 7.0,
+            "mean_p": 0.03426014071397723,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 6,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 6.0,
+            "mean_p": 0.06980118196356454,
+            "observed": 0.0
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 8,
+            "wet": 4,
+            "dates": 5,
+            "wet_dates": 4,
+            "weight": 8.0,
+            "mean_p": 0.15800034811483965,
+            "observed": 0.5
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 14,
+            "wet": 5,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 14.0,
+            "mean_p": 0.3202875442189141,
+            "observed": 0.35714285714285715
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 6,
+            "wet": 1,
+            "dates": 4,
+            "wet_dates": 1,
+            "weight": 6.0,
+            "mean_p": 0.41047430349963504,
+            "observed": 0.16666666666666666
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 824,
+            "wet": 11,
+            "dates": 42,
+            "wet_dates": 7,
+            "weight": 824.0,
+            "mean_p": 0.014427040473788117,
+            "observed": 0.013349514563106795
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 768,
+            "wet": 1,
+            "dates": 42,
+            "wet_dates": 1,
+            "weight": 768.0,
+            "mean_p": 0.0035803845343186803,
+            "observed": 0.0013020833333333333
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 11,
+            "wet": 0,
+            "dates": 6,
+            "wet_dates": 0,
+            "weight": 11.0,
+            "mean_p": 0.014893915717873856,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 16,
+            "wet": 0,
+            "dates": 8,
+            "wet_dates": 0,
+            "weight": 16.0,
+            "mean_p": 0.03447648506639849,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 2,
+            "wet": 0,
+            "dates": 2,
+            "wet_dates": 0,
+            "weight": 2.0,
+            "mean_p": 0.09321196562751598,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 9,
+            "wet": 4,
+            "dates": 6,
+            "wet_dates": 4,
+            "weight": 9.0,
+            "mean_p": 0.15437595636289644,
+            "observed": 0.4444444444444444
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 11,
+            "wet": 4,
+            "dates": 5,
+            "wet_dates": 3,
+            "weight": 11.0,
+            "mean_p": 0.3043356180398866,
+            "observed": 0.36363636363636365
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 7,
+            "wet": 2,
+            "dates": 4,
+            "wet_dates": 1,
+            "weight": 7.0,
+            "mean_p": 0.4780598329620868,
+            "observed": 0.2857142857142857
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": -0.00016217775041774588,
+            "ci": [
+              -0.0010290010920431614,
+              0.0006373238714076289
+            ],
+            "brier_skill": -0.016334522573562715,
+            "skill_ci": [
+              -0.11276549624653799,
+              0.07134027732683998
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.003081761212408405,
+            "ci": [
+              -0.00025341281152340984,
+              0.008282753005451615
+            ],
+            "brier_skill": 0.23395476536126136,
+            "skill_ci": [
+              -0.04347647588476725,
+              0.45684449276221845
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "30": {
+        "summary": {
+          "gain_on_wet_minutes": 0.02050823262040666,
+          "gain_on_dry_minutes": -0.00026032778485391653,
+          "daily_gain": {
+            "2026-02-01": 2.4087655758025356e-06,
+            "2026-02-02": 2.4087655758025356e-06,
+            "2026-02-03": -0.004591354768453093,
+            "2026-02-04": 2.4087655758025356e-06,
+            "2026-02-05": 2.4087655758025356e-06,
+            "2026-02-06": 2.673075317371837e-06,
+            "2026-02-07": 2.3800710512858715e-06,
+            "2026-02-08": 2.4087655758025356e-06,
+            "2026-02-09": 2.4087655758025356e-06,
+            "2026-02-10": 2.4087655758025356e-06,
+            "2026-02-11": 2.4085688521680287e-06,
+            "2026-02-12": 2.4087655758025356e-06,
+            "2026-02-13": 1.6803206729468412e-06,
+            "2026-02-14": 2.4089034964961986e-06,
+            "2026-02-15": 2.4087655758025356e-06,
+            "2026-02-16": 2.4087655758025356e-06,
+            "2026-02-17": 2.4087655758025356e-06,
+            "2026-02-18": 2.333326642638843e-06,
+            "2026-02-19": 1.974871021144717e-06,
+            "2026-02-20": 2.4087655758025356e-06,
+            "2026-02-21": 2.4087655758025356e-06,
+            "2026-02-22": 2.4087655758025356e-06,
+            "2026-02-23": 0.0023489532684541604,
+            "2026-02-24": -0.007537335759209324,
+            "2026-02-25": 2.2106636644136174e-06,
+            "2026-02-26": 0.0006358038527500912,
+            "2026-02-27": 0.0007615859251247124,
+            "2026-02-28": 2.407980042154405e-06,
+            "2026-11-23": 2.016516158633639e-06,
+            "2026-11-24": 2.4087655758025356e-06,
+            "2026-11-25": 3.310680218705332e-06,
+            "2026-11-26": 2.4087655758025356e-06,
+            "2026-11-27": 2.4087655758025356e-06,
+            "2026-11-28": 2.4087655758025356e-06,
+            "2026-11-29": 1.2478822774722432e-06,
+            "2026-11-30": 2.380727999735587e-06,
+            "2026-12-01": 2.2829069387143814e-06,
+            "2026-12-02": 0.011536558442578873,
+            "2026-12-03": -0.0039056285845646844,
+            "2026-12-04": -0.001871079682216257,
+            "2026-12-05": 0.004059328931580855,
+            "2026-12-06": 1.6337034747645045e-05
+          },
+          "wet_dates_better": 3,
+          "wet_dates_worse": 3,
+          "n": 824,
+          "wet": 12,
+          "wet_days": 6,
+          "weight": 824.0,
+          "observed": 0.014563106796116505,
+          "models": {
+            "reference": {
+              "brier": 0.015047310930686049,
+              "nll": 0.06401920743629959,
+              "mean_probability": 0.013572300418926486,
+              "mean_probability_when_wet": 0.08110391138556279,
+              "mean_probability_when_dry": 0.012574296315971269,
+              "nll_infinite_cases": 0,
+              "wet_hits": 3,
+              "wet_misses": 9,
+              "false_alarms": 18,
+              "weighted_false_alarms": 18.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.8571428571428571
+            },
+            "climatology": {
+              "brier": 0.01435107989331444,
+              "nll": 0.07604978159397201,
+              "mean_probability": 0.014323990186427429,
+              "mean_probability_when_wet": 0.01432399018642743,
+              "mean_probability_when_dry": 0.014323990186427427,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 12,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.01500518395235656,
+              "nll": 0.058352483487556915,
+              "mean_probability": 0.01331743317934032,
+              "mean_probability_when_wet": 0.09278690757018891,
+              "mean_probability_when_dry": 0.012143007449426299,
+              "nll_infinite_cases": 0,
+              "wet_hits": 3,
+              "wet_misses": 9,
+              "false_alarms": 14,
+              "weighted_false_alarms": 14.0,
+              "onset_hits": 0,
+              "onsets": 0,
+              "false_share": 0.8235294117647058
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 773,
+            "wet": 3,
+            "dates": 42,
+            "wet_dates": 2,
+            "weight": 773.0,
+            "mean_p": 0.004825392534353406,
+            "observed": 0.0038809831824062097
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 11,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 11.0,
+            "mean_p": 0.014397262472333701,
+            "observed": 0.18181818181818182
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 10,
+            "wet": 2,
+            "dates": 6,
+            "wet_dates": 2,
+            "weight": 10.0,
+            "mean_p": 0.03493686271860933,
+            "observed": 0.2
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 9,
+            "wet": 2,
+            "dates": 6,
+            "wet_dates": 2,
+            "weight": 9.0,
+            "mean_p": 0.06858614140396796,
+            "observed": 0.2222222222222222
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 7,
+            "wet": 1,
+            "dates": 4,
+            "wet_dates": 1,
+            "weight": 7.0,
+            "mean_p": 0.13218989094429506,
+            "observed": 0.14285714285714285
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 5,
+            "wet": 1,
+            "dates": 5,
+            "wet_dates": 1,
+            "weight": 5.0,
+            "mean_p": 0.3180105607717196,
+            "observed": 0.2
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 9,
+            "wet": 1,
+            "dates": 5,
+            "wet_dates": 1,
+            "weight": 9.0,
+            "mean_p": 0.42368347651712246,
+            "observed": 0.1111111111111111
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 824,
+            "wet": 12,
+            "dates": 42,
+            "wet_dates": 6,
+            "weight": 824.0,
+            "mean_p": 0.014323990186427429,
+            "observed": 0.014563106796116505
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 767,
+            "wet": 3,
+            "dates": 42,
+            "wet_dates": 2,
+            "weight": 767.0,
+            "mean_p": 0.004623105047615484,
+            "observed": 0.003911342894393742
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 20,
+            "wet": 0,
+            "dates": 5,
+            "wet_dates": 0,
+            "weight": 20.0,
+            "mean_p": 0.017402810556793383,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 11,
+            "wet": 2,
+            "dates": 7,
+            "wet_dates": 2,
+            "weight": 11.0,
+            "mean_p": 0.035595781230661594,
+            "observed": 0.18181818181818182
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 9,
+            "wet": 4,
+            "dates": 5,
+            "wet_dates": 3,
+            "weight": 9.0,
+            "mean_p": 0.07778588271977312,
+            "observed": 0.4444444444444444
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 4,
+            "wet": 2,
+            "dates": 3,
+            "wet_dates": 2,
+            "weight": 4.0,
+            "mean_p": 0.12877521940286346,
+            "observed": 0.5
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 4,
+            "wet": 0,
+            "dates": 4,
+            "wet_dates": 0,
+            "weight": 4.0,
+            "mean_p": 0.2823407648285241,
+            "observed": 0.0
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 9,
+            "wet": 1,
+            "dates": 5,
+            "wet_dates": 1,
+            "weight": 9.0,
+            "mean_p": 0.482610742464299,
+            "observed": 0.1111111111111111
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 4.212697832948694e-05,
+            "ci": [
+              -0.0007453788741051997,
+              0.0008975002602348163
+            ],
+            "brier_skill": 0.0027996349994720005,
+            "skill_ci": [
+              -0.09664198869495395,
+              0.05086333402853417
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": -0.0006541040590421223,
+            "ci": [
+              -0.0026308569561591636,
+              0.0013415177461742886
+            ],
+            "brier_skill": -0.04557873441613558,
+            "skill_ci": [
+              -0.29202182712033026,
+              0.07084713011576581
+            ],
+            "resamples": 5000
+          }
+        }
+      },
+      "60": {
+        "summary": {
+          "gain_on_wet_minutes": 0.022304626902812427,
+          "gain_on_dry_minutes": 1.8093263090981192e-05,
+          "daily_gain": {
+            "2026-02-01": 8.329802293457372e-06,
+            "2026-02-02": 8.329802293457372e-06,
+            "2026-02-03": -0.000698937298113071,
+            "2026-02-04": 8.329802293457372e-06,
+            "2026-02-05": 8.329802293457372e-06,
+            "2026-02-06": 8.329802293457372e-06,
+            "2026-02-07": 8.329802293457372e-06,
+            "2026-02-08": 1.3609084156973482e-05,
+            "2026-02-09": 8.329802293457372e-06,
+            "2026-02-10": 8.329802293457372e-06,
+            "2026-02-11": 8.227407466413435e-06,
+            "2026-02-12": 8.329802293457372e-06,
+            "2026-02-13": 8.329802293457372e-06,
+            "2026-02-14": 0.00013500211675344318,
+            "2026-02-15": 8.329802293457372e-06,
+            "2026-02-16": 8.329802293457372e-06,
+            "2026-02-17": 6.5082553123518716e-06,
+            "2026-02-18": 8.107451772525524e-06,
+            "2026-02-19": 6.884151393626689e-06,
+            "2026-02-20": 8.329802293457372e-06,
+            "2026-02-21": 8.329802293457372e-06,
+            "2026-02-22": 8.329802293457372e-06,
+            "2026-02-23": 0.006658760177434078,
+            "2026-02-24": -0.0007182190880877167,
+            "2026-02-25": 8.309498499399293e-06,
+            "2026-02-26": -7.130410702626161e-05,
+            "2026-02-27": 3.2642527939525377e-06,
+            "2026-02-28": 7.78788373353091e-06,
+            "2026-11-23": 7.763908676596307e-06,
+            "2026-11-24": 8.315540321991904e-06,
+            "2026-11-25": 7.672593888479319e-06,
+            "2026-11-26": 8.329802293457372e-06,
+            "2026-11-27": 8.329802293457372e-06,
+            "2026-11-28": 8.329802293457372e-06,
+            "2026-11-29": 3.850404399808974e-06,
+            "2026-11-30": 4.784054276079005e-06,
+            "2026-12-01": 8.650172586133307e-06,
+            "2026-12-02": 3.92821364869943e-05,
+            "2026-12-03": 0.0008377328183652444,
+            "2026-12-04": 0.012648901622608897,
+            "2026-12-05": 0.0009010659123474487,
+            "2026-12-06": -0.0025702373831028476
+          },
+          "wet_dates_better": 4,
+          "wet_dates_worse": 2,
+          "n": 824,
+          "wet": 18,
+          "wet_days": 6,
+          "weight": 824.0,
+          "observed": 0.021844660194174758,
+          "models": {
+            "reference": {
+              "brier": 0.019551003748623685,
+              "nll": 0.08586356325948573,
+              "mean_probability": 0.013672209698421029,
+              "mean_probability_when_wet": 0.08939054825821939,
+              "mean_probability_when_dry": 0.01198122943281759,
+              "nll_infinite_cases": 0,
+              "wet_hits": 5,
+              "wet_misses": 13,
+              "false_alarms": 11,
+              "weighted_false_alarms": 11.0,
+              "onset_hits": 1,
+              "onsets": 2,
+              "false_share": 0.6875
+            },
+            "climatology": {
+              "brier": 0.02142022282752413,
+              "nll": 0.10672718325017101,
+              "mean_probability": 0.014581615904874399,
+              "mean_probability_when_wet": 0.014581615904874402,
+              "mean_probability_when_dry": 0.014581615904874399,
+              "nll_infinite_cases": 0,
+              "wet_hits": 0,
+              "wet_misses": 18,
+              "false_alarms": 0,
+              "weighted_false_alarms": 0.0,
+              "onset_hits": 0,
+              "onsets": 2,
+              "false_share": null
+            },
+            "finalist": {
+              "brier": 0.019046068731266942,
+              "nll": 0.08158431273473717,
+              "mean_probability": 0.013704948024679997,
+              "mean_probability_when_wet": 0.10596097417210568,
+              "mean_probability_when_dry": 0.011644639748434759,
+              "nll_infinite_cases": 0,
+              "wet_hits": 6,
+              "wet_misses": 12,
+              "false_alarms": 11,
+              "weighted_false_alarms": 11.0,
+              "onset_hits": 1,
+              "onsets": 2,
+              "false_share": 0.6470588235294118
+            }
+          }
+        },
+        "reliability": [
+          {
+            "model": "reference",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 763,
+            "wet": 5,
+            "dates": 42,
+            "wet_dates": 4,
+            "weight": 763.0,
+            "mean_p": 0.007636192288749468,
+            "observed": 0.00655307994757536
+          },
+          {
+            "model": "reference",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 27,
+            "wet": 4,
+            "dates": 10,
+            "wet_dates": 2,
+            "weight": 27.0,
+            "mean_p": 0.01521246757972078,
+            "observed": 0.14814814814814814
+          },
+          {
+            "model": "reference",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 10,
+            "wet": 3,
+            "dates": 6,
+            "wet_dates": 3,
+            "weight": 10.0,
+            "mean_p": 0.03487983819290431,
+            "observed": 0.3
+          },
+          {
+            "model": "reference",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 8,
+            "wet": 1,
+            "dates": 5,
+            "wet_dates": 1,
+            "weight": 8.0,
+            "mean_p": 0.06618387629521261,
+            "observed": 0.125
+          },
+          {
+            "model": "reference",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 6,
+            "wet": 1,
+            "dates": 4,
+            "wet_dates": 1,
+            "weight": 6.0,
+            "mean_p": 0.16380935192044638,
+            "observed": 0.16666666666666666
+          },
+          {
+            "model": "reference",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 7,
+            "wet": 3,
+            "dates": 5,
+            "wet_dates": 3,
+            "weight": 7.0,
+            "mean_p": 0.27370323715723177,
+            "observed": 0.42857142857142855
+          },
+          {
+            "model": "reference",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 3,
+            "wet": 1,
+            "dates": 3,
+            "wet_dates": 1,
+            "weight": 3.0,
+            "mean_p": 0.4172337622055258,
+            "observed": 0.3333333333333333
+          },
+          {
+            "model": "climatology",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 824,
+            "wet": 18,
+            "dates": 42,
+            "wet_dates": 6,
+            "weight": 824.0,
+            "mean_p": 0.014581615904874399,
+            "observed": 0.021844660194174758
+          },
+          {
+            "model": "finalist",
+            "low": 0.0,
+            "high": 0.01,
+            "n": 748,
+            "wet": 3,
+            "dates": 42,
+            "wet_dates": 3,
+            "weight": 748.0,
+            "mean_p": 0.007105103927127744,
+            "observed": 0.004010695187165776
+          },
+          {
+            "model": "finalist",
+            "low": 0.01,
+            "high": 0.025,
+            "n": 39,
+            "wet": 4,
+            "dates": 12,
+            "wet_dates": 1,
+            "weight": 39.0,
+            "mean_p": 0.015489619840241447,
+            "observed": 0.10256410256410256
+          },
+          {
+            "model": "finalist",
+            "low": 0.025,
+            "high": 0.05,
+            "n": 13,
+            "wet": 4,
+            "dates": 7,
+            "wet_dates": 2,
+            "weight": 13.0,
+            "mean_p": 0.03520208659330021,
+            "observed": 0.3076923076923077
+          },
+          {
+            "model": "finalist",
+            "low": 0.05,
+            "high": 0.1,
+            "n": 7,
+            "wet": 1,
+            "dates": 6,
+            "wet_dates": 1,
+            "weight": 7.0,
+            "mean_p": 0.06573266750248682,
+            "observed": 0.14285714285714285
+          },
+          {
+            "model": "finalist",
+            "low": 0.1,
+            "high": 0.2,
+            "n": 7,
+            "wet": 3,
+            "dates": 4,
+            "wet_dates": 3,
+            "weight": 7.0,
+            "mean_p": 0.14598732660461827,
+            "observed": 0.42857142857142855
+          },
+          {
+            "model": "finalist",
+            "low": 0.2,
+            "high": 0.4,
+            "n": 8,
+            "wet": 2,
+            "dates": 5,
+            "wet_dates": 2,
+            "weight": 8.0,
+            "mean_p": 0.3047982080409078,
+            "observed": 0.25
+          },
+          {
+            "model": "finalist",
+            "low": 0.4,
+            "high": 0.6,
+            "n": 2,
+            "wet": 1,
+            "dates": 2,
+            "wet_dates": 1,
+            "weight": 2.0,
+            "mean_p": 0.4980557561427244,
+            "observed": 0.5
+          }
+        ],
+        "gains": {
+          "reference": {
+            "brier_gain": 0.0005049350173567415,
+            "ci": [
+              -0.00011243230625434892,
+              0.001373431532616139
+            ],
+            "brier_skill": 0.02582655212228102,
+            "skill_ci": [
+              -0.006579114228443994,
+              0.0702374228349321
+            ],
+            "resamples": 5000
+          },
+          "climatology": {
+            "brier_gain": 0.002374154096257199,
+            "ci": [
+              3.3813932543717367e-05,
+              0.005833522057423304
+            ],
+            "brier_skill": 0.11083704008935447,
+            "skill_ci": [
+              0.0027156411418463814,
+              0.23644361081147736
+            ],
+            "resamples": 5000
+          }
+        }
+      }
+    }
+  }
+}

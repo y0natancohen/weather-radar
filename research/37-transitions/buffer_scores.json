@@ -1,0 +1,91 @@
+{
+  "selected": "original",
+  "splits": {
+    "all": {
+      "rows": 689,
+      "active_dry_controls": 10,
+      "active_wet": 26,
+      "models": {
+        "champion": {
+          "active_rps": 0.022119193986100308,
+          "wet_rps": 0.5662826440866386,
+          "dry_rps": 1.2553825765940635e-05,
+          "all_supported_active_rps": 0.07296913282603484
+        },
+        "original": {
+          "active_rps": 0.022408987736608217,
+          "wet_rps": 0.5737386714698223,
+          "dry_rps": 1.1219334946393787e-05,
+          "all_supported_active_rps": 0.07315428920852744
+        }
+      }
+    },
+    "before_selection": {
+      "rows": 474,
+      "active_dry_controls": 4,
+      "active_wet": 23,
+      "models": {
+        "champion": {
+          "active_rps": 0.04538810611957166,
+          "wet_rps": 0.550410243749606,
+          "dry_rps": 1.5023441873265696e-05,
+          "all_supported_active_rps": 0.08845566018986825
+        },
+        "original": {
+          "active_rps": 0.045934496219649956,
+          "wet_rps": 0.5570441008474603,
+          "dry_rps": 1.4492678870122919e-05,
+          "all_supported_active_rps": 0.08848274989849766
+        }
+      }
+    },
+    "after_selection": {
+      "rows": 215,
+      "active_dry_controls": 6,
+      "active_wet": 3,
+      "models": {
+        "champion": {
+          "active_rps": 0.0053439317503418925,
+          "wet_rps": 0.6879710466705555,
+          "dry_rps": 1.090741502772393e-05,
+          "all_supported_active_rps": 0.03412990546911929
+        },
+        "original": {
+          "active_rps": 0.005448737434880452,
+          "wet_rps": 0.7017303795745983,
+          "dry_rps": 9.037105663907698e-06,
+          "all_supported_active_rps": 0.03471148303368146
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "id": 2520,
+      "date": "2025-12-29",
+      "active_wet": 23,
+      "models": {
+        "champion": 0.550410243749606,
+        "original": 0.5570441008474603
+      }
+    },
+    {
+      "id": 2548,
+      "date": "2026-03-29",
+      "active_wet": 2,
+      "models": {
+        "champion": 0.6598663969252556,
+        "original": 0.6798823574936851
+      }
+    },
+    {
+      "id": 2549,
+      "date": "2026-03-30",
+      "active_wet": 1,
+      "models": {
+        "champion": 0.7441803461611554,
+        "original": 0.7454264237364246
+      }
+    }
+  ]
+}

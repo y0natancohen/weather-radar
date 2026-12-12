@@ -1,0 +1,37 @@
+{
+  "selected": {
+    "arm": "dry_hit60",
+    "coef": [
+      1.873603537071854
+    ]
+  },
+  "best_station": {
+    "arm": "dry_hit60",
+    "coef": [
+      1.873603537071854
+    ]
+  },
+  "cv": {
+    "unchanged": 0.008872539195381819,
+    "dry_hit30": 0.008824165297770093,
+    "dry_mm30": 0.008866888256973085,
+    "dry_hit60": 0.008798976850474797,
+    "dry_recent_pulse": 0.008866899687367634
+  },
+  "n": 73659,
+  "wet": 656,
+  "source": "https://ims.gov.il/en/envista_station_all_data_time_range/124/Rain/",
+  "metadata": "https://ims.gov.il/he/node/187",
+  "position": [
+    31.8342,
+    34.6377
+  ],
+  "coast_position": [
+    32.058,
+    34.759
+  ],
+  "training_sha": "603cbe83bfb57d9b1d2283d1ee818f4583e34daf08a04dd24b8425b0cf570b00",
+  "cutoff_minutes_before_issue": 35,
+  "target_minutes_after_issue": 15,
+  "development_augmentation": "all one-minute target phases"
+}

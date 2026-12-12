@@ -1,0 +1,14 @@
+{
+  "matched": 80558,
+  "differences": 0,
+  "reconstructed": {
+    "matched_dry": 7469,
+    "matched_wet": 595,
+    "missing": 0,
+    "mismatch": 0,
+    "imputed_zero": 78628
+  },
+  "masked_positive": "2024-01-02T04:52:00+00:00",
+  "hidden_positive_stayed_unknown": true,
+  "extra_mismatched_intervals": 1
+}

@@ -1,0 +1,27 @@
+{
+  "candidate": "gauge_intensity",
+  "selection": {
+    "gauge_occurrence": 0.00697234815729449,
+    "radar_intensity": 0.006722785665657825,
+    "radar_light_split": 0.006713631835691311,
+    "gauge_intensity": 0.006689902497036189,
+    "gauge_light_split": 0.006703122439048834,
+    "gauge_occurrence_and_intensity": 0.0069530137436299945,
+    "incumbent": 0.006710154156956782
+  },
+  "training_counts": [
+    1467,
+    103,
+    59,
+    211,
+    156
+  ],
+  "selection_counts": [
+    297,
+    27,
+    23,
+    86,
+    62
+  ],
+  "selection_gain": 0.0030180617981178104
+}

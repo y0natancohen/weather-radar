@@ -1,0 +1,60 @@
+{
+  "blend": "unchanged",
+  "weight": 0.0,
+  "scalar": "confidence",
+  "coefficients": [
+    0.35214912349420713,
+    -0.014287840369787395,
+    -0.6410067998725012
+  ],
+  "winter_cv": {
+    "unchanged": 0.007065135035756341,
+    "convex": 0.007065135035756341,
+    "add_residual": 0.007071429794216559
+  },
+  "folds": [
+    {
+      "scalar": "confidence",
+      "blend_weights": {
+        "unchanged": 0.0,
+        "convex": 0.0,
+        "add_residual": 0.0
+      },
+      "train": 10759,
+      "validation": 3616
+    },
+    {
+      "scalar": "confidence",
+      "blend_weights": {
+        "unchanged": 0.0,
+        "convex": 0.0,
+        "add_residual": 1.0
+      },
+      "train": 10451,
+      "validation": 3699
+    },
+    {
+      "scalar": "baseline",
+      "blend_weights": {
+        "unchanged": 0.0,
+        "convex": 0.0,
+        "add_residual": 0.0
+      },
+      "train": 10386,
+      "validation": 3688
+    },
+    {
+      "scalar": "magnitude",
+      "blend_weights": {
+        "unchanged": 0.0,
+        "convex": 0.0,
+        "add_residual": 0.42
+      },
+      "train": 10762,
+      "validation": 3619
+    }
+  ],
+  "embargo_days": 1,
+  "n": 14622,
+  "wet": 146
+}

@@ -1,0 +1,20 @@
+{
+  "family": "uncertain_slow",
+  "weight": 1.0,
+  "old_weights": {
+    "track_ensemble": 1.0,
+    "averaged_velocity": 1.0,
+    "uncertain_slow": 1.0,
+    "uncertain_lower": 1.0
+  },
+  "development_brier": {
+    "track_ensemble": 0.017135959002180966,
+    "averaged_velocity": 0.017141981434190066,
+    "uncertain_slow": 0.016628202260430557,
+    "uncertain_lower": 0.017183417233269962
+  },
+  "development_growth": 0.017170319776606286,
+  "old_n": 960,
+  "recent_n": 729,
+  "width": 4.0
+}

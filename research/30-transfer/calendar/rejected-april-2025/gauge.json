@@ -1,0 +1,21 @@
+{
+  "intervals": {
+    "matched": 4032,
+    "resolved_dry": 47
+  },
+  "hashes": {
+    "minute-202503312300-202504072300.json.gz": "cb7c82fc3137dee8f015c54de28e3ff7b71af38ae410ec5477503f73db9a5cfe",
+    "minute-202504072300-202504142300.json.gz": "702c2d8c147ffaedb4e58ca6fb66596e2c10303b7b41e76b1c3ee4897498a44f",
+    "minute-202504142300-202504212300.json.gz": "707e40d00a047790eed3ca39dd59fe139157d71ee95031c00f60bb50370ad97f",
+    "minute-202504212300-202504282300.json.gz": "337a68124b3fb31771cd565fe667f561a4a51075d5002817141c2fe17ec7aae8",
+    "totals-202503312300-202504282301.json.gz": "3ad723206e60369afc67f27137ddbf408bd4db85af296357b0502b4f7b5e1fe4"
+  },
+  "planned": 8056,
+  "known": 8056,
+  "wet": 7,
+  "wet_dates": [
+    "2025-04-11",
+    "2025-04-14"
+  ],
+  "selected": 287
+}

@@ -1,0 +1,641 @@
+{
+  "dev": {
+    "confusion": {
+      "178": {
+        "observed_radar": {
+          "correct_dry": 496,
+          "false": 13,
+          "hit": 24,
+          "miss": 10
+        },
+        "forecast_radar": {
+          "correct_dry": 494,
+          "false": 15,
+          "hit": 26,
+          "miss": 8
+        }
+      },
+      "54": {
+        "observed_radar": {
+          "correct_dry": 497,
+          "false": 9,
+          "hit": 30,
+          "miss": 7
+        },
+        "forecast_radar": {
+          "correct_dry": 494,
+          "false": 12,
+          "hit": 29,
+          "miss": 8
+        }
+      }
+    },
+    "mismatches_coast": [
+      {
+        "stamp": "202511250000",
+        "interval_end": "202511250010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202511250200",
+        "interval_end": "202511250210",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512010100",
+        "interval_end": "202512010110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512082100",
+        "interval_end": "202512082110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512092200",
+        "interval_end": "202512092210",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512092300",
+        "interval_end": "202512092310",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512100000",
+        "interval_end": "202512100010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512100200",
+        "interval_end": "202512100210",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512102300",
+        "interval_end": "202512102310",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512110000",
+        "interval_end": "202512110010",
+        "rain_mm": 0.2,
+        "radar": false
+      },
+      {
+        "stamp": "202512110100",
+        "interval_end": "202512110110",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512110800",
+        "interval_end": "202512110810",
+        "rain_mm": 0.3,
+        "radar": false
+      },
+      {
+        "stamp": "202512111000",
+        "interval_end": "202512111010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512111300",
+        "interval_end": "202512111310",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512111500",
+        "interval_end": "202512111510",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512112100",
+        "interval_end": "202512112110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512120100",
+        "interval_end": "202512120110",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512150600",
+        "interval_end": "202512150610",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512150800",
+        "interval_end": "202512150810",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512151600",
+        "interval_end": "202512151610",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512160100",
+        "interval_end": "202512160110",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512170300",
+        "interval_end": "202512170310",
+        "rain_mm": 0.2,
+        "radar": false
+      },
+      {
+        "stamp": "202512170500",
+        "interval_end": "202512170510",
+        "rain_mm": 0,
+        "radar": true
+      }
+    ]
+  },
+  "selection": {
+    "confusion": {
+      "178": {
+        "observed_radar": {
+          "correct_dry": 525,
+          "false": 28,
+          "miss": 10,
+          "hit": 17
+        },
+        "forecast_radar": {
+          "correct_dry": 529,
+          "false": 24,
+          "miss": 9,
+          "hit": 18
+        }
+      },
+      "54": {
+        "observed_radar": {
+          "correct_dry": 522,
+          "false": 23,
+          "hit": 20,
+          "miss": 15
+        },
+        "forecast_radar": {
+          "correct_dry": 521,
+          "false": 24,
+          "hit": 20,
+          "miss": 15
+        }
+      }
+    },
+    "mismatches_coast": [
+      {
+        "stamp": "202512261500",
+        "interval_end": "202512261510",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512270100",
+        "interval_end": "202512270110",
+        "rain_mm": 0.5,
+        "radar": false
+      },
+      {
+        "stamp": "202512270500",
+        "interval_end": "202512270510",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512271300",
+        "interval_end": "202512271310",
+        "rain_mm": 0.3,
+        "radar": false
+      },
+      {
+        "stamp": "202512280200",
+        "interval_end": "202512280210",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512280800",
+        "interval_end": "202512280810",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512281200",
+        "interval_end": "202512281210",
+        "rain_mm": 0.2,
+        "radar": false
+      },
+      {
+        "stamp": "202512281400",
+        "interval_end": "202512281410",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512282000",
+        "interval_end": "202512282010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512282200",
+        "interval_end": "202512282210",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512290200",
+        "interval_end": "202512290210",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512290300",
+        "interval_end": "202512290310",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512290600",
+        "interval_end": "202512290610",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202512290700",
+        "interval_end": "202512290710",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202512291100",
+        "interval_end": "202512291110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601011100",
+        "interval_end": "202601011110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601011500",
+        "interval_end": "202601011510",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601012100",
+        "interval_end": "202601012110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601020100",
+        "interval_end": "202601020110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601022200",
+        "interval_end": "202601022210",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601090500",
+        "interval_end": "202601090510",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601090600",
+        "interval_end": "202601090610",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601090700",
+        "interval_end": "202601090710",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601091300",
+        "interval_end": "202601091310",
+        "rain_mm": 0.4,
+        "radar": false
+      },
+      {
+        "stamp": "202601091400",
+        "interval_end": "202601091410",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601091500",
+        "interval_end": "202601091510",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601091700",
+        "interval_end": "202601091710",
+        "rain_mm": 0.1,
+        "radar": false
+      },
+      {
+        "stamp": "202601101000",
+        "interval_end": "202601101010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601122200",
+        "interval_end": "202601122210",
+        "rain_mm": 0.2,
+        "radar": false
+      },
+      {
+        "stamp": "202601130000",
+        "interval_end": "202601130010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601130100",
+        "interval_end": "202601130110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601130900",
+        "interval_end": "202601130910",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601131000",
+        "interval_end": "202601131010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601131700",
+        "interval_end": "202601131710",
+        "rain_mm": 0.2,
+        "radar": false
+      },
+      {
+        "stamp": "202601132100",
+        "interval_end": "202601132110",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601140200",
+        "interval_end": "202601140210",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601181000",
+        "interval_end": "202601181010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202601181500",
+        "interval_end": "202601181510",
+        "rain_mm": 1.1,
+        "radar": false
+      }
+    ]
+  },
+  "blind": {
+    "confusion": {
+      "178": {
+        "observed_radar": {
+          "correct_dry": 181,
+          "false": 4,
+          "miss": 2,
+          "hit": 4
+        },
+        "forecast_radar": {
+          "correct_dry": 180,
+          "false": 5,
+          "miss": 1,
+          "hit": 5
+        }
+      },
+      "54": {
+        "observed_radar": {
+          "correct_dry": 185,
+          "false": 3,
+          "miss": 1,
+          "hit": 2
+        },
+        "forecast_radar": {
+          "correct_dry": 185,
+          "false": 3,
+          "miss": 1,
+          "hit": 2
+        }
+      }
+    },
+    "mismatches_coast": [
+      {
+        "stamp": "202411180000",
+        "interval_end": "202411180010",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202411180600",
+        "interval_end": "202411180610",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202411260600",
+        "interval_end": "202411260610",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202411271800",
+        "interval_end": "202411271810",
+        "rain_mm": 0,
+        "radar": true
+      },
+      {
+        "stamp": "202412200600",
+        "interval_end": "202412200610",
+        "rain_mm": 0.5,
+        "radar": false
+      },
+      {
+        "stamp": "202412211200",
+        "interval_end": "202412211210",
+        "rain_mm": 0.4,
+        "radar": false
+      }
+    ]
+  },
+  "today": {
+    "178": {
+      "counts": {
+        "correct_dry": 20,
+        "false": 3,
+        "miss": 1
+      },
+      "rows": [
+        {
+          "end": "2026-12-07T14:05:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:10:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:15:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:20:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:25:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:30:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:35:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:40:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:45:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:50:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T14:55:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:00:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:05:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:10:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:15:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:20:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:25:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:30:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:35:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": true
+        },
+        {
+          "end": "2026-12-07T15:40:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": true
+        },
+        {
+          "end": "2026-12-07T15:45:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": true
+        },
+        {
+          "end": "2026-12-07T15:50:00",
+          "gauge_5min_mm": 0.1,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T15:55:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        },
+        {
+          "end": "2026-12-07T16:00:00",
+          "gauge_5min_mm": 0,
+          "radar_endpoint": false
+        }
+      ]
+    },
+    "54": {
+      "counts": {},
+      "rows": []
+    }
+  }
+}

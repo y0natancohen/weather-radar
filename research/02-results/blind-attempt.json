@@ -1,0 +1,21 @@
+{
+  "spec": {
+    "stage": "04-blind",
+    "configs": [
+      "lk:2:0.35",
+      "lk_res50:1.5,2,2,2,2:0.40,0.35,0.30,0.30,0.30"
+    ],
+    "start": "2026-02-16",
+    "hours": 3,
+    "split": 2,
+    "code_hash": "4dd967c66c170b3e01666aa89d7e9d4c65c379b6a1d8c2546b3d3f7ec8567b6e",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pysteps": "1.19.0",
+      "opencv-python-headless": "4.14.0.94",
+      "pillow": "12.3.0"
+    },
+    "home_grid_hash": "68af388eb5ec1cdfb54152b00db63a6703e3147aceaa15951c85c0765a3ac96c"
+  },
+  "fingerprint": "452b20783a69a0d07978f816b5913a0feecdd7d2ebb9036c88ef63bc7cbe8baf"
+}

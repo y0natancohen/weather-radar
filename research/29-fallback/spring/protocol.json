@@ -1,0 +1,12 @@
+{
+  "registered": "2026-12-08T08:16:44.435127+02:00",
+  "period": "2026-03-16 00:00 local through 2026-04-12 23:59 local inclusive; local clock Asia/Jerusalem, continuous UTC iteration across DST",
+  "primary": "+15 minute single IMS 299 target, measurable Rain_1_min > 0",
+  "issues": "every UTC five-minute issue with four preceding radar times in calendar (issue-25,-20,-15,-10 min) and target within calendar",
+  "selection": "All known wet target origins plus ceil(N_dry/30) lowest SHA256 ranked known dry origin UTC timestamps within each local target date; deterministic salt spring-march-2026-v1. Wet weight 1 and dry weight N_dry/n_sample_day",
+  "models": "07-point lock frozen finalist growth vs reference live, age 10 and +15 mapping; no refitting; require all four archived supported radar images",
+  "model_sha256": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+  "truth": "IMS exact gauge minute only; use explicit validated minute records or reconstruct sparse minutes only if sum of positive minute amounts reconciles with independent ten-minute station total. Missing or conflicting minutes are unknown",
+  "metrics": "Report estimated Brier/NLL, calibration, wet/dry errors, realized sample and radar availability, paired two-day local-date bootstrap restricted to paired supported cases; observed dates; output acquisition failures and reasons. No substitution of dates.",
+  "acquisition": "Reuse caches by timestamp; use existing official endpoints with bounded retries and throttling. Distinguish full planned clock, eligible labels, selected origins, complete radar receipts. If missing publication or unavailable resource prevents fair confirmation, retain registered calendar and inventory remaining cases."
+}

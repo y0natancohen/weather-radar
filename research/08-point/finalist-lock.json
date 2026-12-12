@@ -1,0 +1,17 @@
+{
+  "winner": "curve",
+  "selection_brier": {
+    "growth": 0.010439775425829557,
+    "mixture": 0.010439775425829561,
+    "curve": 0.010373069209796984
+  },
+  "curve": "shrink-winner-0.25",
+  "mixture": "Blend edge",
+  "utc": "2026-12-07T19:43:35.655558+00:00",
+  "source_hashes": {
+    "curves-lock.json": "8c378fe9a1cbc459205b9f9e5b6ca2a39a1549d73436bfba3e4c4a7aabbf46a8",
+    "mixture-lock.json": "ef8bd1bdfdba1d815fa945cb42afba48e632f40694e7eedc25b0e5fdc58890ab",
+    "../07-point/lock.json": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+    "REGISTER.md": "7983c378e7759d18c944e4acee3873c511fc94c2c7f22f1cd5cec0ff8f196617"
+  }
+}

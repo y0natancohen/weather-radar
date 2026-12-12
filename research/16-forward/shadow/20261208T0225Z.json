@@ -1,0 +1,158 @@
+{
+  "issue": "2026-12-08T04:25:00+02:00",
+  "scan": "202612080415",
+  "model_sha256": {
+    "07-point": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+    "12-departure": "cd9f059e5f0ca8c08ed1ebe404cb2ce70a23e7d4d49f984f47aea5a8d1e18446",
+    "14-dense": "72b0de4e99ae2cbb72bc74cf3b051c43c646855a303c871039cd8d79f0e06f6e",
+    "neighborhood-lock": "48a7cdcd37cb921bb47010d607a5df56261615e24b6116234390e8f64be03563",
+    "path-lock": "3bf8bea29c467ea96779bbd8eeea97a3d8dff6cb620b5cdd7c6da6ac00010e53"
+  },
+  "receipts": {
+    "202612080400": {
+      "request": "2026-12-08T02:20:26.651022+00:00",
+      "receipt": "2026-12-08T02:20:26.920163+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "e519a866a0c33e6dbbe76adf67a6c1a8a1657e5b8c97a634091a3947575bc514"
+    },
+    "202612080405": {
+      "request": "2026-12-08T02:20:26.651171+00:00",
+      "receipt": "2026-12-08T02:20:26.852170+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "9935deb1e5aa10234231b13536eb175581ebe573c645b4828cdcaf10b7bacad8"
+    },
+    "202612080410": {
+      "request": "2026-12-08T02:20:26.852737+00:00",
+      "receipt": "2026-12-08T02:20:27.100006+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "8d174bcbc4afc17c3dc948c6fc3d0a9e69877938c05bda50d66ab3ca6d4902cf"
+    },
+    "202612080415": {
+      "request": "2026-12-08T02:21:48.866916+00:00",
+      "receipt": "2026-12-08T02:21:49.627448+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "3af2854d8a18b607fcbde003259d379833fdbc153e74bd80cc52a498afa7d401"
+    },
+    "gauge": {
+      "request": "2026-12-08T02:20:27.100469+00:00",
+      "receipt": "2026-12-08T02:20:47.131087+00:00",
+      "http": "000",
+      "exit_code": 28,
+      "error": "curl: (28) Connection timed out after 20011 milliseconds",
+      "ok": false,
+      "sha256": null
+    }
+  },
+  "attempts": {
+    "202612080400": [
+      {
+        "request": "2026-12-08T02:20:26.651022+00:00",
+        "receipt": "2026-12-08T02:20:26.920163+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "e519a866a0c33e6dbbe76adf67a6c1a8a1657e5b8c97a634091a3947575bc514"
+      }
+    ],
+    "202612080405": [
+      {
+        "request": "2026-12-08T02:20:26.651171+00:00",
+        "receipt": "2026-12-08T02:20:26.852170+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "9935deb1e5aa10234231b13536eb175581ebe573c645b4828cdcaf10b7bacad8"
+      }
+    ],
+    "202612080410": [
+      {
+        "request": "2026-12-08T02:20:26.852737+00:00",
+        "receipt": "2026-12-08T02:20:27.100006+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "8d174bcbc4afc17c3dc948c6fc3d0a9e69877938c05bda50d66ab3ca6d4902cf"
+      }
+    ],
+    "202612080415": [
+      {
+        "request": "2026-12-08T02:20:26.920528+00:00",
+        "receipt": "2026-12-08T02:20:46.951776+00:00",
+        "http": "000",
+        "exit_code": 28,
+        "error": "curl: (28) Connection timed out after 20010 milliseconds",
+        "ok": false,
+        "sha256": null
+      },
+      {
+        "request": "2026-12-08T02:21:48.866916+00:00",
+        "receipt": "2026-12-08T02:21:49.627448+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "3af2854d8a18b607fcbde003259d379833fdbc153e74bd80cc52a498afa7d401"
+      }
+    ],
+    "gauge": [
+      {
+        "request": "2026-12-08T02:20:27.100469+00:00",
+        "receipt": "2026-12-08T02:20:47.131087+00:00",
+        "http": "000",
+        "exit_code": 28,
+        "error": "curl: (28) Connection timed out after 20011 milliseconds",
+        "ok": false,
+        "sha256": null
+      }
+    ]
+  },
+  "complete_gauge_history": false,
+  "status": "recorded before issue",
+  "predictions": {
+    "5": {
+      "target": "2026-12-08T04:30:00+02:00",
+      "growth": 0.0041926608525346175,
+      "live": 0.004143574902627779,
+      "challenger": 0.007736398253072459
+    },
+    "10": {
+      "target": "2026-12-08T04:35:00+02:00",
+      "growth": 0.00414149647541156,
+      "live": 0.0036087803701778556
+    },
+    "15": {
+      "target": "2026-12-08T04:40:00+02:00",
+      "growth": 0.003808263830938777,
+      "live": 0.003642547326577093,
+      "challenger": 0.004424707398309141
+    },
+    "30": {
+      "target": "2026-12-08T04:55:00+02:00",
+      "growth": 0.00445484259931239,
+      "live": 0.004705263269521732,
+      "neighborhood": 0.004522973320532479
+    },
+    "60": {
+      "target": "2026-12-08T05:25:00+02:00",
+      "growth": 0.02512355053499041,
+      "live": 0.023577179578059257,
+      "path_peak": 0.023651295735618506
+    }
+  },
+  "recorded_at": "2026-12-08T02:21:50.069362+00:00"
+}

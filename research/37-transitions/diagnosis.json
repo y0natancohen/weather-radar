@@ -1,0 +1,1051 @@
+{
+  "events": [
+    {
+      "storm": 2551,
+      "first_tip": "2026-04-01T17:10:00+03:00",
+      "last_tip": "2026-04-02T01:42:00+03:00",
+      "first_scored": "2026-04-01T17:10:00+03:00",
+      "last_scored": "2026-04-02T01:10:00+03:00",
+      "wet": {
+        "n": 6,
+        "rps_gain": -0.0023919200738984395,
+        "incremental_gauge_gain": -0.002039241725997542,
+        "occurrence_only_gain": -0.0012028510286896295,
+        "rain_probability_change": 0.00845020635112781,
+        "no_recent_gauge": 1
+      },
+      "phases": {
+        "isolated": {
+          "n": 1,
+          "rps_gain": -0.008570920026306467,
+          "incremental_gauge_gain": -0.006330351192183503,
+          "occurrence_only_gain": -0.002985448315299316,
+          "rain_probability_change": 0.02647246871068787,
+          "no_recent_gauge": 0
+        },
+        "starting": {
+          "n": 2,
+          "rps_gain": -0.0004981766889333716,
+          "incremental_gauge_gain": -0.0007286738005496396,
+          "occurrence_only_gain": -0.0010514789480762649,
+          "rain_probability_change": 0.0017994960877689148,
+          "no_recent_gauge": 1
+        },
+        "ending": {
+          "n": 1,
+          "rps_gain": -0.0018940924713452267,
+          "incremental_gauge_gain": -0.002026046429987688,
+          "occurrence_only_gain": -0.0002113736972148561,
+          "rain_probability_change": 0.017449577400847405,
+          "no_recent_gauge": 0
+        },
+        "continuing": {
+          "n": 2,
+          "rps_gain": -0.0014450772839360998,
+          "incremental_gauge_gain": -0.00121085256635739,
+          "occurrence_only_gain": -0.0009586631317355376,
+          "rain_probability_change": 0.001590099909846876,
+          "no_recent_gauge": 0
+        },
+        "before": {
+          "n": 24,
+          "rps_gain": 0.0032177203427598776,
+          "incremental_gauge_gain": 0.003242182742184175,
+          "occurrence_only_gain": 0.00258549605713445,
+          "rain_probability_change": -0.007358841140540709,
+          "no_recent_gauge": 9
+        },
+        "after": {
+          "n": 24,
+          "rps_gain": -5.4722033112774637e-05,
+          "incremental_gauge_gain": 8.139711679178484e-05,
+          "occurrence_only_gain": -6.545586817615387e-05,
+          "rain_probability_change": 0.0010295224929402307,
+          "no_recent_gauge": 3
+        },
+        "gap": {
+          "n": 25,
+          "rps_gain": -0.0031433343572842315,
+          "incremental_gauge_gain": -0.0017178217330579462,
+          "occurrence_only_gain": -0.0021748033081179,
+          "rain_probability_change": 0.003148628690239743,
+          "no_recent_gauge": 6
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2552,
+      "first_tip": "2026-04-02T21:51:00+03:00",
+      "last_tip": "2026-04-02T22:30:00+03:00",
+      "first_scored": "2026-04-02T21:55:00+03:00",
+      "last_scored": "2026-04-02T22:30:00+03:00",
+      "wet": {
+        "n": 2,
+        "rps_gain": -0.005221893479666451,
+        "incremental_gauge_gain": -0.00212495666037521,
+        "occurrence_only_gain": -0.0030878400683901908,
+        "rain_probability_change": -0.002144579751046649,
+        "no_recent_gauge": 1
+      },
+      "phases": {
+        "isolated": {
+          "n": 0
+        },
+        "starting": {
+          "n": 0
+        },
+        "ending": {
+          "n": 1,
+          "rps_gain": 0.0007319417373808923,
+          "incremental_gauge_gain": 0.0011511929674254961,
+          "occurrence_only_gain": 0.000855119725461484,
+          "rain_probability_change": 0.0006675411030743206,
+          "no_recent_gauge": 0
+        },
+        "continuing": {
+          "n": 1,
+          "rps_gain": -0.011175728696713794,
+          "incremental_gauge_gain": -0.005401106288175916,
+          "occurrence_only_gain": -0.0070307998622418655,
+          "rain_probability_change": -0.004956700605167619,
+          "no_recent_gauge": 1
+        },
+        "before": {
+          "n": 6,
+          "rps_gain": 0.001767151739465943,
+          "incremental_gauge_gain": 0.003126456325043193,
+          "occurrence_only_gain": 0.0017771587144209961,
+          "rain_probability_change": -0.0053580254640391844,
+          "no_recent_gauge": 6
+        },
+        "after": {
+          "n": 4,
+          "rps_gain": -3.2389851243605824e-06,
+          "incremental_gauge_gain": -1.519234069850346e-06,
+          "occurrence_only_gain": -2.57756575716876e-06,
+          "rain_probability_change": 0.00024051065650115833,
+          "no_recent_gauge": 2
+        },
+        "gap": {
+          "n": 0
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2553,
+      "first_tip": "2026-04-07T12:57:00+03:00",
+      "last_tip": "2026-04-07T13:06:00+03:00",
+      "first_scored": "2026-04-07T13:00:00+03:00",
+      "last_scored": "2026-04-07T13:05:00+03:00",
+      "wet": {
+        "n": 2,
+        "rps_gain": 0.0030351154691709292,
+        "incremental_gauge_gain": -0.004570914152632749,
+        "occurrence_only_gain": 0.000860838460220309,
+        "rain_probability_change": 0.00048335916261132983,
+        "no_recent_gauge": 2
+      },
+      "phases": {
+        "isolated": {
+          "n": 0
+        },
+        "starting": {
+          "n": 0
+        },
+        "ending": {
+          "n": 0
+        },
+        "continuing": {
+          "n": 2,
+          "rps_gain": 0.0030351154691709292,
+          "incremental_gauge_gain": -0.004570914152632749,
+          "occurrence_only_gain": 0.000860838460220309,
+          "rain_probability_change": 0.00048335916261132983,
+          "no_recent_gauge": 2
+        },
+        "before": {
+          "n": 3,
+          "rps_gain": 8.925967422877679e-07,
+          "incremental_gauge_gain": 1.0061335999712945e-05,
+          "occurrence_only_gain": 2.199214345582748e-06,
+          "rain_probability_change": -0.0002155888280763,
+          "no_recent_gauge": 3
+        },
+        "after": {
+          "n": 3,
+          "rps_gain": 5.63615334877864e-06,
+          "incremental_gauge_gain": 2.580136518810387e-06,
+          "occurrence_only_gain": 4.073440398340892e-06,
+          "rain_probability_change": -0.0006828687200797953,
+          "no_recent_gauge": 3
+        },
+        "gap": {
+          "n": 0
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2554,
+      "first_tip": "2026-04-08T09:24:00+03:00",
+      "last_tip": "2026-04-08T10:28:00+03:00",
+      "first_scored": "2026-04-08T09:25:00+03:00",
+      "last_scored": "2026-04-08T09:40:00+03:00",
+      "wet": {
+        "n": 3,
+        "rps_gain": -0.0032161455226248727,
+        "incremental_gauge_gain": -0.010298807346268942,
+        "occurrence_only_gain": -0.003645447753497927,
+        "rain_probability_change": -0.004383775637310221,
+        "no_recent_gauge": 3
+      },
+      "phases": {
+        "isolated": {
+          "n": 0
+        },
+        "starting": {
+          "n": 0
+        },
+        "ending": {
+          "n": 0
+        },
+        "continuing": {
+          "n": 3,
+          "rps_gain": -0.0032161455226248727,
+          "incremental_gauge_gain": -0.010298807346268942,
+          "occurrence_only_gain": -0.003645447753497927,
+          "rain_probability_change": -0.004383775637310221,
+          "no_recent_gauge": 3
+        },
+        "before": {
+          "n": 6,
+          "rps_gain": -0.0003542846287784271,
+          "incremental_gauge_gain": -2.4477015588055233e-05,
+          "occurrence_only_gain": -0.000248947878558369,
+          "rain_probability_change": 0.001886831992075233,
+          "no_recent_gauge": 3
+        },
+        "after": {
+          "n": 6,
+          "rps_gain": -0.0032265879921970554,
+          "incremental_gauge_gain": -0.0013090582014345113,
+          "occurrence_only_gain": -0.002332878109520088,
+          "rain_probability_change": 0.009742884409600694,
+          "no_recent_gauge": 1
+        },
+        "gap": {
+          "n": 3,
+          "rps_gain": 0.001947754253886283,
+          "incremental_gauge_gain": 0.005346959619245979,
+          "occurrence_only_gain": 0.0023813889466513323,
+          "rain_probability_change": -0.00936935766808981,
+          "no_recent_gauge": 3
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2555,
+      "first_tip": "2026-05-04T13:43:00+03:00",
+      "last_tip": "2026-05-04T14:05:00+03:00",
+      "first_scored": "2026-05-04T13:45:00+03:00",
+      "last_scored": "2026-05-04T14:05:00+03:00",
+      "wet": {
+        "n": 3,
+        "rps_gain": 0.002156321721844656,
+        "incremental_gauge_gain": -0.005537295404550567,
+        "occurrence_only_gain": -2.9856225453826306e-05,
+        "rain_probability_change": -9.773132571570346e-05,
+        "no_recent_gauge": 3
+      },
+      "phases": {
+        "isolated": {
+          "n": 0
+        },
+        "starting": {
+          "n": 0
+        },
+        "ending": {
+          "n": 1,
+          "rps_gain": 2.477420676993969e-05,
+          "incremental_gauge_gain": -0.00033858314900084285,
+          "occurrence_only_gain": 2.703399489420444e-05,
+          "rain_probability_change": 5.5167934329802826e-05,
+          "no_recent_gauge": 1
+        },
+        "continuing": {
+          "n": 2,
+          "rps_gain": 0.0032220954793820145,
+          "incremental_gauge_gain": -0.008136651532325428,
+          "occurrence_only_gain": -5.830133562784168e-05,
+          "rain_probability_change": -0.0001741809557384566,
+          "no_recent_gauge": 2
+        },
+        "before": {
+          "n": 3,
+          "rps_gain": 0.0002626873378478044,
+          "incremental_gauge_gain": 0.001086611907770512,
+          "occurrence_only_gain": 0.0003724762479587361,
+          "rain_probability_change": -0.0031256512051186514,
+          "no_recent_gauge": 3
+        },
+        "after": {
+          "n": 3,
+          "rps_gain": 3.0391197121112643e-06,
+          "incremental_gauge_gain": 3.305158339046337e-06,
+          "occurrence_only_gain": 2.447526875723077e-06,
+          "rain_probability_change": -0.00013901152834827624,
+          "no_recent_gauge": 2
+        },
+        "gap": {
+          "n": 2,
+          "rps_gain": 8.849752016190749e-05,
+          "incremental_gauge_gain": 8.164486373742983e-05,
+          "occurrence_only_gain": 7.268409512505575e-05,
+          "rain_probability_change": -0.002035162532267265,
+          "no_recent_gauge": 2
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2558,
+      "first_tip": "2026-10-01T11:49:00+03:00",
+      "last_tip": "2026-10-01T12:02:00+03:00",
+      "first_scored": "2026-10-01T11:50:00+03:00",
+      "last_scored": "2026-10-01T11:50:00+03:00",
+      "wet": {
+        "n": 1,
+        "rps_gain": -0.0008016505543256836,
+        "incremental_gauge_gain": -0.000475469665758288,
+        "occurrence_only_gain": -0.0005892376225734575,
+        "rain_probability_change": -0.0004597287703689279,
+        "no_recent_gauge": 1
+      },
+      "phases": {
+        "isolated": {
+          "n": 0
+        },
+        "starting": {
+          "n": 0
+        },
+        "ending": {
+          "n": 0
+        },
+        "continuing": {
+          "n": 1,
+          "rps_gain": -0.0008016505543256836,
+          "incremental_gauge_gain": -0.000475469665758288,
+          "occurrence_only_gain": -0.0005892376225734575,
+          "rain_probability_change": -0.0004597287703689279,
+          "no_recent_gauge": 1
+        },
+        "before": {
+          "n": 3,
+          "rps_gain": 1.8312815221416926e-06,
+          "incremental_gauge_gain": 1.3252398508800822e-06,
+          "occurrence_only_gain": 1.435474579589746e-06,
+          "rain_probability_change": -0.0003645931019526927,
+          "no_recent_gauge": 3
+        },
+        "after": {
+          "n": 2,
+          "rps_gain": 3.724535987450663e-06,
+          "incremental_gauge_gain": 1.953980394551155e-06,
+          "occurrence_only_gain": 2.7516870438720204e-06,
+          "rain_probability_change": -0.0005612340541439331,
+          "no_recent_gauge": 2
+        },
+        "gap": {
+          "n": 2,
+          "rps_gain": 2.681232833941724e-06,
+          "incremental_gauge_gain": 1.4885751152834486e-06,
+          "occurrence_only_gain": 2.0026355689970827e-06,
+          "rain_probability_change": -0.000474566192099124,
+          "no_recent_gauge": 2
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2564,
+      "first_tip": "2026-11-07T02:16:00+02:00",
+      "last_tip": "2026-11-07T23:42:00+02:00",
+      "first_scored": "2026-11-07T02:20:00+02:00",
+      "last_scored": "2026-11-07T23:30:00+02:00",
+      "wet": {
+        "n": 31,
+        "rps_gain": 0.00028091464892087174,
+        "incremental_gauge_gain": -0.004993312649075344,
+        "occurrence_only_gain": -0.0008561304576199193,
+        "rain_probability_change": 0.0005530703098349548,
+        "no_recent_gauge": 14
+      },
+      "phases": {
+        "isolated": {
+          "n": 2,
+          "rps_gain": 0.0020902014711791927,
+          "incremental_gauge_gain": 0.0017206773492849797,
+          "occurrence_only_gain": 0.002122377723015656,
+          "rain_probability_change": 0.005191576413703047,
+          "no_recent_gauge": 1
+        },
+        "starting": {
+          "n": 4,
+          "rps_gain": -0.0006045922539383575,
+          "incremental_gauge_gain": -0.004472156280141727,
+          "occurrence_only_gain": -0.0012031972022643195,
+          "rain_probability_change": -0.00020932460631400973,
+          "no_recent_gauge": 2
+        },
+        "ending": {
+          "n": 0
+        },
+        "continuing": {
+          "n": 25,
+          "rps_gain": 0.0002778528075976827,
+          "incremental_gauge_gain": -0.005613816867973548,
+          "occurrence_only_gain": -0.0010388804329276612,
+          "rain_probability_change": 0.0003039730081093417,
+          "no_recent_gauge": 11
+        },
+        "before": {
+          "n": 31,
+          "rps_gain": 0.004471086481750427,
+          "incremental_gauge_gain": 0.005667362269984748,
+          "occurrence_only_gain": 0.003834402947209762,
+          "rain_probability_change": -0.00746224427931862,
+          "no_recent_gauge": 11
+        },
+        "after": {
+          "n": 31,
+          "rps_gain": 8.29728418564177e-05,
+          "incremental_gauge_gain": 4.8421115568497896e-05,
+          "occurrence_only_gain": 6.0107310700261396e-05,
+          "rain_probability_change": -0.0007204729262227031,
+          "no_recent_gauge": 11
+        },
+        "gap": {
+          "n": 41,
+          "rps_gain": -0.0010857280294206718,
+          "incremental_gauge_gain": 0.0007811861503747813,
+          "occurrence_only_gain": -0.0005072538217169042,
+          "rain_probability_change": 0.0012939951930448744,
+          "no_recent_gauge": 8
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2565,
+      "first_tip": "2026-11-08T06:50:00+02:00",
+      "last_tip": "2026-11-08T06:50:00+02:00",
+      "first_scored": "2026-11-08T06:50:00+02:00",
+      "last_scored": "2026-11-08T06:50:00+02:00",
+      "wet": {
+        "n": 1,
+        "rps_gain": -0.00017683497994050446,
+        "incremental_gauge_gain": -0.0001436635167470779,
+        "occurrence_only_gain": -0.00017721237118978328,
+        "rain_probability_change": -0.00035722905043833464,
+        "no_recent_gauge": 1
+      },
+      "phases": {
+        "isolated": {
+          "n": 1,
+          "rps_gain": -0.00017683497994050446,
+          "incremental_gauge_gain": -0.0001436635167470779,
+          "occurrence_only_gain": -0.00017721237118978328,
+          "rain_probability_change": -0.00035722905043833464,
+          "no_recent_gauge": 1
+        },
+        "starting": {
+          "n": 0
+        },
+        "ending": {
+          "n": 0
+        },
+        "continuing": {
+          "n": 0
+        },
+        "before": {
+          "n": 3,
+          "rps_gain": 2.4005973109087593e-06,
+          "incremental_gauge_gain": 1.548367680723154e-06,
+          "occurrence_only_gain": 1.84081427308919e-06,
+          "rain_probability_change": -0.00042879103809027413,
+          "no_recent_gauge": 3
+        },
+        "after": {
+          "n": 2,
+          "rps_gain": 1.4674752466965013e-06,
+          "incremental_gauge_gain": 1.337187305351559e-06,
+          "occurrence_only_gain": 1.2056445985329994e-06,
+          "rain_probability_change": -0.0003072017193974652,
+          "no_recent_gauge": 2
+        },
+        "gap": {
+          "n": 0
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2568,
+      "first_tip": "2026-12-02T01:17:00+02:00",
+      "last_tip": "2026-12-02T12:36:00+02:00",
+      "first_scored": "2026-12-02T01:20:00+02:00",
+      "last_scored": "2026-12-02T12:20:00+02:00",
+      "wet": {
+        "n": 40,
+        "rps_gain": 0.004258232659372642,
+        "incremental_gauge_gain": -0.0008453789220700655,
+        "occurrence_only_gain": 0.0019718406729725218,
+        "rain_probability_change": 0.0012100759835716596,
+        "no_recent_gauge": 8
+      },
+      "phases": {
+        "isolated": {
+          "n": 0
+        },
+        "starting": {
+          "n": 1,
+          "rps_gain": 0.004072844763694711,
+          "incremental_gauge_gain": 0.0023800503065216083,
+          "occurrence_only_gain": 0.00428171627073573,
+          "rain_probability_change": 0.009906226821638331,
+          "no_recent_gauge": 0
+        },
+        "ending": {
+          "n": 2,
+          "rps_gain": 0.0007655741566113955,
+          "incremental_gauge_gain": 0.0011019775870515086,
+          "occurrence_only_gain": 0.0007586239629780167,
+          "rain_probability_change": 0.001560429413642428,
+          "no_recent_gauge": 0
+        },
+        "continuing": {
+          "n": 37,
+          "rps_gain": 0.004452035494540221,
+          "incremental_gauge_gain": -0.0010378151990115471,
+          "occurrence_only_gain": 0.00197499088438403,
+          "rain_probability_change": 0.0009561068565930594,
+          "no_recent_gauge": 8
+        },
+        "before": {
+          "n": 23,
+          "rps_gain": -0.004578086632620426,
+          "incremental_gauge_gain": -0.003416253144840103,
+          "occurrence_only_gain": -0.0036166816885634437,
+          "rain_probability_change": 0.008740260046497137,
+          "no_recent_gauge": 3
+        },
+        "after": {
+          "n": 23,
+          "rps_gain": -0.0006205796311971704,
+          "incremental_gauge_gain": -0.000491720528293812,
+          "occurrence_only_gain": -0.0005179188857950713,
+          "rain_probability_change": 0.003721890913073149,
+          "no_recent_gauge": 1
+        },
+        "gap": {
+          "n": 35,
+          "rps_gain": 0.0002169722598602954,
+          "incremental_gauge_gain": 0.0011022935009806375,
+          "occurrence_only_gain": 0.0003653106160180534,
+          "rain_probability_change": -0.0005219868667327932,
+          "no_recent_gauge": 5
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2569,
+      "first_tip": "2026-12-02T20:03:00+02:00",
+      "last_tip": "2026-12-05T09:26:00+02:00",
+      "first_scored": "2026-12-02T20:05:00+02:00",
+      "last_scored": "2026-12-05T06:20:00+02:00",
+      "wet": {
+        "n": 60,
+        "rps_gain": 0.005915144820504124,
+        "incremental_gauge_gain": 0.0032502733637609846,
+        "occurrence_only_gain": 0.0043488091833816835,
+        "rain_probability_change": 0.007544748525681756,
+        "no_recent_gauge": 13
+      },
+      "phases": {
+        "isolated": {
+          "n": 2,
+          "rps_gain": -0.0003340771535537551,
+          "incremental_gauge_gain": -0.0001946806490620151,
+          "occurrence_only_gain": -0.00033546695605969623,
+          "rain_probability_change": -0.0006781630420604756,
+          "no_recent_gauge": 1
+        },
+        "starting": {
+          "n": 3,
+          "rps_gain": -0.009011430331369835,
+          "incremental_gauge_gain": -0.008361626582764995,
+          "occurrence_only_gain": -0.006882325183290082,
+          "rain_probability_change": -0.010142435500286632,
+          "no_recent_gauge": 1
+        },
+        "ending": {
+          "n": 6,
+          "rps_gain": -0.001050560229779146,
+          "incremental_gauge_gain": -0.000714260045822567,
+          "occurrence_only_gain": -0.0008163759020590559,
+          "rain_probability_change": -0.000737294432787472,
+          "no_recent_gauge": 3
+        },
+        "continuing": {
+          "n": 49,
+          "rps_gain": 0.007937030528778352,
+          "incremental_gauge_gain": 0.004587269451979868,
+          "occurrence_only_gain": 0.005860096242392757,
+          "rain_probability_change": 0.009977394096379818,
+          "no_recent_gauge": 8
+        },
+        "before": {
+          "n": 87,
+          "rps_gain": 8.97149051748738e-05,
+          "incremental_gauge_gain": 0.0004629301923472988,
+          "occurrence_only_gain": 0.00015056938789918963,
+          "rain_probability_change": -0.0007569902570423691,
+          "no_recent_gauge": 37
+        },
+        "after": {
+          "n": 84,
+          "rps_gain": -0.00014850632438189143,
+          "incremental_gauge_gain": -2.5125571748500525e-05,
+          "occurrence_only_gain": -0.00010588730262137594,
+          "rain_probability_change": 0.00066260173934567,
+          "no_recent_gauge": 36
+        },
+        "gap": {
+          "n": 97,
+          "rps_gain": -0.002515297651002422,
+          "incremental_gauge_gain": -0.0015512402013488124,
+          "occurrence_only_gain": -0.0017424393433198508,
+          "rain_probability_change": 0.0017981193695497174,
+          "no_recent_gauge": 38
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2570,
+      "first_tip": "2026-12-05T19:10:00+02:00",
+      "last_tip": "2026-12-06T21:23:00+02:00",
+      "first_scored": "2026-12-05T19:10:00+02:00",
+      "last_scored": "2026-12-06T21:10:00+02:00",
+      "wet": {
+        "n": 50,
+        "rps_gain": 0.004295593292228197,
+        "incremental_gauge_gain": 0.001445090805936055,
+        "occurrence_only_gain": 0.003318189123891886,
+        "rain_probability_change": 0.0061212239247891275,
+        "no_recent_gauge": 3
+      },
+      "phases": {
+        "isolated": {
+          "n": 0
+        },
+        "starting": {
+          "n": 4,
+          "rps_gain": -0.00044872198526833135,
+          "incremental_gauge_gain": -0.0007016006944477529,
+          "occurrence_only_gain": 0.0011839386627351053,
+          "rain_probability_change": 0.013307706183959683,
+          "no_recent_gauge": 1
+        },
+        "ending": {
+          "n": 4,
+          "rps_gain": -0.002725651690613576,
+          "incremental_gauge_gain": -0.003084629399407318,
+          "occurrence_only_gain": -0.0025310062892474616,
+          "rain_probability_change": -0.0023131639336028964,
+          "no_recent_gauge": 0
+        },
+        "continuing": {
+          "n": 42,
+          "rps_gain": 0.005416122840831844,
+          "incremental_gauge_gain": 0.0020809395398148343,
+          "occurrence_only_gain": 0.004078517302396279,
+          "rain_probability_change": 0.006240072077095934,
+          "no_recent_gauge": 2
+        },
+        "before": {
+          "n": 52,
+          "rps_gain": -0.0005709632234167692,
+          "incremental_gauge_gain": 0.00010195595839670033,
+          "occurrence_only_gain": -0.0003139805651053077,
+          "rain_probability_change": 0.0004116551341873856,
+          "no_recent_gauge": 16
+        },
+        "after": {
+          "n": 52,
+          "rps_gain": -0.00035681967108291393,
+          "incremental_gauge_gain": -0.00020117304416171513,
+          "occurrence_only_gain": -0.00025314950132860215,
+          "rain_probability_change": 0.0008940517112604634,
+          "no_recent_gauge": 15
+        },
+        "gap": {
+          "n": 42,
+          "rps_gain": -0.0019400665610013372,
+          "incremental_gauge_gain": -0.0007315855449231167,
+          "occurrence_only_gain": -0.0013065268869423216,
+          "rain_probability_change": 0.003912336965384606,
+          "no_recent_gauge": 6
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2571,
+      "first_tip": "2026-12-07T15:50:00+02:00",
+      "last_tip": "2026-12-07T15:50:00+02:00",
+      "first_scored": "2026-12-07T15:50:00+02:00",
+      "last_scored": "2026-12-07T15:50:00+02:00",
+      "wet": {
+        "n": 1,
+        "rps_gain": -0.0006719488370407478,
+        "incremental_gauge_gain": -0.0004273221764207191,
+        "occurrence_only_gain": -0.0006777757569197684,
+        "rain_probability_change": -0.0013881153946535552,
+        "no_recent_gauge": 1
+      },
+      "phases": {
+        "isolated": {
+          "n": 1,
+          "rps_gain": -0.0006719488370407478,
+          "incremental_gauge_gain": -0.0004273221764207191,
+          "occurrence_only_gain": -0.0006777757569197684,
+          "rain_probability_change": -0.0013881153946535552,
+          "no_recent_gauge": 1
+        },
+        "starting": {
+          "n": 0
+        },
+        "ending": {
+          "n": 0
+        },
+        "continuing": {
+          "n": 0
+        },
+        "before": {
+          "n": 3,
+          "rps_gain": 0.000185782562873102,
+          "incremental_gauge_gain": 0.0007108624811723026,
+          "occurrence_only_gain": 0.00025659166606419883,
+          "rain_probability_change": -0.0026437575904315245,
+          "no_recent_gauge": 3
+        },
+        "after": {
+          "n": 2,
+          "rps_gain": 2.047262859736986e-06,
+          "incremental_gauge_gain": 1.426621555196374e-06,
+          "occurrence_only_gain": 1.5886501099045828e-06,
+          "rain_probability_change": -0.00038477007309395406,
+          "no_recent_gauge": 2
+        },
+        "gap": {
+          "n": 0
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "storm": 2572,
+      "first_tip": "2026-12-07T22:53:00+02:00",
+      "last_tip": "2026-12-08T04:00:00+02:00",
+      "first_scored": "2026-12-07T23:05:00+02:00",
+      "last_scored": "2026-12-08T04:00:00+02:00",
+      "wet": {
+        "n": 11,
+        "rps_gain": -0.0019926282294275995,
+        "incremental_gauge_gain": -0.005886422763950968,
+        "occurrence_only_gain": -0.001941103309309373,
+        "rain_probability_change": -0.006846010567803954,
+        "no_recent_gauge": 6
+      },
+      "phases": {
+        "isolated": {
+          "n": 0
+        },
+        "starting": {
+          "n": 1,
+          "rps_gain": 0.02988931916206805,
+          "incremental_gauge_gain": 0.014888120467701715,
+          "occurrence_only_gain": 0.023775699955880247,
+          "rain_probability_change": 0.021357879839514538,
+          "no_recent_gauge": 0
+        },
+        "ending": {
+          "n": 3,
+          "rps_gain": -5.493631470906054e-05,
+          "incremental_gauge_gain": -0.0005971707097953879,
+          "occurrence_only_gain": -0.00015129225232353902,
+          "rain_probability_change": -0.0018220006788303156,
+          "no_recent_gauge": 1
+        },
+        "continuing": {
+          "n": 7,
+          "rps_gain": -0.007377631534520638,
+          "incremental_gauge_gain": -0.011121036963110885,
+          "occurrence_only_gain": -0.0063819942287589625,
+          "rain_probability_change": -0.013028284864123869,
+          "no_recent_gauge": 5
+        },
+        "before": {
+          "n": 12,
+          "rps_gain": -0.001796835535671834,
+          "incremental_gauge_gain": -0.0012305868063775466,
+          "occurrence_only_gain": -0.0013124486353497413,
+          "rain_probability_change": 0.002596402241099166,
+          "no_recent_gauge": 6
+        },
+        "after": {
+          "n": 11,
+          "rps_gain": 0.0003898053189961749,
+          "incremental_gauge_gain": 0.000640089997792274,
+          "occurrence_only_gain": 0.00038940851700650954,
+          "rain_probability_change": -0.0005044831969581821,
+          "no_recent_gauge": 2
+        },
+        "gap": {
+          "n": 12,
+          "rps_gain": 0.005871372945372628,
+          "incremental_gauge_gain": 0.007256681608617372,
+          "occurrence_only_gain": 0.004989380413960348,
+          "rain_probability_change": -0.008762533350584975,
+          "no_recent_gauge": 6
+        },
+        "incomplete": {
+          "n": 0
+        }
+      }
+    }
+  ],
+  "groups": {
+    "loss": {
+      "n_storms": 7,
+      "wet": {
+        "n": 25,
+        "rps_gain": -0.0023205235546243474,
+        "incremental_gauge_gain": -0.004527155659117169,
+        "occurrence_only_gain": -0.0018850196688999221,
+        "rain_probability_change": -0.0017700175107424566,
+        "no_recent_gauge": 14
+      },
+      "dry_near": {
+        "n": 150,
+        "rps_gain": 0.00030699182530580265,
+        "incremental_gauge_gain": 0.0009674696697066805,
+        "occurrence_only_gain": 0.0003841207393121619,
+        "rain_probability_change": -0.0010400911519208294,
+        "no_recent_gauge": 64
+      },
+      "phases": {
+        "isolated": {
+          "n": 3,
+          "rps_gain": -0.003139901281095906,
+          "incremental_gauge_gain": -0.0023004456284504335,
+          "occurrence_only_gain": -0.0012801454811362893,
+          "rain_probability_change": 0.008242374755198659,
+          "no_recent_gauge": 2
+        },
+        "starting": {
+          "n": 3,
+          "rps_gain": 0.00963098859473377,
+          "incremental_gauge_gain": 0.004476924288867479,
+          "occurrence_only_gain": 0.007224247353242573,
+          "rain_probability_change": 0.008318957338350788,
+          "no_recent_gauge": 1
+        },
+        "ending": {
+          "n": 5,
+          "rps_gain": -0.00026539193561830323,
+          "incremental_gauge_gain": -0.000533273118389671,
+          "occurrence_only_gain": 3.7973854255202164e-05,
+          "rain_probability_change": 0.002530223293486156,
+          "no_recent_gauge": 1
+        },
+        "continuing": {
+          "n": 14,
+          "rps_gain": -0.005439956509173625,
+          "incremental_gauge_gain": -0.008360140133373715,
+          "occurrence_only_gain": -0.004653404757863779,
+          "rain_probability_change": -0.007613253608331467,
+          "no_recent_gauge": 10
+        },
+        "before": {
+          "n": 57,
+          "rps_gain": 0.0011352720664459404,
+          "incremental_gauge_gain": 0.001470147864188284,
+          "occurrence_only_gain": 0.0009868665022273037,
+          "rain_probability_change": -0.0030981394123332315,
+          "no_recent_gauge": 33
+        },
+        "after": {
+          "n": 51,
+          "rps_gain": -0.00032124462022040535,
+          "incremental_gauge_gain": 2.2422161026305523e-05,
+          "occurrence_only_gain": -0.0002212536099176602,
+          "rain_probability_change": 0.0014916110206737966,
+          "no_recent_gauge": 14
+        },
+        "gap": {
+          "n": 42,
+          "rps_gain": -5.4244246673988274e-05,
+          "incremental_gauge_gain": 0.0014328212377363889,
+          "occurrence_only_gain": 0.0003012060565635392,
+          "rain_probability_change": -0.0013212354366546146,
+          "no_recent_gauge": 17
+        },
+        "incomplete": {
+          "n": 0
+        }
+      },
+      "gauge_quiet": {
+        "n": 14,
+        "rps_gain": -0.006138176059288823,
+        "incremental_gauge_gain": -0.008943270328671229,
+        "occurrence_only_gain": -0.005483153432888839,
+        "rain_probability_change": -0.009900210902233206,
+        "no_recent_gauge": 14
+      },
+      "gauge_recent": {
+        "n": 11,
+        "rps_gain": 0.0025383069058577123,
+        "incremental_gauge_gain": 0.00109335392031527,
+        "occurrence_only_gain": 0.0026944233034496075,
+        "rain_probability_change": 0.00857750135115486,
+        "no_recent_gauge": 0
+      }
+    },
+    "win": {
+      "n_storms": 6,
+      "wet": {
+        "n": 186,
+        "rps_gain": 0.0040928237120268045,
+        "incremental_gauge_gain": 0.00028445902472799123,
+        "occurrence_only_gain": 0.0025849661192164403,
+        "rain_probability_change": 0.00443531102729133,
+        "no_recent_gauge": 43
+      },
+      "dry_near": {
+        "n": 612,
+        "rps_gain": -0.0006416687209231904,
+        "incremental_gauge_gain": 2.155875546253698e-05,
+        "occurrence_only_gain": -0.00037625012834467913,
+        "rain_probability_change": 0.0007314096347487555,
+        "no_recent_gauge": 200
+      },
+      "phases": {
+        "isolated": {
+          "n": 4,
+          "rps_gain": 0.0008780621588127188,
+          "incremental_gauge_gain": 0.0007629983501114823,
+          "occurrence_only_gain": 0.0008934553834779799,
+          "rain_probability_change": 0.002256706685821286,
+          "no_recent_gauge": 2
+        },
+        "starting": {
+          "n": 12,
+          "rps_gain": -0.002264558598936796,
+          "incremental_gauge_gain": -0.003616654778344275,
+          "occurrence_only_gain": -0.0013701911197709475,
+          "rain_probability_change": 0.002656037219280094,
+          "no_recent_gauge": 4
+        },
+        "ending": {
+          "n": 13,
+          "rps_gain": -0.0012038496631643423,
+          "incremental_gauge_gain": -0.001135285065189423,
+          "occurrence_only_gain": -0.0010367691268072265,
+          "rain_probability_change": -0.0008077227361170583,
+          "no_recent_gauge": 4
+        },
+        "continuing": {
+          "n": 157,
+          "rps_gain": 0.0050992210866886165,
+          "incremental_gauge_gain": 0.0006879996712519379,
+          "occurrence_only_gain": 0.0032302558517585435,
+          "rain_probability_change": 0.00506094887433798,
+          "no_recent_gauge": 33
+        },
+        "before": {
+          "n": 199,
+          "rps_gain": 6.137455939852107e-05,
+          "incremental_gauge_gain": 0.0007335731876399945,
+          "occurrence_only_gain": 0.00016874063454879324,
+          "rain_probability_change": -0.0004260271209747235,
+          "no_recent_gauge": 73
+        },
+        "after": {
+          "n": 196,
+          "rps_gain": -0.00021787909053670257,
+          "incremental_gauge_gain": -0.00011409391840226478,
+          "occurrence_only_gain": -0.0001637120016787716,
+          "rain_probability_change": 0.0008313899215973204,
+          "no_recent_gauge": 68
+        },
+        "gap": {
+          "n": 217,
+          "rps_gain": -0.0016691727777885005,
+          "incremental_gauge_gain": -0.0005088695759928227,
+          "occurrence_only_gain": -0.0010680042050373924,
+          "rain_probability_change": 0.0017025330364384037,
+          "no_recent_gauge": 59
+        },
+        "incomplete": {
+          "n": 0
+        }
+      },
+      "gauge_quiet": {
+        "n": 43,
+        "rps_gain": -0.006802585316472559,
+        "incremental_gauge_gain": -0.012661216698210848,
+        "occurrence_only_gain": -0.0071479093069676,
+        "rain_probability_change": -0.009235808075259455,
+        "no_recent_gauge": 43
+      },
+      "gauge_recent": {
+        "n": 143,
+        "rps_gain": 0.007369065587729411,
+        "incremental_gauge_gain": 0.004177214661695615,
+        "occurrence_only_gain": 0.00551163495366339,
+        "rain_probability_change": 0.008546206981205203,
+        "no_recent_gauge": 0
+      }
+    }
+  }
+}

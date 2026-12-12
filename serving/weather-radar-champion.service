@@ -1,0 +1,13 @@
+[Unit]
+Description=Local Tel Aviv +15-minute rain model
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/weather-radar-serving/serving/champion.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

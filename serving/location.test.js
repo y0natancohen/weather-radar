@@ -1,0 +1,114 @@
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+
+const app = readFileSync(new URL("./app.js", import.meta.url), "utf8");
+
+function openPage() {
+  const timers = new Map();
+  const nodes = new Map();
+  const positions = [];
+  const forecasts = [];
+
+  function getElementById(id) {
+    if (!nodes.has(id)) {
+      nodes.set(id, {
+        addEventListener(event, callback) { this[event] = callback; },
+        setAttribute() {}
+      });
+    }
+    return nodes.get(id);
+  }
+  runInNewContext(app, {
+    document: {getElementById, addEventListener() {}},
+    window: {isSecureContext: true},
+    navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
+    localStorage: {getItem() { return "current"; }, setItem() {}},
+    fetch: (_, {body}) => {
+      forecasts.push(JSON.parse(body));
+      return new Promise(() => {});
+    },
+    setInterval() {},
+    setTimeout(callback, delay) { timers.set(callback, delay); return callback; },
+    clearTimeout(callback) { timers.delete(callback); },
+    AbortController
+  });
+  function advance(ms) {
+    for (const [callback, delay] of timers) {
+      if (delay <= ms) {
+        timers.delete(callback);
+        callback();
+      }
+    }
+  }
+  return {getElementById, positions, forecasts, advance};
+}
+
+test("a pending location prompt offers a retry and ignores its late result", async () => {
+  const {getElementById, positions, forecasts, advance} = openPage();
+  advance(30000);
+  await Bun.sleep(0);
+  expect(getElementById("retry").hidden).toBe(false);
+  expect(getElementById("notice").textContent).toMatch(/location/i);
+
+  getElementById("retry").click();
+  positions[0].success({coords: {latitude: 1, longitude: 2}});
+  positions[1].success({coords: {latitude: 3, longitude: 4}});
+  await Bun.sleep(0);
+  expect(forecasts).toEqual([{latitude: 3, longitude: 4}]);
+  expect(getElementById("notice").textContent).toMatch(/loading.*forecast/i);
+});
+
+test("switching to Home during a location lookup keeps the home forecast selected", async () => {
+  const {getElementById, positions, forecasts} = openPage();
+  getElementById("home").click();
+  positions[0].success({coords: {latitude: 1, longitude: 2}});
+  await Bun.sleep(0);
+  expect(forecasts).toEqual([{place: "home"}]);
+  expect(getElementById("notice").textContent).toMatch(/home forecast/i);
+});
+
+test.each([
+  [1, /permission/i],
+  [2, /location services/i],
+  [3, /more time/i],
+])("location error %i explains how to recover", async (code, expected) => {
+  const {getElementById, positions, forecasts, advance} = openPage();
+  positions[0].error({code});
+  if (code !== 1) {
+    expect(positions).toHaveLength(2);
+    positions[1].error({code});
+  } else {
+    expect(positions).toHaveLength(1);
+  }
+  await Bun.sleep(0);
+  advance(30000);
+  await Bun.sleep(0);
+  expect(getElementById("notice").textContent).toMatch(expected);
+  expect(getElementById("retry").hidden).toBe(false);
+  expect(forecasts).toEqual([]);
+});
+
+test("a second tap keeps the first lookup alive and a temporary failure gets one fresh fix", async () => {
+  const {positions, forecasts, getElementById} = openPage();
+  getElementById("current").click();
+  expect(positions).toHaveLength(1);
+  positions[0].error({code: 2});
+  expect(positions).toHaveLength(2);
+  expect(positions[1].options.enableHighAccuracy).toBe(true);
+  expect(positions[1].options.maximumAge).toBe(0);
+  positions[1].success({coords: {latitude: 3, longitude: 4, accuracy: 20}, timestamp: Date.now()});
+  await Bun.sleep(0);
+  expect(forecasts).toEqual([{latitude: 3, longitude: 4}]);
+});
+
+test("a late failure after Home or a deadline cannot start another location lookup", async () => {
+  for (const action of ["home", "timeout"]) {
+    const {positions, getElementById, advance} = openPage();
+    if (action === "home") getElementById("home").click();
+    else advance(30000);
+    await Bun.sleep(0);
+    positions[0].error({code: 2});
+    expect(positions).toHaveLength(1);
+  }
+});

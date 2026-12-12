@@ -1,0 +1,65 @@
+[
+  {
+    "issue": "2026-12-08T05:45:00+02:00",
+    "target": "2026-12-08T06:00:00+02:00",
+    "cutoff": "2026-12-08T05:10:00+02:00",
+    "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612072210/202612080510/1/W/C/M/W",
+    "receipt": {
+      "request": "2026-12-08T03:44:12.507312+00:00",
+      "receipt": "2026-12-08T03:44:13.033727+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "570c7b8aeed324c2c61dfc6e5a9081d46a34e7bfca14867491be2b23e1492152"
+    },
+    "status": "incomplete source history",
+    "recent_known": 59,
+    "prior_known": 360,
+    "prior_wet": 41,
+    "recorded_at": "2026-12-08T03:44:13.038408+00:00"
+  },
+  {
+    "issue": "2026-12-08T05:45:00+02:00",
+    "target": "2026-12-08T06:00:00+02:00",
+    "cutoff": "2026-12-08T05:10:00+02:00",
+    "url": "https://ims.gov.il/en/envista_station_data_time_range/299/Rain_1_min/202612072211/202612080511/1/W/C/M/W",
+    "receipt": {
+      "request": "2026-12-08T03:44:38.712989+00:00",
+      "receipt": "2026-12-08T03:44:39.239129+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "c24779376f4d8f437cf08c37e8876c3a51307a9c92bba91eb32f1078d049de71"
+    },
+    "status": "issued",
+    "recent_known": 60,
+    "prior_known": 360,
+    "prior_wet": 41,
+    "recent_wet": 0,
+    "base": 0.007464233962481675,
+    "memory": 0.009247961142140566,
+    "locks": {
+      "elapsed": "f79a17536fe206ffd6d3ab063dd77910e04ab567d7274b1b42d49a9352c55c17",
+      "memory": "a3b212457b8a1a356a77c23558669c1e8718131abcc59f604aa4b76bdf47e489"
+    },
+    "recorded_at": "2026-12-08T03:44:39.244551+00:00",
+    "verification": {
+      "measured_mm": 0,
+      "receipt": {
+        "request": "2026-12-08T04:43:38.444515+00:00",
+        "receipt": "2026-12-08T04:43:38.832829+00:00",
+        "http": "200",
+        "exit_code": 0,
+        "error": "",
+        "ok": true,
+        "sha256": "01cfc0b1f8c730e5abc5f5b70d9fc09b169d93456cec3d08bc1623542b3ba5b0"
+      },
+      "brier": {
+        "base": 5.571478864666489e-05,
+        "memory": 8.552478528654184e-05
+      }
+    }
+  }
+]

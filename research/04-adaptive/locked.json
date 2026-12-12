@@ -1,0 +1,17 @@
+{
+  "incumbent": "narrow",
+  "finalist": "coverage:0.05",
+  "selection": {
+    "gain15": 0.013121227887413323,
+    "central15": 0.016074793370179696,
+    "gain30": 0.013591197878051575,
+    "gain60": 0.01537176444544558
+  },
+  "inputs": {
+    "REGISTRATION.md": "a9a6cc1bdf325ef7204f56d5dc617829556a5db8e9d4f65d1d69caaa4f08f7e5",
+    "adaptive_regime.py": "01db308b70f98d57daeffb05e8624374f7a17b350eb0d953986f3ac770fbd27d",
+    "shortlist.json": "967564b9013fec4d1dc5eeb6a8d7d4f756f558f8256d4d2d537f5fd04db64e17",
+    "selection.json": "5fe971b66ebab0129cc152ba3d0aafbf5224358164c79b243909ad714bf6b525",
+    "development.json": "d0eff94d72907fffebec6e0e6bdc266338a476d2eed27f6711e7bbbe5ba76d13"
+  }
+}

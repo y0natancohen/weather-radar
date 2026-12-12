@@ -1,0 +1,18 @@
+{
+  "arm": "upstream:0:0.3:0.5",
+  "eligible_for_promotion": false,
+  "selection": "Highest development weighted CSI among new methods preserving both wet hits and onset hits when relaxing the dry-FP limit; ties follow predefined iteration order.",
+  "development": {
+    "csi": 0.351270553064275,
+    "precision": 0.376,
+    "recall": 0.8422939068100358,
+    "first_recall": 0.7333333333333333,
+    "ongoing_recall": 0.8632478632478633,
+    "hits": 235.0,
+    "FP_weighted": 390.0,
+    "misses": 44.0,
+    "fp_sample": 13,
+    "first_hits": 33,
+    "first_total": 45
+  }
+}

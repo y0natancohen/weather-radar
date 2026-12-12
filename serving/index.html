@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#112f32">
+  <title>Rain forecast · Tel Aviv Radar</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/bars.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/observations.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <span class="brand"><span class="radar-mark" aria-hidden="true"></span>Tel Aviv Radar</span>
+      <a class="page-link" href="/replay">Storm replay</a>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Rain forecast</h1>
+      <div class="locations" role="group" aria-label="Forecast and observation location">
+        <button type="button" id="home" aria-pressed="true"><span class="house" aria-hidden="true"></span>Home</button>
+        <button type="button" id="current" aria-pressed="false"><span class="crosshair" aria-hidden="true"></span>Use my location</button>
+        <button type="button" class="retry" id="retry" hidden>Try again</button>
+      </div>
+    </div>
+    <section class="outlook" aria-labelledby="outlook-heading">
+      <div class="outlook-head">
+        <div><h2 id="outlook-heading">The next hour</h2><time id="today"></time></div>
+        <span id="freshness" class="freshness" hidden></span>
+      </div>
+      <p id="notice" role="status" aria-live="polite">Loading forecast…</p>
+      <div id="result" hidden>
+        <div id="regional">
+          <div id="chart"></div>
+          <ul id="legend" aria-label="Rain intensity color legend"></ul>
+          <div class="scan"><span id="scan"></span><span id="issue"></span></div>
+        </div>
+        <div class="coast-summary">
+          <p id="coast-status" class="freshness" role="status"></p>
+          <p id="coast" hidden></p>
+        </div>
+      </div>
+    </section>
+    <section class="observation" aria-labelledby="observation-heading">
+      <div class="observation-head">
+        <h2 id="observation-heading">What do you see now?</h2>
+        <span id="observation-place"></span>
+      </div>
+      <div id="conditions" role="group" aria-labelledby="observation-heading"></div>
+      <p id="tag-state">Checking last tag…</p>
+      <p id="tag-message" role="status"></p>
+      <p id="pending-count" role="status" hidden></p>
+      <button class="text-action" id="retry-tag" type="button" hidden>Retry save</button>
+      <button class="text-action" id="discard-tag" type="button" hidden></button>
+      <div class="reminder">
+        <label><input id="expiry-reminder" type="checkbox" disabled> Notify me when my tag expires</label>
+        <p id="reminder-info" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

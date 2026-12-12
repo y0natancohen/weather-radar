@@ -1,0 +1,50 @@
+{
+  "2024_masking_test": {
+    "actual_skill": 0.027862077796408924,
+    "n": 7584,
+    "known": 7017,
+    "unknown": 567,
+    "known_wet": 0,
+    "observed_only_skill": -4.7209169622418745,
+    "possible_skill": [
+      -5.269623722388376,
+      0.10909364870095972
+    ],
+    "possible_absolute_gain": [
+      -0.000995255226798617,
+      0.0038083271528226146
+    ]
+  },
+  "2021": {
+    "vs_local": {
+      "n": 7290,
+      "known": 7179,
+      "unknown": 111,
+      "known_wet": 0,
+      "observed_only_skill": -0.5752928807158799,
+      "possible_skill": [
+        -0.7153505024379299,
+        0.0911864521854191
+      ],
+      "possible_absolute_gain": [
+        -5.460455215887934e-05,
+        0.00031833000933573447
+      ]
+    },
+    "vs_original": {
+      "n": 7290,
+      "known": 7179,
+      "unknown": 111,
+      "known_wet": 0,
+      "observed_only_skill": -1.1582452112795623,
+      "possible_skill": [
+        -1.3501325073406294,
+        0.0812990670147189
+      ],
+      "possible_absolute_gain": [
+        -7.522234729147491e-05,
+        0.0003364668391526962
+      ]
+    }
+  }
+}

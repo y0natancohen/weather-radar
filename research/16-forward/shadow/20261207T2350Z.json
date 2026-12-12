@@ -1,0 +1,73 @@
+{
+  "issue": "2026-12-08T01:50:00+02:00",
+  "scan": "202612080140",
+  "model_sha256": {
+    "07-point": "56cc479e519b2660838368dedca3331f961a5be6bef00cbb672ed4816f501f7f",
+    "12-departure": "cd9f059e5f0ca8c08ed1ebe404cb2ce70a23e7d4d49f984f47aea5a8d1e18446",
+    "14-dense": "72b0de4e99ae2cbb72bc74cf3b051c43c646855a303c871039cd8d79f0e06f6e"
+  },
+  "receipts": {
+    "202612080125": {
+      "request": "2026-12-07T23:48:20.370103+00:00",
+      "receipt": "2026-12-07T23:48:26.376751+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "6bc0f67ccbf23424d1a1d7a30b2303e4fc2dae6b1a40b52bf72afe37e1948b6c"
+    },
+    "202612080130": {
+      "request": "2026-12-07T23:48:20.370245+00:00",
+      "receipt": "2026-12-07T23:48:20.606196+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "aa5eae0428c4a76422d8d5374f2802d7ec8b791591352411402f15028fcb0548"
+    },
+    "202612080135": {
+      "request": "2026-12-07T23:48:20.606537+00:00",
+      "receipt": "2026-12-07T23:48:26.517949+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "1b0aede528e851d8074ec0c717726407de31fc454583101b8b76881e2ab6d3f6"
+    },
+    "202612080140": {
+      "request": "2026-12-07T23:48:26.377332+00:00",
+      "receipt": "2026-12-07T23:48:30.408901+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "d503bc69ac9cd7c9bc5bfb5b076bfc4279b696fa4a1800ccd95cedbfb612add6"
+    },
+    "gauge": {
+      "request": "2026-12-07T23:48:26.518479+00:00",
+      "receipt": "2026-12-07T23:48:26.911215+00:00",
+      "http": "200",
+      "exit_code": 0,
+      "error": "",
+      "ok": true,
+      "sha256": "e6eae1a89a90771323937086fbe6fd9fc8a1e5b76d91a741c84b06d385d1bd21"
+    }
+  },
+  "complete_gauge_history": false,
+  "status": "recorded before issue",
+  "predictions": {
+    "5": {
+      "target": "2026-12-08T01:55:00+02:00",
+      "growth": 0.021180026167488913,
+      "live": 0.012401994278579027,
+      "challenger": 0.03449571377790809
+    },
+    "15": {
+      "target": "2026-12-08T02:05:00+02:00",
+      "growth": 0.00497086141420274,
+      "live": 0.003862477257314871,
+      "challenger": 0.008085160398295052
+    }
+  },
+  "recorded_at": "2026-12-07T23:48:30.660591+00:00"
+}

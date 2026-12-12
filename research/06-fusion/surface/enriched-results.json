@@ -1,0 +1,749 @@
+{
+  "population": {
+    "2025-10-27": {
+      "dry": 7995,
+      "sample_dry": 258,
+      "wet": 58,
+      "sample_wet": 58,
+      "missing": 5
+    },
+    "2026-03-16": {
+      "dry": 7814,
+      "sample_dry": 265,
+      "wet": 231,
+      "sample_wet": 231,
+      "missing": 1
+    }
+  },
+  "included_supported": {
+    "2025-10-27": {
+      "dry": 200,
+      "wet": 58
+    },
+    "2026-03-16": {
+      "dry": 198,
+      "wet": 221
+    }
+  },
+  "arms": {
+    "fixed_point_035": {
+      "weighted": {
+        "hits": 224.0,
+        "false_alerts": 330.0,
+        "misses": 55.0,
+        "correct_dry": 11610.0,
+        "brier": 0.017008159781628125,
+        "csi": 0.367816091954023
+      },
+      "raw": {
+        "hits": 224.0,
+        "false_alerts": 11.0,
+        "misses": 55.0,
+        "correct_dry": 387.0,
+        "brier": 0.0935486989700165,
+        "csi": 0.7724137931034483
+      },
+      "paired_brier_gain": [
+        0.0,
+        0.0
+      ],
+      "paired_csi_gain": [
+        0.0,
+        0.0
+      ],
+      "finite_csi_draws": 2000
+    },
+    "log_spacetime": {
+      "weighted": {
+        "hits": 208.0,
+        "false_alerts": 270.0,
+        "misses": 71.0,
+        "correct_dry": 11670.0,
+        "brier": 0.014855128958818969,
+        "csi": 0.3788706739526412
+      },
+      "raw": {
+        "hits": 208.0,
+        "false_alerts": 9.0,
+        "misses": 71.0,
+        "correct_dry": 389.0,
+        "brier": 0.10868787693510788,
+        "csi": 0.7222222222222222
+      },
+      "paired_brier_gain": [
+        0.00022675331959073647,
+        0.004369152542946729
+      ],
+      "paired_csi_gain": [
+        -0.056352946470898106,
+        0.17362470279608114
+      ],
+      "finite_csi_draws": 2000
+    },
+    "time_max": {
+      "weighted": {
+        "hits": 213.0,
+        "false_alerts": 240.0,
+        "misses": 66.0,
+        "correct_dry": 11700.0,
+        "brier": 0.02049769975794538,
+        "csi": 0.41040462427745666
+      },
+      "raw": {
+        "hits": 213.0,
+        "false_alerts": 8.0,
+        "misses": 66.0,
+        "correct_dry": 390.0,
+        "brier": 0.06672315378058892,
+        "csi": 0.7421602787456446
+      },
+      "paired_brier_gain": [
+        -0.011512481517863628,
+        0.0008690691590046861
+      ],
+      "paired_csi_gain": [
+        -0.029538575073797944,
+        0.19443943760548651
+      ],
+      "finite_csi_draws": 2000
+    }
+  },
+  "all_changed_alerts": {
+    "fixed_point_035": [],
+    "log_spacetime": [
+      {
+        "stamp": "202511140210",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.3701896071434021,
+        "score": 0.25420007302693176
+      },
+      {
+        "stamp": "202511141205",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.1,
+        "base": 0.34563490748405457,
+        "score": 0.46209182675306393
+      },
+      {
+        "stamp": "202511142340",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.2,
+        "base": 0.5094417333602905,
+        "score": 0.17718563571766857
+      },
+      {
+        "stamp": "202511142345",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.7000000000000001,
+        "base": 0.24522602558135986,
+        "score": 0.40374148700376367
+      },
+      {
+        "stamp": "202511150425",
+        "wet": false,
+        "new_wet": false,
+        "gauge_mm": 0.0,
+        "base": 0.48671066761016846,
+        "score": 0.24929594459063545
+      },
+      {
+        "stamp": "202511160225",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.4,
+        "base": 0.42403411865234375,
+        "score": 0.2993459832365087
+      },
+      {
+        "stamp": "202603160555",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.2,
+        "base": 0.2819552421569824,
+        "score": 0.4698280161329523
+      },
+      {
+        "stamp": "202603160640",
+        "wet": false,
+        "new_wet": false,
+        "gauge_mm": 0.0,
+        "base": 0.4477967917919159,
+        "score": 0.16764929729337813
+      },
+      {
+        "stamp": "202603160700",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.39898401498794556,
+        "score": 0.3203197092727653
+      },
+      {
+        "stamp": "202603191840",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.1,
+        "base": 0.0,
+        "score": 0.5510768361423077
+      },
+      {
+        "stamp": "202603200400",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.6000000000000001,
+        "base": 0.4525347352027893,
+        "score": 0.18851592806189899
+      },
+      {
+        "stamp": "202603211535",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.5460978150367737,
+        "score": 0.26658444902352546
+      },
+      {
+        "stamp": "202603211645",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.1,
+        "base": 0.17129121720790863,
+        "score": 0.5267092197679496
+      },
+      {
+        "stamp": "202603211830",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.4543282985687256,
+        "score": 0.34590394810142466
+      },
+      {
+        "stamp": "202603211845",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.6980085968971252,
+        "score": 0.34806081502509617
+      },
+      {
+        "stamp": "202603211950",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.7249127626419067,
+        "score": 0.34167624919896805
+      },
+      {
+        "stamp": "202603212015",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.30000000000000004,
+        "base": 0.06162194535136223,
+        "score": 0.35445551949414955
+      },
+      {
+        "stamp": "202603220905",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.38598448038101196,
+        "score": 0.2365285699677625
+      },
+      {
+        "stamp": "202603250525",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.3581860661506653,
+        "score": 0.29331719546892027
+      },
+      {
+        "stamp": "202603250535",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.3700639009475708,
+        "score": 0.191953124473107
+      },
+      {
+        "stamp": "202603250605",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.4918353855609894,
+        "score": 0.32671442740820056
+      },
+      {
+        "stamp": "202603251800",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.5,
+        "base": 0.40890827775001526,
+        "score": 0.21653976824516505
+      },
+      {
+        "stamp": "202603252025",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.5656191110610962,
+        "score": 0.27810120538607097
+      },
+      {
+        "stamp": "202603260140",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.5089055895805359,
+        "score": 0.2214750827086535
+      },
+      {
+        "stamp": "202603260145",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.5,
+        "base": 0.5750365853309631,
+        "score": 0.29084202113446805
+      },
+      {
+        "stamp": "202603260305",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.5198335647583008,
+        "score": 0.34345684891328754
+      },
+      {
+        "stamp": "202603260335",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.37100285291671753,
+        "score": 0.17064416097244683
+      },
+      {
+        "stamp": "202603260350",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.48827043175697327,
+        "score": 0.22737907883691683
+      },
+      {
+        "stamp": "202603260530",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.2,
+        "base": 0.5938275456428528,
+        "score": 0.3227693159264562
+      },
+      {
+        "stamp": "202603271140",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 3.6,
+        "base": 0.6288400292396545,
+        "score": 0.3459689052224353
+      },
+      {
+        "stamp": "202603291145",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.2,
+        "base": 0.3854391276836395,
+        "score": 0.30452300662566917
+      },
+      {
+        "stamp": "202604010725",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.3677437901496887,
+        "score": 0.3168746411765035
+      },
+      {
+        "stamp": "202604011640",
+        "wet": false,
+        "new_wet": false,
+        "gauge_mm": 0.0,
+        "base": 0.5066373348236084,
+        "score": 0.2711601014433386
+      },
+      {
+        "stamp": "202604011810",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.47884273529052734,
+        "score": 0.3440706564915033
+      },
+      {
+        "stamp": "202604021500",
+        "wet": false,
+        "new_wet": true,
+        "gauge_mm": 0.0,
+        "base": 0.01244983822107315,
+        "score": 0.5444185600355069
+      },
+      {
+        "stamp": "202604022125",
+        "wet": false,
+        "new_wet": true,
+        "gauge_mm": 0.0,
+        "base": 0.0,
+        "score": 0.49785592519817207
+      },
+      {
+        "stamp": "202604022140",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.5,
+        "base": 0.17579682171344757,
+        "score": 0.7189589342508154
+      },
+      {
+        "stamp": "202604022215",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.5,
+        "base": 0.0,
+        "score": 0.38986849180935607
+      },
+      {
+        "stamp": "202604071245",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 1.3,
+        "base": 0.2825015187263489,
+        "score": 0.4207794884135906
+      },
+      {
+        "stamp": "202604071300",
+        "wet": false,
+        "new_wet": false,
+        "gauge_mm": 0.0,
+        "base": 0.37455081939697266,
+        "score": 0.16876545678450083
+      }
+    ],
+    "time_max": [
+      {
+        "stamp": "202511140210",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.3701896071434021,
+        "score": 0.47259318828582764
+      },
+      {
+        "stamp": "202511141205",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.1,
+        "base": 0.34563490748405457,
+        "score": 0.818362832069397
+      },
+      {
+        "stamp": "202511142340",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.2,
+        "base": 0.5094417333602905,
+        "score": 0.5094417333602905
+      },
+      {
+        "stamp": "202511142345",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.7000000000000001,
+        "base": 0.24522602558135986,
+        "score": 0.7549325227737427
+      },
+      {
+        "stamp": "202511150425",
+        "wet": false,
+        "new_wet": false,
+        "gauge_mm": 0.0,
+        "base": 0.48671066761016846,
+        "score": 0.5182519555091858
+      },
+      {
+        "stamp": "202511160225",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.4,
+        "base": 0.42403411865234375,
+        "score": 0.576599657535553
+      },
+      {
+        "stamp": "202603160555",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.2,
+        "base": 0.2819552421569824,
+        "score": 0.8343179821968079
+      },
+      {
+        "stamp": "202603160640",
+        "wet": false,
+        "new_wet": false,
+        "gauge_mm": 0.0,
+        "base": 0.4477967917919159,
+        "score": 0.4477967917919159
+      },
+      {
+        "stamp": "202603160705",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.1,
+        "base": 0.31216150522232056,
+        "score": 0.6302040219306946
+      },
+      {
+        "stamp": "202603200400",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.6000000000000001,
+        "base": 0.4525347352027893,
+        "score": 0.4525347352027893
+      },
+      {
+        "stamp": "202603211535",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.5460978150367737,
+        "score": 0.5460978150367737
+      },
+      {
+        "stamp": "202603211645",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.1,
+        "base": 0.17129121720790863,
+        "score": 0.8817538022994995
+      },
+      {
+        "stamp": "202603211830",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.4543282985687256,
+        "score": 0.5092366933822632
+      },
+      {
+        "stamp": "202603212015",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.30000000000000004,
+        "base": 0.06162194535136223,
+        "score": 0.6291695237159729
+      },
+      {
+        "stamp": "202603220905",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.38598448038101196,
+        "score": 0.3982240557670593
+      },
+      {
+        "stamp": "202603250525",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.3581860661506653,
+        "score": 0.5100020170211792
+      },
+      {
+        "stamp": "202603250535",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.3700639009475708,
+        "score": 0.3700639009475708
+      },
+      {
+        "stamp": "202603251800",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.5,
+        "base": 0.40890827775001526,
+        "score": 0.40890827775001526
+      },
+      {
+        "stamp": "202603252025",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.5656191110610962,
+        "score": 0.5656191110610962
+      },
+      {
+        "stamp": "202603260140",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.5089055895805359,
+        "score": 0.5089055895805359
+      },
+      {
+        "stamp": "202603260145",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.5,
+        "base": 0.5750365853309631,
+        "score": 0.5750365853309631
+      },
+      {
+        "stamp": "202603260305",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.5198335647583008,
+        "score": 0.5515064597129822
+      },
+      {
+        "stamp": "202603260335",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.37100285291671753,
+        "score": 0.37100285291671753
+      },
+      {
+        "stamp": "202603260350",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.48827043175697327,
+        "score": 0.48827043175697327
+      },
+      {
+        "stamp": "202603260530",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.2,
+        "base": 0.5938275456428528,
+        "score": 0.5938275456428528
+      },
+      {
+        "stamp": "202603291140",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.8,
+        "base": 0.5600394010543823,
+        "score": 0.5720757842063904
+      },
+      {
+        "stamp": "202603291145",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.2,
+        "base": 0.3854391276836395,
+        "score": 0.5943251848220825
+      },
+      {
+        "stamp": "202604010725",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.3677437901496887,
+        "score": 0.5440648794174194
+      },
+      {
+        "stamp": "202604011640",
+        "wet": false,
+        "new_wet": false,
+        "gauge_mm": 0.0,
+        "base": 0.5066373348236084,
+        "score": 0.5066373348236084
+      },
+      {
+        "stamp": "202604011810",
+        "wet": true,
+        "new_wet": false,
+        "gauge_mm": 0.1,
+        "base": 0.47884273529052734,
+        "score": 0.532655656337738
+      },
+      {
+        "stamp": "202604021500",
+        "wet": false,
+        "new_wet": true,
+        "gauge_mm": 0.0,
+        "base": 0.01244983822107315,
+        "score": 0.7144273519515991
+      },
+      {
+        "stamp": "202604022140",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.5,
+        "base": 0.17579682171344757,
+        "score": 0.9966428875923157
+      },
+      {
+        "stamp": "202604022215",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.5,
+        "base": 0.0,
+        "score": 0.6369571089744568
+      },
+      {
+        "stamp": "202604071245",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 1.3,
+        "base": 0.2825015187263489,
+        "score": 0.837422788143158
+      },
+      {
+        "stamp": "202604071250",
+        "wet": true,
+        "new_wet": true,
+        "gauge_mm": 0.2,
+        "base": 0.15207062661647797,
+        "score": 0.6455528736114502
+      },
+      {
+        "stamp": "202604071300",
+        "wet": false,
+        "new_wet": false,
+        "gauge_mm": 0.0,
+        "base": 0.37455081939697266,
+        "score": 0.37455081939697266
+      }
+    ]
+  },
+  "episode_recall": {
+    "fixed_point_035": {
+      "total_episodes": 47,
+      "first_bin_supported": 45,
+      "forecast_wet_on_first_bin": 30,
+      "any_supported": 45,
+      "any_hit": 33
+    },
+    "log_spacetime": {
+      "total_episodes": 47,
+      "first_bin_supported": 45,
+      "forecast_wet_on_first_bin": 23,
+      "any_supported": 45,
+      "any_hit": 31
+    },
+    "time_max": {
+      "total_episodes": 47,
+      "first_bin_supported": 45,
+      "forecast_wet_on_first_bin": 24,
+      "any_supported": 45,
+      "any_hit": 31
+    }
+  }
+}

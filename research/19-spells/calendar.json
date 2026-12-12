@@ -1,0 +1,105 @@
+{
+  "start": "2025-10-01T00:00:00+03:00",
+  "end_exclusive": "2025-11-12T00:00:00+02:00",
+  "protocol_sha256": "be0163b7bfb01fe5fe06b2a5033189632fa09434f615bc582c6d1fb8dff444ca",
+  "documented_panel_overlap_days": {
+    "train_old": 0,
+    "train": 0,
+    "selection": 0,
+    "february": 0,
+    "november": 0,
+    "winter_census": 0,
+    "april2025": 0,
+    "march25": 0,
+    "spring26": 0,
+    "late_spring26": 0,
+    "autumn26": 0,
+    "forward_january": 0,
+    "forward_march": 0
+  },
+  "gauge_sha256": {
+    "minute-202509302300-202510072300.json.gz": "617a69b571b22156094c52557e7e6e418182a02dfc5c6aa4eb28b5b055eaad35",
+    "minute-202510072300-202510142300.json.gz": "59879a01c192acab42ccf60f91d86c1a5a57f3629ec08cc1a4c8870ea310e793",
+    "minute-202510142300-202510212300.json.gz": "b0a32118210a694c12be11a158b4579e26fd306c4fb576fed1dcbbb4b7700778",
+    "minute-202510212300-202510290000.json.gz": "6b0126817cc65e34553497092a1fd0766959ad0fc73f9b527604e4075e4e6c4d",
+    "minute-202510290000-202511050000.json.gz": "e3efaf73e95eeca67c1464e7ee873b1b272c4ea65a8d226927250a2a2650c9a6",
+    "minute-202511050000-202511120000.json.gz": "8763ea965c336e4038eaa45a803de3d8c5435f42dbfb12c81e8e706c2276a1be"
+  },
+  "radar_probes": {
+    "202510011200": {
+      "status": "ok",
+      "sha256": "214f6c33c387bbe7601c695277c4fb615d5d9c7334b0f91edede03005fd4c4ec"
+    },
+    "202510081200": {
+      "status": "ok",
+      "sha256": "853ff5a21ddbf8b66a710e16f88ad50990599eb9abaf1da68a2e855525878b76"
+    },
+    "202510151200": {
+      "status": "ok",
+      "sha256": "27531f81cdf1a87543e06affaf9c6d727e5f0051a7d085cac3225ef0c7fab3f3"
+    },
+    "202510221200": {
+      "status": "ok",
+      "sha256": "2bf6a1d578f6bb20b0e8ef852c6587d51023fc1c37b9d31f60ccdb8940a79148"
+    },
+    "202510291200": {
+      "status": "ok",
+      "sha256": "f5ca4ee63e1369bac826d10121b8e4f19645fd92ba843a10c1042897a06ca02d"
+    },
+    "202511051200": {
+      "status": "ok",
+      "sha256": "e7e6a97baa3f06b37ddf623f41969c0ee00c7b1578c7868815e6415e637882d4"
+    }
+  },
+  "expected_minutes": 60540,
+  "known_minutes": 60540,
+  "wet_minutes": 32,
+  "wet_dates": [
+    "2025-10-09",
+    "2025-11-09"
+  ],
+  "clock": {
+    "5": {
+      "origins": 1008,
+      "known": 1008,
+      "wet": 1,
+      "wet_dates": [
+        "2025-10-09"
+      ],
+      "ambiguous": 2
+    },
+    "10": {
+      "origins": 1008,
+      "known": 1008,
+      "wet": 1,
+      "wet_dates": [
+        "2025-10-09"
+      ],
+      "ambiguous": 2
+    },
+    "15": {
+      "origins": 1008,
+      "known": 1008,
+      "wet": 0,
+      "wet_dates": [],
+      "ambiguous": 2
+    },
+    "30": {
+      "origins": 1008,
+      "known": 1008,
+      "wet": 0,
+      "wet_dates": [],
+      "ambiguous": 2
+    },
+    "60": {
+      "origins": 1007,
+      "known": 1007,
+      "wet": 1,
+      "wet_dates": [
+        "2025-10-09"
+      ],
+      "ambiguous": 2
+    }
+  },
+  "manifest_sha256": "527d85428f82b04a1e0dc8034c15429b6d8bf85d7408d0bf273138a136214677"
+}

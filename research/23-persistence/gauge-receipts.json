@@ -1,0 +1,198 @@
+[
+  {
+    "issue": "2026-12-08T01:50:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [],
+    "latest_age_minutes": 35.0
+  },
+  {
+    "issue": "2026-12-08T02:15:00+02:00",
+    "status": "radar unavailable at collection",
+    "one_request": [],
+    "all_preissue_receipts": [
+      30,
+      35,
+      40,
+      45
+    ],
+    "latest_age_minutes": 30.0
+  },
+  {
+    "issue": "2026-12-08T02:45:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 30.0
+  },
+  {
+    "issue": "2026-12-08T02:50:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 25.0
+  },
+  {
+    "issue": "2026-12-08T03:15:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 21.0
+  },
+  {
+    "issue": "2026-12-08T03:45:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 30.0
+  },
+  {
+    "issue": "2026-12-08T04:15:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 21.0
+  },
+  {
+    "issue": "2026-12-08T04:25:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 31.0
+  },
+  {
+    "issue": "2026-12-08T04:45:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 30.0
+  },
+  {
+    "issue": "2026-12-08T04:50:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 25.0
+  },
+  {
+    "issue": "2026-12-08T05:15:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 30.0
+  },
+  {
+    "issue": "2026-12-08T05:20:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [],
+    "all_preissue_receipts": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 25.0
+  },
+  {
+    "issue": "2026-12-08T05:25:00+02:00",
+    "status": "recorded before issue",
+    "one_request": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "all_preissue_receipts": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "latest_age_minutes": 30.0
+  }
+]

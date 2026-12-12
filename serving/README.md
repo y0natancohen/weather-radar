@@ -107,7 +107,7 @@ Deploy the full release at an immutable revision. Start the compatible phone rea
 
 The Cloudflare Worker in `serving/public` serves the regional and Coast forecasts. The default location is Tel Aviv city center. A visitor can choose their device location for the regional grid. Guest requests can read the forecast for the city center or submitted coordinates. A paired browser can also use the saved Home location, record observations, enable reminders, and open storm replay. Both views use the same page template.
 
-Deploy from `serving/public` with `bunx wrangler@4.173.1 deploy` on the Workers Free plan. Wrangler provisions the `FORECASTS` KV binding and serves the four assets prepared by `prepare_assets.py`. Use a dedicated random publisher credential for the Worker secret `PUBLISH_KEY`.
+Deploy from `serving/public` with `bunx wrangler@4.173.1 deploy` on the Workers Free plan. Wrangler provisions the `FORECASTS` KV binding and serves the shared browser assets prepared by `prepare_assets.py`. Use a dedicated random publisher credential for the Worker secret `PUBLISH_KEY`.
 
 On the Jetson, install `publish.py` under `~/.local/share/weather-radar/public/`. Store the Worker HTTPS origin in `origin` and the matching credential in `publish-key` in that directory. Restrict the directory to its owner and give the key file mode 600. Add the entry from `publish.cron` to the existing crontab. It checks once a minute and retries failed uploads. Each product has its own receipt. An unchanged issue incurs no additional writes.
 

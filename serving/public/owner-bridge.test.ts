@@ -19,7 +19,7 @@ test("an observation goes to the local writer with the original id and tap time"
 });
 
 test("the device only serves named operations and bounded replay dates", async () => {
-  expect(weatherReply({id, action:"unknown", input:null})).rejects.toThrow("Invalid weather operation");
+  await expect(weatherReply({id, action:"unknown", input:null})).rejects.toThrow("Invalid weather operation");
   const reply = await weatherReply({id, action:"stormReplay", input:{start:"invalid",end:"2026-12-05"}});
   expect(reply.status).toBe(400);
   await weatherReply({id, action:"stormReplay", input:{start:"2026-12-01",end:"2026-12-05"}}, async (url, options) => {

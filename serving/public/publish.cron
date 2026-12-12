@@ -1,0 +1,1 @@
+* * * * * /usr/bin/python3 "$HOME/.local/share/weather-radar/public/publish.py" --data "$HOME/.local/share/weather-radar-mobile/data" --state "$HOME/.local/share/weather-radar/public" 2>&1 | /usr/bin/logger -t weather-radar-public

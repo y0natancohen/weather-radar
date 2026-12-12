@@ -1,0 +1,5 @@
+# Does regional forecast guidance improve the one-hour rain probability?
+
+Compare the issued Phase 51 forecast with one regularized correction using IMS INCA precipitation for the target hour at Coast and offshore. Only use a model vintage published and received by issue time. Keep the hourly accumulation as a predictor. Verify the usual ten-minute Coast gauge target at 15, 30 and 60 minutes with +60 the primary lead. Where INCA is unavailable, retain the baseline.
+
+Inventory the Phase 51 replay cache and live source ledger for matching INCA model vintages. Inspect the official gridded product and the public hourly city forecast for provenance, clocks, precipitation and geographic coverage. A live feed probe can establish format and access only. If eligible historical or live forecast/outcome pairs exist across wet and dry periods, fit on earlier dates and report paired Brier, misses and false calls at 30%, and storm-block uncertainty on later dates. Stop after the inventory if training or verification is unsupported. Record an unscored hold in that case. Champion promotion requires improved paired error on fresh storms without an increase in false positives.

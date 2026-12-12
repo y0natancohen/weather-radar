@@ -1,0 +1,37 @@
+{
+  "as_of_utc": "2026-12-12T21:22:04+00:00",
+  "sources": [
+    [
+      "coast_minute",
+      3484
+    ],
+    [
+      "gfs",
+      519
+    ],
+    [
+      "infrared",
+      105
+    ],
+    [
+      "metar",
+      110
+    ],
+    [
+      "municipal",
+      5428
+    ],
+    [
+      "radar",
+      574
+    ],
+    [
+      "sounding",
+      4
+    ],
+    [
+      "station",
+      2087
+    ]
+  ]
+}

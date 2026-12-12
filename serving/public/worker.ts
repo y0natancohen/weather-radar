@@ -62,6 +62,15 @@ function coastResult(data: Coast | null, now: number) {
     })) : []};
 }
 
+async function readProduct<T>(kind: string, read: () => Promise<T>) {
+  try {
+    return await read();
+  } catch (error) {
+    console.error("Forecast read failed", kind, error instanceof Error ? error.name : "unknown error");
+    return {status: "unavailable", reason: "read_failed", issued_at: null, forecasts: []};
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const path = new URL(request.url).pathname;
@@ -85,12 +94,11 @@ export default {
     catch { return json({error: {message: "Invalid JSON."}}, 400); }
     const location = point(input);
     if (!location) return json({error: {message: "Invalid forecast location."}}, 400);
-    const [gridData, coastData] = await Promise.all([
-      env.FORECASTS.get("grid", "json"), env.FORECASTS.get("coast", "json")
-    ]);
     const now = Date.now() / 1000;
-    const grid = gridResult(gridData as Grid | null, location, now);
-    const coast = coastResult(coastData as Coast | null, now);
+    const [grid, coast] = await Promise.all([
+      readProduct("grid", async () => gridResult(await env.FORECASTS.get("grid", "json") as Grid | null, location, now)),
+      readProduct("coast", async () => coastResult(await env.FORECASTS.get("coast", "json") as Coast | null, now))
+    ]);
     return json({version: 2, as_of: iso(now), grid, coast},
       grid.status === "unavailable" && coast.status === "unavailable" ? 503 : 200);
   }

@@ -9,10 +9,13 @@ const grid = {
 };
 const coast = {issue_time: issue, leads: [15, 30, 60].map(lead_minutes => ({lead_minutes, wet_probability: 0.5}))};
 
-function setup() {
+function setup(failedReads: string[] = []) {
   const data = new Map<string, unknown>([["grid", grid], ["coast", coast]]);
   const env = {PUBLISH_KEY: "test-only", FORECASTS: {
-    async get(key: string) {return data.get(key) ?? null;},
+    async get(key: string) {
+      if (failedReads.includes(key)) throw new Error("Storage unavailable");
+      return data.get(key) ?? null;
+    },
     async put(key: string, value: string) {data.set(key, JSON.parse(value));}
   }};
   const request = (path: string, options: RequestInit = {}) =>
@@ -48,4 +51,20 @@ test("only the publisher can write and observation routes are absent", async () 
   expect((await request("/publish/grid", {method: "PUT"})).status).toBe(403);
   expect((await request("/publish/grid", {method: "PUT", body: JSON.stringify(grid), headers: {Authorization: "Bearer test-only"}})).status).toBe(204);
   expect((await request("/api/observations", {method: "POST"})).status).toBe(404);
+});
+
+test.each([["grid"], ["coast"]])("a failed %s read preserves the other forecast", async kind => {
+  const response = await setup([kind]).forecast();
+  expect(response.status).toBe(200);
+  const result = await response.json();
+  expect(result[kind].reason).toBe("read_failed");
+  expect(result[kind === "grid" ? "coast" : "grid"].status).toBe("fresh");
+});
+
+test("both failed reads return a structured outage", async () => {
+  const response = await setup(["grid", "coast"]).forecast();
+  expect(response.status).toBe(503);
+  const result = await response.json();
+  expect(result.grid.reason).toBe("read_failed");
+  expect(result.coast.reason).toBe("read_failed");
 });

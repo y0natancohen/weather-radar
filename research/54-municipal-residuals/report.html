@@ -1,0 +1,648 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spatial municipal gauge discrepancies</title><style>body{max-width:65rem;margin:3rem auto;padding:0 1rem;font:1rem/1.55 system-ui}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.4rem}pre{overflow:auto}</style><main><h1>Municipal gauge discrepancies and coastal rain</h1>
+<p><strong>Decision: retain Phase 51.</strong> The registered correction raised Coast Brier error by 0.00000084 during the municipal overlap. At 12 held-out gauges it lowered Brier by 0.00000070, and the simpler transported-gauge control did better. The correction failed the two-population gate. The counts of misses and false alarms at 30% were identical to baseline at every lead on both populations.</p>
+<table>
+<thead>
+<tr>
+<th>Calendar and target</th>
+<th style="text-align:right">Matched forecasts / wet</th>
+<th style="text-align:right">Usable municipal donor, radar and wind</th>
+<th style="text-align:right">Baseline Brier</th>
+<th style="text-align:right">Transported gauges</th>
+<th style="text-align:right">Transported discrepancies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coast, Nov 23–Dec 8</td>
+<td style="text-align:right">12,156 / 1,314</td>
+<td style="text-align:right">822</td>
+<td style="text-align:right">0.05561922</td>
+<td style="text-align:right">0.05561926</td>
+<td style="text-align:right">0.05561933</td>
+</tr>
+<tr>
+<td>Coast, Dec 7–8</td>
+<td style="text-align:right">1,566 / 84</td>
+<td style="text-align:right">822</td>
+<td style="text-align:right">0.04516199</td>
+<td style="text-align:right">0.04516234</td>
+<td style="text-align:right">0.04516284</td>
+</tr>
+<tr>
+<td>Held-out municipal gauges, Dec 7–9</td>
+<td style="text-align:right">9,477 / 864</td>
+<td style="text-align:right">5,001</td>
+<td style="text-align:right">0.06437900</td>
+<td style="text-align:right">0.06436384</td>
+<td style="text-align:right">0.06437830</td>
+</tr>
+</tbody>
+</table>
+<p>The Coast baseline is the frozen Phase 51 full correction. The municipal baseline is the Phase 48 experiment 9 model, trained with five official stations and evaluated with available peer gauges. Every municipal forecast hides the target station's past rain. Its later measured ten-minute accumulation supplies the label. Scores average within each station and lead, then weight station–lead cells equally. Protocol</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th style="text-align:right">Baseline → discrepancy Brier at +15</th>
+<th style="text-align:right">At +30</th>
+<th style="text-align:right">At +60</th>
+<th style="text-align:right">+60 misses / false alarms in both arms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coast, Dec 7–8</td>
+<td style="text-align:right">0.02821928 → 0.02822157</td>
+<td style="text-align:right">0.04674609 → 0.04674634</td>
+<td style="text-align:right">0.06052061 → 0.06052060</td>
+<td style="text-align:right">20 / 54</td>
+</tr>
+<tr>
+<td>Held-out municipal gauges</td>
+<td style="text-align:right">0.05415043 → 0.05414792</td>
+<td style="text-align:right">0.06577633 → 0.06577674</td>
+<td style="text-align:right">0.07321024 → 0.07321024</td>
+<td style="text-align:right">207 / 173</td>
+</tr>
+</tbody>
+</table>
+<p>Only the +15 municipal transported-gauge control reduced the number of misses, from 117 to 116, at the same 146 false alarms. The discrepancy lowered all-lead Brier at four of the twelve municipal stations. On active-weather cases, the Coast overlap Brier changed from 0.06484590 to 0.06484748 and municipal Brier changed from 0.11397844 to 0.11397705. All scores and counts</p>
+<p>The radar calibration used five official gauges and their collocated radar scans in 2025. The wet frequency ranged from 0.56% in the zero-echo bin to 66.2% in the highest coverage bin. The replay required a measured donor interval, both scans, and a delayed wind reading. Of the eligible cases, 73 Coast and 494 municipal outcomes were wet. These figures count overlapping windows and leads. The municipal panel covers one shared storm, which cannot provide a between-storm uncertainty estimate. Actual receipt times are unknown for these historical municipal records.</p>
+<h2>Reproduce</h2>
+<p>Set the cache argument to the existing Phase 47–49 archive with its panel, reference predictions and Coast minute readings. Run from the repository root. The script checks both reconstructed baselines against the published scores before writing results.</p>
+<pre><code class="language-sh">OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  uv run --locked --with scikit-learn==1.7.2 python research/54-municipal-residuals/run.py --cache &quot;$RADAR_CACHE&quot;
+</code></pre>
+<details><summary>Registered experiment</summary><h1>Municipal rain and radar discrepancies</h1>
+<p>Registered before computing the candidate scores on December 12, 2026. Does transporting recent municipal gauge–radar discrepancies improve the Coast forecast or a forecast at another municipal gauge?</p>
+<h2>Arms and timing</h2>
+<ol>
+<li>Reproduce the frozen full-strength Phase 51 Coast forecast. At municipal verifiers reproduce the Phase 48 experiment 9 radar-plus-neighbor model with eligible municipal peers visible. Mask the verifying gauge and its aliases before deriving predictors. Retain complete ten-minute outcomes at +15, +30 and +60 minutes.</li>
+<li>For an ordinary donor control, add the transported weighted municipal wet indicators minus the development wet frequency to the baseline log odds. The physical station, lag, wind, donors and spatial weights match the candidate.</li>
+<li>For the candidate, subtract the radar-estimated chance of measurable rain at each donor in its own measured interval from its wet indicator. Add the transported weighted discrepancies to baseline log odds. Fix the coefficient at one. Calibrate the donor radar estimator on five official sites in 2025, with natural frequencies. Use the mean echo coverage of the 3 × 3 neighborhood at the two five-minute scans ending the donor interval. Use bins for zero, (0, 0.25], (0.25, 0.5], (0.5, 0.75], and (0.75, 1], with one development-frequency pseudo-observation per bin.</li>
+</ol>
+<p>For each issue, take the latest native municipal ten-minute accumulation within 30–35 minutes of issue with both contemporaneous scans. Transport its midpoint to the verification midpoint using the Coast ten-minute wind at the most recent aligned ten-minute slot at least 30 minutes before issue. Wind is an approximation for cell motion. Use a Gaussian kernel with 8 km bandwidth; add one unit of weight at zero correction to shrink sparse or distant donors. An unavailable wind or donor leaves the baseline unchanged. The 12 municipal donors exclude the Coast and Kfar aliases; a municipal target cannot contribute its own rain. Historical lags approximate receipt. No observation from the target verification window enters predictors.</p>
+<h2>Evaluation and decision</h2>
+<p>Score one frozen configuration without tuning. Use the Phase 51 November 23–December 8 matched calendar for Coast and show the municipal-overlap period of December 7–8 separately. Use the Phase 48 municipal panel of December 7–9, counting sites and leads equally. Report Brier by lead and on active weather, 30% alert counts, and input availability. Compare baseline, ordinary donor and discrepancy on identical rows. The municipal evidence spans one shared storm; adjacent leads, dates and stations do not provide an independent-storm uncertainty interval.</p>
+<p>Keep the candidate for independent confirmation only if it beats both controls on Coast's overlap calendar and the held-out municipal panel. Otherwise retain the incumbent. A production change requires fresh storm-level evidence against Phase 51. Stop after reproducing the published baselines and scoring all arms.</p>
+</details><details><summary>Measured results</summary><pre>{
+  &quot;panel_sha256&quot;: &quot;bc11661d1d5ea5f26611998f57617ba058ecfd29b3d5d2e5ddafc2ff615081d6&quot;,
+  &quot;calibration&quot;: {
+    &quot;intervals&quot;: [
+      96101,
+      1981,
+      1646,
+      869,
+      2592
+    ],
+    &quot;wet&quot;: [
+      536,
+      347,
+      460,
+      373,
+      1717
+    ],
+    &quot;wet_frequency&quot;: 0.03326904999563907,
+    &quot;radar_probability&quot;: [
+      0.005577753522819459,
+      0.17509246672552756,
+      0.27931588891924447,
+      0.42877387247125937,
+      0.6621802040300793
+    ]
+  },
+  &quot;municipal&quot;: {
+    &quot;usable_donor_and_wind&quot;: 5001,
+    &quot;usable_donor_and_wind_wet&quot;: 494,
+    &quot;arms&quot;: {
+      &quot;baseline&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 4938,
+          &quot;wet&quot;: 814,
+          &quot;cells&quot;: 36,
+          &quot;brier&quot;: 0.11397843752763762,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.09795192050187697,
+            &quot;30&quot;: 0.12299225497794014,
+            &quot;60&quot;: 0.12099113710309571
+          },
+          &quot;by_site&quot;: {
+            &quot;5&quot;: 0.11359087104616696,
+            &quot;6&quot;: 0.10743075735574888,
+            &quot;7&quot;: 0.10695313540686095,
+            &quot;8&quot;: 0.11454885259849945,
+            &quot;9&quot;: 0.12739669650442662,
+            &quot;10&quot;: 0.11477362239520472,
+            &quot;11&quot;: 0.10955000504944155,
+            &quot;12&quot;: 0.11214891231902262,
+            &quot;13&quot;: 0.12424375353652921,
+            &quot;14&quot;: 0.09933260695742636,
+            &quot;15&quot;: 0.11550228035712466,
+            &quot;16&quot;: 0.12226975680519926
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 9477,
+          &quot;wet&quot;: 864,
+          &quot;cells&quot;: 36,
+          &quot;brier&quot;: 0.06437900052904325,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.05415042745119326,
+            &quot;30&quot;: 0.06577633012931432,
+            &quot;60&quot;: 0.07321024400662217
+          },
+          &quot;by_site&quot;: {
+            &quot;5&quot;: 0.061347141918856395,
+            &quot;6&quot;: 0.055581518496390515,
+            &quot;7&quot;: 0.05780407862801057,
+            &quot;8&quot;: 0.05880314971837788,
+            &quot;9&quot;: 0.07070831692615497,
+            &quot;10&quot;: 0.06428482830362793,
+            &quot;11&quot;: 0.062447349491687,
+            &quot;12&quot;: 0.07717184107437482,
+            &quot;13&quot;: 0.0755392149436331,
+            &quot;14&quot;: 0.05873696918910387,
+            &quot;15&quot;: 0.05969055665581957,
+            &quot;16&quot;: 0.07043304100248234
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 171,
+            &quot;misses&quot;: 117,
+            &quot;false_alarms&quot;: 146,
+            &quot;correct_dry&quot;: 2725
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 131,
+            &quot;misses&quot;: 157,
+            &quot;false_alarms&quot;: 197,
+            &quot;correct_dry&quot;: 2674
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 81,
+            &quot;misses&quot;: 207,
+            &quot;false_alarms&quot;: 173,
+            &quot;correct_dry&quot;: 2698
+          }
+        }
+      },
+      &quot;transported_gauges&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 4938,
+          &quot;wet&quot;: 814,
+          &quot;cells&quot;: 36,
+          &quot;brier&quot;: 0.11395158364413899,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.09787080578611451,
+            &quot;30&quot;: 0.12299280757593517,
+            &quot;60&quot;: 0.12099113757036735
+          },
+          &quot;by_site&quot;: {
+            &quot;5&quot;: 0.11359793480014935,
+            &quot;6&quot;: 0.10744074860514015,
+            &quot;7&quot;: 0.10696280072332916,
+            &quot;8&quot;: 0.11448680501373655,
+            &quot;9&quot;: 0.12739315778855023,
+            &quot;10&quot;: 0.11469305482056262,
+            &quot;11&quot;: 0.10946888517269766,
+            &quot;12&quot;: 0.11198448055571546,
+            &quot;13&quot;: 0.12429970541762737,
+            &quot;14&quot;: 0.09931902426301742,
+            &quot;15&quot;: 0.11550418003396244,
+            &quot;16&quot;: 0.12226822653517959
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 9477,
+          &quot;wet&quot;: 864,
+          &quot;cells&quot;: 36,
+          &quot;brier&quot;: 0.06436383715638029,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.054104657491794154,
+            &quot;30&quot;: 0.0657766115955571,
+            &quot;60&quot;: 0.0732102423817896
+          },
+          &quot;by_site&quot;: {
+            &quot;5&quot;: 0.06135059054205357,
+            &quot;6&quot;: 0.05558621976092234,
+            &quot;7&quot;: 0.057809116335036013,
+            &quot;8&quot;: 0.05877197823852879,
+            &quot;9&quot;: 0.07070646600153287,
+            &quot;10&quot;: 0.0642400602918791,
+            &quot;11&quot;: 0.06239975296729652,
+            &quot;12&quot;: 0.07707701979283331,
+            &quot;13&quot;: 0.07557212778711422,
+            &quot;14&quot;: 0.058729072919295085,
+            &quot;15&quot;: 0.05969145317613217,
+            &quot;16&quot;: 0.07043218806393944
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 172,
+            &quot;misses&quot;: 116,
+            &quot;false_alarms&quot;: 146,
+            &quot;correct_dry&quot;: 2725
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 131,
+            &quot;misses&quot;: 157,
+            &quot;false_alarms&quot;: 197,
+            &quot;correct_dry&quot;: 2674
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 81,
+            &quot;misses&quot;: 207,
+            &quot;false_alarms&quot;: 173,
+            &quot;correct_dry&quot;: 2698
+          }
+        }
+      },
+      &quot;transported_residual&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 4938,
+          &quot;wet&quot;: 814,
+          &quot;cells&quot;: 36,
+          &quot;brier&quot;: 0.11397704896304998,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.09794701649199176,
+            &quot;30&quot;: 0.1229929934486111,
+            &quot;60&quot;: 0.12099113694854709
+          },
+          &quot;by_site&quot;: {
+            &quot;5&quot;: 0.11359527291080627,
+            &quot;6&quot;: 0.10743499624908621,
+            &quot;7&quot;: 0.10695796577613619,
+            &quot;8&quot;: 0.11452764934435788,
+            &quot;9&quot;: 0.12739708806862204,
+            &quot;10&quot;: 0.11473576760166383,
+            &quot;11&quot;: 0.10953191455815048,
+            &quot;12&quot;: 0.11212426403639053,
+            &quot;13&quot;: 0.12429866335145016,
+            &quot;14&quot;: 0.09934273663697978,
+            &quot;15&quot;: 0.11550739153658211,
+            &quot;16&quot;: 0.12227087748637432
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 9477,
+          &quot;wet&quot;: 864,
+          &quot;cells&quot;: 36,
+          &quot;brier&quot;: 0.06437830073642352,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.05414791620559281,
+            &quot;30&quot;: 0.06577674239205726,
+            &quot;60&quot;: 0.07321024361162054
+          },
+          &quot;by_site&quot;: {
+            &quot;5&quot;: 0.061349292212058,
+            &quot;6&quot;: 0.055583515257323746,
+            &quot;7&quot;: 0.05780660051874517,
+            &quot;8&quot;: 0.058792501935449826,
+            &quot;9&quot;: 0.07070851522388809,
+            &quot;10&quot;: 0.06426380655788701,
+            &quot;11&quot;: 0.062436735256364874,
+            &quot;12&quot;: 0.07715760877844578,
+            &quot;13&quot;: 0.07557155856725134,
+            &quot;14&quot;: 0.058742835967382355,
+            &quot;15&quot;: 0.05969298655418562,
+            &quot;16&quot;: 0.0704336520081006
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 171,
+            &quot;misses&quot;: 117,
+            &quot;false_alarms&quot;: 146,
+            &quot;correct_dry&quot;: 2725
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 131,
+            &quot;misses&quot;: 157,
+            &quot;false_alarms&quot;: 197,
+            &quot;correct_dry&quot;: 2674
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 81,
+            &quot;misses&quot;: 207,
+            &quot;false_alarms&quot;: 173,
+            &quot;correct_dry&quot;: 2698
+          }
+        }
+      }
+    }
+  },
+  &quot;coast_all&quot;: {
+    &quot;usable_donor_and_wind&quot;: 822,
+    &quot;usable_donor_and_wind_wet&quot;: 73,
+    &quot;arms&quot;: {
+      &quot;baseline&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 5863,
+          &quot;wet&quot;: 1307,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.1128693723557725,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.09022789721006179,
+            &quot;30&quot;: 0.11099915874925184,
+            &quot;60&quot;: 0.13738106110800388
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.1128693723557725
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 12156,
+          &quot;wet&quot;: 1314,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.05561921837292654,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.04289041906292971,
+            &quot;30&quot;: 0.05442151456792307,
+            &quot;60&quot;: 0.06954572148792684
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.05561921837292654
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 316,
+            &quot;misses&quot;: 122,
+            &quot;false_alarms&quot;: 127,
+            &quot;correct_dry&quot;: 3495
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 300,
+            &quot;misses&quot;: 138,
+            &quot;false_alarms&quot;: 235,
+            &quot;correct_dry&quot;: 3381
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 227,
+            &quot;misses&quot;: 211,
+            &quot;false_alarms&quot;: 239,
+            &quot;correct_dry&quot;: 3365
+          }
+        }
+      },
+      &quot;transported_gauges&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 5863,
+          &quot;wet&quot;: 1307,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.11286980555141335,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.0902290464898455,
+            &quot;30&quot;: 0.11099930948804032,
+            &quot;60&quot;: 0.1373810606763542
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.11286980555141335
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 12156,
+          &quot;wet&quot;: 1314,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.05561926317861027,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.042890612846023565,
+            &quot;30&quot;: 0.05442146071210504,
+            &quot;60&quot;: 0.06954571597770219
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.05561926317861027
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 316,
+            &quot;misses&quot;: 122,
+            &quot;false_alarms&quot;: 127,
+            &quot;correct_dry&quot;: 3495
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 300,
+            &quot;misses&quot;: 138,
+            &quot;false_alarms&quot;: 235,
+            &quot;correct_dry&quot;: 3381
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 227,
+            &quot;misses&quot;: 211,
+            &quot;false_alarms&quot;: 239,
+            &quot;correct_dry&quot;: 3365
+          }
+        }
+      },
+      &quot;transported_residual&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 5863,
+          &quot;wet&quot;: 1307,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.11286965642865632,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.0902286414818477,
+            &quot;30&quot;: 0.11099926676818184,
+            &quot;60&quot;: 0.13738106103593942
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.11286965642865632
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 12156,
+          &quot;wet&quot;: 1314,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.05561932731801755,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.04289071529731055,
+            &quot;30&quot;: 0.054421546089624816,
+            &quot;60&quot;: 0.06954572056711732
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.05561932731801755
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 316,
+            &quot;misses&quot;: 122,
+            &quot;false_alarms&quot;: 127,
+            &quot;correct_dry&quot;: 3495
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 300,
+            &quot;misses&quot;: 138,
+            &quot;false_alarms&quot;: 235,
+            &quot;correct_dry&quot;: 3381
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 227,
+            &quot;misses&quot;: 211,
+            &quot;false_alarms&quot;: 239,
+            &quot;correct_dry&quot;: 3365
+          }
+        }
+      }
+    }
+  },
+  &quot;coast_overlap&quot;: {
+    &quot;usable_donor_and_wind&quot;: 822,
+    &quot;usable_donor_and_wind_wet&quot;: 73,
+    &quot;arms&quot;: {
+      &quot;baseline&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 1073,
+          &quot;wet&quot;: 84,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.06484589867113118,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.042895061383068256,
+            &quot;30&quot;: 0.0675370975679557,
+            &quot;60&quot;: 0.0841055370623696
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.06484589867113118
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 1566,
+          &quot;wet&quot;: 84,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.04516199451075913,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.028219281592632064,
+            &quot;30&quot;: 0.04674609195486288,
+            &quot;60&quot;: 0.06052060998478246
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.04516199451075913
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 21,
+            &quot;misses&quot;: 7,
+            &quot;false_alarms&quot;: 21,
+            &quot;correct_dry&quot;: 477
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 19,
+            &quot;misses&quot;: 9,
+            &quot;false_alarms&quot;: 50,
+            &quot;correct_dry&quot;: 445
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 8,
+            &quot;misses&quot;: 20,
+            &quot;false_alarms&quot;: 54,
+            &quot;correct_dry&quot;: 435
+          }
+        }
+      },
+      &quot;transported_gauges&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 1073,
+          &quot;wet&quot;: 84,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.06484830737097122,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.04290147121463143,
+            &quot;30&quot;: 0.06753791616332082,
+            &quot;60&quot;: 0.0841055347349614
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.06484830737097122
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 1566,
+          &quot;wet&quot;: 84,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.045162339577584,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.02822077733286314,
+            &quot;30&quot;: 0.046745674495041925,
+            &quot;60&quot;: 0.06052056690484693
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.045162339577584
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 21,
+            &quot;misses&quot;: 7,
+            &quot;false_alarms&quot;: 21,
+            &quot;correct_dry&quot;: 477
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 19,
+            &quot;misses&quot;: 9,
+            &quot;false_alarms&quot;: 50,
+            &quot;correct_dry&quot;: 445
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 8,
+            &quot;misses&quot;: 20,
+            &quot;false_alarms&quot;: 54,
+            &quot;correct_dry&quot;: 435
+          }
+        }
+      },
+      &quot;transported_residual&quot;: {
+        &quot;active&quot;: {
+          &quot;cases&quot;: 1073,
+          &quot;wet&quot;: 84,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.06484747774149972,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.04289921237993799,
+            &quot;30&quot;: 0.06753768417075548,
+            &quot;60&quot;: 0.0841055366738057
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.06484747774149972
+          }
+        },
+        &quot;all&quot;: {
+          &quot;cases&quot;: 1566,
+          &quot;wet&quot;: 84,
+          &quot;cells&quot;: 3,
+          &quot;brier&quot;: 0.0451628357318477,
+          &quot;by_lead&quot;: {
+            &quot;15&quot;: 0.028221568116561083,
+            &quot;30&quot;: 0.04674633629325437,
+            &quot;60&quot;: 0.060520602785727635
+          },
+          &quot;by_site&quot;: {
+            &quot;0&quot;: 0.0451628357318477
+          }
+        },
+        &quot;alert_counts&quot;: {
+          &quot;15&quot;: {
+            &quot;hits&quot;: 21,
+            &quot;misses&quot;: 7,
+            &quot;false_alarms&quot;: 21,
+            &quot;correct_dry&quot;: 477
+          },
+          &quot;30&quot;: {
+            &quot;hits&quot;: 19,
+            &quot;misses&quot;: 9,
+            &quot;false_alarms&quot;: 50,
+            &quot;correct_dry&quot;: 445
+          },
+          &quot;60&quot;: {
+            &quot;hits&quot;: 8,
+            &quot;misses&quot;: 20,
+            &quot;false_alarms&quot;: 54,
+            &quot;correct_dry&quot;: 435
+          }
+        }
+      }
+    }
+  }
+}</pre></details></main></html>

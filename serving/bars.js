@@ -17,14 +17,20 @@ for (const [i, name] of classNames.entries()) {
   document.getElementById("legend").append(item);
 }
 
+function formatProbability(probability, rounded = Math.round(probability * 100)) {
+  if (probability > 0 && probability < 0.01) return "<1%";
+  if (probability > 0.99 && probability < 1) return ">99%";
+  return rounded + "%";
+}
+
 function displayPercentages(probabilities) {
-  // Round the classes together so the five displayed percentages total 100.
+  // Apportion whole percentage points before formatting values near 0% and 100%.
   const scaled = probabilities.map((p) => p * 100);
   const units = scaled.map(Math.floor);
   const remaining = 100 - units.reduce((a, b) => a + b, 0);
   const order = units.map((_, i) => i).sort((a, b) => (scaled[b] - units[b]) - (scaled[a] - units[a]));
   for (const i of order.slice(0, remaining)) units[i]++;
-  return units.map((n) => n + "%");
+  return probabilities.map((probability, i) => formatProbability(probability, units[i]));
 }
 
 

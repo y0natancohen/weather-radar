@@ -122,14 +122,18 @@ function render(data) {
   byId("freshness").classList.toggle("stale", grid.status !== "fresh");
   byId("freshness").hidden = false;
   byId("regional").hidden = grid.status === "unavailable";
-  if (grid.status !== "unavailable") renderGrid(grid, now);
-  byId("coast-status").textContent = productStatus("Tel Aviv Coast", coast, now);
+  if (grid.status !== "unavailable") {
+    const radarLocation = place === "current" ? "your location" : defaultPlaceLabel;
+    byId("radar-location").textContent = "Radar forecast for " + radarLocation;
+    renderGrid(grid, now);
+  }
+  byId("coast-status").textContent = productStatus("Tel Aviv Coast station", coast, now);
   byId("coast-status").classList.toggle("stale", coast.status !== "fresh");
   const chances = byId("coast");
   chances.hidden = coast.status === "unavailable";
   if (!chances.hidden) {
-    chances.textContent = "Rain probability · " + coast.forecasts.map(row =>
-      localTime(row.target_at, now) + " · " + Math.round(100 * row.wet_probability) + "%").join("   |   ");
+    chances.textContent = "Chance of rain at the station · " + coast.forecasts.map(row =>
+      localTime(row.target_at, now) + " · " + formatProbability(row.wet_probability)).join("   |   ");
   }
   byId("retry").hidden = grid.status !== "unavailable" && coast.status !== "unavailable";
   byId("result").hidden = false;

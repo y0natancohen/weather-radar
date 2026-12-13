@@ -36,11 +36,12 @@
       </div>
       <p id="notice" role="status" aria-live="polite">Loading forecast…</p>
       <div id="result" hidden>
-        <div id="regional">
+        <section id="regional" aria-labelledby="radar-location">
+          <h3 id="radar-location"></h3>
           <div id="chart"></div>
           <ul id="legend" aria-label="Rain intensity color legend"></ul>
           <div class="scan"><span id="scan"></span><span id="issue"></span></div>
-        </div>
+        </section>
         <div class="coast-summary">
           <p id="coast-status" class="freshness" role="status"></p>
           <p id="coast" hidden></p>

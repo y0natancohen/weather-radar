@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Tel Aviv Rain Forecast",
-  "short_name": "Rain forecast",
+  "name": "Rain Radar",
+  "short_name": "Rain Radar",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

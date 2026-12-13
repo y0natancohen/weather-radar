@@ -31,9 +31,17 @@ function openPage({owner = false, response} = {}) {
     }
     return nodes.get(id);
   }
+  const body = {
+    hasAttribute: key => owner && key === "data-owner",
+    dataset: {},
+    style: {
+      setProperty(key, value) { this[key] = value; },
+      removeProperty(key) { delete this[key]; }
+    }
+  };
   runInNewContext(bars + "\n" + app, {
     ResizeObserver: class { observe() {} },
-    document: {getElementById, createElement, createTextNode: text => text, body: {hasAttribute: key => owner && key === "data-owner"}, addEventListener() {}},
+    document: {getElementById, createElement, createTextNode: text => text, body, addEventListener() {}},
     window: {isSecureContext: true},
     navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
@@ -55,7 +63,7 @@ function openPage({owner = false, response} = {}) {
       }
     }
   }
-  return {getElementById, positions, forecasts, paths, advance};
+  return {body, getElementById, positions, forecasts, paths, advance};
 }
 
 test("a pending location prompt offers a retry and ignores its late result", async () => {
@@ -138,7 +146,7 @@ test("expired owner session offers reauthorization and never fetches the public 
   expect(getElementById("result").hidden).toBe(true);
 });
 
-test("phone forecast shows its issue time below the radar probabilities", async () => {
+test("phone forecast shows its issue time and colors the page from the current grid probabilities", async () => {
   const issue = "2026-12-13T01:05:00Z";
   const forecasts = [0, 15, 30, 60].map(lead_minutes => ({
     lead_minutes,
@@ -152,10 +160,12 @@ test("phone forecast shows its issue time below the radar probabilities", async 
       target_at: row.target_at, wet_probability: i === 0 ? 0.03 : 0.003
     }))}
   });
-  const {getElementById, positions} = openPage({response});
+  const {body, getElementById, positions} = openPage({response});
   positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
   await Bun.sleep(0);
 
+  expect(body.style["--rain"]).toBe("0%");
+  expect(body.dataset.rainTheme).toBe("light");
   expect(getElementById("issue").textContent).toBe("03:05");
   expect(getElementById("issue").dateTime).toBe(issue);
   expect(getElementById("result").hidden).toBe(false);
@@ -163,6 +173,29 @@ test("phone forecast shows its issue time below the radar probabilities", async 
   expect(now.children[1].children[0].title).toBe("100% dry");
   expect(next.children[1].children[0].title).toBe(">99% dry");
   expect(next.children[1].attributes["aria-label"]).toContain("Very light <1%");
+});
+
+test.each(["fresh", "delayed"])("only a fresh wet forecast sets a dark background (%s)", async status => {
+  const issued = "2026-12-13T01:05:00Z";
+  const forecasts = [0, 15, 30, 60].map(lead_minutes => ({
+    lead_minutes,
+    target_at: new Date(Date.parse(issued) + lead_minutes * 60000).toISOString(),
+    probabilities: [0.1, 0.9, 0, 0, 0]
+  }));
+  const response = Response.json({
+    version: 2, as_of: status === "fresh" ? issued : "2026-12-13T01:15:00Z",
+    grid: {status, issued_at: issued, forecasts}
+  });
+  const {body, positions, getElementById} = openPage({response});
+  positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
+  await Bun.sleep(0);
+  expect(getElementById("result").hidden).toBe(false);
+  expect(body.dataset.rainTheme).toBe(status === "fresh" ? "dark" : undefined);
+  expect(body.style["--rain"]).toBe(status === "fresh" ? "90%" : undefined);
+
+  getElementById("current").click();
+  expect(body.dataset.rainTheme).toBeUndefined();
+  expect(body.style["--rain"]).toBeUndefined();
 });
 
 test("fresh Coast data cannot mask an unavailable location forecast", async () => {

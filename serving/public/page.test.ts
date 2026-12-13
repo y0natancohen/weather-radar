@@ -41,10 +41,13 @@ test("account-dependent pages require a fresh session check on every navigation"
   }
 });
 
-test("guest and owner forecast pages have one issue timestamp below the legend", async () => {
+test("guest and owner forecast pages have the Rain Radar heading and a single issue timestamp beside the outlook heading", async () => {
   for (const owner of [false, true]) {
     const html = await renderPage(asset(), owner).text();
-    expect(html).toMatch(/id="legend"[^>]*><\/ul>\s*<p class="forecast-issued">Issued <time id="issue">/);
+    expect(html).toContain("<title>Rain Radar</title>");
+    expect(html).toMatch(/<h1 class="brand">[\s\S]*?Rain Radar\s*<\/h1>/);
+    expect(html.match(/id="issue"/g)).toHaveLength(1);
+    expect(html).toMatch(/The next hour<\/h2>\s*<p class="forecast-issued">Issued <time id="issue">/);
     expect(html).not.toMatch(/id="(?:today|scan|freshness|coast|coast-status)"/);
   }
 });

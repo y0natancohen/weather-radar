@@ -78,6 +78,11 @@ function getLocation(forObservation = false, retryForecast) {
   }).finally(() => clearTimeout(deadline));
 }
 
+function clearRainTheme() {
+  delete document.body.dataset.rainTheme;
+  document.body.style.removeProperty("--rain");
+}
+
 function renderGrid(data, now) {
   const rows = data.forecasts;
   if (!Array.isArray(rows) || rows.length !== leads.length || rows.some((row, i) =>
@@ -93,14 +98,20 @@ function renderGrid(data, now) {
   for (const row of rows) {
     const panel = element("div", undefined, "forecast-row");
     const labels = element("div", undefined, "row-label");
-    const title = element("div", undefined, "row-title");
     const targetTime = element("time", row.lead_minutes === 0 && !stale ? "Now" : localTime(row.target_at, now), "clock");
     targetTime.dateTime = row.target_at;
-    title.append(targetTime, element("span", row.lead_minutes === 0 ? "0m" : "+" + row.lead_minutes + "m", "lead"));
-    labels.append(title);
+    labels.append(targetTime);
     if (row.lead_minutes > 0 && new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
     panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);
+  }
+  if (stale) {
+    clearRainTheme();
+  } else {
+    const rain = 1 - rows[0].probabilities[0];
+    document.body.style.setProperty("--rain", rain * 100 + "%");
+    // At this point in the sand-to-slate palette, white text overtakes black in contrast.
+    document.body.dataset.rainTheme = rain >= 0.726 ? "dark" : "light";
   }
 }
 
@@ -124,8 +135,10 @@ async function load(showLoading) {
   nextUpdate = Date.now() + 60000;
   byId("home").setAttribute("aria-pressed", String(place === "home"));
   byId("current").setAttribute("aria-pressed", String(place === "current"));
+  byId("current").textContent = place === "current" ? "My location" : "Use my location";
   byId("retry").hidden = true;
   if (showLoading) {
+    clearRainTheme();
     byId("result").hidden = true;
     byId("notice").hidden = false;
     byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : `Loading ${defaultPlaceLabel} forecast…`;
@@ -171,6 +184,7 @@ async function load(showLoading) {
     if (token === sequence) render(data);
   } catch (error) {
     if (token !== sequence) return;
+    clearRainTheme();
     byId("result").hidden = true;
     byId("notice").hidden = false;
     byId("notice").textContent = error instanceof TypeError || error.name === "AbortError"

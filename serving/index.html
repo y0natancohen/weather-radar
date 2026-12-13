@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#112f32">
-  <title>Rain forecast · Tel Aviv Radar</title>
+  <title>Rain Radar</title>
   <link data-owner-only rel="manifest" href="/manifest.webmanifest">
   <link data-owner-only rel="apple-touch-icon" href="/icon-192.png">
   <link rel="stylesheet" href="/style.css">
@@ -12,30 +12,40 @@
   <script defer src="/app.js"></script>
   <script data-owner-only defer src="/observations.js"></script>
 </head>
-<body>
+<body class="forecast-page">
   <header class="mast">
     <div class="mast-inner">
-      <span class="brand"><span class="radar-mark" aria-hidden="true"></span>Tel Aviv Radar</span>
+      <h1 class="brand">
+        <svg width="28" height="32" viewBox="0 0 32 36" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 2.3C13.1 7.7 5.1 15.3 5.1 21.5a10.9 10.9 0 1 0 21.8 0C26.9 15.3 18.9 7.7 16 2.3Z" fill="#183e3c" stroke="#b5d6ca" stroke-width="1.1"/>
+          <g stroke="#b9e4d3" stroke-width="1.55">
+            <path d="M16.1 14.1a7.3 7.3 0 1 0 7.3 7.3"/>
+            <path d="M16.1 17.7a3.7 3.7 0 1 0 3.7 3.7"/>
+            <path d="m16.1 21.4 6.5-6.5"/>
+          </g>
+          <circle cx="16.1" cy="21.4" r="1.5" fill="#e3f6eb"/>
+        </svg>
+        Rain Radar
+      </h1>
       <a class="page-link" href="/replay">Storm replay</a>
     </div>
   </header>
   <main>
-    <div class="intro">
-      <h1>Rain forecast</h1>
-      <div class="locations" role="group" aria-label="Forecast and observation location">
-        <button type="button" id="home" aria-pressed="true"><span class="house" aria-hidden="true"></span><span id="home-label">Home</span></button>
-        <button type="button" id="current" aria-pressed="false"><span class="crosshair" aria-hidden="true"></span>Use my location</button>
-        <button type="button" class="retry" id="retry" hidden>Try again</button>
-      </div>
+    <div class="locations" role="group" aria-label="Forecast and observation location">
+      <button type="button" id="home" aria-pressed="true"><span id="home-label">Home</span></button>
+      <button type="button" id="current" aria-pressed="false">Use my location</button>
     </div>
     <a data-owner-only id="owner-reconnect" class="page-link" href="/owner" target="_blank" rel="noopener" hidden>Reconnect owner access</a>
     <section class="outlook" aria-labelledby="outlook-heading">
-      <h2 id="outlook-heading">The next hour</h2>
+      <div class="outlook-head">
+        <h2 id="outlook-heading">The next hour</h2>
+        <p class="forecast-issued">Issued <time id="issue"></time></p>
+      </div>
       <p id="notice" role="status" aria-live="polite">Loading forecast…</p>
+      <button type="button" class="retry" id="retry" hidden>Try again</button>
       <div id="result" hidden>
         <div id="chart"></div>
         <ul id="legend" aria-label="Rain intensity color legend"></ul>
-        <p class="forecast-issued">Issued <time id="issue"></time></p>
       </div>
     </section>
     <section data-owner-only class="observation" aria-labelledby="observation-heading">

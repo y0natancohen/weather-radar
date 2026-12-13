@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
+const bars = readFileSync(new URL("./bars.js", import.meta.url), "utf8");
 const app = readFileSync(new URL("./app.js", import.meta.url), "utf8");
 
 function openPage({owner = false, response} = {}) {
@@ -11,17 +12,29 @@ function openPage({owner = false, response} = {}) {
   const forecasts = [];
   const paths = [];
 
+  function createElement() {
+    return {
+      children: [],
+      attributes: {},
+      classList: {toggle() {}},
+      style: {},
+      append(...children) { this.children.push(...children); },
+      querySelectorAll() { return []; },
+      replaceChildren() { this.children = []; },
+      addEventListener(event, callback) { this[event] = callback; },
+      setAttribute(key, value) { this.attributes[key] = value; }
+    };
+  }
+
   function getElementById(id) {
     if (!nodes.has(id)) {
-      nodes.set(id, {
-        addEventListener(event, callback) { this[event] = callback; },
-        setAttribute() {}
-      });
+      nodes.set(id, createElement());
     }
     return nodes.get(id);
   }
-  runInNewContext(app, {
-    document: {getElementById, body: {hasAttribute: key => owner && key === "data-owner"}, addEventListener() {}},
+  runInNewContext(bars + "\n" + app, {
+    ResizeObserver: class { observe() {} },
+    document: {getElementById, createElement, createTextNode: text => text, body: {hasAttribute: key => owner && key === "data-owner"}, addEventListener() {}},
     window: {isSecureContext: true},
     navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
@@ -124,4 +137,33 @@ test("expired owner session offers reauthorization and never fetches the public 
   expect(getElementById("owner-reconnect").hidden).toBe(false);
   expect(getElementById("notice").textContent).toContain("Owner access has expired");
   expect(getElementById("result").hidden).toBe(true);
+});
+
+
+test("phone radar and Coast station show distinct locations without rounding to certainty", async () => {
+  const issue = "2026-12-13T01:05:00Z";
+  const forecasts = [0, 15, 30, 60].map(lead_minutes => ({
+    lead_minutes,
+    target_at: new Date(Date.parse(issue) + lead_minutes * 60000).toISOString(),
+    probabilities: lead_minutes === 0 ? [1, 0, 0, 0, 0] : [0.997, 0.003, 0, 0, 0]
+  }));
+  const response = Response.json({
+    version: 2, as_of: issue,
+    grid: {status: "fresh", scan_at: issue, issued_at: issue, forecasts},
+    coast: {status: "fresh", issued_at: issue, forecasts: forecasts.slice(1).map((row, i) => ({
+      target_at: row.target_at, wet_probability: i === 0 ? 0.03 : 0.003
+    }))}
+  });
+  const {getElementById, positions} = openPage({response});
+  positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
+  await Bun.sleep(0);
+
+  expect(getElementById("radar-location").textContent).toBe("Radar forecast for your location");
+  const [now, next] = getElementById("chart").children;
+  expect(now.children[1].children[0].title).toBe("100% dry");
+  expect(next.children[1].children[0].title).toBe(">99% dry");
+  expect(next.children[1].attributes["aria-label"]).toContain("Very light <1%");
+  expect(getElementById("coast-status").textContent).toContain("Tel Aviv Coast station");
+  expect(getElementById("coast").textContent).toContain("Chance of rain at the station · 03:20 · 3%");
+  expect(getElementById("coast").textContent).toContain("03:35 · <1%");
 });

@@ -40,3 +40,11 @@ test("account-dependent pages require a fresh session check on every navigation"
     expect(headers.has("last-modified")).toBe(false);
   }
 });
+
+test("guest and owner forecast pages have one issue timestamp below the legend", async () => {
+  for (const owner of [false, true]) {
+    const html = await renderPage(asset(), owner).text();
+    expect(html).toMatch(/id="legend"[^>]*><\/ul>\s*<p class="forecast-issued">Issued <time id="issue">/);
+    expect(html).not.toMatch(/id="(?:today|scan|freshness|coast|coast-status)"/);
+  }
+});

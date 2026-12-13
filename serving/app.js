@@ -7,7 +7,6 @@ const forecastEndpoint = ownerPage ? "/api/owner-forecast" : "/api/forecast?vers
 const zone = "Asia/Jerusalem";
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: zone, hour: "2-digit", minute: "2-digit"});
 const date = new Intl.DateTimeFormat("en-GB", {timeZone: zone, day: "numeric", month: "short"});
-const fullDate = new Intl.DateTimeFormat("en-GB", {timeZone: zone, weekday: "short", day: "numeric", month: "short"});
 const leads = [0, 15, 30, 60];
 let place = "home";
 let sequence = 0;
@@ -87,8 +86,9 @@ function renderGrid(data, now) {
     throw new Error("The forecast response was incomplete. Try again.");
   }
   const stale = data.status === "delayed";
-  byId("scan").textContent = "Radar scan " + localTime(data.scan_at, now);
-  byId("issue").textContent = "Forecast issued " + localTime(data.issued_at, now);
+  const issue = byId("issue");
+  issue.dateTime = data.issued_at;
+  issue.textContent = localTime(data.issued_at, now);
   clearChart(byId("chart"));
   for (const row of rows) {
     const panel = element("div", undefined, "forecast-row");
@@ -104,38 +104,15 @@ function renderGrid(data, now) {
   }
 }
 
-function productStatus(label, product, now) {
-  if (product.reason === "outside_coverage") return "This location is outside regional radar coverage.";
-  const state = product.reason === "expired" ? "expired" :
-    {fresh: "updated", delayed: "delayed", unavailable: "unavailable"}[product.status];
-  const issued = product.issued_at && localTime(product.issued_at, now);
-  if (product.status === "fresh") return label + " updated " + issued;
-  return label + " " + state + (issued ? " · last forecast " + issued : "");
-}
-
 function render(data) {
-  const {grid, coast} = data;
-  if (data.version !== 2 || !grid || !coast) throw new Error("The forecast response was incomplete. Try again.");
-  const now = new Date(data.as_of);
-  byId("today").textContent = fullDate.format(now);
-  byId("freshness").textContent = productStatus("Regional radar", grid, now);
-  byId("freshness").classList.toggle("stale", grid.status !== "fresh");
-  byId("freshness").hidden = false;
-  byId("regional").hidden = grid.status === "unavailable";
-  if (grid.status !== "unavailable") {
-    const radarLocation = place === "current" ? "your location" : defaultPlaceLabel;
-    byId("radar-location").textContent = "Radar forecast for " + radarLocation;
-    renderGrid(grid, now);
+  const {grid} = data;
+  if (data.version !== 2 || !grid) throw new Error("The forecast response was incomplete. Try again.");
+  if (grid.status === "unavailable") {
+    throw new Error(grid.reason === "outside_coverage"
+      ? "This location is outside radar coverage."
+      : "The radar forecast is unavailable. Try again shortly.");
   }
-  byId("coast-status").textContent = productStatus("Tel Aviv Coast station", coast, now);
-  byId("coast-status").classList.toggle("stale", coast.status !== "fresh");
-  const chances = byId("coast");
-  chances.hidden = coast.status === "unavailable";
-  if (!chances.hidden) {
-    chances.textContent = "Chance of rain at the station · " + coast.forecasts.map(row =>
-      localTime(row.target_at, now) + " · " + formatProbability(row.wet_probability)).join("   |   ");
-  }
-  byId("retry").hidden = grid.status !== "unavailable" && coast.status !== "unavailable";
+  renderGrid(grid, new Date(data.as_of));
   byId("result").hidden = false;
   byId("notice").hidden = true;
 }
@@ -149,7 +126,6 @@ async function load(showLoading) {
   byId("current").setAttribute("aria-pressed", String(place === "current"));
   byId("retry").hidden = true;
   if (showLoading) {
-    byId("freshness").hidden = true;
     byId("result").hidden = true;
     byId("notice").hidden = false;
     byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : `Loading ${defaultPlaceLabel} forecast…`;
@@ -195,7 +171,6 @@ async function load(showLoading) {
     if (token === sequence) render(data);
   } catch (error) {
     if (token !== sequence) return;
-    byId("freshness").hidden = true;
     byId("result").hidden = true;
     byId("notice").hidden = false;
     byId("notice").textContent = error instanceof TypeError || error.name === "AbortError"
@@ -225,5 +200,4 @@ function refresh() {
 }
 document.addEventListener("visibilitychange", refresh);
 setInterval(refresh, 15000);
-byId("today").textContent = fullDate.format(new Date());
 load(true);

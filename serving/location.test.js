@@ -16,7 +16,6 @@ function openPage({owner = false, response} = {}) {
     return {
       children: [],
       attributes: {},
-      classList: {toggle() {}},
       style: {},
       append(...children) { this.children.push(...children); },
       querySelectorAll() { return []; },
@@ -139,8 +138,7 @@ test("expired owner session offers reauthorization and never fetches the public 
   expect(getElementById("result").hidden).toBe(true);
 });
 
-
-test("phone radar and Coast station show distinct locations without rounding to certainty", async () => {
+test("phone forecast shows its issue time below the radar probabilities", async () => {
   const issue = "2026-12-13T01:05:00Z";
   const forecasts = [0, 15, 30, 60].map(lead_minutes => ({
     lead_minutes,
@@ -148,7 +146,7 @@ test("phone radar and Coast station show distinct locations without rounding to 
     probabilities: lead_minutes === 0 ? [1, 0, 0, 0, 0] : [0.997, 0.003, 0, 0, 0]
   }));
   const response = Response.json({
-    version: 2, as_of: issue,
+    version: 2, as_of: "2026-12-13T01:07:00Z",
     grid: {status: "fresh", scan_at: issue, issued_at: issue, forecasts},
     coast: {status: "fresh", issued_at: issue, forecasts: forecasts.slice(1).map((row, i) => ({
       target_at: row.target_at, wet_probability: i === 0 ? 0.03 : 0.003
@@ -158,12 +156,27 @@ test("phone radar and Coast station show distinct locations without rounding to 
   positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
   await Bun.sleep(0);
 
-  expect(getElementById("radar-location").textContent).toBe("Radar forecast for your location");
+  expect(getElementById("issue").textContent).toBe("03:05");
+  expect(getElementById("issue").dateTime).toBe(issue);
+  expect(getElementById("result").hidden).toBe(false);
   const [now, next] = getElementById("chart").children;
   expect(now.children[1].children[0].title).toBe("100% dry");
   expect(next.children[1].children[0].title).toBe(">99% dry");
   expect(next.children[1].attributes["aria-label"]).toContain("Very light <1%");
-  expect(getElementById("coast-status").textContent).toContain("Tel Aviv Coast station");
-  expect(getElementById("coast").textContent).toContain("Chance of rain at the station · 03:20 · 3%");
-  expect(getElementById("coast").textContent).toContain("03:35 · <1%");
+});
+
+test("fresh Coast data cannot mask an unavailable location forecast", async () => {
+  const response = Response.json({
+    version: 2, as_of: "2026-12-13T01:05:00Z",
+    grid: {status: "unavailable", reason: "outside_coverage"},
+    coast: {status: "fresh", forecasts: [{target_at: "2026-12-13T01:20:00Z", wet_probability: 0.03}]}
+  });
+  const {getElementById, positions} = openPage({response});
+  positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
+  await Bun.sleep(0);
+
+  expect(getElementById("result").hidden).toBe(true);
+  expect(getElementById("notice").hidden).toBe(false);
+  expect(getElementById("notice").textContent).toBe("This location is outside radar coverage.");
+  expect(getElementById("retry").hidden).toBe(false);
 });

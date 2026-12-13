@@ -30,22 +30,12 @@
     </div>
     <a data-owner-only id="owner-reconnect" class="page-link" href="/owner" target="_blank" rel="noopener" hidden>Reconnect owner access</a>
     <section class="outlook" aria-labelledby="outlook-heading">
-      <div class="outlook-head">
-        <div><h2 id="outlook-heading">The next hour</h2><time id="today"></time></div>
-        <span id="freshness" class="freshness" hidden></span>
-      </div>
+      <h2 id="outlook-heading">The next hour</h2>
       <p id="notice" role="status" aria-live="polite">Loading forecast…</p>
       <div id="result" hidden>
-        <section id="regional" aria-labelledby="radar-location">
-          <h3 id="radar-location"></h3>
-          <div id="chart"></div>
-          <ul id="legend" aria-label="Rain intensity color legend"></ul>
-          <div class="scan"><span id="scan"></span><span id="issue"></span></div>
-        </section>
-        <div class="coast-summary">
-          <p id="coast-status" class="freshness" role="status"></p>
-          <p id="coast" hidden></p>
-        </div>
+        <div id="chart"></div>
+        <ul id="legend" aria-label="Rain intensity color legend"></ul>
+        <p class="forecast-issued">Issued <time id="issue"></time></p>
       </div>
     </section>
     <section data-owner-only class="observation" aria-labelledby="observation-heading">

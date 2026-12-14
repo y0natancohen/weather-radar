@@ -9,5 +9,21 @@
   "build": { "command": "python3 prepare_assets.py" },
   "durable_objects": {"bindings": [{"name": "WEATHER_OWNER", "class_name": "WeatherOwner"}]},
   "migrations": [{"tag": "weather-owner-v1", "new_sqlite_classes": ["WeatherOwner"]}],
-  "assets": { "directory": ".assets", "binding": "ASSETS", "run_worker_first": true }
+  "assets": {
+    "directory": ".assets",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/app.js",
+      "!/bars.js",
+      "!/style.css",
+      "!/observations.js",
+      "!/sw.js",
+      "!/manifest.webmanifest",
+      "!/icon-192.png",
+      "!/icon-512.png",
+      "!/replay.css",
+      "!/replay.js"
+    ]
+  }
 }

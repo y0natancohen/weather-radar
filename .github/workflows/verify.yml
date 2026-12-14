@@ -33,5 +33,7 @@ jobs:
           bun-version: "1.3.14"
       - name: Check the public forecast and browser location handling
         run: bun test serving/public/*.test.ts serving/location.test.js
+      - name: Check Cloudflare asset routing locally
+        run: uv run --locked python serving/public/check_asset_routing.py
       - name: Replay the historical comparison
         run: uv run --locked python research/39-ambiguity/evaluate.py

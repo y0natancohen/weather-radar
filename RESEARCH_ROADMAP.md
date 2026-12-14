@@ -24,6 +24,8 @@ There are two prospective ledgers. [Phase 38](research/38-forward/README.md) tes
 
 **Auxiliary weather at Coast.** Phase 51 fitted a correction on March data. The previous-day GFS forecast provided the clearest added value. The two frozen strengths improved historical overall Brier and raised error on the early dry Jetson sample. Compare them across new wet and dry periods using saved issue-time inputs and finalized gauge observations. [Scores and forward comparison](research/51-coast-aux-replay/README.md)
 
+For binary Coast model comparisons, use the provisional full-input train and eval dataset. It provides one retrospective verdict across all three leads. [Dataset and scorer](research/coast-benchmark/README.md)
+
 ## Evaluation contract for the next peak-target study
 
 * **Question and truth.** Every five minutes issue a five-class probability distribution for a location at each requested target timestamp. For retrospective scoring use the largest measured one-minute accumulation in the ten minutes from target −4 through +5. Require all ten readings. The class boundaries are 0.1, 0.2, 0.3 and 0.7 mm per one-minute reading. Report dry, very light, light, moderate and heavy in that order. Probabilities sum to 100%. Coast verifies its own coordinates. Use independent home observations to assess a forecast at home. [Label function](research/43-peak/ground_truth.py) · [Home verification](research/44-spatial/HOME.md)

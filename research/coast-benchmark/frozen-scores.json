@@ -1,0 +1,45 @@
+{
+  "version": "v1-preview",
+  "manifest_sha256": "a480f1c46c0554adec8bb221fd9e2cb531a6bce5e0386d012ce5c754e573739c",
+  "forecasts": 561,
+  "rows": 1683,
+  "champion_brier": 0.13371596422352938,
+  "candidates": {
+    "phase43": {
+      "brier": 0.1517672818116479,
+      "change_pct": 13.499747537954864,
+      "scorer_output": "NOT BETTER on v1-preview | candidate 0.151767281812 | incumbent 0.133715964224",
+      "prediction_sha256": "c3729135c4883af0cb0c095c6f83217ceeab448adb6a39f6cd4cd42680b9dd42"
+    },
+    "phase47": {
+      "brier": 0.14253402580370853,
+      "change_pct": 6.594621391233613,
+      "scorer_output": "NOT BETTER on v1-preview | candidate 0.142534025804 | incumbent 0.133715964224",
+      "prediction_sha256": "a2cca5653c26aa6ec71c082f8bfcf652c9485b1fb63060040dafdfa165d9ac3b"
+    },
+    "phase49_learned": {
+      "brier": 0.13740739829613036,
+      "change_pct": 2.760653220456244,
+      "scorer_output": "NOT BETTER on v1-preview | candidate 0.137407398296 | incumbent 0.133715964224",
+      "prediction_sha256": "0f03485d4fb06c3f5eee8dacbd1fd4a0078d955874ed25bb2ddac0624084d123"
+    },
+    "phase49_fixed": {
+      "brier": 0.14344023326723943,
+      "change_pct": 7.272332140876037,
+      "scorer_output": "NOT BETTER on v1-preview | candidate 0.143440233267 | incumbent 0.133715964224",
+      "prediction_sha256": "1c31b226cc26efda66b57ac5016015d9234764d07a5a566463ada0a2d4ec253d"
+    },
+    "phase51_half": {
+      "brier": 0.13532462808947957,
+      "change_pct": 1.2030454817354652,
+      "scorer_output": "NOT BETTER on v1-preview | candidate 0.135324628089 | incumbent 0.133715964224",
+      "prediction_sha256": "a0bd75e5c84cd5deb435e97ff6945bce026337d423c30fedd5937fccf5018e67"
+    },
+    "phase52_regime": {
+      "brier": 0.1363536102405947,
+      "change_pct": 1.9725737554089129,
+      "scorer_output": "NOT BETTER on v1-preview | candidate 0.136353610241 | incumbent 0.133715964224",
+      "prediction_sha256": "afd1c7b76a56669aafec997b436567172ce2f167de0d525ffeec5cc798fb34af"
+    }
+  }
+}

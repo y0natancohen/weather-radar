@@ -47,7 +47,7 @@ def features(x, h, name):
     return common
 
 
-def fit(x, y):
+def fit(x, y, *, maxiter=600):
     mu, sd = x.mean(0), x.std(0)
     sd[sd < 1e-8] = 1
     a = np.column_stack([np.ones(len(x)), (x-mu)/sd])
@@ -63,7 +63,7 @@ def fit(x, y):
         return np.mean(err**2) + .001*np.sum(b[1:]**2), grad.ravel()
 
     result = minimize(objective, np.zeros(a.shape[1]*5), jac=True, method="L-BFGS-B",
-                      options={"maxiter":600, "ftol":1e-12,"gtol":1e-8})
+                      options={"maxiter":maxiter, "ftol":1e-12,"gtol":1e-8})
     if not result.success:
         raise RuntimeError(result.message)
     return mu, sd, result.x.reshape(a.shape[1],5)

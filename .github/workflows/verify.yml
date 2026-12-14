@@ -22,6 +22,10 @@ jobs:
           uv run --locked python -m unittest discover -s research/38-forward
           uv run --locked python -m unittest discover -s serving
           uv run --locked python -m unittest discover -s serving/public
+      - name: Check the Coast research benchmark
+        run: |
+          uv run --locked python -m unittest discover -s research/coast-benchmark
+          uv run --locked python -m unittest discover -s research/42-centered
       - name: Check production Coast forecasts and receipt-time inputs
         run: |
           uv run --locked python research/49-coast-combinations/live_client.py --help

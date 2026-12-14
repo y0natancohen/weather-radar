@@ -1,0 +1,153 @@
+{
+  "dataset_manifest_sha256": "a480f1c46c0554adec8bb221fd9e2cb531a6bce5e0386d012ce5c754e573739c",
+  "train_sha256": "921e4b9ae974c675a62e46469e90bffbbf5e7dc74de9e224508eea0b3881a375",
+  "gauge_archive_sha256": "7f1a01da7061130795b603837457cec1a5acbd0577aa67f52ebb104cf3dc18b5",
+  "station_radar_archive_sha256": "bc11661d1d5ea5f26611998f57617ba058ecfd29b3d5d2e5ddafc2ff615081d6",
+  "model_sha256": "4ce9f709580b3a2a818d99be5f384ee60d7881331488316bd1648e0764e4facf",
+  "training_rows": 3999,
+  "train_station_counts": [
+    3999,
+    3546,
+    1771,
+    1771,
+    1762
+  ],
+  "folds": [
+    {
+      "block": "2025-01",
+      "train_rows": 486,
+      "first_predicted_utc": "2025-01-01T04:10:00Z",
+      "phase47_rows": 0,
+      "paired_radar_station_rows": 0,
+      "distillation_rows": 0,
+      "phase49_rows": 0,
+      "phase51_rows": 0
+    },
+    {
+      "block": "2025-02",
+      "train_rows": 1488,
+      "first_predicted_utc": "2025-02-02T06:00:00Z",
+      "phase47_rows": 40,
+      "paired_radar_station_rows": 2853,
+      "distillation_rows": 3357,
+      "phase49_rows": 0,
+      "phase51_rows": 0
+    },
+    {
+      "block": "2025-03",
+      "train_rows": 1809,
+      "first_predicted_utc": "2025-03-01T00:10:00Z",
+      "phase47_rows": 183,
+      "paired_radar_station_rows": 3954,
+      "distillation_rows": 4479,
+      "phase49_rows": 143,
+      "phase51_rows": 0
+    },
+    {
+      "block": "2025-08",
+      "train_rows": 2052,
+      "first_predicted_utc": "2025-08-10T18:25:00Z",
+      "phase47_rows": 195,
+      "paired_radar_station_rows": 4735,
+      "distillation_rows": 5316,
+      "phase49_rows": 155,
+      "phase51_rows": 12
+    },
+    {
+      "block": "2025-10",
+      "train_rows": 2064,
+      "first_predicted_utc": "2025-10-27T12:20:00Z",
+      "phase47_rows": 195,
+      "paired_radar_station_rows": 4735,
+      "distillation_rows": 5328,
+      "phase49_rows": 155,
+      "phase51_rows": 12
+    },
+    {
+      "block": "2025-11",
+      "train_rows": 2145,
+      "first_predicted_utc": "2025-11-03T16:00:00Z",
+      "phase47_rows": 195,
+      "paired_radar_station_rows": 4735,
+      "distillation_rows": 5454,
+      "phase49_rows": 155,
+      "phase51_rows": 12
+    },
+    {
+      "block": "2025-12",
+      "train_rows": 2412,
+      "first_predicted_utc": "2025-12-01T00:00:00Z",
+      "phase47_rows": 209,
+      "paired_radar_station_rows": 4969,
+      "distillation_rows": 6372,
+      "phase49_rows": 169,
+      "phase51_rows": 26
+    },
+    {
+      "block": "2026-02",
+      "train_rows": 3585,
+      "first_predicted_utc": "2026-02-01T09:15:00Z",
+      "phase47_rows": 510,
+      "paired_radar_station_rows": 7234,
+      "distillation_rows": 10476,
+      "phase49_rows": 470,
+      "phase51_rows": 327
+    },
+    {
+      "block": "final",
+      "train_rows": 3999,
+      "first_predicted_utc": null,
+      "phase47_rows": 510,
+      "paired_radar_station_rows": 8683,
+      "distillation_rows": 11925,
+      "phase49_rows": 470,
+      "phase51_rows": 327
+    }
+  ],
+  "candidates": {
+    "phase43": {
+      "brier": 0.14595569709359557,
+      "change_pct": 9.153531473329068,
+      "verdict": "NOT BETTER on v1-preview | candidate 0.145955697094 | incumbent 0.133715964224",
+      "sha256": "2f5f4d4c80c0ec18678d3964cd9a7a025c1815f5e71be2941d8ff758df062910"
+    },
+    "phase47": {
+      "brier": 0.13769425793636833,
+      "change_pct": 2.975182309711766,
+      "verdict": "NOT BETTER on v1-preview | candidate 0.137694257936 | incumbent 0.133715964224",
+      "sha256": "1a4c40dbd1b112fc88739bbd07fba3984e977a36bd9d785b31a46e76208d2adb"
+    },
+    "phase49_fixed": {
+      "brier": 0.13631865448200556,
+      "change_pct": 1.9464319564157062,
+      "verdict": "NOT BETTER on v1-preview | candidate 0.136318654482 | incumbent 0.133715964224",
+      "sha256": "24ff88d225dff8cdfaa096eaf2f77d0766d7f7c02a84a3dcb71e85a5baa221e5"
+    },
+    "phase49_learned": {
+      "brier": 0.1399299219834171,
+      "change_pct": 4.6471322971578966,
+      "verdict": "NOT BETTER on v1-preview | candidate 0.139929921983 | incumbent 0.133715964224",
+      "sha256": "8f2d7e07631b990f11749f12e312c20e1779bc577fc86e5247fce7b57e10b8bc"
+    },
+    "phase51_half": {
+      "brier": 0.13556416232332785,
+      "change_pct": 1.3821820831422027,
+      "verdict": "NOT BETTER on v1-preview | candidate 0.135564162323 | incumbent 0.133715964224",
+      "sha256": "56ebcdaf72dd545766ddde3f2aa95c9dd8d33d413aa5460a31db565cc646090f"
+    },
+    "phase51_full": {
+      "brier": 0.13662005878330843,
+      "change_pct": 2.1718383265922903,
+      "verdict": "NOT BETTER on v1-preview | candidate 0.136620058783 | incumbent 0.133715964224",
+      "sha256": "a6918b3c5e072b99c387a9d3a0a0308120ac2516e396af49ecd7354c20e6ef2f"
+    },
+    "phase52_regime": {
+      "brier": 0.13505744417274126,
+      "change_pct": 1.0032309582492127,
+      "verdict": "NOT BETTER on v1-preview | candidate 0.135057444173 | incumbent 0.133715964224",
+      "sha256": "f626aa4aff40fd579850b4cdd1a5ded96760934526042094db5642e402206188"
+    }
+  },
+  "champion_brier": 0.13371596422352938,
+  "eval_rows": 1683
+}

@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from build import (
     CUTOFF,
@@ -12,7 +13,9 @@ from build import (
     wet_episodes,
     write_rows,
 )
-from score import LEADS, brier, checksum, compare
+from run_output import run_output
+from score import LEADS, VERSION, Benchmark, brier, checksum, compare, content_digest
+from sensor_archive import minute, rain_amount
 
 
 class BenchmarkTest(unittest.TestCase):
@@ -31,7 +34,7 @@ class BenchmarkTest(unittest.TestCase):
             (root / "manifest.json").write_text(
                 json.dumps(
                     {
-                        "version": "test",
+                        "version": VERSION,
                         "sha256": {
                             name: checksum(root / name)
                             for name in ("eval.csv.gz", "incumbent.csv.gz")
@@ -39,6 +42,10 @@ class BenchmarkTest(unittest.TestCase):
                     }
                 )
             )
+            manifest = json.loads((root / "manifest.json").read_text())
+            with self.assertRaisesRegex(ValueError, "frozen"):
+                Benchmark(root)
+            self.enterContext(patch("score.CONTENT_SHA256", content_digest(manifest)))
             self.assertTrue(compare(root, base).startswith("NOT BETTER"))
             candidate = root / "candidate.csv.gz"
             rows = [(*k, 1) for k in keys]
@@ -55,6 +62,56 @@ class BenchmarkTest(unittest.TestCase):
                     write_rows(candidate, columns, invalid)
                     with self.assertRaises(ValueError):
                         compare(root, candidate)
+
+    def test_frozen_content_and_provenance(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            data = root / "eval.csv.gz"
+            index = root / "manifest.json"
+            data.write_bytes(b"original")
+            meta = {"version": VERSION, "sha256": {data.name: checksum(data)}}
+            with patch("score.CONTENT_SHA256", content_digest(meta)):
+                index.write_text(json.dumps(dict(meta, repository_commit="new")))
+                self.assertEqual(Benchmark(root).verified(data.name), data)
+                data.write_bytes(b"different")
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    Benchmark(root).verified(data.name)
+                index.write_text(json.dumps(dict(meta, version="other")))
+                with self.assertRaisesRegex(ValueError, "frozen"):
+                    Benchmark(root)
+                meta["sha256"][data.name] = checksum(data)
+                index.write_text(json.dumps(meta))
+                with self.assertRaisesRegex(ValueError, "frozen"):
+                    Benchmark(root)
+
+    def test_failed_and_conflicting_runs_preserve_previous_results(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "comparison"
+            for _ in range(2):
+                with run_output(output) as staging:
+                    (staging / "model").write_bytes(b"original")
+            with (
+                self.assertRaisesRegex(ValueError, "injected"),
+                run_output(output) as staging,
+            ):
+                (staging / "model").write_bytes(b"partial")
+                raise ValueError("injected scoring failure")
+            with (
+                self.assertRaisesRegex(ValueError, "differs"),
+                run_output(output) as staging,
+            ):
+                (staging / "model").write_bytes(b"new fit")
+            self.assertEqual((output / "model").read_bytes(), b"original")
+
+    def test_utc_offsets_and_valid_gauge_amounts(self):
+        expected = minute("2026-12-14T00:00Z")
+        self.assertEqual(minute("2026-12-14T02:00+02:00"), expected)
+        self.assertEqual(minute("2026-12-14T00:00"), expected)
+        self.assertEqual(rain_amount(0), 0)
+        self.assertEqual(rain_amount(0.1), 0.1)
+        for value in (-1, float("nan"), float("inf")):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "gauge"):
+                target_label(dict.fromkeys(range(11, 21), value), 0, 15)
 
     def test_equal_lead_weights(self):
         truth = {("a", 15): 0, ("b", 15): 0, ("a", 30): 0, ("a", 60): 0}

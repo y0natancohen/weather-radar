@@ -12,7 +12,7 @@ from collections import Counter
 from functools import cache
 from pathlib import Path
 
-from score import DEFAULT_DATA, checksum
+from score import DEFAULT_DATA, VERSION, Benchmark, checksum
 from sensor_archive import (
     LEADS,
     OFFSETS,
@@ -22,12 +22,12 @@ from sensor_archive import (
     incumbent,
     iso,
     minute,
+    rain_amount,
     replay,
     scan_issue,
     scan_stamp,
 )
 
-VERSION = "v1-preview"
 CUTOFF = minute("2026-04-01")
 RESUME = minute("2026-04-02")
 END = minute("2026-12-09")
@@ -67,7 +67,7 @@ def write_rows(path, columns, rows):
 
 
 def target_label(readings, t, h):
-    values = [readings[t + h + k] for k in range(-4, 6)]
+    values = [rain_amount(readings[t + h + k]) for k in range(-4, 6)]
     return int(any(v > 0 for v in values))
 
 
@@ -284,15 +284,11 @@ def main():
         out = Path(temp) / VERSION
         out.mkdir()
         manifest = build(args, out)
+        Benchmark(out)
         if destination.exists():
-            if checksum(destination / "manifest.json") != checksum(
-                out / "manifest.json"
-            ) or any(
-                checksum(destination / k) != v for k, v in manifest["sha256"].items()
-            ):
-                raise ValueError(
-                    "Version already exists with different content. Choose a new output root."
-                )
+            existing = Benchmark(destination)
+            for name in manifest["sha256"]:
+                existing.verified(name)
         else:
             out.rename(destination)
     print(json.dumps(manifest["stats"], indent=2), flush=True)

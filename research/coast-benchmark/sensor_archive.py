@@ -3,6 +3,7 @@
 import csv
 import gzip
 import json
+import math
 import re
 import sys
 from bisect import bisect_left, bisect_right
@@ -29,7 +30,17 @@ LEADS = (15, 30, 60)
 
 
 def minute(value):
-    return int(datetime.fromisoformat(value).replace(tzinfo=UTC).timestamp()) // 60
+    stamp = datetime.fromisoformat(value)
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=UTC)
+    return int(stamp.timestamp()) // 60
+
+
+def rain_amount(value):
+    amount = float(value)
+    if not math.isfinite(amount) or amount < 0:
+        raise ValueError(f"Invalid gauge amount: {value}")
+    return amount
 
 
 def iso(t):
@@ -53,6 +64,25 @@ def scan_issue(folder):
     return int(t.timestamp()) // 60 + 10
 
 
+def weather_vector(airport, infrared, sounding, gfs):
+    def scaled(values, scales):
+        return [bounded(v, s) for v, s in zip(values, scales, strict=True)]
+
+    return {
+        "metar": scaled(airport, (100, 10, 20, 1)),
+        "infrared": infrared,
+        "sounding": scaled(sounding, (100, 20)),
+        "gfs": scaled(gfs, (5, 100, 40, 1000, 100) * 2),
+    }
+
+
+def fixed_regime(west, coast_mm, peers):
+    votes = [west[1] > west[0], max(coast_mm[-15:]) > 0, (peers > 0).sum() >= 2]
+    return bool(
+        np.isfinite(west).all() and np.isfinite(peers).sum() >= 2 and sum(votes) < 2
+    )
+
+
 def upper_level(rows):
     near = [
         r
@@ -73,6 +103,8 @@ class Archive:
         self.radar_by_stamp = {}
         self.folders = {scan_issue(f): f for f in folders}
         self.readings = replay.gauge_series(cache / "48/e10/coast-20261206-09.json")[2]
+        for amount in self.readings.values():
+            rain_amount(amount)
         needed = {scan_stamp(t - age) for t in issues for age in OFFSETS}
         self.images = scan_inventory([raw, station_cache / "scans", *folders], needed)
         initialize({"coast": lc.SITES["coast"]})
@@ -259,14 +291,7 @@ class Archive:
             if not np.isfinite(gfs).all():
                 raise ValueError(f"Incomplete GFS at {iso(t)}")
             numerics[str(h)] = gfs
-            vectors[str(h)] = {
-                "metar": [bounded(v, s) for v, s in zip(airport, (100, 10, 20, 1))],
-                "infrared": ir,
-                "sounding": [bounded(v, s) for v, s in zip(upper, (100, 20))],
-                "gfs": [
-                    bounded(v, s) for v, s in zip(gfs, (5, 100, 40, 1000, 100) * 2)
-                ],
-            }
+            vectors[str(h)] = weather_vector(airport, ir, upper, gfs)
         snapshot = {
             "issue_utc": iso(t),
             "radar": [image_ref(p)[0] for p in paths],

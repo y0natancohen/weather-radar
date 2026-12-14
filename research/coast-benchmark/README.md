@@ -4,7 +4,7 @@ Use `v1-preview` to compare binary rain probabilities at 15, 30 and 60 minutes. 
 
 ## Use the dataset
 
-This checkout contains the tools and results. To reproduce the reported comparison, place the archived `v1-preview/` directory under `.radar-week/coast-benchmark/`. Its `manifest.json` has SHA-256 `a480f1c46c0554adec8bb221fd9e2cb531a6bce5e0386d012ce5c754e573739c`. The manifest includes the builder commit, so a rebuild from a different commit records different provenance even when the forecast files are identical.
+This checkout contains the tools and results. To reproduce the reported comparison, place the archived `v1-preview/` directory under `.radar-week/coast-benchmark/`. Its `manifest.json` has SHA-256 `a480f1c46c0554adec8bb221fd9e2cb531a6bce5e0386d012ce5c754e573739c`. The builder, scorer and replay tools check the version name and a pinned SHA-256 fingerprint of the artifact checksums. A build with identical data can record a different builder commit. Candidate output is published after scoring succeeds. Repeating an identical run reuses its output directory. Choose a new directory for different results.
 
 1. Read `train.csv.gz` for fitting. Read the snapshots named in `eval.csv.gz` to make predictions. The `rain` column is the verification label and belongs only in training and scoring.
 2. Write a CSV or gzipped CSV with the header `issue_utc,lead_min,p_rain`. Copy each eval timestamp and lead exactly once. Use probabilities from zero through one.

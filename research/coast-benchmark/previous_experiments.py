@@ -7,18 +7,27 @@ from pathlib import Path
 
 import numpy as np
 from build import write_rows
-from score import DEFAULT_DATA, LEADS, brier, checksum, compare, read_values
+from run_output import run_output
+from score import (
+    DEFAULT_DATA,
+    LEADS,
+    Benchmark,
+    Scorer,
+    checksum,
+    read_values,
+)
 from sensor_archive import (
-    bounded,
     challenger,
     csv_rows,
     extract,
+    fixed_regime,
     initialize,
     json_rows,
     lc,
     minute,
     reference,
     replay,
+    weather_vector,
 )
 
 
@@ -36,15 +45,7 @@ def forecast(snapshot, radar, models):
     projection = {t: np.array(snapshot["radar_projection"])}
     west = data["radar"][[i - 4, i - 2], 0, 3]
     peers = net.history[i - 6, 1:, 1]
-    # Phase 52 keeps the champion when its regime inputs are unavailable.
-    votes = [
-        west[1] > west[0],
-        max(snapshot["coast_mm"][-15:]) > 0,
-        (peers > 0).sum() >= 2,
-    ]
-    use_fixed = bool(
-        np.isfinite(west).all() and np.isfinite(peers).sum() >= 2 and sum(votes) < 2
-    )
+    use_fixed = fixed_regime(west, snapshot["coast_mm"], peers)
     results, active, baseline, vectors = {}, {}, {}, {}
     for lead in LEADS:
         h = str(lead)
@@ -82,23 +83,12 @@ def forecast(snapshot, radar, models):
             "phase49_learned": baseline[h],
             "phase49_fixed": fixed,
         }
-        vectors[h] = {
-            "metar": [
-                bounded(v, s)
-                for v, s in zip(snapshot["airport"], (100, 10, 20, 1), strict=True)
-            ],
-            "infrared": snapshot["infrared_brightness_trend"],
-            "sounding": [
-                bounded(v, s)
-                for v, s in zip(snapshot["sounding"], (100, 20), strict=True)
-            ],
-            "gfs": [
-                bounded(v, s)
-                for v, s in zip(
-                    snapshot["gfs"][h], (5, 100, 40, 1000, 100) * 2, strict=True
-                )
-            ],
-        }
+        vectors[h] = weather_vector(
+            snapshot["airport"],
+            snapshot["infrared_brightness_trend"],
+            snapshot["sounding"],
+            snapshot["gfs"][h],
+        )
     packet = {
         "champion": {"model": challenger.auxiliary.CHAMPION, "probability": baseline},
         "features": vectors,
@@ -115,19 +105,17 @@ def forecast(snapshot, radar, models):
 
 
 def run(directory, output):
-    manifest = json.loads((directory / "manifest.json").read_text())
+    with run_output(output) as staging:
+        evaluate(directory, staging)
 
-    def verified(name):
-        path = directory / name
-        if checksum(path) != manifest["sha256"][name]:
-            raise ValueError(f"Benchmark checksum mismatch for {name}")
-        return path
 
+def evaluate(directory, output):
+    dataset = Benchmark(directory)
     initialize({"coast": lc.SITES["coast"]})
 
     @cache
     def radar(name):
-        stats = extract((name, verified(name)))[1]
+        stats = extract((name, dataset.verified(name)))[1]
         if stats is None:
             raise ValueError(f"Unsupported radar image {name}")
         return stats[0]
@@ -137,12 +125,12 @@ def run(directory, output):
         replay.coast_blend.load_model(),
         challenger.load_fit(),
     )
-    truth_file = verified("eval.csv.gz")
-    incumbent = read_values(verified("incumbent.csv.gz"), "p_rain")
+    truth_file = dataset.verified("eval.csv.gz")
+    incumbent = read_values(dataset.verified("incumbent.csv.gz"), "p_rain")
     issues = {(r["issue_utc"], r["snapshot"]) for r in csv_rows(truth_file)}
     predictions = {}
     for issue, name in sorted(issues):
-        snapshot = json_rows(verified(name))
+        snapshot = json_rows(dataset.verified(name))
         if snapshot["issue_utc"] != issue:
             raise ValueError(f"Snapshot issue mismatch for {issue}")
         for h, row in forecast(snapshot, radar, models).items():
@@ -152,25 +140,22 @@ def run(directory, output):
             for arm, probability in row.items():
                 predictions.setdefault(arm, []).append((*key, probability))
 
-    output.mkdir(parents=True, exist_ok=True)
-    truth = read_values(truth_file, "rain")
-    base = brier(truth, incumbent)
+    scorer = Scorer(directory)
     summary = {
-        "version": manifest["version"],
+        "version": dataset.manifest["version"],
         "manifest_sha256": checksum(directory / "manifest.json"),
         "forecasts": len(issues),
-        "rows": len(truth),
-        "champion_brier": base,
+        "rows": len(scorer.truth),
+        "champion_brier": scorer.incumbent,
         "candidates": {},
     }
     for arm, rows in predictions.items():
         file = output / (arm + ".csv.gz")
         write_rows(file, ("issue_utc", "lead_min", "p_rain"), rows)
-        verdict = compare(directory, file)
-        value = brier(truth, read_values(file, "p_rain"))
+        value, verdict = scorer.result(file)
         summary["candidates"][arm] = {
             "brier": value,
-            "change_pct": 100 * (value / base - 1),
+            "change_pct": 100 * (value / scorer.incumbent - 1),
             "scorer_output": verdict,
             "prediction_sha256": checksum(file),
         }

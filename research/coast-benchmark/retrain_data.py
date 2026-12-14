@@ -2,35 +2,29 @@
 
 import csv
 import gzip
-import json
 from functools import cache
 
 import numpy as np
-from score import LEADS, checksum
+from score import LEADS, Benchmark
 from sensor_archive import (
     RESEARCH,
-    bounded,
     csv_rows,
     extract,
+    fixed_regime,
     initialize,
     json_rows,
     lc,
     minute,
+    rain_amount,
     replay,
+    weather_vector,
 )
 
 
 def panel(directory, split):
-    manifest = json.loads((directory / "manifest.json").read_text())
-
-    def path(name):
-        p = directory / name
-        if checksum(p) != manifest["sha256"][name]:
-            raise ValueError(f"Modified benchmark input {name}")
-        return p
-
+    dataset = Benchmark(directory)
     training = split == "train"
-    columns = csv_rows(path(split + ".csv.gz"))
+    columns = csv_rows(dataset.verified(split + ".csv.gz"))
     issues = sorted({(r["issue_utc"], r["snapshot"]) for r in columns})
     keys = [(stamp, h) for stamp, _ in issues for h in LEADS]
     if keys != [(r["issue_utc"], int(r["lead_min"])) for r in columns]:
@@ -40,7 +34,7 @@ def panel(directory, split):
 
     @cache
     def radar(name):
-        v = extract((name, path(name)))[1]
+        v = extract((name, dataset.verified(name)))[1]
         if v is None:
             raise ValueError(f"Unsupported training or inference scan {name}")
         return v
@@ -51,14 +45,14 @@ def panel(directory, split):
     stations, future_scans = {}, {}
     rows = []
     for stamp, name in issues:
-        snapshot = json_rows(path(name))
+        snapshot = json_rows(dataset.verified(name))
         if snapshot["issue_utc"] != stamp:
             raise ValueError(name)
         if training:
             for r in snapshot["station_records"]:
                 if r.get("Rain") not in (None, "-", ""):
                     k = lc.minute(r["date_for_sort"]), lc.IDS[r["sid"]]
-                    value = float(r["Rain"])
+                    value = rain_amount(r["Rain"])
                     if k in stations and stations[k] != value:
                         raise ValueError(f"Conflicting gauge observations {k}")
                     stations[k] = value
@@ -79,7 +73,7 @@ def panel(directory, split):
         window = {int(t + k) for t in target for k in range(-4, 6)}
         with gzip.open(RESEARCH / "32-maximum/gauge.csv.gz", "rt") as f:
             readings = {
-                t: float(r["mm"])
+                t: rain_amount(r["mm"])
                 for r in csv.DictReader(f)
                 if (t := minute(r["target"])) in window
             }
@@ -119,39 +113,19 @@ def panel(directory, split):
         gauge = replay.gauge_features(wet_minutes, t)
         peers = net.history[i - 6, 1:, 1]
         west = data["radar"][[i - 4, i - 2], 0, 3]
-        votes = [
-            west[1] > west[0],
-            max(snap["coast_mm"][-15:]) > 0,
-            (peers > 0).sum() >= 2,
-        ]
-        choose_fixed = bool(
-            np.isfinite(west).all() and np.isfinite(peers).sum() >= 2 and sum(votes) < 2
-        )
+        choose_fixed = fixed_regime(west, snap["coast_mm"], peers)
         for k, h in enumerate(LEADS):
             projection = snap["radar_projection"][k]
             ref_x.append([*projection, *gauge])
             active.append(max(projection) > 0 or gauge[1] > 0 or gauge[3] > 0)
             route.append(choose_fixed)
             aux.append(
-                {
-                    "metar": [
-                        bounded(v, s)
-                        for v, s in zip(snap["airport"], (100, 10, 20, 1), strict=True)
-                    ],
-                    "infrared": snap["infrared_brightness_trend"],
-                    "sounding": [
-                        bounded(v, s)
-                        for v, s in zip(snap["sounding"], (100, 20), strict=True)
-                    ],
-                    "gfs": [
-                        bounded(v, s)
-                        for v, s in zip(
-                            snap["gfs"][str(h)],
-                            (5, 100, 40, 1000, 100) * 2,
-                            strict=True,
-                        )
-                    ],
-                }
+                weather_vector(
+                    snap["airport"],
+                    snap["infrared_brightness_trend"],
+                    snap["sounding"],
+                    snap["gfs"][str(h)],
+                )
             )
         for site in range(len(sites) if training else 1):
             # The masking draw is shared across leads, at the same rate as the original experiment.

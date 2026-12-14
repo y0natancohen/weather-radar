@@ -17,6 +17,32 @@ def checksum(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+VERSION = "v1-preview"
+CONTENT_SHA256 = "81ff796afb913e50953ff7edc22bea240d7e3b470ab590441528ba975014fbe9"
+
+
+def content_digest(manifest):
+    entries = json.dumps(manifest["sha256"], sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(entries.encode()).hexdigest()
+
+
+class Benchmark:
+    def __init__(self, directory):
+        self.directory = directory
+        self.manifest = json.loads((directory / "manifest.json").read_text())
+        if (
+            self.manifest["version"] != VERSION
+            or content_digest(self.manifest) != CONTENT_SHA256
+        ):
+            raise ValueError(f"Dataset does not match the frozen {VERSION} content")
+
+    def verified(self, name):
+        path = self.directory / name
+        if checksum(path) != self.manifest["sha256"][name]:
+            raise ValueError(f"Benchmark file changed: {name}")
+        return path
+
+
 def read_values(path, field):
     values = {}
     opener = gzip.open if path.suffix == ".gz" else open
@@ -61,16 +87,23 @@ def brier(truth, predictions):
     return math.fsum(math.fsum(v) / len(v) for v in losses.values()) / len(LEADS)
 
 
+class Scorer:
+    def __init__(self, directory):
+        data = Benchmark(directory)
+        self.truth = read_values(data.verified("eval.csv.gz"), "rain")
+        self.incumbent = brier(
+            self.truth, read_values(data.verified("incumbent.csv.gz"), "p_rain")
+        )
+
+    def result(self, candidate):
+        value = brier(self.truth, read_values(candidate, "p_rain"))
+        verdict = "BETTER" if value < self.incumbent else "NOT BETTER"
+        line = f"{verdict} on {VERSION} | candidate {value:.12g} | incumbent {self.incumbent:.12g}"
+        return value, line
+
+
 def compare(directory, candidate):
-    manifest = json.loads((directory / "manifest.json").read_text())
-    for name in ("eval.csv.gz", "incumbent.csv.gz"):
-        if checksum(directory / name) != manifest["sha256"][name]:
-            raise ValueError(f"Benchmark file changed: {name}")
-    truth = read_values(directory / "eval.csv.gz", "rain")
-    incumbent = brier(truth, read_values(directory / "incumbent.csv.gz", "p_rain"))
-    score = brier(truth, read_values(candidate, "p_rain"))
-    verdict = "BETTER" if score < incumbent else "NOT BETTER"
-    return f"{verdict} on {manifest['version']} | candidate {score:.12g} | incumbent {incumbent:.12g}"
+    return Scorer(directory).result(candidate)[1]
 
 
 if __name__ == "__main__":

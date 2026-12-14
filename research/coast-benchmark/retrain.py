@@ -22,7 +22,8 @@ from retrain_models import (
     reference,
     teacher_predictions,
 )
-from score import DEFAULT_DATA, brier, checksum, compare, read_values
+from run_output import run_output
+from score import DEFAULT_DATA, Scorer, checksum
 from threadpoolctl import threadpool_limits
 
 
@@ -123,9 +124,13 @@ def predict(models, p):
 
 
 def run(directory, archive, out):
+    with run_output(out) as staging:
+        evaluate(directory, archive, staging)
+
+
+def evaluate(directory, archive, out):
     p = panel(directory, "train")
     add_training_targets(p, archive)
-    out.mkdir(parents=True, exist_ok=True)
     models, history = train(p)
     fit = out / "models.joblib"
     joblib.dump(models, fit, compress=3)
@@ -151,16 +156,14 @@ def run(directory, archive, out):
             ("issue_utc", "lead_min", "p_rain"),
             [(*key, v) for key, v in zip(valid["keys"], prob, strict=True)],
         )
-    truth = read_values(directory / "eval.csv.gz", "rain")
-    base = brier(truth, read_values(directory / "incumbent.csv.gz", "p_rain"))
-    summary.update(champion_brier=base, eval_rows=len(truth))
+    scorer = Scorer(directory)
+    summary.update(champion_brier=scorer.incumbent, eval_rows=len(scorer.truth))
     for name in pred:
         f = out / (name + ".csv.gz")
-        verdict = compare(directory, f)
-        value = brier(truth, read_values(f, "p_rain"))
+        value, verdict = scorer.result(f)
         summary["candidates"][name] = {
             "brier": value,
-            "change_pct": 100 * (value / base - 1),
+            "change_pct": 100 * (value / scorer.incumbent - 1),
             "verdict": verdict,
             "sha256": checksum(f),
         }

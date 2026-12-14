@@ -22,5 +22,5 @@ dev = [
 
 [tool.mutmut]
 source_paths = ["research/coast-benchmark", "research/42-centered"]
-also_copy = ["research", "serving"]
-pytest_add_cli_args_test_selection = ["research/coast-benchmark/test_benchmark.py", "research/42-centered/test_trials.py"]
+also_copy = ["research", "serving", "evaluate.py", "rain.py"]
+pytest_add_cli_args_test_selection = ["research/42-centered/test_trials.py", "research/coast-benchmark/test_benchmark.py"]

@@ -2,7 +2,6 @@
 
 import argparse
 import json
-from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -19,12 +18,11 @@ from score import (
 from sensor_archive import (
     challenger,
     csv_rows,
-    extract,
     fixed_regime,
-    initialize,
     json_rows,
     lc,
     minute,
+    radar_images,
     reference,
     replay,
     weather_vector,
@@ -40,7 +38,7 @@ def forecast(snapshot, radar, models):
     data = lc.observation_panel(t, first, snapshot["station_records"], readings)
     readings.update(zip(range(t - 79, t - 19), snapshot["coast_mm"], strict=True))
     for age, img in ((20, 1), (10, 3)):
-        data["radar"][i - age // 5, 0] = radar(snapshot["radar"][img])
+        data["radar"][i - age // 5, 0] = radar(snapshot["radar"][img])[0]
     net = replay.Network(data, first)
     projection = {t: np.array(snapshot["radar_projection"])}
     west = data["radar"][[i - 4, i - 2], 0, 3]
@@ -111,14 +109,7 @@ def run(directory, output):
 
 def evaluate(directory, output):
     dataset = Benchmark(directory)
-    initialize({"coast": lc.SITES["coast"]})
-
-    @cache
-    def radar(name):
-        stats = extract((name, dataset.verified(name)))[1]
-        if stats is None:
-            raise ValueError(f"Unsupported radar image {name}")
-        return stats[0]
+    radar = radar_images(dataset, {"coast": lc.SITES["coast"]})
 
     models = (
         replay.coast_binary.load_model(),

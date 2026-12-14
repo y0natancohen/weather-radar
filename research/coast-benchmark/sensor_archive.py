@@ -8,6 +8,7 @@ import re
 import sys
 from bisect import bisect_left, bisect_right
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -81,6 +82,19 @@ def fixed_regime(west, coast_mm, peers):
     return bool(
         np.isfinite(west).all() and np.isfinite(peers).sum() >= 2 and sum(votes) < 2
     )
+
+
+def radar_images(dataset, sites):
+    initialize(sites)
+
+    @cache
+    def read(name):
+        stats = extract((name, dataset.verified(name)))[1]
+        if stats is None:
+            raise ValueError(f"Unsupported radar image {name}")
+        return stats
+
+    return read
 
 
 def upper_level(rows):

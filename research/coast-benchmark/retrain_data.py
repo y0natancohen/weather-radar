@@ -2,19 +2,17 @@
 
 import csv
 import gzip
-from functools import cache
 
 import numpy as np
 from score import LEADS, Benchmark
 from sensor_archive import (
     RESEARCH,
     csv_rows,
-    extract,
     fixed_regime,
-    initialize,
     json_rows,
     lc,
     minute,
+    radar_images,
     rain_amount,
     replay,
     weather_vector,
@@ -30,14 +28,7 @@ def panel(directory, split):
     if keys != [(r["issue_utc"], int(r["lead_min"])) for r in columns]:
         raise ValueError("Expected one ordered row per forecast and lead")
     y = np.array([int(r["rain"]) for r in columns]) if training else None
-    initialize(lc.SITES)
-
-    @cache
-    def radar(name):
-        v = extract((name, dataset.verified(name)))[1]
-        if v is None:
-            raise ValueError(f"Unsupported training or inference scan {name}")
-        return v
+    radar = radar_images(dataset, lc.SITES)
 
     timestamps = np.array([minute(stamp) for stamp, h in keys])
     leads = np.tile(LEADS, len(issues))
@@ -204,8 +195,9 @@ def add_training_targets(p, archive):
                 p["echo_y"][row, site] = value
             if site:
                 amounts = [rain[i + 1 - k // 5, site] for k in range(0, 10, int(step))]
-                if np.isfinite(amounts).all():
-                    value = max(amounts) > 0
+                available = [rain_amount(v) for v in amounts if not np.isnan(v)]
+                if len(available) == len(amounts):
+                    value = max(available) > 0
                     if (
                         np.isfinite(p["station_y"][row, site])
                         and p["station_y"][row, site] != value

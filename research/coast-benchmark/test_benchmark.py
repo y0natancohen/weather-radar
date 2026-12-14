@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
 from build import (
     CUTOFF,
     RESUME,
@@ -13,6 +14,7 @@ from build import (
     wet_episodes,
     write_rows,
 )
+from retrain_data import add_training_targets
 from run_output import run_output
 from score import LEADS, VERSION, Benchmark, brier, checksum, compare, content_digest
 from sensor_archive import minute, rain_amount
@@ -112,6 +114,45 @@ class BenchmarkTest(unittest.TestCase):
         for value in (-1, float("nan"), float("inf")):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "gauge"):
                 target_label(dict.fromkeys(range(11, 21), value), 0, 15)
+
+    def test_archived_station_targets_preserve_missing_and_reject_invalid_readings(
+        self,
+    ):
+        import panel
+        from sensor_archive import lc
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "stations.npz"
+            sites = len(lc.SITES)
+            rain = np.zeros((4, sites))
+            row = {
+                "t": np.array([panel.CLOCK[1] - 15]),
+                "h": np.array([15]),
+                "y": [0],
+                "station_y": np.full((1, sites), np.nan),
+                "echo_y": np.full((1, sites), np.nan),
+            }
+
+            def save(value):
+                rain[2, 1] = value
+                np.savez(
+                    path,
+                    names=list(lc.SITES),
+                    steps=[5] * sites,
+                    rain=rain,
+                    radar=np.zeros((4, sites, 2)),
+                )
+
+            save(np.nan)
+            add_training_targets(row, path)
+            self.assertTrue(np.isnan(row["station_y"][0, 1]))
+            for value in (-1.0, np.inf):
+                save(value)
+                with self.assertRaisesRegex(ValueError, "gauge"):
+                    add_training_targets(row, path)
+            save(0.2)
+            add_training_targets(row, path)
+            self.assertEqual(row["station_y"][0, 1], 1)
 
     def test_equal_lead_weights(self):
         truth = {("a", 15): 0, ("b", 15): 0, ("a", 30): 0, ("a", 60): 0}

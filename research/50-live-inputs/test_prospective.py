@@ -20,6 +20,25 @@ class ProspectiveTest(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.store = p.SourceStore(Path(self.directory.name))
 
+    def test_municipal_labels_cannot_change_coast_gain(self):
+        issue = self.start
+        model = dict(protocol=p.PROTOCOL, training_end=issue-300, fitted_at=issue-10)
+        run = p.digest(model)
+        rows = [[site, "all", f, d, 15, float(d)] for site in (p.COAST, "224")
+                for f in (0,1) for d in (0,1)]
+        self.store.save_issue("municipal-v1-"+run, issue, dict(
+            issue_time=issue, published_at=issue+1, run=run, rows=rows))
+        self.store.put("coast_minute", [Record("299", issue+k*60, .1)
+                                        for k in range(13,18)], received=issue+1500)
+        def gains():
+            return p.score(self.store, model, issue, issue+300, issue+3*p.DAY)["common_case_role_gains"]
+        before = gains()
+        self.store.put("municipal", [Record("224", issue+1200, 0.)], received=issue+1500)
+        after = gains()
+        self.assertEqual(before[p.TARGET], after[p.TARGET])
+        self.assertEqual(after[p.TARGET]["all/inference"]["pooled_improvement"], 1.)
+        self.assertEqual(after["auxiliary_10m"]["all/inference"]["pooled_improvement"], -1.)
+
     def test_aliases_and_receipts(self):
         cutoff = self.start
         issue = cutoff + 1800

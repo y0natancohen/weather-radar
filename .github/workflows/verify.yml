@@ -44,5 +44,5 @@ jobs:
       - name: Replay five-minute rainfall comparisons
         run: |
           uv run --locked python research/57-now/fit.py
-          uv run --locked python research/58-future/replay.py
+          uv run --locked python research/58-future/replay.py --check
           git diff --exit-code -- research/57-now/model.json

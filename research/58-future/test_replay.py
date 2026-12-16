@@ -28,6 +28,19 @@ class ReplayTests(unittest.TestCase):
         bounds = replay.intervals(delta, np.array([1,1,30]), [1,1,2])
         np.testing.assert_allclose(bounds, [[.2,.2],[-.1,-.1]])
 
+    def test_storm_gaps_and_wet_neighbors(self):
+        mm = np.zeros(800)
+        mm[[1, 6, 11, 380]] = .1
+        mm[9] = np.nan
+        np.testing.assert_array_equal(replay.storm_ids(mm, np.array([3,6,13,378])), [1,1,2,3])
+
+    def test_check_rejects_score_and_decision_drift(self):
+        replay.check_result({"score": [.1+1e-9]}, {"score": [.1]})
+        with self.assertRaises(AssertionError):
+            replay.check_result({"score": [.11]}, {"score": [.1]})
+        with self.assertRaises(ValueError):
+            replay.check_result({"choice":"echo"}, {"choice":"served"})
+
     def test_frozen_panel_covers_the_same_issue_time_features(self):
         issue, fields, weights, mm, start = replay.data()
         growth, rank, persistence, *_ = replay.sample()

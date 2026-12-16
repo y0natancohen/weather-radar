@@ -292,7 +292,8 @@ def score(store, model, start, end, now):
                     if common and y is not None:
                         for role, other in (("inference", (0,1)), ("labels", (1,0)), ("both", (1,1))):
                             delta = (y - probs[0,0])**2 - (y - probs[other])**2
-                            block = comparisons[(mode, role)].setdefault(issue//DAY, [0., 0, 0])
+                            target_id = TARGET if site == COAST else "auxiliary_10m"
+                            block = comparisons[(target_id, mode, role)].setdefault(issue//DAY, [0., 0, 0])
                             block[0] += delta
                             block[1] += 1
                             block[2] += y
@@ -347,9 +348,9 @@ def score(store, model, start, end, now):
             calibration=[dict(bin_low=b/5, n=v["n"], forecast=v["p"]/v["n"], observed=v["y"]/v["n"])
                          for b, v in sorted(bins[name].items())])
     paired = {}
-    for (mode, role), blocks in comparisons.items():
+    for (target_id, mode, role), blocks in comparisons.items():
         n = sum(day[1] for day in blocks.values())
-        paired[mode + "/" + role] = dict(paired=n, wet=sum(day[2] for day in blocks.values()), days=len(blocks),
+        paired.setdefault(target_id, {})[mode + "/" + role] = dict(paired=n, wet=sum(day[2] for day in blocks.values()), days=len(blocks),
                                          pooled_improvement=sum(day[0] for day in blocks.values()) / n,
                                          improvement_95pct_utc_day_bootstrap=day_interval(blocks))
     return dict(coast_target_id=TARGET, protocol=PROTOCOL, run=run, start=start, end=end, as_of=int(now), common_case_role_gains=paired,

@@ -1,10 +1,10 @@
 # Five-minute rainfall at future leads
 
-**Decision pending user approval.** Test +15 prospectively. Keep all served forecasts unchanged. The evidence at +30 and +60 does not clear the [prespecified uncertainty checks](PROTOCOL.md).
+**Research recommendation.** Test +15 prospectively before any promotion decision. Keep all served forecasts unchanged. The evidence at +30 and +60 does not clear the [prespecified uncertainty checks](PROTOCOL.md).
 
 ## Matched confirmation results
 
-All four methods use the same 56 available Coast issue dates in late 2026. Compare the five-minute total centered on each target. Lower Brier and ranked probability scores are better. The two scores use the same design weights as Phase 57.
+All methods use the same 56 available Coast issue dates in late 2026. Compare the five-minute total centered on each target. Lower Brier and ranked probability scores are better. The two scores use the same design weights as Phase 57.
 
 | Lead | Rows | Wet | Selected inputs | Brier served → candidate | Ranked score served → candidate | Brier reduction |
 |---|---:|---:|---|---:|---:|---:|
@@ -21,6 +21,18 @@ All four methods use the same 56 available Coast issue dates in late 2026. Compa
 The +15 coverage-only refit scored 0.02756 Brier. Most of the gain over the deployed forecast comes from refitting for the five-minute target. Adding echo rank, persistence and current projected conditions improved that score to 0.02524. Coverage-only won +30 selection. A high current radar reading cannot justify assuming rain at every later lead.
 
 The intervals resample issue dates, so storms spanning several days may reduce effective independence. These retrospective dates have appeared in previous research. Check newly received storms and dry breaks before considering promotion. The experiment concerns the phone grid at Coast. The separate binary Coast champion uses the full-input benchmark.
+
+## Matched Phase 43 comparison
+
+After selecting the candidates, I added the frozen Phase 43 specialist as a reference. The replay matches archived coverage at every issue and lead and uses an hour of gauge history ending 20 minutes before issue. It scores all methods on identical rows. Intervals below cover the candidate minus Phase 43 wet-case ranked score, resampling whole storms. Six hours without rain or a gauge gap separates storms.
+
+| Lead | Phase 43 Brier | Phase 43 ranked score | Storms improved over Phase 43 | Paired 95% wet score difference |
+|---|---:|---:|---:|---:|
+| +15 | 0.02607 | 0.02198 | 4 of 6 | −0.0943 to −0.0416 |
+| +30 | 0.03341 | 0.02336 | 5 of 7 | −0.0373 to −0.0184 |
+| +60 | 0.05306 | 0.03105 | 5 of 6 | −0.0406 to −0.0154 |
+
+Only +15 beat Phase 43 on both overall metrics. For +15 the active-weather ranked scores were 0.08194 served, 0.06972 Phase 43 and 0.06026 selected. Mean rain risk on active dry cases rose from 1.40% served to 6.81% selected. This exceeds the roadmap's proposed one-point dry-risk allowance. No lead qualifies for deployment. The JSON includes class counts, threshold scores, event differences, observed and forecast rain frequencies, transitions and dry-day slices.
 
 ## Reproduction
 

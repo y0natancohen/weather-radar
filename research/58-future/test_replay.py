@@ -34,6 +34,16 @@ class ReplayTests(unittest.TestCase):
         mm[9] = np.nan
         np.testing.assert_array_equal(replay.storm_ids(mm, np.array([3,6,13,378])), [1,1,2,3])
 
+    def test_refit_checks_every_class_probability(self):
+        x = np.eye(2)
+        frozen = np.zeros((2,5))
+        fit = frozen.copy()
+        fit[1,3] = .0001
+        replay.check_refit(x, fit, frozen)
+        fit[1,3] = .01
+        with self.assertRaises(AssertionError):
+            replay.check_refit(x, fit, frozen)
+
     def test_check_rejects_score_and_decision_drift(self):
         replay.check_result({"score": [.1+1e-9]}, {"score": [.1]})
         with self.assertRaises(AssertionError):

@@ -136,7 +136,14 @@ def intervals(delta, weights, days):
     return np.quantile(estimates, [.025, .975], axis=0).T
 
 
-def evaluate(lead, issue, fields, weights, mm, start, references):
+def check_refit(x, refitted, frozen):
+    # L-BFGS can stop at different coefficients across BLAS builds. Bound the
+    # effect on every row and class before replaying the published fit.
+    np.testing.assert_allclose(softmax(x @ refitted, axis=1), softmax(x @ frozen, axis=1),
+                               atol=0.0005, rtol=0)
+
+
+def evaluate(lead, issue, fields, weights, mm, start, references, frozen=None):
     target = issue + lead - start
     classes = labels(mm, target)
     train, select, confirm = [mask & (classes >= 0) for mask in splits(issue, lead)]
@@ -151,6 +158,10 @@ def evaluate(lead, issue, fields, weights, mm, start, references):
     params = {}
     for name, x in inputs.items():
         b = fit(x[train], truth[train], weights[train])
+        if frozen is not None:
+            stored = np.asarray(frozen[name])
+            check_refit(x, b, stored)
+            b = stored
         forecasts[name] = softmax(x @ b, axis=1)
         params[name] = b.tolist()
     losses = {name: errors(q, truth) for name, q in forecasts.items()}
@@ -197,13 +208,17 @@ if __name__ == "__main__":
     dataset = data()
     issue, fields, _, mm, start = dataset
     references = reference_inputs(issue, fields, mm, start)
-    result = {"target_id": TARGET, "leads": {str(lead): evaluate(lead, *dataset, references) for lead in HORIZONS}}
+    path = HERE / "results.json"
+    expected = json.loads(path.read_bytes()) if args.check else None
+    result = {"target_id": TARGET, "leads": {}}
+    for lead in HORIZONS:
+        frozen = expected["leads"][str(lead)]["coefficients"] if args.check else None
+        result["leads"][str(lead)] = evaluate(lead, *dataset, references, frozen)
     result["equal_lead_confirmation"] = {
         name: np.mean([row["scores"][row["choice"] if name == "selected" else name]["confirmation"]
                        for row in result["leads"].values()], axis=0).tolist()
         for name in ("served", "phase43", "selected")}
-    path = HERE / "results.json"
     if args.check:
-        check_result(result, json.loads(path.read_bytes()))
+        check_result(result, expected)
     else:
         path.write_text(json.dumps(result, allow_nan=False, indent=2)+"\n")

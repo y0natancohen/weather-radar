@@ -36,6 +36,6 @@ Only +15 beat Phase 43 on both overall metrics. For +15 the active-weather ranke
 
 ## Reproduction
 
-Run `uv run --locked python research/58-future/replay.py`. The [results](results.json) contain the fitted coefficients, paired intervals and scores for every arm. Score pairs are Brier then normalized ranked probability score. The script writes only its research results.
+Run `uv run --locked python research/58-future/replay.py`. The [results](results.json) contain the fitted coefficients, paired intervals and scores for every arm. Score pairs are Brier then normalized ranked probability score. The script writes only its research results. With `--check` it verifies every refitted class probability to within 0.05 percentage points, then checks the published fit against all reported scores and choices without writing files.
 
 The projection archive contains one row per unique Phase 57 issue minute. Use the Phase 32 image inventory at issue −25, −20, −15 and −10 minutes. At the Coast pixel extract combined coverage, echo rank and persistence from Phase 05 at steps 2, 5, 8 and 14. Both most recent frames clear gives zero inputs. The first three feature columns match Phase 57. Only complete gauge windows count. No phone tags or coordinates enter the archive.

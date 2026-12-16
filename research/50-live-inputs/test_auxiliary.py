@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import io
 import tempfile
 import unittest
@@ -33,6 +35,13 @@ class AuxiliaryTest(unittest.TestCase):
                 ],
             },
         )
+
+    def test_invalid_values_cannot_be_clipped_to_dry(self):
+        for value in (True, False, float("nan"), float("inf"), "-inf"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                a.bounded(value, 1)
+        self.assertIsNone(a.bounded(None, 1))
+        self.assertEqual(a.bounded(0, 1), 0)
 
     def test_exact_receipt_times_delays_and_ineligible_revisions(self):
         t = self.issue

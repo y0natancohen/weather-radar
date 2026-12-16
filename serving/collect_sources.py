@@ -1,5 +1,7 @@
 """Collect receipt-timed weather observations for the five-minute forecast publishers."""
 
+from __future__ import annotations
+
 import argparse
 import hashlib
 import io
@@ -26,6 +28,8 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO / "research/38-forward"), str(REPO)]
 import live_gauge
 
+logger = logging.getLogger(__name__)
+
 IMS = "https://ims.gov.il"
 ISRAEL = ZoneInfo("Asia/Jerusalem")
 # The IMS map IDs for the two official gauges (82 and 83) share physical instruments.
@@ -38,18 +42,23 @@ STATIONS = {
 RADAR_PREFIX = "/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_"
 
 
-class ProviderError(RuntimeError):
-    def __init__(self, status, retry_at=None):
-        super().__init__(f"Provider HTTP {status}")
+class CollectionError(RuntimeError):
+    """Expected provider and scheduling failures that the poller can retry."""
+
+
+class ProviderError(CollectionError):
+    def __init__(self, status, retry_at=None, *, invalid_retry=False):
+        super().__init__(f"Provider HTTP {status}" + (" (invalid Retry-After)" if invalid_retry else ""))
+        self.invalid_retry = invalid_retry
         self.status = status
         self.retry_at = retry_at
 
 
-class Deferred(Exception):
+class Deferred(CollectionError):
     """Work remains due on a later tick after a shared deadline or provider cooldown."""
 
 
-class DataUnavailable(RuntimeError):
+class DataUnavailable(CollectionError):
     """A valid feed has not supplied the requested observation yet."""
 
 
@@ -57,11 +66,22 @@ def retry_time(value, now):
     if value is None:
         return None
     if value.isdecimal():
-        return now + int(value)
+        seconds = int(value)
+        if seconds > 2**63 - now - 16:
+            raise ValueError("Retry-After delay exceeds storage range")
+        return now + seconds
     try:
         return int(parsedate_to_datetime(value).timestamp())
-    except (ValueError, OverflowError, TypeError):
-        return None
+    except (ValueError, OverflowError, TypeError) as exc:
+        raise ValueError("Invalid Retry-After header") from exc
+
+
+def http_failure(status: int, header: str | None, now: int) -> ProviderError:
+    try:
+        return ProviderError(status, retry_time(header, now))
+    except ValueError:
+        # Preserve the HTTP status so a malformed header cannot bypass provider cooldown.
+        return ProviderError(status, invalid_retry=True)
 
 
 def download(url, timeout=15):
@@ -82,7 +102,7 @@ def download(url, timeout=15):
         code = int(status.split()[1])
         headers = {k.lower(): v.strip() for k, v in (line.split(":", 1) for line in lines if ":" in line)}
         if not 200 <= code < 300:
-            raise ProviderError(code, retry_time(headers.get("retry-after"), int(time.time())))
+            raise http_failure(code, headers.get("retry-after"), int(time.time()))
         return response.stdout, headers
 
 
@@ -171,7 +191,7 @@ def collect_radar(store, now, get):
             except FileNotFoundError:
                 validated[digest] = False
             if not validated[digest]:
-                logging.warning("Reacquiring missing or corrupt IMS radar tile %s", digest)
+                logger.warning("Reacquiring missing or corrupt IMS radar tile %s", digest)
         if validated[digest]:
             cached.add(record.observed)
     wanted = set(range(start, end + 1, 300)) - cached
@@ -202,13 +222,13 @@ def collect_radar(store, now, get):
             if exc.status != 404:
                 raise
             invalid.append(stamp)
-            logging.warning("Published IMS frame %d is not downloadable yet", stamp)
+            logger.warning("Published IMS frame %d is not downloadable yet", stamp)
             continue
         try:
             validate_frame(body)
         except (OSError, ValueError) as exc:
             invalid.append(stamp)
-            logging.error("Unsupported radar frame %d: %s", stamp, type(exc).__name__)
+            logger.error("Unsupported radar frame %d: %s", stamp, type(exc).__name__)
             continue
         store.tile("radar", "ims", stamp, body)
     if invalid or not available:
@@ -264,38 +284,42 @@ def run_tick(root, sources, *, get=download, clock=time.time):
         errors = 0
         for name in names:
             now = int(clock())
-            if now >= started + 50:
-                break
             state = store.poll(name)
             host = "provider:" + providers[name]
             cooldown = store.poll(host)
             if ((state and state["next_due"] > now) or (cooldown and cooldown["next_due"] > now)):
                 continue
             previous = state["last_success"] if state else None
+            if now >= started + 50:
+                store.set_poll(name, now + 60, (state["failures"] if state else 0) + 1,
+                               previous, "Acquisition deadline exceeded")
+                logger.error("%s missed the acquisition deadline", name)
+                errors += 1
+                continue
             # Reserve the final two GiB for core forecasts and the host operating system.
             if (name == "municipal" or name not in INTERVALS) and shutil.disk_usage(root).free < 2 * 1024**3:
                 store.set_poll(name, now + 600, 0, previous, "Low disk space")
-                logging.error("%s deferred: less than two GiB free", name)
+                logger.error("%s deferred: less than two GiB free", name)
                 errors += 1
                 continue
             requests = 0
             bytes_received = 0
 
-            def request(url, timeout=15, *, transport=None):
+            def request(url, timeout=15, *, transport=None, host=host):
                 nonlocal requests, bytes_received
                 current = int(clock())
                 gate = store.poll(host)
                 if gate and gate["next_due"] > current:
-                    raise Deferred
+                    raise Deferred("Provider cooldown")
                 remaining = started + 55 - current
                 if remaining <= 0:
-                    raise Deferred
+                    raise Deferred("Acquisition deadline exceeded")
                 requests += 1
                 try:
                     body, headers = (transport or get)(url, timeout=min(timeout, remaining))
                 except HTTPError as exc:
-                    retry = retry_time(exc.headers.get("Retry-After"), int(clock()))
-                    raise ProviderError(exc.code, retry) from None
+                    retry = exc.headers.get("Retry-After") if exc.headers else None
+                    raise http_failure(exc.code, retry, int(clock())) from None
                 bytes_received += len(body)
                 return body, headers
 
@@ -304,10 +328,7 @@ def run_tick(root, sources, *, get=download, clock=time.time):
                     count = collect_core(name, store, now, request, state)
                 else:
                     count = optional.collect(name, store, now, request)
-            except Deferred:
-                logging.info("%s deferred until provider or tick budget permits acquisition", name)
-                continue
-            except (ProviderError, ConnectionError, TimeoutError, DataUnavailable, KeyError, ValueError, OSError) as exc:
+            except (CollectionError, KeyError, ValueError, OSError) as exc:
                 failed = int(clock())
                 failures = (state["failures"] if state else 0) + 1
                 delay = min(1800, 60 * 2 ** min(5, failures - 1))
@@ -327,17 +348,23 @@ def run_tick(root, sources, *, get=download, clock=time.time):
                         delay = until - failed
                 if isinstance(exc, (KeyError, ValueError)):
                     delay = 900
-                message = str(exc) if isinstance(exc, (ProviderError, ConnectionError, DataUnavailable)) else type(exc).__name__
+                if isinstance(exc, CollectionError) or (
+                    optional is not None and isinstance(exc, optional.PartialCoverage)
+                ):
+                    message = str(exc)
+                else:
+                    # Provider payloads, paths and URLs can contain credentials.
+                    message = type(exc).__name__
                 jitter = random.randint(0, 15) if delay > 60 else 0
                 store.set_poll(name, failed + delay + jitter, failures, previous, message)
-                logging.error("%s: %s; next retry in %ds", name, message, delay + jitter)
+                logger.error("%s: %s; next retry in %ds", name, message, delay + jitter)
                 errors += 1
             else:
                 success = int(clock())
                 interval = intervals[name]
                 due = (success // interval + 1) * interval
                 store.set_poll(name, due, 0, success, None)
-                logging.info("%s count=%s requests=%d bytes=%d elapsed=%ds", name, count, requests, bytes_received, success - now)
+                logger.info("%s count=%s requests=%d bytes=%d elapsed=%ds", name, count, requests, bytes_received, success - now)
         return errors
 
     # IMS radar and station traffic have independent slots. Optional providers share a third slot.
@@ -349,6 +376,9 @@ def run_tick(root, sources, *, get=download, clock=time.time):
     ]
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = [pool.submit(lane, names) for names in lanes if names]
+        unexpected = [exc for job in results if (exc := job.exception()) is not None]
+        if unexpected:
+            raise BaseExceptionGroup("Unexpected collector failures", unexpected)
         return sum(job.result() for job in results)
 
 

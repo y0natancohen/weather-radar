@@ -1,13 +1,15 @@
 """Collect auxiliary weather products prospectively, independent of forecast issuance."""
 
+from __future__ import annotations
+
 import csv
 import http.client
 import io
 import json
 import math
 import os
-from bisect import bisect_left
 import re
+from bisect import bisect_left
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
@@ -15,7 +17,6 @@ from urllib.parse import urlencode, urlsplit
 from zoneinfo import ZoneInfo
 
 from PIL import Image
-
 from source_store import Record
 
 INTERVALS = {"metar": 600, "infrared": 600, "gfs": 3600, "sounding": 1800}
@@ -35,6 +36,13 @@ for station in PWS_STATIONS:
 GFS_UNITS = dict(zip(VARIABLES, ("mm", "%", "km/h", "J/kg", "%"), strict=True))
 
 
+class PartialCoverage(ValueError):
+    def __init__(self, missing_hours: int, saved: int):
+        self.missing_hours = missing_hours
+        self.saved = saved
+        super().__init__(f"GFS omitted {missing_hours} empty location-hours, saved {saved} revisions")
+
+
 def api(host, path, **params):
     return "https://" + host + path + "?" + urlencode(params)
 
@@ -42,22 +50,37 @@ def api(host, path, **params):
 def number(value):
     if value is None:
         return None
-    if isinstance(value, bool):
-        raise ValueError("Boolean weather measurement")
+    if type(value) not in (int, float, str):
+        raise ValueError("Invalid weather measurement")
     value = float(value)
     if not math.isfinite(value):
         raise ValueError("Nonfinite weather field")
     return value
 
 
+def observed_cavok(raw: str) -> bool:
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError("Invalid METAR observation")
+    # Only the observation describes current conditions. Match the benchmark's trend boundary.
+    observation = re.split(r"\b(?:TEMPO|BECMG|NOSIG|RMK|PROB30|PROB40|FM[0-9]{4,6})\b", raw)[0].split()
+    return "LLBG" in observation and "CAVOK" in observation
+
+
 def airport(store, now, download):
     body, _ = download(api(PROVIDERS["metar"], "/api/data/metar", ids="LLBG", format="json", hours=2))
-    if not body:
-        return 0
-    observations = sorted(json.loads(body), key=lambda r: r["receiptTime"])
+    observations = json.loads(body) if body else []
+    if not isinstance(observations, list) or not observations:
+        raise ValueError("No airport observations")
+    for row in observations:
+        if not isinstance(row, dict) or not {"icaoId", "obsTime", "receiptTime", "rawOb"} <= row.keys():
+            raise ValueError("Invalid METAR record")
+        if type(row["obsTime"]) is not int or not isinstance(row["receiptTime"], str):
+            raise ValueError("Invalid METAR timestamps")
+        datetime.fromisoformat(row["receiptTime"])
+    observations.sort(key=lambda r: r["receiptTime"])
     reports = {}
     for r in observations:
-        stamp = int(r["obsTime"])
+        stamp = r["obsTime"]
         if r["icaoId"] != "LLBG" or stamp > now + 60:
             raise ValueError("Unexpected airport observation")
         temp, dew = number(r.get("temp")), number(r.get("dewp"))
@@ -66,10 +89,13 @@ def airport(store, now, download):
             rh = min(100., 100 * math.exp(17.625 * dew / (243.04 + dew) - 17.625 * temp / (243.04 + temp)))
         vis = r.get("visib")
         wx = r.get("wxString")
+        if wx is not None and not isinstance(wx, str):
+            raise ValueError("Invalid METAR weather code")
         reports[stamp] = Record("LLBG", stamp, dict(
             vsby=number(str(vis).rstrip("+")) if vis is not None else None,
             visibility_lower_bound=str(vis).endswith("+"), relh=rh, sknt=number(r.get("wspd")),
             rain=int("RA" in wx or "DZ" in wx) if wx else None,
+            observed_cavok=observed_cavok(r["rawOb"]),
             raw=r["rawOb"], provider_receipt=r["receiptTime"]))
     return store.put("metar", reports.values())
 
@@ -110,16 +136,35 @@ def gfs(store, now, download):
               cell_selection="nearest", timezone="GMT")
     body, _ = download(url)
     results = json.loads(body)
+    if not isinstance(results, list) or len(results) != 2:
+        raise ValueError("Expected both GFS locations")
     records = []
+    missing_hours = 0
     for (point, target_lon), result in zip((("onshore", 34.78), ("offshore", 34.40)), results, strict=True):
+        if not isinstance(result, dict) or not all(
+            isinstance(result[k], dict) for k in ("hourly_units", "hourly")
+        ):
+            raise ValueError("Invalid GFS location")
+        if any(
+            type(result[k]) not in (int, float) or not math.isfinite(result[k])
+            for k in ("latitude", "longitude", "utc_offset_seconds")
+        ):
+            raise ValueError("Invalid GFS coordinates or timezone")
         if abs(result["latitude"]-32.08) > .2 or abs(result["longitude"]-target_lon) > .2 or result["utc_offset_seconds"]:
             raise ValueError("Unexpected GFS location or timezone")
         units = result["hourly_units"]
         if units["time"] != "iso8601" or any(units[v + "_previous_day1"] != GFS_UNITS[v] for v in VARIABLES):
             raise ValueError("Unexpected GFS units")
         hourly = result["hourly"]
+        if any(not isinstance(hourly[k], list) for k in ("time", *fields)):
+            raise ValueError("Invalid GFS hourly arrays")
+        if not hourly["time"]:
+            raise ValueError("Empty GFS location")
         prior_stamp = -1
+        usable = False
         for label, *values in zip(hourly["time"], *(hourly[k] for k in fields), strict=True):
+            if not isinstance(label, str):
+                raise ValueError("Invalid GFS valid time")
             moment = datetime.fromisoformat(label)
             if moment.tzinfo is not None or moment.minute or moment.second or moment.microsecond or not start <= moment.date() <= end:
                 raise ValueError("Unexpected GFS valid time")
@@ -127,12 +172,20 @@ def gfs(store, now, download):
             if stamp <= prior_stamp:
                 raise ValueError("Unordered GFS valid times")
             prior_stamp = stamp
+            # A null forecast must not supersede the last usable revision for this hour.
+            if all(value is None for value in values):
+                missing_hours += 1
+                continue
+            usable = True
             records.append(Record(point, stamp, dict(model="gfs_seamless", previous_day=1,
                 latitude=result["latitude"], longitude=result["longitude"], units=result["hourly_units"],
                 fields=dict(zip(VARIABLES, map(number, values), strict=True)))))
-    if not records:
-        raise ValueError("Empty GFS forecast")
-    return store.put("gfs", records)
+        if not usable:
+            raise ValueError("GFS location has no measurements")
+    saved = store.put("gfs", records)
+    if missing_hours:
+        raise PartialCoverage(missing_hours, saved)
+    return saved
 
 
 def sounding(store, now, download):

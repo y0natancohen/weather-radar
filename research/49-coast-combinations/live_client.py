@@ -1,16 +1,18 @@
 """Issue the Tel Aviv Coast forecast from fresh IMS station observations and four radar scans."""
 
+from __future__ import annotations
+
 import argparse
 import fcntl
-from urllib.error import URLError
 import hashlib
 import json
+import logging
 import os
 import subprocess
 import sys
 import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -23,10 +25,13 @@ from live_gauge import fetch as minute_gauge
 from panel import blank, minute
 from radar_panel import extract, initialize
 from sources import IDS, SITES
+
 from serving.source_store import SourceStore
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "51-coast-aux-replay"))
 from challenger import production_forecast
+
+logger = logging.getLogger(__name__)
 
 MODEL = "coast_learned_eight_group_blend"
 ENDPOINT = "http://127.0.0.1:8766/predict/coast"
@@ -51,17 +56,31 @@ def download(url):
     )
 
 
+def check_acquisition(*jobs: Future) -> None:
+    failures = [error for job in jobs if (error := job.exception()) is not None]
+    if len(failures) == 1:
+        raise failures[0]
+    if failures:
+        raise BaseExceptionGroup("Concurrent Coast input failures", failures)
+
+
 def station_rows(start, end):
     lo = datetime.fromtimestamp(start * 60, WINTER).replace(minute=0)
     hi = datetime.fromtimestamp(end * 60, WINTER).replace(minute=0) + timedelta(hours=1)
 
     def fetch(ids, channels):
         url = f"https://ims.gov.il/en/envista_station_all_data_time_range/{ids}/{channels}/{lo:%Y%m%d%H%M}/{hi:%Y%m%d%H%M}/1/W/C/M/W"
-        return json.loads(download(url))["data"]["records"]
+        records = json.loads(download(url))["data"]["records"]
+        if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
+            raise ValueError("Invalid IMS station response")
+        if any(row["sid"] not in ids.split("&") for row in records):
+            raise ValueError("Unexpected IMS station")
+        return records
 
     with ThreadPoolExecutor(2) as pool:
         a = pool.submit(fetch, "275", "Rain&RH&WS&WD&TD")
         b = pool.submit(fetch, "178&54&124&46", "Rain&WS&WD&RH&BP")
+        check_acquisition(a, b)
         return a.result() + b.result()
 
 
@@ -82,18 +101,27 @@ def observation_panel(issue, first, rows, readings):
         "upper": blank((n, 5)),
         "gfs": blank((n, 10)),
     }
+    seen = {}
     for row in rows:
         t = minute(row["date_for_sort"])
-        if not first <= t <= issue - 30 or t % 5:
+        if not first <= t <= issue - 30:
             continue
+        if t % 5:
+            raise ValueError("Off-cadence IMS station observation")
         i = (t - first) // 5
         j = sites.index(IDS[row["sid"]])
         for field in ("Rain", *SURFACE):
             if row.get(field) in (None, "", "-"):
                 continue
+            if isinstance(row[field], bool):
+                raise TypeError("Boolean IMS station reading")
             v = float(row[field])
             if not np.isfinite(v) or (field == "Rain" and not 0 <= v <= 200):
                 raise ValueError("Invalid IMS station reading")
+            key = (i, j, field)
+            if key in seen and seen[key] != v:
+                raise ValueError("Conflicting IMS station readings")
+            seen[key] = v
             if field == "Rain":
                 if j == 0:
                     data["coarse_coast"][i] = v
@@ -126,7 +154,9 @@ def radar_inputs(issue, folder):
         return path
 
     with ThreadPoolExecutor(4) as pool:
-        paths = list(pool.map(scan, OFFSETS))
+        scans = [pool.submit(scan, age) for age in OFFSETS]
+        check_acquisition(*scans)
+        paths = [job.result() for job in scans]
     return radar_fields(issue, paths)
 
 
@@ -150,6 +180,7 @@ def fetch_inputs(issue, first, folder):
         stations = pool.submit(station_rows, first, issue - 30)
         coast = pool.submit(minute_gauge, first - 4, issue - 20, downloader=download)
         radar = pool.submit(radar_inputs, issue, folder)
+        check_acquisition(stations, coast, radar)
         readings, _ = coast.result()
         data = observation_panel(issue, first, stations.result(), readings)
         projections, scans = radar.result()
@@ -164,6 +195,8 @@ def cached_inputs(issue, first, store):
         for r in store.rows("coast_minute", (first - 4) * 60, cutoff - 1200, cutoff)
         if r.key == "299"
     }
+    if any(type(v) not in (int, float) or not np.isfinite(v) or v < 0 for v in readings.values()):
+        raise ValueError("Invalid cached Coast minute gauge reading")
     if not rows or not readings:
         raise ValueError("Coast station observations unavailable at issue time")
     times = [(issue - offset) * 60 for offset in OFFSETS]
@@ -219,15 +252,33 @@ def issue_forecast(issue, endpoint, folder, store=None):
             or reply["station"] != "coast"
             or reply["lead_minutes"] != h
             or reply["correction_applied"] != slot["active"]
+            or type(reply["wet_probability"]) not in (float, int)
             or not 0 <= reply["wet_probability"] <= 1
         ):
             raise ValueError("Unexpected Coast champion response")
         leads.append(dict(reply, active=slot["active"], request=slot))
     donor = np.flatnonzero(np.isfinite(data["rain"][:, net.sites.index("kfar")]))
+    latest = (first + 5 * int(donor[-1])) * 60 if len(donor) else None
+    missing_minutes = sum(t not in readings for t in range(issue - 79, issue - 19))
+    gaps = []
+    if missing_minutes:
+        gaps.append("coast_hour_incomplete")
+    if any(not row["request"]["subsets"]["kfar_peers"] for row in leads):
+        if latest is None:
+            gaps.append("kfar_missing")
+        elif latest < (issue - 30) * 60:
+            gaps.append("kfar_late")
+        else:
+            gaps.append("kfar_history_incomplete")
+    if any(not row["request"]["subsets"]["without_coast_surface"] for row in leads):
+        gaps.append("surface_missing")
     return {
-        "kfar_latest_observed": (first + 5 * int(donor[-1])) * 60
-        if len(donor)
-        else None,
+        "input_health": {
+            "gaps": gaps,
+            "coast_missing_minutes": missing_minutes,
+            "kfar_age_seconds": issue * 60 - latest if latest is not None else None,
+        },
+        "kfar_latest_observed": latest,
         **({"inputs": manifest} if manifest else {}),
         "issue_time": issue * 60,
         "station": "coast",
@@ -261,13 +312,18 @@ def publish(path, endpoint, source_cache, auxiliary_cache=None):
         try:
             with tempfile.TemporaryDirectory() as folder:
                 forecast = issue_forecast(issue, endpoint, Path(folder), store)
-        except (FileNotFoundError, ValueError, URLError, TimeoutError) as exc:
+            if auxiliary_cache is not None:
+                forecast = production_forecast(forecast, auxiliary_cache)
+        except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
             if store is not None:
                 reason = "missing_radar" if isinstance(exc, FileNotFoundError) else type(exc).__name__
                 store.record_skip("coast", issue * 60, reason)
             raise
-        if auxiliary_cache is not None:
-            forecast = production_forecast(forecast, auxiliary_cache)
+        health = forecast["input_health"]
+        unused = health.get("zero_weight", [])
+        affecting = [gap for gap in health["gaps"] if gap not in unused]
+        if affecting:
+            logger.warning("Coast issue=%d incomplete inputs=%s", issue * 60, affecting)
         forecast["published_at"] = int(time.time())
         if forecast["published_at"] >= issue * 60 + 300:
             if store is not None:
@@ -292,6 +348,7 @@ def publish(path, endpoint, source_cache, auxiliary_cache=None):
                     k: len(v) for k, v in forecast["subset_fields"].items()
                 },
                 "model": forecast["model"],
+                "input_gaps": forecast["input_health"]["gaps"] if "input_health" in forecast else None,
             }
         )
     )

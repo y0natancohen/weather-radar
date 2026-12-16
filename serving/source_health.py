@@ -6,6 +6,8 @@ python serving/source_health.py verify --destination /backup/weather
 python serving/source_health.py restore --destination /backup/weather --target /data/restored
 """
 
+from __future__ import annotations
+
 import argparse
 import hashlib
 import json
@@ -101,6 +103,8 @@ def window_report(db, start, end):
             ready["coast"].add(issue)
     products = {}
     production = {}
+    gaps = Counter()
+    tracked = 0
     for product, eligible in ready.items():
         published = {}
         for issue, payload in db.execute(
@@ -130,15 +134,23 @@ def window_report(db, start, end):
             "SELECT issued,payload FROM issue WHERE product=? AND issued BETWEEN ? AND ?",
             ("production_" + product, start, end),
         ):
-            first_seen = json.loads(zlib.decompress(payload))["archived_at"]
+            snapshot = json.loads(zlib.decompress(payload))
+            first_seen = snapshot["archived_at"]
             if first_seen <= end:
                 seen[issue] = first_seen
+                if product == "coast" and "input_health" in snapshot:
+                    tracked += 1
+                    gaps.update(set(snapshot["input_health"]["gaps"]))
         # The observer runs after publication. Its receipt lag gives an upper bound.
         production[product] = dict(
             scheduled=len(schedule), observed=len(seen), common_with_candidate=len(seen.keys() & published.keys()),
             production_only=len(seen.keys() - published.keys()), candidate_only=len(published.keys() - seen.keys()),
             first_seen_lag_p95_seconds=percentile([ts - issue for issue, ts in seen.items()], .95),
         )
+    production["coast"]["input_health"] = {
+        "tracked": tracked, "untracked": production["coast"]["observed"] - tracked,
+        "issues_with_gap": dict(gaps),
+    }
     return dict(start_utc_epoch=start, end_utc_epoch=end, sources=sources, products=products,
                 production_observer=production, radar_quartet=dict(
                     on_time=len(ready["grid"]), complete_only_after_issue=postissue,

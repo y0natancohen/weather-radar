@@ -88,6 +88,8 @@ def forecast(snapshot, location, place, now):
     for row in snapshot["leads"]:
         lead = row["minutes"]
         shares = row["wet_shares"]
+        if shares and isinstance(shares[0], list):
+            shares = shares[y][x]
         wet = row["wet_probability"][y][x]
         if (row["target_time"] != issue+lead*60 or row["experimental"] is not (lead != 15)
                 or len(shares) != 4 or not all(0 <= s <= 1 for s in shares)

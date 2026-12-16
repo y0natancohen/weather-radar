@@ -100,7 +100,14 @@ function renderGrid(data, now) {
     const labels = element("div", undefined, "row-label");
     const targetTime = element("time", row.lead_minutes === 0 && !stale ? "Now" : localTime(row.target_at, now), "clock");
     targetTime.dateTime = row.target_at;
+    if (row.lead_minutes === 0) {
+      targetTime.append(element("span", " ±2 min", "lead"));
+      targetTime.title = "Five minutes centered on the issue time";
+    }
     labels.append(targetTime);
+    const dry = row.probabilities[0];
+    const chance = displayPercentages([dry, 1 - dry])[1];
+    labels.append(element("span", chance + " rain", "lead"));
     if (row.lead_minutes > 0 && new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
     panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);

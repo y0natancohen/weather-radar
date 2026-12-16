@@ -24,6 +24,15 @@ function setup(failedReads: string[] = []) {
   return {request, forecast, data};
 }
 
+test("Now uses the selected cell's rain intensity distribution", async () => {
+  const {data, forecast} = setup();
+  const now = {...grid.leads[0], wet_shares: [[[0, 0, 0.25, 0.75]]], wet_probability: [[0.75]]};
+  data.set("grid", {...grid, leads: [now, ...grid.leads.slice(1)]});
+  const result = await (await forecast()).json();
+  expect(result.grid.forecasts[0].probabilities).toEqual([0.25, 0, 0, 0.1875, 0.5625]);
+  expect(result.grid.forecasts[1].probabilities).toEqual([0.8, 0.05, 0.05, 0.05, 0.05]);
+});
+
 test("city forecast and outside-coverage requests preserve independent products", async () => {
   const {forecast} = setup();
   const inside = await (await forecast()).json();

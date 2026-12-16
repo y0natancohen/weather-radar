@@ -170,6 +170,8 @@ test("phone forecast shows its issue time and colors the page from the current g
   expect(getElementById("issue").dateTime).toBe(issue);
   expect(getElementById("result").hidden).toBe(false);
   const [now, next] = getElementById("chart").children;
+  expect(now.children[0].children[1].textContent).toBe("0% rain");
+  expect(next.children[0].children[1].textContent).toBe("<1% rain");
   expect(now.children[1].children[0].title).toBe("100% dry");
   expect(next.children[1].children[0].title).toBe(">99% dry");
   expect(next.children[1].attributes["aria-label"]).toContain("Very light <1%");

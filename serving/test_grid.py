@@ -29,11 +29,16 @@ class GridTest(unittest.TestCase):
         import champion
         self.assertEqual(now["target_time"], result["issue_time"])
         fields = grid.live.features(self.frames, (2,))
-        point = (0, xy[0]+2, xy[1]+2)
-        wet, shares = grid.nowcast.predict(*(fields[name][point].astype(float)
-                                            for name in ("combined", "rank", "persistence")))
-        self.assertAlmostEqual(now["wet_probability"][xy[0]][xy[1]], wet)
-        grid.np.testing.assert_allclose(now["wet_shares"][xy[0]][xy[1]], shares)
+        coverage, rank, persistence = (fields[key][0, 2:-2, 2:-2].astype(float)
+                                       for key in ("combined", "rank", "persistence"))
+        self.assertTrue(((rank > 0) & (persistence > 0)).any())
+        intercept, growth_weight, rank_weight, prior_weight = grid.nowcast.coefficients()
+        scores = grid.np.exp(intercept + grid.np.sqrt(coverage[..., None])*growth_weight
+                             + rank[..., None]*rank_weight + persistence[..., None]*prior_weight)
+        probabilities = scores / scores.sum(axis=-1, keepdims=True)
+        wet = grid.np.asarray(now["wet_probability"])
+        grid.np.testing.assert_allclose(1-wet, probabilities[..., 0], atol=1e-12)
+        grid.np.testing.assert_allclose(wet[..., None]*now["wet_shares"], probabilities[..., 1:], atol=1e-12)
         ref = champion.predict(champion.load_model(), grid.live.radar_values(self.frames, {"coast":grid.live.COAST})["coast"][0])
         q = lead15["wet_probability"][xy[0]][xy[1]]
         actual = [1-q] + [q*s for s in lead15["wet_shares"]]

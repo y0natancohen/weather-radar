@@ -10,6 +10,10 @@ from contextlib import closing
 from pathlib import Path
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rain_target import TARGET, observed
+
+
 def export(path):
     stamp = int(time.time())
     with closing(sqlite3.connect("file:" + str(path) + "?mode=ro", uri=True)) as db:
@@ -56,7 +60,7 @@ def export(path):
         final_labels = {}
         days = sorted(
             {
-                (issue + (lead + 5) * 60) // 86400
+                (issue + (lead + 2) * 60) // 86400
                 for issue in production
                 for lead in (15, 30, 60)
             }
@@ -71,17 +75,18 @@ def export(path):
                     "SELECT observed,value FROM revision WHERE id IN "
                     "(SELECT MAX(id) FROM revision WHERE source='coast_minute' AND key='299' "
                     "AND received<=? AND observed BETWEEN ? AND ? GROUP BY observed)",
-                    (freeze, day * 86400 - 540, (day + 1) * 86400 - 1),
+                    (freeze, day * 86400 - 240, (day + 1) * 86400 - 1),
                 )
             }
             for t in production:
                 for h in (15, 30, 60):
-                    end = t + (h + 5) * 60
+                    end = t + (h + 2) * 60
                     if end // 86400 == day:
-                        samples = [frozen.get(m) for m in range(end - 540, end + 1, 60)]
-                        if None not in samples:
-                            final_labels[f"{t}/{h}"] = int(any(v > 0 for v in samples))
+                        label = observed(frozen, t + h*60, unit=60)
+                        if label is not None:
+                            final_labels[f"{t}/{h}"] = int(label > 0)
     return {
+        "target_id": TARGET,
         "as_of": stamp,
         "production": production,
         "features": features,

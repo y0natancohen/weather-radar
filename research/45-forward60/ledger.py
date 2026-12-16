@@ -6,8 +6,12 @@ import math
 from pathlib import Path
 import random
 import sqlite3
+import sys
 import time
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rain_target import TARGET, observed
 
 LEADS = (15, 30, 60)
 ARMS = ("reference", "candidate")
@@ -177,7 +181,7 @@ def _settle(db, target, value, receipt, now, echo):
 
 def settle(db, target, label, receipt, now=None):
     if type(label) is not int or not 0<=label<=4:
-        raise ValueError("Invalid ten-minute peak class")
+        raise ValueError("Invalid rainfall class")
     return _settle(db, target, label, receipt, now, False)
 
 
@@ -276,10 +280,17 @@ def summary(db, start=None, end=None):
     with db:
         db.execute("BEGIN")
         matched_targets, unmatched_targets = set(), set()
-        rows = db.execute("""SELECT i.payload,t.lead,t.target,o.label FROM peak_targets t
+        rows = db.execute("""SELECT i.payload,t.lead,t.target,o.receipt FROM peak_targets t
           JOIN peak_issue i ON i.slot=t.slot LEFT JOIN peak_outcome o ON o.target=t.target
           WHERE i.slot>=? AND i.slot<? ORDER BY t.slot,t.lead""",(start,end))
-        for body,h,target,y in rows:
+        for body,h,target,receipt in rows:
+            y = None
+            if receipt is not None:
+                evidence = json.loads(receipt)
+                readings = dict(enumerate(evidence["mm"], evidence["first_minute"]))
+                y = observed(readings, target//60)
+                if y is None:
+                    raise ValueError("Incomplete gauge receipt")
             (unmatched_targets if y is None else matched_targets).add(target)
             payload = json.loads(body)
             key = tuple(payload["models"][a] for a in ARMS)
@@ -294,6 +305,6 @@ def summary(db, start=None, end=None):
                             leads={str(h):_lead_summary(l[h]) for h in LEADS},
                             motion60={name:_lead_summary(rows) for name,rows in motion[k].items()})
                        for k,l in groups.items()]
-        return dict(issues=sum(len(l[LEADS[0]]) for l in groups.values()),
+        return dict(target_id=TARGET, issues=sum(len(l[LEADS[0]]) for l in groups.values()),
                     pending_targets=len(unmatched_targets), settled_targets=len(matched_targets),
                     comparisons=comparisons, echo60=_echo_summary(db,start,end))

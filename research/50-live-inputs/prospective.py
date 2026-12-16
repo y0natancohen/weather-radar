@@ -16,8 +16,9 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "serving"))
+sys.path[:0] = [str(ROOT / "serving"), str(ROOT / "research")]
 from source_store import SourceStore
+from rain_target import TARGET, observed
 
 PROTOCOL = 1
 DAY = 86400
@@ -126,7 +127,7 @@ class Labels:
         self.by_day = {}
 
     def at(self, site, issue, lead):
-        end = issue + (lead + 5) * 60
+        end = issue + (lead + (2 if site == COAST else 5)) * 60
         freeze = label_freeze(end)
         if freeze > self.as_of:
             return None
@@ -134,6 +135,9 @@ class Labels:
         if day not in self.by_day:
             self.by_day = {d: h for d, h in self.by_day.items() if d >= day-DAY}
             self.by_day[day] = rain_history(self.store, day-600, day+DAY-1, freeze)
+        if site == COAST:
+            label = observed(self.by_day[day][site], issue + lead*60, unit=60)
+            return None if label is None else int(label > 0)
         return wet_window(self.by_day[day], site, end)
 
 
@@ -288,7 +292,8 @@ def score(store, model, start, end, now):
                     if common and y is not None:
                         for role, other in (("inference", (0,1)), ("labels", (1,0)), ("both", (1,1))):
                             delta = (y - probs[0,0])**2 - (y - probs[other])**2
-                            block = comparisons[(mode, role)].setdefault(issue//DAY, [0., 0, 0])
+                            target_id = TARGET if site == COAST else "auxiliary_10m"
+                            block = comparisons[(target_id, mode, role)].setdefault(issue//DAY, [0., 0, 0])
                             block[0] += delta
                             block[1] += 1
                             block[2] += y
@@ -343,12 +348,12 @@ def score(store, model, start, end, now):
             calibration=[dict(bin_low=b/5, n=v["n"], forecast=v["p"]/v["n"], observed=v["y"]/v["n"])
                          for b, v in sorted(bins[name].items())])
     paired = {}
-    for (mode, role), blocks in comparisons.items():
+    for (target_id, mode, role), blocks in comparisons.items():
         n = sum(day[1] for day in blocks.values())
-        paired[mode + "/" + role] = dict(paired=n, wet=sum(day[2] for day in blocks.values()), days=len(blocks),
+        paired.setdefault(target_id, {})[mode + "/" + role] = dict(paired=n, wet=sum(day[2] for day in blocks.values()), days=len(blocks),
                                          pooled_improvement=sum(day[0] for day in blocks.values()) / n,
                                          improvement_95pct_utc_day_bootstrap=day_interval(blocks))
-    return dict(protocol=PROTOCOL, run=run, start=start, end=end, as_of=int(now), common_case_role_gains=paired,
+    return dict(coast_target_id=TARGET, protocol=PROTOCOL, run=run, start=start, end=end, as_of=int(now), common_case_role_gains=paired,
                 scheduled_slots=slots, archived_shadow_slots=saved_slots, by_station_mode_roles_lead=report)
 
 

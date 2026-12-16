@@ -1,5 +1,7 @@
 # Tel Aviv rain nowcast
 
+Current evaluations and champion decisions use [five-minute rain totals](RESEARCH_GUIDE.md#what-counts-as-truth). Historical model descriptions below retain their original targets.
+
 A five-minute CLI and a prospective test for the probability of rain at a **specific timestamp 15 minutes ahead**. The five-class champion converts motion-adjusted radar coverage at a location into a probability of measurable rain and splits the wet probability among four intensities. The challenger adjusts this distribution with radar and delayed gauge observations. Both report dry, very light, light, moderate and heavy rain as percentages. IMS Tel Aviv Coast provides the verification gauge.
 
 The official binary champion for **Tel Aviv Coast at +15, +30 and +60 minutes** uses the phase 43 reference and its frozen all-source correction. Use the Coast inference route for the probability of measurable rain in the ten-minute target window. [Serving contract](serving/README.md)

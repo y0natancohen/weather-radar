@@ -1,20 +1,20 @@
 # Tel Aviv Coast model comparison
 
-Use `v1-preview` to compare binary rain probabilities at 15, 30 and 60 minutes. Each model gets the same input snapshots. The comparison reports one Brier score per model, averaged equally over the three leads. A strictly lower score earns **BETTER**. The verdict applies to the recovered weather in this version.
+Use `v2-centered` to compare binary rain probabilities at 15, 30 and 60 minutes. Each model gets the same input snapshots. The comparison reports one Brier score per model, averaged equally over the three leads. A strictly lower score earns **BETTER**. The verdict applies to the recovered weather in this version.
 
 ## Use the dataset
 
-This checkout contains the tools and results. To reproduce the reported comparison, place the archived `v1-preview/` directory under `.radar-week/coast-benchmark/`. Its `manifest.json` has SHA-256 `a480f1c46c0554adec8bb221fd9e2cb531a6bce5e0386d012ce5c754e573739c`. The builder, scorer and replay tools check the version name and a pinned SHA-256 fingerprint of the artifact checksums. A build with identical data can record a different builder commit. Candidate output is published after scoring succeeds. Repeating an identical run reuses its output directory. Choose a new directory for different results.
+The frozen five-minute dataset is `v2-centered`. To build it from a verified `v1-preview` archive, run `uv run --locked python research/coast-benchmark/relabel.py`. The command preserves the original files, verifies every input checksum, and regenerates training and evaluation labels from the gauge archive. The scorer rejects old versions, unknown target IDs and changed files. Each verdict is evidence for user review. Only the user can approve a champion update or evaluation change.
 
 1. Read `train.csv.gz` for fitting. Read the snapshots named in `eval.csv.gz` to make predictions. The `rain` column is the verification label and belongs only in training and scoring.
 2. Write a CSV or gzipped CSV with the header `issue_utc,lead_min,p_rain`. Copy each eval timestamp and lead exactly once. Use probabilities from zero through one.
 3. From the checkout root, run the scorer.
 
 ```sh
-python3 research/coast-benchmark/score.py --version v1-preview --candidate predictions.csv.gz
+python3 research/coast-benchmark/score.py --version v2-centered --candidate predictions.csv.gz
 ```
 
-The scorer finds the dataset under `.radar-week/coast-benchmark/v1-preview`. Use `--data` to specify another parent directory. To check the installation, submit `.radar-week/coast-benchmark/v1-preview/incumbent.csv.gz`. An incumbent self-comparison returns **NOT BETTER**.
+The scorer finds the dataset under `.radar-week/coast-benchmark/v2-centered`. Use `--data` to specify another parent directory. To check the installation, submit `.radar-week/coast-benchmark/v2-centered/incumbent.csv.gz`. An incumbent self-comparison returns **NOT BETTER**.
 
 ## Input contract
 
@@ -30,16 +30,16 @@ Each UTC forecast has one gzipped JSON snapshot shared by all three leads. Paths
 | Infrared | Two timestamp-verified PNGs, older first. Coast brightness is the normalized displayed intensity. Trend is current minus previous brightness. |
 | GFS | For each lead, onshore then offshore precipitation (mm), relative humidity (%), wind speed (km/h), CAPE (J/kg) and low cloud (%). Both use previous-day forecast information. Low cloud comes from native NOAA 0.25° data, using the latest nominal cycle at least 24 hours before the target hour. |
 
-A label is one when any Coast gauge minute from target −4 through +5 has measured rain. Every minute in every label window must exist. The source archive supplies historical reporting delays. Actual receipt times are available only for live captures.
+A label is one when any Coast gauge minute from target −2 through +2 has measured rain. Every minute in every label window must exist. The source archive supplies historical reporting delays. Actual receipt times are available only for live captures.
 
 ## Coverage and reproducibility
 
 | Split | UTC dates | Forecast times | Rainy dates | Confirmed dry | Unknown | Wet verification windows |
 |---|---:|---:|---:|---:|---:|---:|
-| Train | 118 | 1,333 | 34 | 46 | 38 | 191 / 3,999 (4.8%) |
-| Eval | 9 | 561 | 7 | 2 | 0 | 528 / 1,683 (31.4%) |
+| Train | 118 | 1,333 | 34 | 46 | 38 | 144 / 3,999 (3.6%) |
+| Eval | 9 | 561 | 7 | 2 | 0 | 436 / 1,683 (25.9%) |
 
-The incumbent scores 0.133715964224. Train spans October 14, 2024 through February 1, 2026, with gaps. Eval spans November 26 through December 6, 2026, with four autumn dates and five winter dates. The verified archive supplies no spring or summer eval dates.
+The incumbent scores 0.121990911872. Train spans October 14, 2024 through February 1, 2026, with gaps. Eval spans November 26 through December 6, 2026, with four autumn dates and five winter dates. The verified archive supplies no spring or summer eval dates.
 
 The split uses earlier data for train and later data for eval. It keeps each issue and its three leads together. All evaluation inputs and targets must clear the boundary. A verified dry day separates the weather systems in the two splits. Evaluation accepts an eligible forecast on the five-minute capture schedule, the documented hourly calendar, or the fixed seasonal probes. Rain-triggered acquisition alone cannot qualify an evaluation issue.
 
@@ -54,49 +54,24 @@ uv run --locked python research/coast-benchmark/build.py \
 uv run --locked python -m unittest discover -s research/coast-benchmark
 ```
 
-## Previous experiments
+## Five-minute champion comparison
 
-The December 13 replay compares six frozen candidates against the full-strength Phase 51 champion. It uses all 1,683 eval keys and checks each reconstructed champion probability against the frozen file. The candidates retain their original fits. Some of these weather systems informed earlier model choices.
+All candidates lost to the incumbent on the same 1,683 rows. Lower equal-lead Brier is better. The frozen candidate fits retain their previous training targets. Refits use five-minute Coast totals. Auxiliary station features retain their native cadence.
 
-| Frozen model | Equal-lead Brier |
-|---|---:|
-| Phase 51 full strength (champion) | 0.133716 |
-| Phase 51 half strength | 0.135325 |
-| Phase 52 weather-regime selector | 0.136354 |
-| Phase 49 learned eight-group blend | 0.137407 |
-| Phase 47 station correction | 0.142534 |
-| Phase 49 fixed 75/25 blend | 0.143440 |
-| Phase 43 radar and gauge reference | 0.151767 |
+| Model | Frozen | Refit |
+|---|---:|---:|
+| Phase 51 full strength | 0.121991 | 0.126132 |
+| Phase 51 half strength | 0.122545 | 0.124234 |
+| Phase 52 regime | 0.122592 | 0.128012 |
+| Phase 49 learned | 0.123573 | 0.131226 |
+| Phase 49 fixed | 0.124976 | 0.128379 |
+| Phase 47 correction | 0.126010 | 0.131158 |
+| Phase 43 reference | 0.131017 | 0.138883 |
 
-All six candidates scored **NOT BETTER**. [Full-precision scores and prediction hashes](frozen-scores.json). Use the command below to regenerate their prediction files and the full-precision results in `.radar-week/coast-benchmark/comparisons/v1-preview/previous-experiments/`.
+Reproduce the [frozen](frozen-scores.json) and [refitted](retrained-scores.json) results from the verified dataset and original station archive.
 
 ```sh
 uv run --locked python research/coast-benchmark/previous_experiments.py
-```
-
-## Retraining on v1-preview
-
-The frozen full-strength Phase 51 champion scored **0.133716**. All seven refitted variants scored **NOT BETTER** on the same 1,683 rows. Phase 52 came closest, with 1.00% higher Brier error. All comparisons use the original model decision rules and the same 15-, 30- and 60-minute weights. [Full-precision scores, training counts and artifact hashes](retrained-scores.json).
-
-| Model | Archived fit | Retrained |
-|---|---:|---:|
-| Phase 52 weather-regime selector | 0.136354 | 0.135057 |
-| Phase 51 half strength | 0.135325 | 0.135564 |
-| Phase 49 fixed blend | 0.143440 | 0.136319 |
-| Phase 51 full strength | 0.133716 | 0.136620 |
-| Phase 47 station correction | 0.142534 | 0.137694 |
-| Phase 49 learned blend | 0.137407 | 0.139930 |
-| Phase 43 radar and gauge | 0.151767 | 0.145956 |
-
-The base refit used 3,999 rows from 118 training dates. The ten-minute Coast gauge peak supplied the intensity class for each Phase 43 target. Its wet/dry classification agreed with every benchmark training label. The training timestamps also supplied the official donor-station targets and 8,683 matched station/radar outcomes for the eight Phase 49 expert groups. The fitting code used the station and radar archives only for training targets at those timestamps. Earlier stages kept their historical station-packet inputs. Phase 51 added the airport, upper-air, infrared and GFS inputs.
-
-Each month of training predictions came from fits using only labels verified at least 24 hours before its first issue. The final corrections used active cases with those earlier predictions available, giving 510 rows for Phase 47, 470 for the Phase 49 learned blend, and 327 for Phase 51. Both Phase 51 strengths shared the refitted coefficients. Phase 52 and the Phase 49 fixed blend retained their original decision rules and used refitted components. The station-masking draw used a stable seed per issue and site. Phase 43 used a 5,000-iteration ceiling to reach its original optimizer tolerances on the new training folds.
-
-From this checkout, use the same Phase 47 station and radar archive as the original experiment.
-
-```sh
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked --with scikit-learn==1.7.2 \
   python research/coast-benchmark/retrain.py --station-radar-archive "$PHASE47_CACHE/panel.npz"
 ```
-
-The run writes the fitted models, candidate prediction files and full-precision results to `.radar-week/coast-benchmark/comparisons/v1-preview/retrained/`. The weights are saved before the evaluation snapshots are loaded.

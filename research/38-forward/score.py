@@ -14,6 +14,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "32-maximum"))
 import run as archive
 from rolling import dry_control
+import live_gauge
+from rain_target import TARGET, OFFSETS
 
 START = archive.midnight("2026-12-09")
 STOP = archive.midnight("2027-03-01")
@@ -127,11 +129,12 @@ def report(db, now, interim=False):
     end = min(int(now//60), STOP+12)
     gauge = dict(db.execute("SELECT minute, mm FROM gauge WHERE minute BETWEEN ? AND ?", (START-360,end)))
     excluded_end, resolved = boundary_end(gauge,end)
-    storms = storm_membership(gauge)
+    tips = storm_membership(gauge)
+    storms = {m-k: event for m, event in tips.items() for k in OFFSETS if (m-k)%5 == 0}
     dry_days = dry_calendar_days(gauge)
     scheduled = max(0, min(STOP-5,int(now//300)*5)-START+5)//5
     closed = now >= (STOP+12)*60
-    out = {"period":"2026-12-09 through 2027-02-28 Asia/Jerusalem (issue times)",
+    out = {"target_id":TARGET, "period":"2026-12-09 through 2027-02-28 Asia/Jerusalem (issue times)",
            "stage":"closed" if closed else "collecting" if now>=START*60 else "warmup",
            "metrics":"final-window" if closed else "provisional" if interim else "withheld until close",
            "boundary_resolved": resolved, "sites":{}}
@@ -144,8 +147,14 @@ def report(db, now, interim=False):
                 raise ValueError("Forecast receipt violates the prospective clock")
             if row["label"] is not None and (row["matched"] < (row["target"]+2)*60 or row["label"] not in range(5)):
                 raise ValueError("Invalid prospective gauge match")
-        verified = [r for r in rows if r["label"] is not None]
-        scored = [r for r in verified if r["target"]>excluded_end]
+        # Historical ledgers stored an exact-minute class. Recompute from immutable readings.
+        verified = []
+        for r in rows:
+            if r["matched"] is not None and r["matched"] <= now:
+                label = live_gauge.label(gauge, r["target"])
+                if label is not None:
+                    verified.append(dict(r, label=label))
+        scored = [r for r in verified if r["target"]-2>excluded_end]
         for row in scored:
             if row["label"]>0 and row["target"] not in storms:
                 raise ValueError("Wet outcome has no supporting gauge tip")
@@ -159,7 +168,7 @@ def report(db, now, interim=False):
         if closed or interim:
             status["scores"] = metrics(scored,storms,dry_days)
             available_wet = {target for target in range(START+15, START+15+5*scheduled, 5)
-                             if target>excluded_end and target in storms
+                             if target-2>excluded_end and target in storms
                              and all(minute in gauge for minute in range(target-2,target+3))}
             status["verified_wet_grid_targets"] = len(available_wet)
             status["verified_wet_grid_without_forecast"] = len(available_wet-{r["target"] for r in rows})
@@ -168,7 +177,7 @@ def report(db, now, interim=False):
                                        if gauge_expected!=len(gauge) or not resolved or len(rows)!=len(verified)
                                        else "inconclusive: insufficient storm weeks"
                                        if status["scores"].get("active_rps_gain_percent_paired_7day_interval") is None
-                                       else "ready for promotion-rule review")
+                                       else "eligible for explicit user review only")
         out["sites"][site] = status
     return out
 

@@ -42,17 +42,17 @@ class AcquisitionTest(unittest.TestCase):
             self.assertEqual(set(arm["echo"]), set(a.LATTICE))
             self.assertTrue(all(arm["echo"].values()))
 
-    def test_ten_observed_minutes_and_no_future_access(self):
+    def test_five_observed_minutes_and_no_future_access(self):
         target = 1700000100
         minute = target//60
         readings = {m: 0. for m in range(minute-4, minute+6)}
-        readings[minute+5] = .7
+        readings[minute+2] = .7
         future = ((int(datetime.now(UTC).timestamp())//60)+5)*60
         with patch.object(a.live_gauge, "fetch", return_value=(readings, {"source":"gauge"})) as fetch:
             verified = a.observations([target, future])
             self.assertEqual(set(verified), {target})
             self.assertEqual(verified[target][0], 4)
-            fetch.assert_called_once_with(minute-4, minute+5)
+            fetch.assert_called_once_with(minute-2, minute+2)
             del readings[minute]
             self.assertEqual(a.observations([target]), {})
 

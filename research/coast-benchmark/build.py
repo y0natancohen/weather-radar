@@ -13,6 +13,7 @@ from functools import cache
 from pathlib import Path
 
 from score import DEFAULT_DATA, VERSION, Benchmark, checksum
+from rain_target import TARGET, total
 from sensor_archive import (
     LEADS,
     OFFSETS,
@@ -67,8 +68,7 @@ def write_rows(path, columns, rows):
 
 
 def target_label(readings, t, h):
-    values = [rain_amount(readings[t + h + k]) for k in range(-4, 6)]
-    return int(any(v > 0 for v in values))
+    return int(total(readings, t + h) > 0)
 
 
 def wet_episodes(readings):
@@ -101,7 +101,7 @@ def calendar_stats(times, readings, episodes):
         ] += 1
         month = int(iso(day * 1440)[5:7])
         seasons[("winter", "spring", "summer", "autumn")[month % 12 // 3]] += 1
-    windows = [(t + h - 4, t + h + 5) for t in times for h in LEADS]
+    windows = [(t + h - 2, t + h + 2) for t in times for h in LEADS]
     observed_storms = {
         episodes[m] for lo, hi in windows for m in range(lo, hi + 1) if m in episodes
     }
@@ -223,8 +223,6 @@ def build(args, out):
             schedules[schedule] += 1
         for h in LEADS:
             y = target_label(archive.readings, t, h)
-            if r["provenance"] != "regular" and int(r[f"rain_{h}m"]) != y:
-                raise ValueError(f"Truth differs from gauge archive at {iso(t)} +{h}")
             rows[split].append((iso(t), h, name, y))
         used[split].append(t)
     gap = dry_break(archive.readings, max(used["train"]) + 66, min(used["eval"]) - 1800)
@@ -241,6 +239,7 @@ def build(args, out):
     episodes = wet_episodes(archive.readings)
     manifest = {
         "version": VERSION,
+        "target_id": TARGET,
         "status": "provisional seasonal coverage",
         "repository_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=Path(__file__).parent, text=True

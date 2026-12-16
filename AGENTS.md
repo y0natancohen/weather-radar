@@ -1,6 +1,12 @@
+# Rain evaluation and approval
+
+Every new evaluation and champion decision must use the sum of five complete minute readings from target −2 through +2. Use `research/rain_target.py` and the frozen `v2-centered` benchmark for Coast comparisons. Historical results from other windows cannot qualify a model. Rescore the incumbent and candidate on identical eligible rows. Never substitute a missing minute with zero.
+
+An independently approved PR with passing checks may merge. If it changes evaluation methods, labels, thresholds, scoring, datasets used for decisions, or a champion, also obtain the user's explicit approval for that specific change before merge or activation. Review approval and a better score cannot grant that permission. This rule applies to autonomous releases.
+
 # Pull request merges
 
-Before every merge, delegate the review to an independent subagent using the `code-review` skill. The review agent owns sign-off for this project, including changes to tests and CI workflows. This project requires no human sign-off.
+Before every merge, delegate the review to an independent subagent using the `code-review` skill. The review agent owns sign-off for this project, including changes to tests and CI workflows. The explicit approval rule above applies even after independent sign-off.
 
 The agent chooses validation based on what could break. Verify that the affected behavior works and that changed tests and CI still catch regressions. When a check cannot run, record the gap and the evidence from any alternative validation. Keep the merge blocked while a required check is failing or a material risk remains unverified.
 

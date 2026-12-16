@@ -27,7 +27,7 @@ import trials
 def fit_reference(p, mask):
     return {
         (h, name): trials.fit(
-            trials.features(p["x"][m], h, name), p["peak"][m], maxiter=5000
+            trials.features(p["x"][m], h, name), p["intensity"][m], maxiter=5000
         )
         for h in replay.LEADS
         if (m := mask & (p["h"] == h)).any()

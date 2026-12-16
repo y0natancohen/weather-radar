@@ -4,6 +4,11 @@ from hashlib import sha256
 import json
 import math
 import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rain_target import observed as label
 
 
 STATION = "299"
@@ -65,16 +70,3 @@ def features(readings, issue):
     latest = next((m for m in reversed(minutes) if readings[m] > 0), None)
     return [sum(readings[m] for m in range(end - 14, end + 1)),
             sum(readings[m] for m in minutes), 61 if latest is None else end - latest, 0.]
-
-
-def label(readings, target):
-    """Return the gauge class at the target minute after its centered window is observed."""
-    minutes = range(target - 2, target + 3)
-    if any(m not in readings for m in minutes):
-        return None
-    if readings[target] == 0:
-        return 0
-    ticks = sum(round(readings[m] * 10) for m in minutes)
-    if ticks <= 2:
-        return ticks
-    return 3 if ticks <= 6 else 4

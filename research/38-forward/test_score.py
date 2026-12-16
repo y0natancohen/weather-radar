@@ -20,7 +20,7 @@ class ForwardScoreTest(unittest.TestCase):
 
     def insert(self, slot, wet, active=True, site="coast"):
         target = slot + 15
-        self.db.execute("UPDATE gauge SET mm=? WHERE minute=?", (int(wet),target))
+        self.db.execute("UPDATE gauge SET mm=? WHERE minute=?", (.1 if wet else 0,target))
         if self.db.execute("SELECT 1 FROM outcomes WHERE target=?", (target,)).fetchone() is None:
             self.db.execute("INSERT INTO outcomes VALUES(?,?,?)", (target,int(wet), (target+5)*60))
         self.db.execute("INSERT INTO forecasts VALUES(?,?,?,?,?,?,?)",
@@ -43,9 +43,9 @@ class ForwardScoreTest(unittest.TestCase):
     def test_episode_crossing_boundary_excludes_spanning_wet_times(self):
         self.insert(self.t,True)
         self.db.execute("UPDATE gauge SET mm=1 WHERE minute=?",(self.t-5,))
-        self.db.executemany("INSERT INTO gauge VALUES(?,0)", ((i,) for i in range(self.t+91,self.t+382)))
+        self.db.executemany("INSERT INTO gauge VALUES(?,0)", ((i,) for i in range(self.t+91,self.t+386)))
         self.insert(self.t+365,True)
-        seen = score.report(self.db,(self.t+382)*60,True)
+        seen = score.report(self.db,(self.t+385)*60,True)
         self.assertTrue(seen["boundary_resolved"])
         self.assertEqual(seen["sites"]["coast"]["boundary_excluded"],1)
         self.assertEqual(seen["sites"]["coast"]["scores"]["wet_count"],1)
@@ -68,6 +68,15 @@ class ForwardScoreTest(unittest.TestCase):
         seen = score.report(self.db,(self.t+60)*60,True)["sites"]["home"]
         self.assertEqual(seen["verified_wet_grid_targets"],1)
         self.assertEqual(seen["verified_wet_grid_without_forecast"],1)
+
+    def test_old_dry_label_with_wet_neighbor_is_rescored(self):
+        self.insert(self.t,False)
+        self.db.execute("UPDATE gauge SET mm=.1 WHERE minute=?",(self.t+13,))
+        def result():
+            return score.report(self.db,(self.t+60)*60,True)["sites"]["coast"]
+        self.assertEqual(result()["scores"]["wet_count"],1)
+        self.db.execute("DELETE FROM gauge WHERE minute=?",(self.t+17,))
+        self.assertEqual(result()["matched"],0)
 
     def test_late_issue_is_rejected(self):
         self.insert(self.t,True)

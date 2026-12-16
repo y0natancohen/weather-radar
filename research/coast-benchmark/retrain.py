@@ -175,10 +175,10 @@ def evaluate(directory, archive, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA / "v1-preview")
+    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA / "v2-centered")
     parser.add_argument("--station-radar-archive", type=Path, required=True)
     parser.add_argument(
-        "--output", type=Path, default=DEFAULT_DATA / "comparisons/v1-preview/retrained"
+        "--output", type=Path, default=DEFAULT_DATA / "comparisons/v2-centered/retrained"
     )
     args = parser.parse_args()
     with threadpool_limits(limits=1):

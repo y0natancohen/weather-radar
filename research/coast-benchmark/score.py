@@ -6,7 +6,11 @@ import gzip
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rain_target import TARGET, require_target
 
 LEADS = (15, 30, 60)
 DEFAULT_DATA = Path(__file__).resolve().parents[2] / ".radar-week/coast-benchmark"
@@ -17,8 +21,8 @@ def checksum(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-VERSION = "v1-preview"
-CONTENT_SHA256 = "81ff796afb913e50953ff7edc22bea240d7e3b470ab590441528ba975014fbe9"
+VERSION = "v2-centered"
+CONTENT_SHA256 = "cb999521c1c7e7e1e292aaa7de3348f030a8dc7ee65a8395f851e9ca730f54e1"
 
 
 def content_digest(manifest):
@@ -30,6 +34,7 @@ class Benchmark:
     def __init__(self, directory):
         self.directory = directory
         self.manifest = json.loads((directory / "manifest.json").read_text())
+        require_target(self.manifest)
         if (
             self.manifest["version"] != VERSION
             or content_digest(self.manifest) != CONTENT_SHA256
@@ -98,7 +103,7 @@ class Scorer:
     def result(self, candidate):
         value = brier(self.truth, read_values(candidate, "p_rain"))
         verdict = "BETTER" if value < self.incumbent else "NOT BETTER"
-        line = f"{verdict} on {VERSION} | candidate {value:.12g} | incumbent {self.incumbent:.12g}"
+        line = f"{verdict} on {VERSION} ({TARGET}) | candidate {value:.12g} | incumbent {self.incumbent:.12g}"
         return value, line
 
 
@@ -108,7 +113,7 @@ def compare(directory, candidate):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="v1-preview", choices=["v1-preview"])
+    parser.add_argument("--version", default=VERSION, choices=[VERSION])
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--candidate", type=Path, required=True)
     args = parser.parse_args()

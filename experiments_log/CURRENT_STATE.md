@@ -2,6 +2,10 @@
 
 [Next-session roadmap and current evaluation requirements](../RESEARCH_ROADMAP.md)
 
+## Five-minute decision baseline
+
+The [v2-centered benchmark](../research/coast-benchmark/README.md) scores Phase 51 at 0.121991 Brier. Six frozen and seven refitted challengers lost on the same 1,683 rows. Older decisions remain historical records.
+
 ## Selected Tel Aviv Coast model
 
 The selected release applies the full-strength Phase 51 correction at +15, +30 and +60 minutes on active leads. The fit uses observations available at issue time. Its historical equal-lead Brier score was 0.055619 across 12,156 matched forecasts, compared with 0.056927 for Phase 49. The first 480 provisional outcomes were dry and favored the baseline. [Model evaluation](../research/51-coast-aux-replay/README.md)
@@ -16,7 +20,7 @@ The [one-hour motion study and forward comparison](../research/45-forward60/READ
 
 The [six-station spatial replay](../research/44-spatial/RESULTS.md) keeps direct gauge peaks as the primary outcome, uses future radar echoes for a secondary grid benchmark, and identifies echo strength for prospective testing. Measured-wind transport did not improve proxy-label accuracy.
 
-New research uses the [ten-minute peak gauge target](../research/43-peak/ground_truth.py). The live champion below was trained on the earlier target.
+The historical studies below used earlier labels. For all new decisions use the [five-minute total](../research/rain_target.py) and compare on the same complete cases. Evaluation changes and champion updates require explicit user approval.
 
 ## Official five-class champion, 8 December 2026
 

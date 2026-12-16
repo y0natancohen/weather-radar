@@ -26,7 +26,7 @@ class TestGauge(unittest.TestCase):
         for mm, label in ((0., 0), (.1, 1), (.2, 2), (.3, 3), (.6, 3), (.7, 4)):
             self.assertEqual(gauge.label(values | {2: mm}, 2), label)
         self.assertEqual(gauge.label(values | {2:.1, 4:.1}, 2), 2)
-        self.assertEqual(gauge.label(values | {3:.8}, 2), 0)
+        self.assertEqual(gauge.label(values | {3:.8}, 2), 4)
         del values[4]
         self.assertIsNone(gauge.label(values, 2))
 

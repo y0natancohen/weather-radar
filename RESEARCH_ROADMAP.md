@@ -26,6 +26,8 @@ For prospective decisions, rescore original gauge readings under the current con
 
 For binary Coast model comparisons, use the provisional full-input train and eval dataset. It provides one retrospective verdict across all three leads. [Dataset and scorer](research/coast-benchmark/README.md)
 
+**Now to future at Coast.** [Phase 59](research/59-now-transfer/README.md) found that the coverage refit helped the phone grid at both Now and +15. Test the fixed spatial correction and the +15 hybrid alongside the full-strength Phase 51 champion on fresh storms. Record radar age and receipt time. Score fallback on the entire schedule and inspect dry-to-wet transitions. The hybrid gained 1.22% overall but worsened wet-only Brier in all four represented storm groups. Keep the current serving paths unchanged.
+
 ## Evaluation contract for all new studies
 
 * **Question and truth.** Sum five complete gauge increments at target −2 through +2. Use [the shared label functions](research/rain_target.py) and [class boundaries](RESEARCH_GUIDE.md#what-counts-as-truth). The binary label is any measurable rainfall in the same window. Keep sites separate. Do not compare across target definitions.

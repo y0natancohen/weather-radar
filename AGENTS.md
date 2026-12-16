@@ -2,15 +2,19 @@
 
 Every new evaluation and champion decision must use the sum of five complete minute readings from target −2 through +2. Use `research/rain_target.py` and the frozen `v2-centered` benchmark for Coast comparisons. Historical results from other windows cannot qualify a model. Rescore the incumbent and candidate on identical eligible rows. Never substitute a missing minute with zero.
 
-An independently approved PR with passing checks may merge. If it changes evaluation methods, labels, thresholds, scoring, datasets used for decisions, or a champion, also obtain the user's explicit approval for that specific change before merge or activation. Review approval and a better score cannot grant that permission. This rule applies to autonomous releases.
+If a change affects evaluation methods, labels, thresholds, scoring, datasets used for decisions, or a champion, obtain the user's explicit approval for that specific change before merge or activation. This approval is required in addition to the review loop below, including for autonomous releases.
 
 # Pull request merges
 
-Before every merge, delegate the review to an independent subagent using the `code-review` skill. The review agent owns sign-off for this project, including changes to tests and CI workflows. The explicit approval rule above applies even after independent sign-off.
+Every PR must complete the following review loop before merge. This includes documentation, tests, CI workflows and autonomous releases.
 
-The agent chooses validation based on what could break. Verify that the affected behavior works and that changed tests and CI still catch regressions. When a check cannot run, record the gap and the evidence from any alternative validation. Keep the merge blocked while a required check is failing or a material risk remains unverified.
+1. Assign an independent subagent to run the `code-review` skill on the full diff between the current base and head commits.
+2. If the subagent reports findings, fix all of them. Have the subagent run the `code-review` skill again on the full updated diff after each round of fixes. Continue until the subagent confirms there are no unresolved findings and explicitly approves the current commit pair.
+3. Record both commit IDs, the subagent's verdict and the validation results on the PR. If either commit changes before merge, restart the loop at step 1.
 
-Fix required findings and have the agent review the updated diff. Repeat until the agent approves the current head against the current base. Record both commit IDs, the verdict, and the validation results on the pull request. Re-run the review if either commit changes before merge.
+The subagent chooses validation based on what could break. Verify that the affected behavior works and that changed tests and CI still catch regressions. If a check cannot run, record the gap and the evidence from alternative validation.
+
+Block the merge until the review loop is complete, CI and all required checks pass, and the user has given any required approval. Keep the merge blocked if any material risk remains unverified.
 
 # Autonomous releases
 

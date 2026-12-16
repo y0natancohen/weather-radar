@@ -5,7 +5,14 @@ from tempfile import TemporaryDirectory
 
 import export_live
 import numpy as np
-from challenger import FIT_SHA256, MODEL, auxiliary, forecast, load_fit, production_forecast
+from challenger import (
+    FIT_SHA256,
+    MODEL,
+    auxiliary,
+    forecast,
+    load_fit,
+    production_forecast,
+)
 from check_live import FORWARD_START, run
 from replay import forecasts, physical_features
 from source_store import Record, SourceStore
@@ -103,6 +110,90 @@ class ChallengerTest(unittest.TestCase):
         self.assertEqual(scores["unshrunk"], scores["champion"])
         data["final_labels"] = {}
         self.assertEqual(run(data, True)["all"]["rows"], 0)
+
+    def test_mixed_ledger_separates_issued_pairs_from_replay(self):
+        t = FORWARD_START
+        base = {
+            "model": auxiliary.CHAMPION,
+            "station": "coast",
+            "leads": [
+                {
+                    "lead_minutes": h,
+                    "active": h != 60,
+                    "wet_probability": 0.2,
+                    "model": auxiliary.CHAMPION,
+                    "lock_sha256": "baseline",
+                }
+                for h in (15, 30, 60)
+            ],
+        }
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            store = SourceStore(cache)
+            earlier = dict(base, issue_time=t, archived_at=t + 5)
+            store.save_issue("production_coast", t, earlier)
+            t += 300
+            snapshot = production_forecast(
+                dict(base, issue_time=t, archived_at=t + 5), cache
+            )
+            store.save_issue("production_coast", t, snapshot)
+            end = t + 65 * 60
+            store.put(
+                "coast_minute",
+                [Record("299", s, int(s == end)) for s in range(t, end + 1, 60)],
+                received=end + 60,
+            )
+            self.assertNotIn(t, export_live.export(store.dbpath, as_of=t)["production"])
+            data = json.loads(
+                json.dumps(export_live.export(store.dbpath, as_of=t + 172800))
+            )
+
+        scores = run(data, forward=True)
+        self.assertEqual(scores["phase49_replay"]["all"]["rows"], 3)
+        issued = scores["phase51_issued"]["all"]
+        self.assertEqual((issued["rows"], issued["wet"], issued["fallback"]), (3, 1, 0))
+        self.assertAlmostEqual(issued["brier"]["phase49"], (0.04 + 0.04 + 0.64) / 3)
+        self.assertAlmostEqual(issued["by_outcome"]["wet"]["phase51"], 0.64)
+        self.assertAlmostEqual(
+            issued["by_lead"][15]["phase51"],
+            snapshot["leads"][0]["wet_probability"] ** 2,
+        )
+        prod = data["production"][str(t)]
+        prod["phase51"]["input_revisions"].append({"received": t + 1})
+        with self.assertRaisesRegex(ValueError, "late input"):
+            run(data, forward=True)
+        prod["phase51"]["input_revisions"].pop()
+        prod["leads"][0][1] += 0.01
+        with self.assertRaisesRegex(ValueError, "released fit"):
+            run(data, forward=True)
+
+    def test_issued_fallback_counts_as_a_tie(self):
+        t = FORWARD_START
+        prod = {
+            "model": auxiliary.CHAMPION,
+            "at": t + 1,
+            "leads": [[h, 0.3, True] for h in (15, 30, 60)],
+            "phase51": {
+                "input_as_of": t,
+                "fit_sha256": FIT_SHA256,
+                "fallback_reason": "auxiliary_cache_missing",
+            },
+        }
+        data = {
+            "as_of": t + 172800,
+            "production": {str(t): prod},
+            "rain": {},
+            "features": {},
+            "final_labels": {f"{t}/15": 1},
+        }
+        result = run(data, True)["phase51_issued"]["all"]
+        self.assertEqual(result["fallback"], 1)
+        self.assertEqual(
+            result["by_lead"][15]["phase49"], result["by_lead"][15]["phase51"]
+        )
+        prod["phase51"]["fit_sha256"] = "different"
+        with self.assertRaisesRegex(ValueError, "cutoff or fit"):
+            run(data, True)
 
     def test_source_units(self):
         got = physical_features(

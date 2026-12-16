@@ -1,14 +1,47 @@
 """Guards for radar timing, probability adjustments and paired scoring."""
 
+from __future__ import annotations
+
+import tempfile
 import unittest
+from contextlib import closing
 
 import numpy as np
+from export59 import START, snapshot
 from live59 import latest_sequence, summarize
 from motion import spatial_difference
+from source_store import SourceStore
 from transfer import predict
 
 
 class TestTransfer(unittest.TestCase):
+    def test_export_matches_production_for_revision_ties_and_keys(self):
+        stamp = START + 3600
+        with tempfile.TemporaryDirectory() as folder:
+            store = SourceStore(folder)
+            store.save_issue(
+                "production_coast",
+                stamp,
+                {
+                    "model": "coast_phase51_full_strength",
+                    "archived_at": stamp + 30,
+                    "issue_time": stamp,
+                    "phase51": {},
+                    "leads": [],
+                },
+            )
+            times = [stamp - k * 60 for k in (25, 20, 15, 10)]
+            for t in times:
+                store.tile("radar", "ims", t, b"first", received=stamp - 1)
+            store.tile("radar", "ims", times[-1], b"revised", received=stamp - 1)
+            store.tile("radar", "other", times[-1], b"other", received=stamp)
+            expected = [digest for _, digest in store.radar_tiles(times, stamp)]
+            with closing(store.connect()) as db:
+                data = snapshot(store.root, db)
+            self.assertEqual(len(data["images"]), 2)
+            indexed = {str(t): records for t, records in data["radar"].items()}
+            self.assertEqual(latest_sequence(indexed, stamp), (0, expected))
+
     def test_late_revision_cannot_replace_received_tile(self):
         stamp = 18000
         scans = {str(stamp - k * 60): [(stamp, str(k))] for k in range(10, 45, 5)}

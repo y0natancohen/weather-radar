@@ -54,7 +54,8 @@ def latest_sequence(radar, t):
             timely = [r for r in revisions if r[0] <= t]
             if not timely:
                 break
-            scans.append(max(timely, key=lambda v: v[0])[1])
+            # The export follows revision ID order, including equal-second receipts.
+            scans.append(timely[-1][1])
         if len(scans) == 4:
             return extra, scans
     return -1, []

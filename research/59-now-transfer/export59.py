@@ -51,7 +51,7 @@ def snapshot(root, db):
     radar = {}
     images = {}
     for t, r, v in db.execute(
-        "select observed,received,value from revision where source='radar' and observed between ? and ? and received<=? order by received,id",
+        "select observed,received,value from revision where source='radar' and key='ims' and observed between ? and ? and received<=? order by id",
         (min(issued) - 40 * 60, max(issued), max(issued)),
     ):
         digest = json.loads(v)

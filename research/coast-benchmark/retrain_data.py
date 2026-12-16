@@ -5,6 +5,7 @@ import gzip
 
 import numpy as np
 from score import LEADS, Benchmark
+from rain_target import OFFSETS, total
 from sensor_archive import (
     RESEARCH,
     csv_rows,
@@ -59,20 +60,20 @@ def panel(directory, split):
     sites = list(lc.SITES)
     station_y = np.full((len(keys), len(sites)), np.nan)
     echo_y = np.full_like(station_y, np.nan)
-    peak = None
+    intensity = None
     if training:
-        window = {int(t + k) for t in target for k in range(-4, 6)}
+        window = {int(t + k) for t in target for k in OFFSETS}
         with gzip.open(RESEARCH / "32-maximum/gauge.csv.gz", "rt") as f:
             readings = {
                 t: rain_amount(r["mm"])
                 for r in csv.DictReader(f)
                 if (t := minute(r["target"])) in window
             }
-        peak = np.digitize(
-            [max(readings[int(t) + k] for k in range(-4, 6)) for t in target],
+        intensity = np.digitize(
+            [round(total(readings, int(t)), 1) for t in target],
             [0.1, 0.2, 0.3, 0.7],
         )
-        np.testing.assert_array_equal(peak > 0, y)
+        np.testing.assert_array_equal(intensity > 0, y)
         station_y[:, 0] = y
         for j, t in enumerate(target):
             for site, step in zip(sites[1:], (5, 10, 10, 10), strict=True):
@@ -158,7 +159,7 @@ def panel(directory, split):
         "aux": aux,
         "views": views,
         "fields": fields,
-        "peak": peak,
+        "intensity": intensity,
         "y": y,
         "station_y": station_y,
         "echo_y": echo_y,

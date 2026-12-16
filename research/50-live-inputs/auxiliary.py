@@ -506,6 +506,7 @@ def score(store, model, start, end, now):
             "paired": comparisons,
         }
     return {
+        "target_id": p.TARGET,
         "run": key,
         "start": start,
         "end": end,

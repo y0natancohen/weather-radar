@@ -17,6 +17,7 @@ from build import (
 from retrain_data import add_training_targets
 from run_output import run_output
 from score import LEADS, VERSION, Benchmark, brier, checksum, compare, content_digest
+from rain_target import TARGET
 from sensor_archive import minute, rain_amount
 
 
@@ -36,7 +37,7 @@ class BenchmarkTest(unittest.TestCase):
             (root / "manifest.json").write_text(
                 json.dumps(
                     {
-                        "version": VERSION,
+                        "version": VERSION, "target_id": TARGET,
                         "sha256": {
                             name: checksum(root / name)
                             for name in ("eval.csv.gz", "incumbent.csv.gz")
@@ -71,10 +72,15 @@ class BenchmarkTest(unittest.TestCase):
             data = root / "eval.csv.gz"
             index = root / "manifest.json"
             data.write_bytes(b"original")
-            meta = {"version": VERSION, "sha256": {data.name: checksum(data)}}
+            meta = {"version": VERSION, "target_id": TARGET, "sha256": {data.name: checksum(data)}}
             with patch("score.CONTENT_SHA256", content_digest(meta)):
                 index.write_text(json.dumps(dict(meta, repository_commit="new")))
                 self.assertEqual(Benchmark(root).verified(data.name), data)
+                for target in ("exact-minute", "peak-ten", None):
+                    index.write_text(json.dumps(dict(meta, target_id=target)))
+                    with self.assertRaisesRegex(ValueError, "five-minute"):
+                        Benchmark(root)
+                index.write_text(json.dumps(meta))
                 data.write_bytes(b"different")
                 with self.assertRaisesRegex(ValueError, "changed"):
                     Benchmark(root).verified(data.name)
@@ -172,6 +178,18 @@ class BenchmarkTest(unittest.TestCase):
                 dry_break(dict.fromkeys(range(1440), gap), 0, 1440)
         with self.assertRaises(KeyError):
             target_label({11: 1}, 0, 15)
+
+    def test_only_complete_centered_five_minutes_count(self):
+        for lead in LEADS:
+            for offset in range(-5, 6):
+                readings = dict.fromkeys(range(lead-5, lead+6), 0)
+                readings[lead+offset] = .1
+                self.assertEqual(target_label(readings, 0, lead), int(abs(offset) <= 2))
+            for missing in range(lead-2, lead+3):
+                readings = dict.fromkeys(range(lead-2, lead+3), .1)
+                del readings[missing]
+                with self.assertRaises(KeyError):
+                    target_label(readings, 0, lead)
 
     def test_episode_membership(self):
         r = dict.fromkeys(range(1000), 0)

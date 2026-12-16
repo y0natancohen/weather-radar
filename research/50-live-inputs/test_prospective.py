@@ -40,13 +40,13 @@ class ProspectiveTest(unittest.TestCase):
         freeze = p.label_freeze(end)
         self.store.put("municipal", [Record("224", end, .2)], received=freeze)
         self.store.put("municipal", [Record("224", end, 0)], received=freeze+1)
-        self.store.put("coast_minute", [Record("299", t, 0) for t in range(end-540, end, 60)], received=end)
+        self.store.put("coast_minute", [Record("299", t, 0) for t in range(issue+780, issue+1020, 60)], received=end)
         self.assertIsNone(p.Labels(self.store, freeze-1).at("224", issue, 15))
         labels = p.Labels(self.store, freeze+1)
         self.assertEqual(labels.at("224", issue, 15), 1)
         self.assertIsNone(labels.at("224", issue + 300, 15))
         self.assertIsNone(labels.at(p.COAST, issue, 15))
-        self.store.put("coast_minute", [Record("299", end, .1)], received=freeze)
+        self.store.put("coast_minute", [Record("299", issue+1020, .1)], received=freeze)
         self.assertEqual(p.Labels(self.store, freeze).at(p.COAST, issue, 15), 1)
 
     def test_workflow_live_only_archive_and_policy(self):

@@ -85,7 +85,7 @@ class LedgerTest(unittest.TestCase):
             ledger.settle(self.db,target,1,{"source":"g"},target+359)
         with self.assertRaises(ValueError):
             ledger.settle(self.db,target+300,1,{"source":"g"},target+10000)
-        self.assertTrue(ledger.settle(self.db,target,1,{"source":"g"},target+360))
+        self.assertTrue(ledger.settle(self.db,target,1,{"first_minute":target//60-4,"mm":[0,0,0,.1,0,0,0,0,0,0]},target+360))
         self.assertFalse(ledger.settle(self.db,target,1,{"source":"g2"},target+900))
         with self.assertRaisesRegex(ValueError,"conflicts"):
             ledger.settle(self.db,target,0,{"source":"g2"},target+900)
@@ -102,6 +102,15 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(early["comparisons"][0]["leads"]["30"]["matched"],1)
         self.assertEqual(late["comparisons"][0]["leads"]["30"]["matched"],0)
         self.assertEqual(late["comparisons"][0]["leads"]["15"]["matched"],1)
+
+    def test_historical_peak_outside_five_minutes_is_dry(self):
+        self.record()
+        target = SLOT+900
+        receipt = {"first_minute":target//60-4, "mm":[.8,0,0,0,0,0,0,0,0,0]}
+        ledger.settle(self.db,target,4,receipt,target+360)
+        report = ledger.summary(self.db)
+        self.assertEqual(report["target_id"], "rain_sum_m2_p2_v1")
+        self.assertEqual(report["comparisons"][0]["leads"]["15"]["active_rps"]["reference"],0)
 
     def test_echo_validation_and_scoring(self):
         bad = forecast()
@@ -141,7 +150,7 @@ class LedgerTest(unittest.TestCase):
         self.record(SLOT+300,motion)
         for slot in (SLOT,SLOT+300):
             target=slot+3600
-            ledger.settle(self.db,target,2,{"s":"g"},target+360)
+            ledger.settle(self.db,target,2,{"first_minute":target//60-2,"mm":[0,0,.2,0,0]},target+360)
             ledger.settle_echo(self.db,target,motion["motion60"]["speed_mix"]["echo"],{"r":"s"},target+100)
         result = ledger.summary(self.db)
         panel = result["comparisons"][0]
@@ -158,7 +167,7 @@ class LedgerTest(unittest.TestCase):
         for day in range(3):
             slot = SLOT+day*86400
             self.record(slot)
-            ledger.settle(self.db,slot+900,1,{"source":"g"},slot+1800)
+            ledger.settle(self.db,slot+900,1,{"first_minute":slot//60+13,"mm":[.1,0,0,0,0]},slot+1800)
         lead = ledger.summary(self.db)["comparisons"][0]["leads"]["15"]
         self.assertEqual(lead["delta_rps"],-.25)
         self.assertEqual(lead["paired_day_delta_ci95"],[-.25,-.25])

@@ -11,6 +11,8 @@ from scipy.special import softmax
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent/"40-horizons"), str(HERE.parents[1]/"serving")]
+sys.path.insert(0, str(HERE.parent))
+from rain_target import labels
 import dataset
 from calibration import horizon_models
 
@@ -18,14 +20,6 @@ ZONE = ZoneInfo("Asia/Jerusalem")
 LEVELS = np.arange(4)
 NAMES = ("baseline", "growth", "nonlinear", "radar", "gauge", "combined", "interaction",
          "pooled", "active_fit", "baseline_blend", "specialist_blend")
-
-
-def labels(mm, indices):
-    positions = indices[:, None] + np.arange(-2, 3)
-    window = np.where((positions>=0)&(positions<len(mm)), mm[positions.clip(0,len(mm)-1)], np.nan)
-    valid = np.isfinite(window).all(axis=1)
-    ticks = np.rint(window.sum(axis=1)*10)
-    return np.where(valid, np.digitize(ticks, [1, 2, 3, 7]), -1)
 
 
 def features(x, h, name):

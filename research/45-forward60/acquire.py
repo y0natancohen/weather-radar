@@ -18,7 +18,7 @@ import live_inputs as radar
 sys.path[:0] = [str(RESEARCH/"42-centered"), str(RESEARCH/"43-peak")]
 import trials
 import motion
-from ground_truth import labels
+from rain_target import observed
 
 LEADS = (15, 30, 60)
 STEPS = tuple((10+h)//5 for h in LEADS)
@@ -128,14 +128,12 @@ def observations(target_times):
         start = pending[0]
         split = next((i for i, t in enumerate(pending) if t-start > 120*60), len(pending))
         batch, pending = pending[:split], pending[split:]
-        data, receipt = live_gauge.fetch(start//60-4, batch[-1]//60+5)
+        data, receipt = live_gauge.fetch(start//60-2, batch[-1]//60+2)
         for t in batch:
-            window = range(t//60-4, t//60+6)
+            window = range(t//60-2, t//60+3)
             if all(m in data for m in window):
                 values = [data[m] for m in window]
-                label = int(labels(values, [4])[0])
-                if label < 0:
-                    raise ValueError("Invalid gauge window")
+                label = observed(data, t//60)
                 result[t] = label, dict(source=receipt, first_minute=window.start, mm=values)
     return result
 

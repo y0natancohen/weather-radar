@@ -1,4 +1,4 @@
-"""Replay six frozen Coast experiments against the v1-preview champion."""
+"""Replay six frozen Coast experiments against the v2-centered champion."""
 
 import argparse
 import json
@@ -158,11 +158,11 @@ def evaluate(directory, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA / "v1-preview")
+    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA / "v2-centered")
     parser.add_argument(
         "--output",
         type=Path,
-        default=DEFAULT_DATA / "comparisons/v1-preview/previous-experiments",
+        default=DEFAULT_DATA / "comparisons/v2-centered/previous-experiments",
     )
     args = parser.parse_args()
     run(args.dataset, args.output)

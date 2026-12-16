@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 from challenger import auxiliary, forecast, load_fit
 
+from rain_target import TARGET, observed, require_target
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -16,6 +18,7 @@ FORWARD_START = int(datetime(2026, 12, 11, 7, tzinfo=UTC).timestamp())
 
 
 def run(data, forward=False):
+    require_target(data)
     rain = {int(k): v for k, v in data["rain"].items()}
     summary = []
     missing_labels = late = 0
@@ -45,19 +48,15 @@ def run(data, forward=False):
         else:
             corrected = baseline
         for h in (15, 30, 60):
-            end = t + (h + 5) * 60
-            if prod["at"] >= end - 600:
+            end = t + (h + 2) * 60
+            if prod["at"] >= t + (h-5)*60:
                 late += 1
                 continue
             if forward:
                 label = data["final_labels"].get(f"{t}/{h}")
             else:
-                window = [rain.get(s) for s in range(end - 540, end + 1, 60)]
-                label = (
-                    int(any(v > 0 for v in window))
-                    if None not in window and end <= data["as_of"]
-                    else None
-                )
+                value = observed(rain, t + h*60, unit=60)
+                label = int(value > 0) if value is not None and end <= data["as_of"] else None
             if label is None:
                 missing_labels += 1
                 continue
@@ -76,6 +75,7 @@ def run(data, forward=False):
             )
     a = np.asarray(summary, dtype=float).reshape(-1, 8)
     out = {
+        "target_id": TARGET,
         "as_of_utc": datetime.fromtimestamp(data["as_of"], UTC).isoformat(),
         "issued_slots": sum(
             not forward or int(t) >= FORWARD_START for t in data["production"]

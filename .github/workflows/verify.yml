@@ -26,6 +26,8 @@ jobs:
         run: |
           uv run --locked python -m unittest discover -s research/coast-benchmark
           uv run --locked python -m unittest discover -s research/42-centered
+          uv run --locked python -m unittest discover -s research/45-forward60
+          uv run --locked python -m unittest discover -s research/58-future
       - name: Check production Coast forecasts and receipt-time inputs
         run: |
           uv run --locked python research/49-coast-combinations/live_client.py --help
@@ -39,5 +41,8 @@ jobs:
         run: bun test serving/public/*.test.ts serving/location.test.js
       - name: Check Cloudflare asset routing locally
         run: uv run --locked python serving/public/asset_routing_test.py
-      - name: Replay the historical comparison
-        run: uv run --locked python research/39-ambiguity/evaluate.py
+      - name: Replay five-minute rainfall comparisons
+        run: |
+          uv run --locked python research/57-now/fit.py
+          uv run --locked python research/58-future/replay.py
+          git diff --exit-code -- research/57-now/model.json

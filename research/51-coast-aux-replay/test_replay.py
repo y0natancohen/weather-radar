@@ -79,12 +79,15 @@ class ChallengerTest(unittest.TestCase):
             "leads": [[h, 0.2, True] for h in (15, 30, 60)],
         }
         data = {
+            "target_id": export_live.TARGET,
             "as_of": t + 2 * 86400,
             "production": {str(t): record, str(t - 300): record},
             "features": {},
             "rain": {},
             "final_labels": {f"{t}/15": 1},
         }
+        with self.assertRaisesRegex(ValueError, "five-minute"):
+            run(dict(data, target_id="historical"), True)
         score = run(data, True)
         self.assertEqual(
             (
@@ -115,7 +118,7 @@ class ChallengerTest(unittest.TestCase):
 
     def test_history_keeps_frozen_verification_vintage(self):
         t = 1760000400
-        end = t + 20 * 60
+        end = t + 17 * 60
         freeze = auxiliary.p.label_freeze(end)
         with TemporaryDirectory() as tmp:
             store = SourceStore(Path(tmp))
@@ -134,7 +137,7 @@ class ChallengerTest(unittest.TestCase):
             )
             store.put(
                 "coast_minute",
-                [Record("299", s, 0) for s in range(end - 540, end + 1, 60)],
+                [Record("299", s, 0) for s in range(end - 240, end + 1, 60)],
                 received=end + 600,
             )
             store.put("coast_minute", [Record("299", end, 1)], received=freeze + 3600)

@@ -12,8 +12,8 @@ from scipy.optimize import minimize
 from scipy.special import log_softmax, softmax
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent / "42-centered"), str(HERE.parents[1] / "serving")]
-from trials import labels
+sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "serving")]
+from rain_target import TARGET, labels
 from champion import load_model
 from nowcast import features
 
@@ -70,8 +70,10 @@ if __name__ == "__main__":
     x = features(g, r, p)
     truth = np.eye(5)[y]
     b = fit(x[train], truth[train], w[train])
+    print(TARGET)
     print("Training rows", train.sum())
-    (HERE / "model.json").write_text(json.dumps(b.tolist(), indent=2)+"\n")
+    frozen = np.asarray(json.loads((HERE / "model.json").read_bytes()))
+    np.testing.assert_allclose(b, frozen, rtol=1e-4, atol=1e-5)
     old = json.loads((HERE.parent / "07-point/lock.json").read_bytes())["finalist"]["maps"]["5/5"]
     z = (g-old["mean"][0])/old["scale"][0]
     q = 1/(1+np.exp(-old["beta"][0]-old["beta"][1]*z))

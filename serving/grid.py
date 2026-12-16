@@ -15,6 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/38-forward"))
 import live_inputs as live
+import nowcast
 from calibration import HORIZONS, horizon_models
 from geometry import OVERLAY
 from source_store import SourceStore
@@ -29,18 +30,25 @@ def build_grid(slot, frames):
     live.cv2.setNumThreads(1)
     shape = (2 * live.HALF_SCORE,) * 2
     if any(mask.any() for mask, _ in frames[-2:]):
-        growth = live.features(frames, steps)["combined"]
+        fields = live.features(frames, steps)
+        growth = fields["combined"]
+        rank = fields["rank"][0]
+        persistence = fields["persistence"][0]
     else:
         growth = np.zeros((len(steps), *shape))
+        rank = persistence = np.zeros(shape)
     if growth.shape != (len(steps), *shape) or not np.isfinite(growth).all():
         raise ValueError("Invalid radar projection")
     models = horizon_models()
     issue = int(slot.timestamp())
-    leads = []
-    for horizon, field in zip(LIVE_HORIZONS, growth, strict=True):
+    # Reserve the same two-cell margin as the point forecaster.
+    growth = growth[:, 2:-2, 2:-2].astype(float)
+    wet, shares = nowcast.predict(growth[0], rank[2:-2, 2:-2], persistence[2:-2, 2:-2])
+    leads = [dict(minutes=0, target_time=issue, experimental=True,
+                  wet_shares=shares.tolist(), wet_probability=wet.tolist())]
+    for horizon, field in zip(HORIZONS, growth[1:], strict=True):
         coeff, shares = models[horizon]
-        # Match the two-cell neighborhood margin used in the point forecaster.
-        wet = live.compare.study.prior.growth_probability(field[2:-2, 2:-2].astype(float), coeff)
+        wet = live.compare.study.prior.growth_probability(field, coeff)
         leads.append(dict(minutes=horizon, target_time=issue + 60*horizon,
                           experimental=horizon != 15, wet_shares=shares,
                           wet_probability=wet.tolist()))

@@ -26,6 +26,11 @@ class MobileForecastTest(unittest.TestCase):
         self.issue = int(time.time()/300)*300
         self.grid = snapshot(self.issue)
 
+    def test_cell_specific_intensity(self):
+        self.grid["leads"][0]["wet_shares"] = [[[1,0,0,0], [0,1,0,0]], [[0,0,1,0], [0,0,0,1]]]
+        result = mobile.forecast(self.grid, (0,5), "home", self.issue)
+        self.assertEqual(result["forecasts"][0]["probabilities"], [.7,0,0,0,.3])
+
     def test_coast_uses_its_own_clock_and_station(self):
         with TemporaryDirectory() as folder:
             path = Path(folder)/"coast.json"

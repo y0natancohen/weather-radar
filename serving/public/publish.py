@@ -19,6 +19,17 @@ def probability(value):
     return type(value) in (float, int) and 0 <= value <= 1
 
 
+def valid_shares(shares, grid):
+    def distribution(values):
+        return (isinstance(values, list) and len(values) == 4 and all(probability(s) for s in values)
+                and math.isclose(sum(values), 1, abs_tol=1e-7))
+
+    return distribution(shares) or (
+        isinstance(shares, list) and len(shares) == grid["height"]
+        and all(isinstance(line, list) and len(line) == grid["width"]
+                and all(distribution(cell) for cell in line) for line in shares))
+
+
 def project(kind, raw):
     issue = raw["issue_time"]
     if type(issue) is not int or issue <= 0 or issue % 300 or issue > time.time():
@@ -42,8 +53,7 @@ def project(kind, raw):
             shares = row["wet_shares"]
             if (len(wet) != grid["height"] or any(len(line) != grid["width"] for line in wet)
                     or not all(probability(p) for line in wet for p in line)
-                    or len(shares) != 4 or not all(probability(s) for s in shares)
-                    or not math.isclose(sum(shares), 1, abs_tol=1e-7)
+                    or not valid_shares(shares, grid)
                     or row["target_time"] != issue + 60 * row["minutes"]):
                 raise ValueError("Invalid regional forecast")
             result["leads"].append({k: row[k] for k in ("minutes", "wet_probability", "wet_shares")})

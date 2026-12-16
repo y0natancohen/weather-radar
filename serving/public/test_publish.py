@@ -15,6 +15,19 @@ class PublisherTests(unittest.TestCase):
                     "leads": [{"lead_minutes": lead, "wet_probability": 0.2,
                                "request": {"private": "ignored"}} for lead in (15, 30, 60)]}
 
+    def test_cell_distributions_must_cover_the_grid_and_sum_to_one(self):
+        raw = dict(version=1, issue_time=self.issue, scan_time=self.issue-600,
+                   grid=dict(width=1, height=1, x0=0, y0=0, image_size=1, west=0, east=1, south=0, north=1),
+                   leads=[dict(minutes=h, target_time=self.issue+60*h, wet_probability=[[.8]],
+                               wet_shares=[.1,.2,.3,.4]) for h in (0,15,30,60)])
+        now = raw["leads"][0]
+        now["wet_shares"] = [[[0,0,.5,.5]]]
+        self.assertEqual(project("grid", raw)["leads"][0]["wet_shares"], now["wet_shares"])
+        for invalid in [[], [[]], [[[0,0,0,0]]], [[[0,0,-1,2]]], [[[0,0,.5,.5],[0,0,.5,.5]]]]:
+            now["wet_shares"] = invalid
+            with self.assertRaises(ValueError):
+                project("grid", raw)
+
     def test_projection_drops_private_model_inputs(self):
         result = project("coast", self.raw)
         self.assertEqual(set(result), {"issue_time", "leads"})

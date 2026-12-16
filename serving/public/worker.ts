@@ -9,7 +9,7 @@ type Bounds = {
 };
 type Grid = {
   issue_time: number; scan_time: number; grid: Bounds;
-  leads: {minutes: number; wet_shares: number[]; wet_probability: number[][]}[];
+  leads: {minutes: number; wet_shares: number[] | number[][][]; wet_probability: number[][]}[];
 };
 type Coast = {issue_time: number; leads: {lead_minutes: number; wet_probability: number}[]};
 type Point = {latitude: number; longitude: number};
@@ -54,8 +54,10 @@ function gridResult(data: Grid | null, location: Point, now: number) {
   }
   return {...base, scan_at: iso(data.scan_time), forecasts: data.leads.map(row => {
     const wet = row.wet_probability[y][x];
+    const shares = row.wet_shares;
+    const mix = Array.isArray(shares[0]) ? (shares as number[][][])[y][x] : shares as number[];
     return {lead_minutes: row.minutes, target_at: iso(data.issue_time + row.minutes * 60),
-      probabilities: [1 - wet, ...row.wet_shares.map(share => share * wet)]};
+      probabilities: [1 - wet, ...mix.map(share => share * wet)]};
   })};
 }
 

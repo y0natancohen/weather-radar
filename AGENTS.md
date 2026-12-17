@@ -4,6 +4,12 @@ Every new evaluation and champion decision must use the sum of five complete min
 
 If a change affects evaluation methods, labels, thresholds, scoring, datasets used for decisions, or a champion, obtain the user's explicit approval for that specific change before merge or activation. This approval is required in addition to the review loop below, including for autonomous releases.
 
+# Publish from current evidence
+
+Decide and publish in the same release using the best verified data available. Never wait for additional observations, run a shadow deployment, split traffic, or run an A/B test. Use retrospective comparisons and document uncertainty. Keep the incumbent when the candidate loses. A scientific uncertainty alone must not delay publication. Approval, review, CI and production verification still apply.
+
+Rank binary champions by Brier score alone. Run the [decision pipeline](research/coast-benchmark/DECISIONS.md) and fit the F1-maximizing rain threshold per product and horizon on all eligible out-of-training predictions for the selected model. Keep the probability unchanged. Publish the model, thresholds and matching readers together.
+
 # Pull request merges
 
 Every PR must complete the following review loop before merge. This includes documentation, tests, CI workflows and autonomous releases.

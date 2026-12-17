@@ -44,6 +44,8 @@ jobs:
         run: uv run --locked python serving/public/asset_routing_test.py
       - name: Replay five-minute rainfall comparisons
         run: |
+          uv run --locked python research/59-local/train.py
+          uv run --locked python research/coast-benchmark/release_thresholds.py research/coast-benchmark/decisions-20261217 | cmp - serving/thresholds.json
           uv run --locked python research/57-now/fit.py
           uv run --locked python research/58-future/replay.py --check
           git diff --exit-code -- research/57-now/model.json

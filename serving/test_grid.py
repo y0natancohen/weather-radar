@@ -32,9 +32,15 @@ class GridTest(unittest.TestCase):
         coverage, rank, persistence = (fields[key][0, 2:-2, 2:-2].astype(float)
                                        for key in ("combined", "rank", "persistence"))
         self.assertTrue(((rank > 0) & (persistence > 0)).any())
-        intercept, growth_weight, rank_weight, prior_weight = grid.nowcast.coefficients()
+        intercept, growth_weight, rank_weight, prior_weight, latest, previous = grid.nowcast.coefficients()
+        windows = grid.np.lib.stride_tricks.sliding_window_view
+        cells = grid.np.ix_(grid.GRID[2:-2]-1, grid.GRID[2:-2]-1)
+        local = [windows(frame[1], (3, 3))[cells].mean(axis=(-2, -1)).astype(float)
+                 for frame in self.frames[-1:-3:-1]]
         scores = grid.np.exp(intercept + grid.np.sqrt(coverage[..., None])*growth_weight
-                             + rank[..., None]*rank_weight + persistence[..., None]*prior_weight)
+                             + rank[..., None]*rank_weight + persistence[..., None]*prior_weight
+                             + grid.np.sqrt(local[0][..., None])*latest
+                             + grid.np.sqrt(local[1][..., None])*previous)
         probabilities = scores / scores.sum(axis=-1, keepdims=True)
         wet = grid.np.asarray(now["wet_probability"])
         grid.np.testing.assert_allclose(1-wet, probabilities[..., 0], atol=1e-12)
@@ -55,11 +61,20 @@ class GridTest(unittest.TestCase):
     def test_strength_changes_both_occurrence_and_intensity_at_equal_coverage(self):
         wet, shares = grid.nowcast.predict(grid.np.array([.9998476]*3),
                                            grid.np.array([1., 5.4152393, 11.]),
-                                           grid.np.array([.99996245]*3))
+                                           grid.np.array([.99996245]*3),
+                                           grid.np.full(3, 5.), grid.np.full(3, 5.))
         self.assertTrue(wet[0] < wet[1] < wet[2])
         self.assertGreater(wet[1], .8)
         self.assertGreater(wet[2], .99)
         self.assertTrue(shares[0,3] < shares[1,3] < shares[2,3])
+        grid.np.testing.assert_allclose(shares.sum(axis=1), 1)
+
+    def test_observed_echoes_change_a_weak_projection_continuously(self):
+        observed = grid.np.array([0., 1., 20/9, 3., 5.])
+        growth, rank, prior = [grid.np.full_like(observed, v) for v in (.115, .367, .287)]
+        wet, shares = grid.nowcast.predict(growth, rank, prior, observed, observed)
+        self.assertTrue((grid.np.diff(wet) > 0).all())
+        self.assertGreater(wet[2], wet[0])
         grid.np.testing.assert_allclose(shares.sum(axis=1), 1)
 
     def test_clear_sky_and_invalid_features(self):
@@ -67,7 +82,7 @@ class GridTest(unittest.TestCase):
         now = grid.build_grid(self.slot, frames)["leads"][0]
         self.assertLess(grid.np.max(now["wet_probability"]), .01)
         with self.assertRaises(ValueError):
-            grid.nowcast.predict(1., grid.np.nan, 1.)
+            grid.nowcast.predict(1., grid.np.nan, 1., 0., 0.)
 
     def test_failed_acquisition_keeps_previous_grid(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -57,8 +57,10 @@ Cloudflare Workers deployment token. Provision a private cloudflare.env in
 the installed controller directory, mode 600. Set CLOUDFLARE_API_TOKEN and
 CLOUDFLARE_ACCOUNT_ID there. Keep this file outside Git. The controller
 runs the pinned Wrangler CLI in a disposable container with a copy of the
-serving files. Missing permissions or credentials block the switch before
-changing the scheduler. Once access is restored the timer retries.
+serving files. If the credential file is missing or the initial Worker lookup
+fails, the timer retries on later ticks. If Cloudflare rejects a deployment
+after the controller records a pending transaction, the controller rolls
+back and blocks that SHA. Restore access and follow the recovery steps below.
 
 ## Verification and recovery
 

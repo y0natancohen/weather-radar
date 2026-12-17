@@ -48,7 +48,7 @@ def github(endpoint):
         if exc.code in (403, 429):
             retry = int(exc.headers.get("Retry-After", "60"))
             reset = int(exc.headers["X-RateLimit-Reset"]) if exc.headers.get("X-RateLimit-Remaining") == "0" else 0
-            (ROOT / "retry-at").write_text(str(max(int(time.time()) + retry, reset)))
+            write_atomic(ROOT / "retry-at", str(max(int(time.time()) + retry, reset)))
         raise
 
 
@@ -73,10 +73,14 @@ def verified(revision):
                for pr in github(f"commits/{revision}/pulls"))
 
 
+def write_atomic(path, text):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(text)
+    temp.replace(path)
+
+
 def save(state):
-    temp = STATE.with_suffix(".tmp")
-    temp.write_text(json.dumps(state) + "\n")
-    temp.replace(STATE)
+    write_atomic(STATE, json.dumps(state) + "\n")
 
 
 def device(action, active, revision):

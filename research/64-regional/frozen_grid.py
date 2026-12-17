@@ -41,8 +41,7 @@ def forecast(job):
     return for_row
 
 
-def run(directory, workers):
-    scorer = Scorer(directory)
+def paired_forecasts(scorer, workers):
     bench = scorer.benchmark
     with gzip.open(bench.verified("eval.csv.gz"), "rt") as stream:
         paths = {}
@@ -61,11 +60,18 @@ def run(directory, workers):
     with ProcessPoolExecutor(workers) as pool:
         for values in pool.map(forecast, jobs, chunksize=4):
             pairs.update(values)
+    return pairs
+
+
+def run(directory, workers):
+    scorer = Scorer(directory)
+    pairs = paired_forecasts(scorer, workers)
+    issues = len({key[0] for key in pairs})
     report = {
         "target_id": TARGET,
         "benchmark": CONTENT_SHA256,
         "fit": checksum(ROOT / "serving/regional.json"),
-        "issues": len(jobs),
+        "issues": issues,
     }
     for i, model in enumerate(("grid", "candidate")):
         predictions = {k: v[i] for k, v in pairs.items()}
@@ -77,7 +83,7 @@ def run(directory, workers):
                     for k, p in predictions.items()
                     if k[1] == h
                 )
-                / len(jobs)
+                / issues
                 for h in LEADS
             },
         }

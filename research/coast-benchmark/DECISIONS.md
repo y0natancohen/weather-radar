@@ -46,9 +46,13 @@ The deployed Phase 51 Coast archive starts December 12 after the model switch. T
 
 False positives and misses count five-minute windows at the fitted threshold. The Coast thresholds lost F1 on every lead. The grid uses a different model and improved F1 on this split, with many false positives at future leads. Publish the refit as part of the same approved release.
 
-## Horizon-specific release
+## Matched Coast +60 release
 
-Run `uv run --locked python research/64-regional/decision.py | cmp - serving/thresholds.json`. This replays the spatial Now and Coast policies and fits the regional future cutoffs from [Phase 64](../64-regional/README.md). Historical replays read the [v1 policy](../unified/thresholds-v1.json).
+Run `uv run --locked python research/65-coast60/decision65.py | cmp - serving/thresholds.json`. [Phase 65](../65-coast60/README.md) compares against the motion-corrected incumbent, fits only the changed +60 signal and retains the earlier policies elsewhere.
+
+## Historical horizon-specific release
+
+Run `uv run --locked python research/64-regional/decision.py | cmp - research/unified/thresholds-v2.json`. This replays the spatial Now and Coast policies and fits the regional future cutoffs from [Phase 64](../64-regional/README.md). Historical replays read the [v1 policy](../unified/thresholds-v1.json).
 
 ## Historical release
 

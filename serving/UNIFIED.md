@@ -4,9 +4,9 @@ The phone needs one forecast for the requested point. The former API read two in
 
 ## Regional release
 
-The `tel_aviv_unified_v2` champion uses `station_grid_v2` and the [regional Phase 64 fit](../research/64-regional/README.md). Keep Coast occurrence and its previous intensity mix at the matched pixel. Other pixels and any unmatched issue use the regional fit. Keep Phase 59 for Now everywhere.
+The `tel_aviv_unified_v3` champion uses `station_grid_v3` and the [regional Phase 64 fit](../research/64-regional/README.md). At the matched pixel keep Coast occurrence and its prior intensity mix at +15 and +30. At +60 [blend all five classes](../research/65-coast60/README.md) with 26.42% regional weight before deriving the wet probability and conditional shares. Other pixels and any unmatched issue use the regional fit. Keep Phase 59 for Now everywhere.
 
-The Worker reads and writes `champion-v2`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-v4`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
+The Worker reads and writes `champion-v3`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-v4`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
 
 ## Implementation plan
 

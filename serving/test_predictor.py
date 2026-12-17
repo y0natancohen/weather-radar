@@ -3,7 +3,10 @@ from copy import deepcopy
 
 from calibration import horizon_models
 from geometry import OVERLAY, radar_cell
-from predictor import CONFIG, ChampionPredictor, load_predictor, validate_snapshot
+from predictor import CONFIG, ChampionPredictor, distribution, load_predictor, validate_snapshot
+
+
+WEIGHT = 0.2642137976492278
 
 
 def inputs(issue=1800):
@@ -44,6 +47,7 @@ class PredictionTest(unittest.TestCase):
         for changes in (
             {"predictor": "unknown"},
             {"predictor": "station_grid_v1"},
+            {"predictor": "station_grid_v2"},
             {"grid": "different"},
             {"station": [464, 459]},
             {"model": ["a", "b"]},
@@ -70,10 +74,39 @@ class PredictionTest(unittest.TestCase):
         self.assertEqual(result["leads"][0], original["leads"][0])
         cell = [0.1, 0.2, 0.3, 0.4]
         station = horizon_models()
-        for row, expected in zip(result["leads"][1:], (0.9, 0.7, 0.5)):
+        for row, expected in zip(result["leads"][1:3], (0.9, 0.7)):
             self.assertEqual(row["wet_probability"], [[0.1, 0.2], [0.3, expected]])
             self.assertEqual(row["wet_shares"], [[cell, cell], [cell, station[row["minutes"]][1]]])
+        row = result["leads"][3]
+        self.assertEqual(row["wet_probability"][0], [0.1, 0.2])
+        self.assertEqual(row["wet_probability"][1][0], 0.3)
+        self.assertEqual(row["wet_shares"][0], [cell, cell])
+        self.assertEqual(row["wet_shares"][1][0], cell)
+        self.assert_blend(row, cell)
         validate_snapshot(result)
+
+    def assert_blend(self, row, regional):
+        wet = row["wet_probability"][1][1]
+        self.assertAlmostEqual(wet, (1 - WEIGHT) * 0.5 + WEIGHT * 0.4)
+        for i, share in enumerate(horizon_models()[60][1]):
+            self.assertAlmostEqual(
+                wet * row["wet_shares"][1][1][i],
+                (1 - WEIGHT) * 0.5 * share + WEIGHT * 0.4 * regional[i],
+            )
+
+    def test_either_expert_can_be_dry(self):
+        for station, grid_wet in [(0, 0), (0, 1), (1, 0), (1, 1)]:
+            grid, coast = inputs()
+            grid["leads"][-1]["wet_probability"][1][1] = grid_wet
+            coast["leads"][-1]["wet_probability"] = station
+            row = load_predictor().predict(grid, coast, 1840)["leads"][-1]
+            self.assertAlmostEqual(row["wet_probability"][1][1], (1 - WEIGHT) * station + WEIGHT * grid_wet)
+            if not grid_wet or not station:
+                expected = grid["leads"][-1]["wet_shares"] if grid_wet else horizon_models()[60][1]
+                shares = row["wet_shares"]
+                local = shares if distribution(shares) else shares[1][1]
+                for i, value in enumerate(expected):
+                    self.assertAlmostEqual(local[i], value)
 
     def test_spatial_intensities_preserve_station_distribution_and_all_neighbors(self):
         grid, coast = inputs()
@@ -88,10 +121,12 @@ class PredictionTest(unittest.TestCase):
         self.assertEqual(result["leads"][0], grid["leads"][0])
         for row in result["leads"][1:]:
             expected = horizon_models()[row["minutes"]][1]
-            self.assertEqual(row["wet_shares"], [
-                [[0, 0, 0, 1], [0, 0, 1, 0]],
-                [[0, 1, 0, 0], expected],
-            ])
+            if row["minutes"] == 60:
+                self.assert_blend(row, [1, 0, 0, 0])
+            else:
+                self.assertEqual(row["wet_shares"][1][1], expected)
+            self.assertEqual(row["wet_shares"][0], [[0, 0, 0, 1], [0, 0, 1, 0]])
+            self.assertEqual(row["wet_shares"][1][0], [0, 1, 0, 0])
         without_station = load_predictor().predict(grid, None, 1950)
         self.assertEqual(without_station["leads"], original["leads"])
 

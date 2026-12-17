@@ -242,6 +242,19 @@ class EndpointTests(unittest.TestCase):
         self.assertGreater(result["min_loo_km"], 0)
         self.assertFalse(result["proxy_confidence"])
 
+    def test_proxy_confidence_requires_ten_paired_storms_even_with_many_links(self):
+        events = np.repeat(np.arange(10), 5)
+        truth = np.array([[[100, 100], [104, 100]]] * len(events))
+        baseline = v.errors(truth[:, 1:] + [2, 0], truth, 1)
+        candidate = v.errors(truth[:, 1:] + [1, 0], truth, 1)
+        self.assertTrue(v.compare(candidate, baseline, events)["proxy_confidence"])
+        baseline["valid"][events == 9] = False
+        result = v.compare(candidate, baseline, events)
+        self.assertEqual((result["paired"], result["events"]), (45, 9))
+        self.assertGreater(result["gain_ci_km"][0], 0)
+        self.assertTrue(result["proxy_gate"])
+        self.assertFalse(result["proxy_confidence"])
+
 
 class SceneTests(unittest.TestCase):
     def test_texture_resolution_contrast_and_intensity_change(self):
@@ -378,6 +391,28 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             v.write(path, {"z": float("nan")})
 
+    def test_sparse_sample_fills_from_other_strata_until_cap_or_exhaustion(self):
+        blank = self.scan(20, 0)
+        active = self.scan(130, 0)
+        for available in (0, 9, 14):
+            with self.subTest(available=available):
+                index = {
+                    i: {**(active if i < available else blank), "area": i + 100}
+                    for i in range(21)
+                }
+                chosen = v.sample(index, {i: i for i in index}, dense=False)
+                self.assertEqual(len(chosen), min(12, available))
+                self.assertTrue(set(chosen) <= set(range(available)))
+
+    def test_blind_sheet_labels_exactly_four_five_minute_scans(self):
+        scans = [np.zeros((328, 328), np.uint8)] * 5
+        with patch.object(v.ImageDraw.ImageDraw, "text", autospec=True) as text:
+            v.sheet(self.root / "blind.png", scans, [164, 164])
+        self.assertEqual(
+            [call.args[2] for call in text.call_args_list],
+            ["+0 min", "+5 min", "+10 min", "+15 min"],
+        )
+
     def test_synthetic_patch_orientation_and_exit_at_five_scans(self):
         source = np.zeros((328, 328), np.uint8)
         source[118, 143] = 16
@@ -390,6 +425,7 @@ class EvidenceTests(unittest.TestCase):
             yield "rotate", [seed], [origin], None
             exiting = origin + [139, 0] + np.arange(-3, 18)[:, None] * [5, 0]
             yield "exit", [seed], [exiting], 5
+            yield "earlier", [seed], [exiting + [5, 0]], None
 
         def predict(history, names, start):
             if start[0, 0] == 164:
@@ -408,6 +444,12 @@ class EvidenceTests(unittest.TestCase):
                 {"202402051755": {"sha": "marker"}}, ["east", "slower"]
             )
         self.assertFalse(result["at_15"]["exit"]["slower"]["predicted_exit_by_25"])
+        early = result["at_15"]["earlier"]["slower"]
+        self.assertEqual((early["n"], early["px"]), (1, 1.5))
+        with np.load(self.out / "synthetic.npz") as data:
+            path = data["truth"][data["cases"] == "earlier"][0]
+            np.testing.assert_equal(path[3], [323, 164])
+            self.assertTrue(np.isnan(path[4:]).all())
         self.assertEqual(
             result["at_15"]["exit"]["east"],
             {

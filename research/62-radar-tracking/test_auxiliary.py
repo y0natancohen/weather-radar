@@ -523,7 +523,10 @@ class AuxiliaryTests(unittest.TestCase):
             for i, name in enumerate(replay.NAMES[:7])
         }
         with (
-            patch.object(audit, "issue", return_value=forecast) as issue,
+            patch.object(
+                audit, "issue", return_value=(forecast[0] + 1.5e-12, *forecast[1:])
+            ) as issue,
+            patch.object(audit, "shard", wraps=replay.shard) as shard,
             patch.object(audit, "flows", return_value=flow) as flows,
             patch.object(audit, "time") as clock,
         ):
@@ -531,6 +534,7 @@ class AuxiliaryTests(unittest.TestCase):
                 v for i in range(100) for v in (200, 201 + i)
             ]
             result = audit.verify()
+        self.assertEqual(shard.call_args_list[0].args[0][-1], "locked")
         expected = [keys[0], *keys[17::15]]
         self.assertEqual(
             [row.args for row in issue.call_args_list],

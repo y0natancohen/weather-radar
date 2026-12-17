@@ -9,6 +9,22 @@ from compare import paired, summarize, summarize_totals
 
 
 class FieldGuardTests(unittest.TestCase):
+    def test_sparse_storm_bootstrap_includes_the_partial_last_batch(self):
+        truth = np.zeros((82, 82), np.uint8)
+        truth[40, 40] = truth[20, 20] = 1
+        dry = np.zeros_like(truth)
+        hit = fields.score(truth, truth, truth)
+        miss = fields.score(dry, dry, truth)
+        # 21 storms put the last draw beyond the 100,000-index memory budget.
+        candidate = np.stack([hit] * 13 + [miss] * 8)
+        reference = np.stack([miss] * 21)
+        result = paired(candidate, reference, np.arange(21))["csi"]
+        draws = np.random.default_rng(62).integers(21, size=(5000, 21))
+        expected = np.quantile((draws < 13).mean(axis=1), [0.025, 0.975])
+        self.assertEqual(result["valid_events"], 21)
+        self.assertAlmostEqual(result["equal_event_gain"], 13 / 21)
+        np.testing.assert_allclose(result["ci95"], expected)
+
     def test_lattice_is_two_kilometers_before_pixel_rounding(self):
         with patch.object(fields, "radar_cell", wraps=fields.radar_cell) as project:
             rows, cols = fields._lattice()
@@ -59,7 +75,7 @@ class FieldGuardTests(unittest.TestCase):
         full = np.zeros((82, 82), np.float32)
         extra = np.zeros((83, 83), np.float32)
         for args in ((full, extra, extra), (full, full, extra), (extra, extra, extra)):
-            with self.assertRaisesRegex(ValueError, "82×82"):
+            with self.assertRaisesRegex(ValueError, "^expected matching 82×82 fields$"):
                 fields.score(*args)
         with self.assertRaisesRegex(ValueError, "16"):
             fields.score(full, full + 17, full)

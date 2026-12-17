@@ -53,8 +53,10 @@ class RadarIO(unittest.TestCase):
         for dirname in (".git", "__pycache__"):
             (source / dirname).mkdir()
             (source / dirname / "202602011500.png").write_bytes(image.read_bytes())
-        archive.build(source)
-        archive.build(source)
+        with patch.object(archive, "digest", wraps=archive.digest) as digest:
+            archive.build(source)
+            archive.build(source)
+            digest.assert_not_called()
         self.assertEqual(
             json.loads((self.out / "manifest.json").read_text()),
             {stamp: str(image.resolve())},
@@ -103,6 +105,34 @@ class RadarIO(unittest.TestCase):
                 "error": "UnidentifiedImageError",
             },
         )
+
+    def test_archive_decodes_only_conflicting_copies_and_preserves_manifest(self):
+        source = self.out / "scans"
+        dest = self.out / "review" / "private"
+        stamp = "202602011215"
+        first, second = [source / name / f"{stamp}.png" for name in ("a", "b")]
+        for file in (first, second):
+            file.parent.mkdir(parents=True)
+        Image.new("P", (940, 940)).save(first, transparency=0)
+        second.write_bytes(first.read_bytes())
+        with (
+            patch.object(archive, "OUT", dest),
+            patch.object(archive, "supported", wraps=archive.supported) as decode,
+        ):
+            archive.build(source)
+            decode.assert_not_called()
+            manifest = dest / "manifest.json"
+            snapshot = manifest.read_bytes()
+            self.assertEqual(json.loads(snapshot), {stamp: str(first.resolve())})
+            Image.new("RGB", (10, 10)).save(first)
+            self.assertEqual(
+                dict(archive.inventory(source)), {stamp: str(second.resolve())}
+            )
+            with self.assertRaisesRegex(
+                ValueError, "1 different paths, 0 different keys"
+            ):
+                archive.build(source)
+            self.assertEqual(manifest.read_bytes(), snapshot)
 
     def test_only_truncated_image_errors_are_discarded(self):
         with patch.object(
@@ -160,10 +190,16 @@ class RadarIO(unittest.TestCase):
         wet = blank.copy()
         wet[0] = 0.5
         flags = np.zeros(2)
-        bank = [(blank, blank, flags), (wet, blank, flags), (blank, wet * 20, flags)]
+        bank = [
+            (blank, blank, flags),
+            (wet, blank, flags),
+            (blank, wet * 20, flags),
+            (wet * 2, blank, flags),
+            (blank, wet * 2, flags),
+        ]
         with patch.object(replay, "predict", return_value=bank):
             stats, obs, lattice, _, _ = replay.issue(
-                15, ("still", "rank", "lk"), (5, 8)
+                15, ("still", "rank", "lk", "combined", "spread"), (5, 8)
             )
         self.assertEqual(obs.dtype, np.int8)
         np.testing.assert_array_equal(obs, [ranks[points], truth[points], [-1] * 9])

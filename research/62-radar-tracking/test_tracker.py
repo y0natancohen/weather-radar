@@ -296,7 +296,7 @@ class Registry(unittest.TestCase):
                 tracker.subprocess,
                 "check_output",
                 side_effect=[tracker.REGISTRY.read_bytes(), b" M study/replay.py\n"],
-            ),
+            ) as git,
             patch.object(tracker, "evaluate") as evaluate,
             self.assertRaisesRegex(
                 ValueError, "^Commit the nominated implementation before evaluation$"
@@ -304,6 +304,8 @@ class Registry(unittest.TestCase):
         ):
             tracker.main()
         evaluate.assert_not_called()
+        command = git.call_args.args[0]
+        self.assertIn("--untracked-files=all", command[: command.index("--")])
 
     def test_source_guard_includes_ignored_modules_and_dependencies(self):
         with TemporaryDirectory() as tmp:

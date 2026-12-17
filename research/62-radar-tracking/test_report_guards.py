@@ -76,6 +76,9 @@ class ReportGuards(unittest.TestCase):
         flags[0, 1, 7] = flags[1, 0, 7] = flags[2, 1, 8] = True
         with patch.object(report, "index", return_value=scans):
             cuts = report.cuts(times, keys, 8, valid, flags)
+            scans[times[0] + 40]["area"] = 0
+            still_dry = report.cuts(times, keys, 8, valid, flags)
+        self.assertFalse(still_dry["appearance"].any())
         self.assertEqual(
             {key: np.flatnonzero(value).tolist() for key, value in cuts.items()},
             {
@@ -164,7 +167,7 @@ class ShardReports(unittest.TestCase):
         self.write(1)
         self.stats[0, 0, 4, 0] = 0
         self.write(0)
-        with self.assertRaisesRegex(ValueError, "Invalid target eligibility"):
+        with self.assertRaisesRegex(ValueError, "^Invalid target eligibility$"):
             report.collect("selection")
 
     def test_valid_rows_drive_edges_subsets_and_event_ranges(self):
@@ -174,7 +177,9 @@ class ShardReports(unittest.TestCase):
             report.report("selection")
         frozen = json.loads((self.results / "freeze.json").read_text())
         self.assertEqual(frozen["bank"], sha256(b"hash0hash1hash2").hexdigest())
-        with (self.results / "selection.csv").open() as f:
+        path = self.results / "selection.csv"
+        self.assertNotIn(b"\r", path.read_bytes())
+        with path.open() as f:
             edges = {
                 int(r["minutes"]): int(r["edge"])
                 for r in csv.DictReader(f)

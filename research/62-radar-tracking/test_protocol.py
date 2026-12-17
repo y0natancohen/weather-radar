@@ -32,11 +32,15 @@ class ProtocolTests(unittest.TestCase):
         data = {
             str(i): {"t": cut + i, "active": i in (-80, 10)} for i in range(-180, 36, 5)
         }
-        parts, _ = split(data)
-        self.assertIn("-155", parts["selection"])
-        self.assertNotIn("-150", parts["selection"])
-        self.assertNotIn("25", parts["confirmation"])
-        self.assertIn("30", parts["confirmation"])
+        parts, counts = split(data)
+        for block, offsets in (
+            ("selection", (-165, -160, -155)),
+            ("confirmation", (30, 35)),
+        ):
+            expected = {str(t): f"day{t}" for t in offsets}
+            self.assertEqual(parts[block], expected)
+            canonical = json.dumps(expected, sort_keys=True).encode()
+            self.assertEqual(counts[block]["digest"], sha256(canonical).hexdigest())
 
     def test_both_csi_limits_apply_against_each_control(self):
         base = {"fss": 0.5, "brier": 0.1, "central_csi": 0.4, "core_csi": 0.4}
@@ -147,7 +151,9 @@ class ReplayProtocolTests(unittest.TestCase):
             report.report("confirmation")
         for block in self.issues:
             task = self.task(block)
-            replay.shard(task)
+            with patch.object(replay, "time") as clock:
+                clock.monotonic.side_effect = [100, 102.5]
+                self.assertEqual(replay.shard(task), 2.5)
             self.assertEqual(replay.shard(task), 0)
             stats, valid, flags, keys, _, origins, signature, bank = report.collect(
                 block

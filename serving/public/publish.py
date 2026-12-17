@@ -35,6 +35,8 @@ def project(kind, raw):
     if type(issue) is not int or issue <= 0 or issue % 300 or issue > time.time():
         raise ValueError("Invalid forecast issue time")
     result = {"issue_time": issue, "leads": []}
+    if raw.get("model") in ("regional_phase59", "coast_phase51_full_strength"):
+        result["model"] = raw["model"]
     if kind == "coast":
         if raw["station"] != "coast" or [r["lead_minutes"] for r in raw["leads"]] != [15, 30, 60]:
             raise ValueError("Invalid Coast forecast")

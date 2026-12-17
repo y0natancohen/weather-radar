@@ -2,6 +2,8 @@
 
 Use `v2-centered` to compare binary rain probabilities at 15, 30 and 60 minutes. Each model gets the same input snapshots. The comparison reports one Brier score per model, averaged equally over the three leads. A strictly lower score earns **BETTER**. The verdict applies to the recovered weather in this version.
 
+For promotion review, run [the champion decision pipeline](DECISIONS.md). It selects by Brier score and fits per-lead F1 thresholds on later issues.
+
 ## Use the dataset
 
 The frozen five-minute dataset is `v2-centered`. To build it from a verified `v1-preview` archive, run `uv run --locked python research/coast-benchmark/relabel.py`. The command preserves the original files, verifies every input checksum, and regenerates training and evaluation labels from the gauge archive. The scorer rejects old versions, unknown target IDs and changed files. Each verdict is evidence for user review. Only the user can approve a champion update or evaluation change.

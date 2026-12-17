@@ -94,10 +94,10 @@ def brier(truth, predictions):
 
 class Scorer:
     def __init__(self, directory):
-        data = Benchmark(directory)
-        self.truth = read_values(data.verified("eval.csv.gz"), "rain")
+        self.benchmark = Benchmark(directory)
+        self.truth = read_values(self.benchmark.verified("eval.csv.gz"), "rain")
         self.incumbent = brier(
-            self.truth, read_values(data.verified("incumbent.csv.gz"), "p_rain")
+            self.truth, read_values(self.benchmark.verified("incumbent.csv.gz"), "p_rain")
         )
 
     def result(self, candidate):

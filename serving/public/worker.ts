@@ -3,15 +3,27 @@ export {WeatherOwner} from "./weather-owner";
 import {renderPage} from "./page";
 import {apiError, isPrivateApi, privateApi} from "./private-api";
 
+import policies from "../thresholds.json";
+
+function decision(product: keyof typeof policies, model: string | undefined, lead: number, wet: number) {
+  const policy = policies[product];
+  if (model !== policy.model) return {};
+  const thresholds: Record<string, number> = policy.thresholds;
+  const threshold = thresholds[String(lead)];
+  if (!Number.isFinite(threshold)) throw new Error("Unknown decision horizon");
+  return {rain_threshold: threshold, rain_signal: wet >= threshold};
+}
+
 type Bounds = {
   west: number; east: number; north: number; south: number; image_size: number;
   x0: number; y0: number; width: number; height: number;
 };
 type Grid = {
+  model?: string;
   issue_time: number; scan_time: number; grid: Bounds;
   leads: {minutes: number; wet_shares: number[] | number[][][]; wet_probability: number[][]}[];
 };
-type Coast = {issue_time: number; leads: {lead_minutes: number; wet_probability: number}[]};
+type Coast = {model?: string; issue_time: number; leads: {lead_minutes: number; wet_probability: number}[]};
 type Point = {latitude: number; longitude: number};
 type Store = {
   get(key: string, type: "json"): Promise<unknown>;
@@ -56,7 +68,7 @@ function gridResult(data: Grid | null, location: Point, now: number) {
     const wet = row.wet_probability[y][x];
     const shares = row.wet_shares;
     const mix = Array.isArray(shares[0]) ? (shares as number[][][])[y][x] : shares as number[];
-    return {lead_minutes: row.minutes, target_at: iso(data.issue_time + row.minutes * 60),
+    return {...decision('grid', data.model, row.minutes, wet), lead_minutes: row.minutes, target_at: iso(data.issue_time + row.minutes * 60),
       probabilities: [1 - wet, ...mix.map(share => share * wet)]};
   })};
 }
@@ -66,7 +78,7 @@ function coastResult(data: Coast | null, now: number) {
   return {status: state, issued_at: data ? iso(data.issue_time) : null,
     reason: data && state === "unavailable" ? "expired" : undefined,
     forecasts: data && state !== "unavailable" ? data.leads.map(row => ({
-      ...row, target_at: iso(data.issue_time + row.lead_minutes * 60)
+      ...row, ...decision("coast", data.model, row.lead_minutes, row.wet_probability), target_at: iso(data.issue_time + row.lead_minutes * 60)
     })) : []};
 }
 

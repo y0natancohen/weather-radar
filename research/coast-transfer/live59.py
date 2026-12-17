@@ -14,6 +14,7 @@ import gridblur
 import motion
 import numpy as np
 import transfer
+from coast_spatial import sequence
 from panel59 import LEADS, live, probabilities, project_frames
 
 HERE = Path(__file__).resolve().parent
@@ -47,18 +48,15 @@ def summarize(truth, predictions, eligible):
 
 
 def latest_sequence(radar, t):
-    for extra in range(4):
-        scans = []
-        for age in (25, 20, 15, 10):
-            revisions = radar.get(str(t - (age + 5 * extra) * 60), [])
-            timely = [r for r in revisions if r[0] <= t]
-            if not timely:
-                break
-            # The export follows revision ID order, including equal-second receipts.
-            scans.append(timely[-1][1])
-        if len(scans) == 4:
-            return extra, scans
-    return -1, []
+    # Revision ID order resolves updates received during the same second.
+    eligible = {}
+    for age in range(10, 41, 5):
+        stamp = t - age * 60
+        for receipt, digest in radar.get(str(stamp), []):
+            if receipt <= t:
+                eligible[stamp] = digest
+    extra, times = sequence(t, eligible)
+    return extra, [eligible[stamp] for stamp in times]
 
 
 def evaluate(data):

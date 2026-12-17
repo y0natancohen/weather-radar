@@ -1,0 +1,37 @@
+{
+  "model": "regional_phase59_smooth",
+  "target_id": "rain_sum_m2_p2_v1",
+  "historical": {
+    "issues": 2669,
+    "wet": 269,
+    "weight": 5482,
+    "phase59": 0.027948298227,
+    "smoothed": 0.027479967962
+  },
+  "recent": {
+    "issues": 791,
+    "wet": 56,
+    "weight": 791,
+    "phase59": 0.029166804969,
+    "smoothed": 0.028682289797
+  },
+  "pooled": {
+    "issues": 3460,
+    "wet": 325,
+    "weight": 6273,
+    "phase59": 0.028101947013,
+    "smoothed": 0.027631575896
+  },
+  "release_threshold": 0.11306379352728507,
+  "refit": {
+    "tp": 362,
+    "fp": 156,
+    "fn": 79,
+    "tn": 5676,
+    "precision": 0.6988416988416989,
+    "recall": 0.8208616780045351,
+    "f1": 0.7549530761209593
+  },
+  "archive_sha256": "5866cc790a2ca2514e8d682b8f434250719f9741a70f9fee8d7656a28d9b0a40",
+  "fit_sha256": "d819d63ce84350026c17264fcb7aeb671d79c5176cabb7a8f87882fc4e00c25b"
+}

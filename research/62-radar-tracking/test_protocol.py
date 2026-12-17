@@ -231,6 +231,29 @@ class ReplayProtocolTests(unittest.TestCase):
             [(name, t) for name in replay.NAMES for t in range(5, 71, 5)],
         )
 
+    def test_replay_signature_streams_ordered_binary_digests(self):
+        modules = (
+            "radar_run",
+            "inventory",
+            "splits",
+            "replay",
+            "fields",
+            "transport",
+            "compare",
+            "report",
+        )
+        expected = sha256()
+        for path in (
+            *(radar_run.DIR / f"{name}.py" for name in modules),
+            radar_run.ROOT / "research/models.py",
+            radar_run.ROOT / "evaluate.py",
+            radar_run.ROOT / "uv.lock",
+            self.results / "inventory.json",
+            self.out / "splits.json",
+        ):
+            expected.update(sha256(path.read_bytes()).digest())
+        self.assertEqual(radar_run.signature(), expected.hexdigest())
+
     def test_changed_index_invalidates_split(self):
         report.dump(self.out / "index.json", {})
         with self.assertRaisesRegex(

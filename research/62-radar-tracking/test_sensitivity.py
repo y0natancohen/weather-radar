@@ -2,7 +2,6 @@
 
 import json
 import unittest
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -15,7 +14,7 @@ import numpy as np
 import stress
 import uncertainty
 from inventory import minute
-from test_auxiliary import frame, stats
+from test_auxiliary import ReplayThreadPool, frame, stats
 
 
 class SpatialSensitivityTests(unittest.TestCase):
@@ -113,7 +112,7 @@ class PairedSensitivityTests(unittest.TestCase):
                     module,
                     OUT=self.out,
                     RESULTS=self.out,
-                    ProcessPoolExecutor=ThreadPoolExecutor,
+                    ProcessPoolExecutor=ReplayThreadPool,
                 )
             )
             self.enterContext(
@@ -149,10 +148,33 @@ class PairedSensitivityTests(unittest.TestCase):
             self.assertEqual(latency_scores["25"][metric], 0)
         self.assertEqual(boundary_scores["original"]["recall"], 1)
 
-    def test_stress_counts_one_edge_crossing_and_excludes_missing_targets(self):
+    def stress_cases(self):
         (self.out / "index.json").write_text("{}")
         cases = {"202603020030": "a", "202603020100": "b"}
-        bank = np.tile(stats(1), (4, len(stress.STEPS), 1))
+        self.enterContext(
+            patch.object(
+                stress,
+                "split",
+                return_value=({"confirmation": cases}, {"confirmation": {}}),
+            )
+        )
+        return np.tile(stats(1), (4, len(stress.STEPS), 1))
+
+    def test_stress_rejects_missing_worker_result_before_writing_scores(self):
+        bank = self.stress_cases()
+        with (
+            patch.object(
+                ReplayThreadPool,
+                "map",
+                return_value=[(bank, np.zeros(bank.shape[:2]), set())],
+            ),
+            self.assertRaisesRegex(ValueError, "zip"),
+        ):
+            stress.run()
+        self.assertFalse((self.out / "stress.json").exists())
+
+    def test_stress_counts_one_edge_crossing_and_excludes_missing_targets(self):
+        bank = self.stress_cases()
         flags = np.zeros(bank.shape[:2])
         flags[2, 0] = 1
 
@@ -162,14 +184,7 @@ class PairedSensitivityTests(unittest.TestCase):
                 rows[:, 0] = np.nan
             return rows, flags, set()
 
-        with (
-            patch.object(
-                stress,
-                "split",
-                return_value=({"confirmation": cases}, {"confirmation": {}}),
-            ),
-            patch.object(stress, "observed", side_effect=observed),
-        ):
+        with patch.object(stress, "observed", side_effect=observed):
             stress.run()
         ages = json.loads((self.out / "stress.json").read_text())["leads"]["15"]
         self.assertEqual(ages["10"]["scores"]["lk"]["edge"], 1)

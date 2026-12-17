@@ -2,7 +2,6 @@
 
 import json
 import unittest
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -14,6 +13,7 @@ import tracker_benchmark as benchmark
 from fields import SIZE, score
 from inventory import minute
 from splits import events, split
+from test_auxiliary import ReplayThreadPool
 from test_tracker import storms
 
 WINDOW = ("20270101", "20270102")
@@ -102,7 +102,7 @@ class ReplayGuards(unittest.TestCase):
         self.stats[1, :, 1:] = np.nan
         self.enterContext(patch.object(benchmark, "OUT", out))
         self.enterContext(
-            patch.object(benchmark, "ProcessPoolExecutor", ThreadPoolExecutor)
+            patch.object(benchmark, "ProcessPoolExecutor", ReplayThreadPool)
         )
         self.addCleanup(benchmark.cv2.setNumThreads, benchmark.cv2.getNumThreads())
 

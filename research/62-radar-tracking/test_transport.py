@@ -189,6 +189,14 @@ class MotionTests(unittest.TestCase):
         np.testing.assert_equal(flows["guard"][:, 160, 160], [3, 1])
         np.testing.assert_equal(flows["guard"][:, 160, 161], [2, 0])
 
+    def test_default_trajectory_tracks_the_scoring_grid_at_fractional_speeds(self):
+        y, x = np.mgrid[123:205, 123:205]
+        path = tr.trajectory(uniform_flow(0.25, -0.5), [1, 3])
+        for step, (actual_step, sx, sy) in zip([1, 3], path, strict=True):
+            self.assertEqual(actual_step, step)
+            np.testing.assert_array_equal(sx, x - step / 4)
+            np.testing.assert_array_equal(sy, y + step / 2)
+
     def test_support_counts_only_exits_and_replicates_the_closest_edge(self):
         for speed in (-8, 8):
             counts = []
@@ -199,12 +207,13 @@ class MotionTests(unittest.TestCase):
             edge = -1 if speed < 0 else 0
             frames[-1][0][:, edge] = 1
             frames[-1][1][:, edge] = 8
-            counts = []
-            _, rank = tr.forecast(
-                frames, uniform_flow(speed, 0), [16, 17], support=counts
-            )
-            self.assertEqual(counts, [0, 82])
-            np.testing.assert_equal(rank[-1, :, edge], 8)
+            for variant in ("pure", "adaptive"):
+                counts = []
+                _, rank = tr.forecast(
+                    frames, uniform_flow(speed, 0), [16, 17], variant, support=counts
+                )
+                self.assertEqual(counts, [0, 82])
+                np.testing.assert_equal(rank[-1, :, edge], 8)
         for speed in (-8.25, 8.25):
             counts = []
             tr.forecast(impulse(), uniform_flow(0, speed), [16], support=counts)
@@ -222,6 +231,7 @@ class MotionTests(unittest.TestCase):
         at_three = tr.forecast(frames, zero, [3], "combined")[0]
         self.assertAlmostEqual(float(at_three.sum()), 1 + 0.5 * 2 ** (-2 / 3), places=6)
         correction = residual[0] - residual[1]
+        np.testing.assert_allclose(correction[41, 44], correction[44, 41], rtol=1e-6)
         self.assertAlmostEqual(
             float(correction[44, 41] / correction[41, 41]), np.exp(-0.5), places=6
         )
@@ -238,6 +248,17 @@ class MotionTests(unittest.TestCase):
         self.assertAlmostEqual(float(prob.sum()), 1, places=6)
         self.assertEqual(prob[0, 40, 41], prob[0, 42, 41])
 
+    def test_fractional_prior_splits_the_residual_between_adjacent_cells(self):
+        frames = impulse()
+        frames[-2] = frames[-1]
+
+        def residual(dx):
+            with patch.object(tr, "estimate_flow", return_value=uniform_flow(dx, 0)):
+                return tr.forecast(frames, uniform_flow(0, 0), [1], "residual")[0]
+
+        expected = 0.75 * residual(0) + 0.25 * residual(1)
+        np.testing.assert_allclose(residual(0.25), expected, atol=1e-8)
+
     def test_blurred_forecasts_keep_visible_echoes_just_beyond_the_crop(self):
         for variant, step, dx in (
             ("adaptive", 2, 0),
@@ -246,9 +267,19 @@ class MotionTests(unittest.TestCase):
         ):
             frames = impulse()
             frames[-1][0][164, 122 - dx] = 1
-            prob, _ = tr.forecast(frames, uniform_flow(dx, 0), [step], variant)
+            # A steady echo isolates the blur from growth in the residual path.
+            frames[-2] = frames[-1]
+            with patch.object(tr, "estimate_flow", return_value=uniform_flow(0, 0)):
+                prob, _ = tr.forecast(frames, uniform_flow(dx, 0), [step], variant)
             self.assertGreater(prob[0, 41, 0], 0, variant)
             self.assertGreater(prob[0, 41, 0], prob[0, 41, 1], variant)
+
+    def test_long_lead_blur_limits_support_to_twenty_extra_pixels(self):
+        for distance in (20, 21):
+            frames = impulse()
+            frames[-1][0][164, 123 - distance] = 1
+            prob, _ = tr.forecast(frames, uniform_flow(0, 0), [17], "adaptive")
+            self.assertEqual(prob[0, 41, 0] > 0, distance == 20)
 
     def test_trend_uses_upstream_change_clipping_and_three_scan_half_life(self):
         frames = impulse()
@@ -285,9 +316,11 @@ class MotionTests(unittest.TestCase):
         self.assertAlmostEqual(
             float(prob[0, 53, 59] / prob[0, 53, 57]), np.exp(-2 / variance), places=6
         )
+        np.testing.assert_allclose(prob[0, 55, 57], prob[0, 53, 59], rtol=1e-6)
         np.testing.assert_allclose(rank, 10 * prob, atol=1e-6)
         prob, rank = tr.forecast(impulse(), uniform_flow(0, 0), [2, 17], "adaptive")
         for i, width in enumerate((1.3, 9)):
+            np.testing.assert_allclose(prob[i, 43, 41], prob[i, 41, 43], rtol=1e-6)
             self.assertAlmostEqual(
                 float(prob[i, 41, 43] / prob[i, 41, 41]),
                 np.exp(-2 / width**2),

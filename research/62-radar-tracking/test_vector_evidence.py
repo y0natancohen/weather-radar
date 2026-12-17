@@ -611,6 +611,19 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Changed input or forecasts"):
             v.verify(folder, index, {}, {"storm": ["0"]}, True)
 
+    def test_nonfinite_region_cannot_replace_uncertainty_report(self):
+        report = self.root / "uncertainty.json"
+        report.write_text("{}")
+        with (
+            patch.object(u, "RESULTS", self.root),
+            patch.object(u, "locked_selection"),
+            patch.object(u, "tracks", return_value=([], [])),
+            patch.object(u, "region", return_value={"multiplier": np.inf}),
+            self.assertRaisesRegex(ValueError, "Out of range float"),
+        ):
+            u.main()
+        self.assertEqual(report.read_text(), "{}")
+
     def test_uncertainty_report_calibrates_only_on_development(self):
         for block, errors in (
             ("development", range(1, 10)),

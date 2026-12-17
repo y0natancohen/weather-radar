@@ -22,6 +22,15 @@ from fields import POINTS, SIZE, score
 from inventory import minute
 
 
+class ReplayThreadPool(ThreadPoolExecutor):
+    """ThreadPoolExecutor ignores invalid batch sizes that break the process pool."""
+
+    def map(self, fn, *iterables, timeout=None, chunksize=1):
+        if not isinstance(chunksize, int) or chunksize < 1:
+            raise ValueError("Process pool chunksize must be a positive integer")
+        return super().map(fn, *iterables, timeout=timeout, chunksize=chunksize)
+
+
 def frame():
     rank = np.zeros((328, 328), np.float32)
     rank[123:205, 123:205] = 12
@@ -55,7 +64,7 @@ class AuxiliaryTests(unittest.TestCase):
                 module,
                 OUT=self.out,
                 RESULTS=self.out,
-                ProcessPoolExecutor=ThreadPoolExecutor,
+                ProcessPoolExecutor=ReplayThreadPool,
             )
         )
         lock = self.enterContext(
@@ -169,7 +178,7 @@ class AuxiliaryTests(unittest.TestCase):
                 stress,
                 OUT=self.out,
                 RESULTS=self.out,
-                ProcessPoolExecutor=ThreadPoolExecutor,
+                ProcessPoolExecutor=ReplayThreadPool,
             )
         )
         self.enterContext(
@@ -258,7 +267,7 @@ class AuxiliaryTests(unittest.TestCase):
         }
         gram = np.eye(5)
         with (
-            ThreadPoolExecutor(1) as pool,
+            ReplayThreadPool(1) as pool,
             patch.object(
                 consensus,
                 "sample",
@@ -297,7 +306,7 @@ class AuxiliaryTests(unittest.TestCase):
         rows = [stats(p) for p in (0.5, 0.75, 0, 0.25, 1)]
         groups = {**self.groups, "202603020105": "skip"}
         with (
-            ThreadPoolExecutor(1) as pool,
+            ReplayThreadPool(1) as pool,
             patch.object(
                 consensus,
                 "sample",

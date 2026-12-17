@@ -16,13 +16,13 @@ class FieldGuardTests(unittest.TestCase):
         hit = fields.score(truth, truth, truth)
         miss = fields.score(dry, dry, truth)
         # 21 storms put the last draw beyond the 100,000-index memory budget.
-        candidate = np.stack([hit] * 13 + [miss] * 8)
+        candidate = np.stack([hit] * 10 + [miss] * 11)
         reference = np.stack([miss] * 21)
         result = paired(candidate, reference, np.arange(21))["csi"]
         draws = np.random.default_rng(62).integers(21, size=(5000, 21))
-        expected = np.quantile((draws < 13).mean(axis=1), [0.025, 0.975])
+        expected = np.quantile((draws < 10).mean(axis=1), [0.025, 0.975])
         self.assertEqual(result["valid_events"], 21)
-        self.assertAlmostEqual(result["equal_event_gain"], 13 / 21)
+        self.assertAlmostEqual(result["equal_event_gain"], 10 / 21)
         np.testing.assert_allclose(result["ci95"], expected)
 
     def test_lattice_is_two_kilometers_before_pixel_rounding(self):
@@ -116,11 +116,21 @@ class FieldGuardTests(unittest.TestCase):
                 ValueError, "^require one common event id per pair of origins$"
             ):
                 paired(stats[None], stats[None], groups)
-        pairs = paired(np.stack([blank, stats]), np.stack([blank, stats]), ["a", "b"])
+        with np.errstate(invalid="raise", divide="raise"):
+            pairs = paired(
+                np.stack([blank, stats]), np.stack([blank, stats]), ["a", "b"]
+            )
         self.assertEqual(
             (pairs["groups"], pairs["draws"], pairs["seed"]), (2, 5000, 62)
         )
         self.assertEqual(pairs["brier"]["valid_events"], 2)
+
+    def test_pooling_preserves_small_dry_losses_from_float32_inputs(self):
+        dry = np.zeros((82, 82), np.float32)
+        # The second loss is smaller than a float32 rounding step at the first.
+        rows = [fields.score(dry + p, dry, dry) for p in (0.5, 2**-14)]
+        summary = summarize(np.asarray(rows, dtype=np.float32))
+        self.assertAlmostEqual(summary["brier"], (0.25 + 2**-28) / 2, places=14)
 
     def test_summarize_requires_complete_finite_origins(self):
         for shape in ((fields.SIZE,), (1, fields.SIZE - 1), (0, fields.SIZE)):

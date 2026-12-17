@@ -4,7 +4,7 @@ The December 17 production baseline uses smoothed Phase 59 for Now, radar projec
 
 See the dedicated [research TODO](RESEARCH_TODO.md) and [location experiment plan](research/location/PLAN.md).
 
-Next, test location-aware corrections using timestamped observations that cover dry and wet periods away from Coast. Exclude each verifying site from the model inputs in turn. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
+The [location-aware study](research/location/RESULTS.md) improved retrospective Coast Brier but missed more wet windows at the training cutoffs. Next, improve the ranking of missed Now and +15 rain, recover receipt-time packets and test wet and dry periods away from Coast with each verifying site excluded. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
 
 ## Start here
 

@@ -134,15 +134,19 @@ def _records(rows, issue, exclude, delay):
     return stations
 
 
-def _site_history(site, history, snapshot, delay):
+def _site_history(site, history, snapshot, delay, *, age_limit=None):
     step = 5 if site == "kfar" else 10
     latest = min(history) if history else None
+    limit = 30 + delay + step if age_limit is None else age_limit + 1
     if site == "coast":
         minute_mm = _values(snapshot["coast_mm"], (60,), np.inf)
         recent = minute_mm[30 - delay : 60 - delay]
-        age, rate, mean = 20 + delay, recent[-5:].mean() * 60, recent.mean() * 60
+        end_age = snapshot.get("coast_age", 20)
+        if type(end_age) is not int or not 20 <= end_age <= 50:
+            raise ValueError("Invalid age for complete Coast history")
+        age, rate, mean = end_age + delay, recent[-5:].mean() * 60, recent.mean() * 60
     else:
-        if latest is None or latest >= 30 + delay + step:
+        if latest is None or latest >= limit:
             return None
         periods = range(latest, latest + 30, step)
         if any(t not in history or history[t]["Rain"] == "-" for t in periods):
@@ -150,7 +154,7 @@ def _site_history(site, history, snapshot, delay):
         mm = _values([history[t]["Rain"] for t in periods], (len(periods),), np.inf)
         age, rate, mean = latest, mm[0] * 60 / step, mm.sum() * 2
     humidity = change = east = south = has_rh = has_wind = 0.0
-    if latest is not None and latest < 30 + delay + step:
+    if latest is not None and latest < limit:
         row = history[latest]
         if latest + 30 in history:
             rh = [row["RH"], history[latest + 30]["RH"]]
@@ -182,13 +186,13 @@ def _weights(distance2, age):
     return weight / weight.sum(axis=-1, keepdims=True)
 
 
-def _gauges(snapshot, issue, pixels, motion, exclude, delay):
+def _gauges(snapshot, issue, pixels, motion, exclude, delay, age_limit=None):
     out = np.zeros((len(pixels), 4, len(GAUGE)))
     if exclude == "all":
         return out
     records = _records(snapshot["station_records"], issue, exclude, delay)
     sites = [
-        _site_history(site, history, snapshot, delay)
+        _site_history(site, history, snapshot, delay, age_limit=age_limit)
         for site, history in records.items()
     ]
     usable = [site for site in sites if site is not None]

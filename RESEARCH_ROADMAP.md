@@ -4,7 +4,9 @@ The December 17 production baseline uses smoothed Phase 59 for Now, radar projec
 
 See the dedicated [research TODO](RESEARCH_TODO.md) and [location experiment plan](research/location/PLAN.md).
 
-The [location-aware study](research/location/RESULTS.md) improved retrospective Coast Brier but missed more wet windows at the training cutoffs. Next, improve the ranking of missed Now and +15 rain, recover receipt-time packets and test wet and dry periods away from Coast with each verifying site excluded. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
+The [location-aware study](research/location/RESULTS.md) improved retrospective Coast Brier but missed more wet windows at the training cutoffs. The remaining gaps include missed Now and +15 rain and limited wet and dry verification beyond Coast. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
+
+The [receipt-time calibration](research/location/CALIBRATION.md) favored the current Coast reference over the standalone and joint models on later storms. Next, [train the standalone GPS predictor](RESEARCH_TODO.md) with measured source delays and outages. Compare a dedicated +60 predictor against a shared model and use the recalibrated incumbent as a control.
 
 ## Start here
 

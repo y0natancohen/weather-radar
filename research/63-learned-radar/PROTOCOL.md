@@ -1,0 +1,13 @@
+# Phase 63 retrospective protocol
+
+Use the frozen Phase 62 split and mean-fss9-v1. Keep every available evaluation target. Fit only on development radar, sampling issues every 20 minutes and uniform pixels. Use no gauge labels for radar. Compare rank LK, spatial smoothing of projected echoes, a pointwise neural network on multiscale rank-flow fields, then a network adding mask-flow, persistence and history. Use one method across leads. Tune a shared cutoff per method on selection only, mapping it to 0.5 for scoring. Keep projected rank from rank LK. Choose the highest selection mean FSS including reference methods. Freeze before replaying historical confirmation. Report even a loss. Both evaluation windows were previously seen. No nomination or promotion.
+
+Run the Phase 62 matched downstream comparison at all three leads, retaining its labels, timing, controls, cutoff rules and weights. Use pure rank for learned features before April 2 2025 to avoid in-sample radar inputs. Use raw continuous echo scores for rain if possible, avoiding cutoff tuning on the rain timeline. Treat downstream results as exploratory. No changes to serving.
+
+Before fitting, fix both networks to 24 and 12 ReLU units, three one-hot leads, 96 sampled pixels per issue and lead, unweighted cross-entropy and 16 epochs. Compare Gaussian widths 2, 5 and 10 cells independently. Use the same cutoff grid for the five arms (0.06 through 0.42 in steps of 0.04, plus 0.50). Break ties by first maximum. Score the frozen versions of all arms for diagnosis. Report the selection winner as primary regardless of the confirmation ranking.
+
+Two secondary checks fixed before selection scoring. Repeat the rain refit with only post-warm-up rows for every fitted method. Replay the primary radar winner and controls on the entire December receipt ledger, restricting all four scans to actual availability at S+10, scoring every available verifying scan. Use this short, edge-censored series for descriptive scores only. No cutoff or model changes from these results.
+
+## Post hoc diagnostic
+
+After seeing March's +60 misses, compare one fixed area-matched mask. At each issue and lead use exactly the number of pixels projected wet by pure rank LK across the entire 82×82 field. Choose those pixels by descending dual-network output. Resolve equal scores by rank-flow coverage then row-major order. This diagnostic uses no observed target area and changes only the spatial decision, leaving the continuous rain predictors identical. Report both previously opened radar periods separately. Do not change the primary comparison.

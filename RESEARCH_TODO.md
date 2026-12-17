@@ -1,6 +1,10 @@
 # Research TODO
 
-## Next priority · Recover missed rain at Now and +15 across locations
+## Next priority · Close the gap on later storms
+
+- [x] [Fit and test issue-time rain thresholds](research/location/CALIBRATION.md) for the joint, standalone and current forecasts on matched issues.
+- [ ] Train with realistic gauge delays, incomplete airport reports and older radar. Isolate each change. Focus on +60 probability reliability and missed Now rain. Compare against the recalibrated incumbent.
+- [ ] Test the shared probability map on a time-separated panel. Rebuild its matching threshold policy before considering a release.
 
 - [ ] Improve ranking with local echo growth and decay, radar age and upwind station innovations. The best [December 17 blend](research/location/RESULTS.md) could not cut both misses and false alarms at those two horizons even with hindsight. Separate rain onset, ongoing rain and rain ending.
 - [ ] Obtain explicit wet and dry one-minute logger records at Bet Dagan and an inland site. Check the clock, heartbeat, resets and totals. Exclude the target sensor and its aliases from every training and inference feature. See [the source audit](research/location/TRUTH.md).

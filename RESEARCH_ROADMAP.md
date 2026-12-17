@@ -6,6 +6,8 @@ See the dedicated [research TODO](RESEARCH_TODO.md) and [location experiment pla
 
 The [location-aware study](research/location/RESULTS.md) improved retrospective Coast Brier but missed more wet windows at the training cutoffs. Next, improve the ranking of missed Now and +15 rain, recover receipt-time packets and test wet and dry periods away from Coast with each verifying site excluded. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
 
+The [receipt-time calibration](research/location/CALIBRATION.md) favored the current Coast reference over the standalone and joint models on later storms. Next, test whether training with observed delays and source outages recovers the +60 loss. Use the shared probability recalibration of the incumbent as a control.
+
 ## Start here
 
 For each Coast promotion review, run [the Brier and F1 pipeline](research/coast-benchmark/DECISIONS.md). Publish the best available fit and decision thresholds in the same release. Use archived outcomes for comparisons. Historical study protocols below do not impose future data requirements.

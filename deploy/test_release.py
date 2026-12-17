@@ -47,6 +47,7 @@ class PropagationTests(unittest.TestCase):
         with patch.object(Path, "read_text", return_value="https://example.invalid"), patch.object(release, "urlopen"), patch.object(json, "load", return_value=public):
             self.assertEqual(release.check(dict(REPORT, model="one")), old)
             public["grid"]["issued_at"] = NOW.isoformat()
+            self.assertEqual(release.check(dict(REPORT, model="one"), baseline=True), NOW)
             with self.assertRaisesRegex(RuntimeError, "delayed"):
                 release.check(dict(REPORT, model="one"))
 
@@ -95,10 +96,13 @@ class ReleaseTests(unittest.TestCase):
         self.worker.side_effect = [STABLE, UPDATED, UPDATED]
         later = NOW.replace(minute=5)
         fresh = dict(REPORT, grid={"issued_at": later.isoformat()})
-        self.device.side_effect = [REPORT, REPORT, REPORT, dict(fresh, uploaded=False), fresh]
+        delayed = dict(REPORT, grid=dict(REPORT["grid"], status="delayed"))
+        self.device.side_effect = [REPORT, delayed, delayed, dict(fresh, uploaded=False), fresh]
         self.check.side_effect = [NOW, NOW, later]
         with patch.object(release.time, "sleep"):
             release.release(STATE, NEW, self.path)
+        self.assertEqual(self.check.call_args_list[1].kwargs, {"baseline": True})
+        self.assertEqual(self.check.call_args_list[2].kwargs, {})
         self.assertEqual(json.loads(release.STATE.read_text()),
                          {"active": NEW, "worker": "updated", "issued": later.isoformat()})
         self.assertEqual([call.args[0] for call in self.device.call_args_list],

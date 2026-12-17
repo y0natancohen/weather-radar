@@ -109,7 +109,7 @@ def worker(public):
     return version["version_id"], latest["annotations"]["workers/message"]
 
 
-def check(private):
+def check(private, *, baseline=False):
     origin = (Path.home() / ".config/weather-radar/owner/origin").read_text().strip().rstrip("/")
     request = Request(origin + "/api/forecast?version=2", data=b'{"place":"home"}',
                       headers={"Content-Type": "application/json", "User-Agent": "Rain-Release/1"})
@@ -119,7 +119,8 @@ def check(private):
             or [r["lead_minutes"] for r in public["grid"]["forecasts"]] != [0, 15, 30, 60]):
         raise RuntimeError("Public forecast unavailable or mismatched")
     issued = datetime.fromisoformat(public["grid"]["issued_at"])
-    if public["grid"]["status"] == "delayed" and issued >= datetime.fromisoformat(private["grid"]["issued_at"]):
+    if (not baseline and public["grid"]["status"] == "delayed"
+            and issued >= datetime.fromisoformat(private["grid"]["issued_at"])):
         raise RuntimeError("Current public forecast is delayed")
     return issued
 
@@ -153,7 +154,8 @@ def release(state, revision, public):
     if worker(public)[0] != state["worker"]:
         raise RuntimeError("Worker changed outside deployment")
     initial = device("prepare", active, revision)
-    if not initial["uploaded"] or initial["grid"]["status"] != "fresh" or check(initial) != datetime.fromisoformat(initial["grid"]["issued_at"]):
+    if (not initial["uploaded"] or initial["grid"]["status"] != "fresh"
+            or check(initial) != datetime.fromisoformat(initial["grid"]["issued_at"])):
         raise RuntimeError("Wait for the current issue to reach the public reader")
     if head() != revision or not verified(revision):
         raise RuntimeError("Main changed during staging or verification was revoked")
@@ -165,7 +167,7 @@ def release(state, revision, public):
         if message != "main " + revision or version == state["worker"]:
             raise RuntimeError("Worker revision mismatch")
         private = device("activate", active, revision)
-        first = max(check(private), datetime.fromisoformat(private["grid"]["issued_at"]))
+        first = max(check(private, baseline=True), datetime.fromisoformat(private["grid"]["issued_at"]))
         issued = scheduled(active, revision, first)
         if worker(public)[0] != version:
             raise RuntimeError("Worker changed during verification")

@@ -157,7 +157,7 @@ def forecast_v2(snapshot, location, place, now):
             raise
         grid = unavailable("grid", exc.code, snapshot)
     else:
-        grid.update(product="grid", published_at=published, status=status)
+        grid.update(product="grid", model=snapshot["model"], published_at=published, status=status)
     coast = coast_forecast(snapshot, now)
     if coast is not None:
         coast.update(product="coast", published_at=published, status=status)

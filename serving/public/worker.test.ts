@@ -55,6 +55,8 @@ test("a single snapshot supplies both phone intensity and the matching station f
   const result = await (await forecast(station)).json();
   expect(reads).toEqual(["champion"]);
   expect(result.model).toBe("tel_aviv_unified_v1");
+  expect(result.grid.model).toBe(result.model);
+  expect(result.coast.model).toBe(result.model);
   expect(result.grid.issued_at).toBe(result.coast.issued_at);
   const [now, ...future] = result.grid.forecasts;
   expect(now.probabilities).toEqual([0.25, 0.75, 0, 0, 0]);
@@ -99,6 +101,8 @@ test("radar-only snapshots never invent station values or apply its thresholds",
   const result = await (await forecast(station)).json();
   expect(result.grid.forecasts[1].rain_threshold).toBe(policies.grid.thresholds["15"]);
   expect(result.coast).toMatchObject({status: "unavailable", reason: "missing", forecasts: []});
+  expect(result.coast.model).toBeUndefined();
+  expect(result.grid.model).toBe(result.model);
 });
 
 test("station probabilities expire in both views at 15 minutes, other cells at 30", async () => {

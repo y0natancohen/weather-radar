@@ -129,6 +129,35 @@ def validate_snapshot(snapshot, config=CONFIG):
         raise ValueError("Malformed champion snapshot") from exc
 
 
+def check_station(coast, expected):
+    if (
+        coast["station"] != "coast"
+        or coast["model"] != expected
+        or [r["lead_minutes"] for r in coast["leads"]] != LEADS[1:]
+    ):
+        raise ValueError("Unexpected Coast model or leads")
+    for expert in coast["leads"]:
+        if (
+            expert["model"] != expected
+            or type(expert["lead_minutes"]) is not int
+            or not probability(expert["wet_probability"])
+        ):
+            raise ValueError("Invalid Coast probability or mixed model revisions")
+
+
+def station_input(coast, now):
+    fallback = "coast_learned_eight_group_blend"
+    if coast is None or coast["model"] != fallback:
+        return coast
+    if coast["phase51"]["fallback_reason"] != "auxiliary_cache_missing":
+        raise ValueError("Unknown Coast fallback")
+    check_station(coast, fallback)
+    check_clock(coast)
+    if coast["published_at"] > now:
+        raise ValueError("Coast fallback published in the future")
+    return None
+
+
 class StationGridPredictor(ChampionPredictor):
     def __init__(self, config):
         self.config = config.copy()
@@ -148,22 +177,11 @@ class StationGridPredictor(ChampionPredictor):
         return result
 
     def apply_station(self, result, coast):
-        if (
-            coast["station"] != "coast"
-            or coast["model"] != self.config["coast"]
-            or [r["lead_minutes"] for r in coast["leads"]] != LEADS[1:]
-        ):
-            raise ValueError("Unexpected Coast model or leads")
+        check_station(coast, self.config["coast"])
         x, y = result["coast_cell"] = station_cell(result["grid"])
         # The station expert predicts occurrence. Keep the local conditional wet intensities.
         result["leads"] = copy.deepcopy(result["leads"])
         for row, expert in zip(result["leads"][1:], coast["leads"]):
-            if (
-                expert["model"] != self.config["coast"]
-                or type(expert["lead_minutes"]) is not int
-                or not probability(expert["wet_probability"])
-            ):
-                raise ValueError("Invalid Coast probability or mixed model revisions")
             row["wet_probability"][y][x] = expert["wet_probability"]
 
 

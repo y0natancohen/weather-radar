@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from predictor import CHAMPION, unique_keys, validate_snapshot
+from predictor import CHAMPION, station_input, unique_keys, validate_snapshot
 
 logger = logging.getLogger(__name__)
 
@@ -73,7 +73,10 @@ def build(data, now):
     if now - issue >= 300:
         logger.warning("Regional input missed publication deadline for %s", issue)
         return previous
-    coast = read_optional(data / "coast.json")
+    packet = read_optional(data / "coast.json")
+    coast = station_input(packet, now)
+    if packet is not None and coast is None:
+        logger.warning("Missing auxiliary cache for Coast issue %s", packet["issue_time"])
     if coast is None or coast["issue_time"] != issue:
         # Let independent producers finish before committing to an immutable radar-only issue.
         if now - issue < 120:
@@ -83,6 +86,20 @@ def build(data, now):
     validate_snapshot(snapshot)
     write_atomic(path, snapshot)
     return snapshot
+
+
+def scheduled_build(data):
+    now = int(time.time())
+    slot = now - now % 300
+    # A grid produced after the last cron tick is still valid until the slot ends.
+    if now - slot >= 240:
+        for _ in range(6):
+            grid = read_optional(data / "grid.json")
+            if (grid is not None and grid["issue_time"] >= slot) or now >= slot + 294:
+                break
+            time.sleep(min(9, slot + 294 - now))
+            now = int(time.time())
+    return build(data, now)
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -127,7 +144,7 @@ def main():
             fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return
-        snapshot = build(args.data, int(time.time()))
+        snapshot = scheduled_build(args.data)
         if snapshot is None:
             return
         origin = (args.state / "origin").read_text().strip().rstrip("/")

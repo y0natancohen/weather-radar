@@ -76,3 +76,62 @@ class PublisherTests(unittest.TestCase):
             other = dict(args[0], coast_cell=None)
             with self.assertRaises(ValueError):
                 publish(other, *args[1:])
+
+    def test_late_grid_gets_a_final_attempt_before_next_slot(self):
+        from publish import scheduled_build
+
+        self.save("grid", inputs(1500)[0])
+        self.coast["published_at"] = 1800 + 152
+        self.save("coast", self.coast)
+        self.grid["published_at"] = 1800 + 265
+        clock = [1800 + 240]
+
+        def tick(delay):
+            clock[0] += delay
+            if clock[0] >= self.grid["published_at"]:
+                self.save("grid", self.grid)
+
+        with (
+            patch("publish.time.time", side_effect=lambda: clock[0]),
+            patch("publish.time.sleep", side_effect=tick),
+        ):
+            result = scheduled_build(self.root)
+        self.assertEqual(result["coast_cell"], [1, 1])
+        self.assertLess(result["published_at"], 2100)
+        self.assertGreaterEqual(result["published_at"], self.grid["published_at"])
+
+    def test_missing_auxiliary_cache_does_not_block_grid_or_borrow_signals(self):
+        fallback = "coast_learned_eight_group_blend"
+        self.coast.update(model=fallback, phase51={"fallback_reason": "auxiliary_cache_missing"})
+        for row in self.coast["leads"]:
+            row["model"] = fallback
+        self.save("coast", self.coast)
+        self.assertIsNone(build(self.root, 1850))
+        result = build(self.root, 1920)
+        self.assertIsNone(result["coast_cell"])
+        self.assertEqual(result["leads"], self.grid["leads"])
+
+    def test_invalid_station_revision_does_not_impersonate_missing_cache(self):
+        self.coast.update(model="other", phase51={"fallback_reason": "auxiliary_cache_missing"})
+        self.save("coast", self.coast)
+        with self.assertRaises(ValueError):
+            build(self.root, 1920)
+
+    def test_cell_distributions_must_cover_the_grid_and_sum_to_one(self):
+        snapshot = build(self.root, 1850)
+        now = snapshot["leads"][0]
+        cell = [0.0, 0.0, 0.5, 0.5]
+        now["wet_shares"] = [[cell, cell], [cell, cell]]
+        self.assertEqual(project(snapshot)["leads"][0]["wet_shares"], now["wet_shares"])
+        for invalid in [
+            [],
+            [[]],
+            [[cell, cell]],
+            [[cell], [cell, cell]],
+            [[cell, cell], [cell, [0, 0, 0, 0]]],
+            [[cell, cell], [cell, [0, 0, -1, 2]]],
+            [[cell, cell], [cell, [True, 0, 0, 0]]],
+        ]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                now["wet_shares"] = invalid
+                project(snapshot)

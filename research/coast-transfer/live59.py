@@ -62,6 +62,9 @@ def latest_sequence(radar, t):
 
 
 def evaluate(data):
+    # The December 12–14 grid predates model IDs. A tagged grid has a different fit.
+    if any(record.get("model") is not None for record in data["grid"].values()):
+        raise ValueError("Unexpected grid revision in historical replay")
     live.cv2.setNumThreads(1)
     fit = load_fit()
     rain = {

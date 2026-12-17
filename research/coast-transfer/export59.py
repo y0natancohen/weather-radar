@@ -45,6 +45,7 @@ def snapshot(root, db):
             if not (0 <= x < g["width"] and 0 <= y < g["height"]):
                 raise ValueError("Coast outside grid")
             grid[t] = {
+                "model": s.get("model"),
                 "archived_at": s["archived_at"],
                 "wet": {l["minutes"]: l["wet_probability"][y][x] for l in s["leads"]},
             }

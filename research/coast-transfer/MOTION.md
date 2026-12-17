@@ -38,7 +38,7 @@ The following intervals use 5,000 paired bootstrap draws of the nine UTC issue d
 | Projected coverage | 0.000772 | 0.000325 to 0.001186 | 0.000628 to 0.000878 |
 | Fixed unit slope | 0.000770 | 0.000335 to 0.001207 | 0.000610 to 0.000856 |
 
-As a follow-up sensitivity check, fitting the Phase 57 spatial slope separately before and from November 1, 2025 UTC yielded +0.518 and −0.182. The full training slope was +0.304. The corresponding coverage slopes were +0.840, +0.124 and +0.857. The sign reversal and the small number of evaluation dates favor checking the fixed unit and coverage rules on new storms. These intervals measure uncertainty within this archive. They do not adjust for testing multiple variants or repeated use of these dates.
+As a follow-up sensitivity check, fitting the Phase 57 spatial slope separately before and from November 1, 2025 UTC yielded +0.518 and −0.182. The full training slope was +0.304. The corresponding coverage slopes were +0.840, +0.124 and +0.857. The sign reversal and the small number of evaluation dates favor checking the fixed unit and coverage rules on the later receipt archive. These intervals measure uncertainty within this archive. They do not adjust for testing multiple variants or repeated use of these dates.
 
 ### What changed in individual forecasts
 

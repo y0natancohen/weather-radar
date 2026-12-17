@@ -4,7 +4,7 @@ The two products follow different paths. [The phone renderer](../../serving/app.
 
 ## Radar and gauge paths
 
-- [The grid](../../serving/grid.py) uses four scans ending ten minutes before issue. Steps 2, 5, 8 and 14 project the last frame by 10, 25, 40 and 70 minutes. [Phase 57](../57-now/README.md) fits Now from square-root coverage, smoothed rank and persistence. The deployed future grid maps coverage to probabilities. [Phase 58](../58-future/replay.py) already tests the Now triplet alongside the projected triplet. Selection kept both at +15 and +60 and projected coverage alone at +30. Neither radar candidate uses station inputs.
+- [The grid](../../serving/grid.py) uses four scans ending ten minutes before issue. Steps 2, 5, 8 and 14 project the last frame by 10, 25, 40 and 70 minutes. [Phase 57](../57-now/README.md) fits Now from square-root coverage, smoothed rank and persistence. [Regional Phase 59](../59-local/README.md) adds local mean echo ranks from the two newest unprojected frames. The deployed future grid maps coverage to probabilities. [Phase 58](../58-future/replay.py) already tests the Now triplet alongside the projected triplet. Selection kept both at +15 and +60 and projected coverage alone at +30. Neither radar candidate uses station inputs.
 - [The Coast reference](../49-coast-combinations/extra_reference.py) uses projected coverage, live echo and a local maximum plus minute-gauge history through issue −20. Missing gauge minutes invalidate the hour. Radar evidence, rain in the hour or missing gauge history opens the correction gate. Otherwise the forecast stays at the reference. The [station blend](../49-coast-combinations/coast_packet.py) uses recent radar context and station features. It lacks Phase 57's transported rank and persistence pair.
 - [Phase 51](../51-coast-aux-replay/challenger.py) adds a weather correction to the active Phase 49 log odds. [Input selection](../50-live-inputs/auxiliary.py) restricts revisions to receipt by issue. LLBG observations are 20–120 minutes old, infrared uses the last half-hour boundary at least 30 minutes old plus its predecessor, and soundings are 210–1,320 minutes old. GFS uses previous-day forecasts for the target hour rounded down in UTC, onshore and offshore. The live and [benchmark](../coast-benchmark/sensor_archive.py) scales agree for the wind fields, including their different units (airport knots / 20, sounding m/s / 20, GFS km/h / 40).
 
@@ -35,7 +35,7 @@ I replayed the same 1,683 frozen `v2-centered` evaluation pairs using complete c
 | Kfar delayed to −55 or removed | 0.094382 | 0.118402 | 0.153851 | 0.122212 |
 | Older rain in fixed slots | 0.094583 | 0.118440 | 0.153193 | 0.122072 |
 
-The delay hurts the average on this benchmark, with the loss concentrated at +60. It slightly improves +15. The Kfar gap cannot account for the radar-only transfer result. A follow-up must preserve observation timestamps, train with receipt-time missingness and actual age, and compare against no donor on fresh storms before changing serving.
+The delay hurts the average on this benchmark, with the loss concentrated at +60. It slightly improves +15. The Kfar gap cannot account for the radar-only transfer result. A follow-up must preserve observation timestamps, train with receipt-time missingness and actual age, and compare against no donor on the same eligible issues.
 
 ## Reproduction
 

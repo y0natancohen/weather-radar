@@ -2,6 +2,10 @@
 
 Start with replay fidelity. Then test whether a spatial correction can preserve rain detections while reducing false alarms. These are planned experiments. The directories below describe future work.
 
+## December 17 priorities
+
+Use the [reproduced hybrid](../coast-transfer/README.md) as a control. Compare three Phase 59 variants first. Test spatial averaging at Now, adding local rank at +15 and changing the mapping for the longer-lead neighborhood correction. Separately test local rank trends, motion-dependent widths, older received scans and age-aware station weights. The eighth comparison combines complementary corrections using chronological out-of-fold probabilities. Score any combination against every parent. The longer research program below is independent of release timing.
+
 ## Shared contract
 
 The coordinator owns the split manifest and the [official scorer](../coast-benchmark/README.md). Use [five complete gauge minutes](../rain_target.py) centered on each Coast target. Never fill missing readings with zero. Keep Now separate. At +15, +30 and +60, rank by equal-lead mean Brier on all 1,683 frozen evaluation rows. Keep grid comparisons separate from Coast. Report five-class ranked probability score against the served grid and Phase 43 for intensity experiments.
@@ -32,7 +36,7 @@ Each worker owns its named subdirectory under the proposed `research/62-forecast
 | 05 | Stations | Compare an all-feeds fit, random station masking and an outage specialist trained on observed missingness patterns. Test complete inputs, temporary outage and strict physical-station holdout, removing aliases throughout fitting. |
 | 06 | Stations | Test municipal and permitted personal gauges as extra supervision, inference inputs, both or neither. Use separate native-interval training heads. Reserve independent stations for verification. |
 | 07 | Stations | Audit observed CAVOK versus unknown, previous-day GFS cloud coverage, infrared changes and soundings. Compare one-source refits with fixed-model masking. Check live availability, vintage, units and zero coefficients separately. |
-| 08 | Radar | Reproduce Phase 59 center and Gaussian controls with widths 1, 2.5, 4 and 7 pixels. Compare against uniform averaging. Verify flat patches leave the spatial correction neutral. |
+| 08 | Radar | Reproduce the Coast transfer center and Gaussian controls with widths 1, 2.5, 4 and 7 pixels. Compare against uniform averaging. Verify flat patches leave the spatial correction neutral. |
 | 09 | Radar | Compare isotropic averaging with kernels elongated along estimated flow and across it. Hold kernel area fixed. Use isotropic weights when motion is indeterminate. |
 | 10 | Radar | Compare current optical flow against OpenCV Farnebäck using identical crops and projections. Add a four-member velocity perturbation control. Count every invalid field and score fallback. |
 | 11 | Radar | Test whether upstream growth prevents +15 misses and receding echoes reduce +60 false alarms. Compare against the fixed spatial correction. Use only issue-available predictors. Gauge transitions define reporting slices only. |
@@ -42,13 +46,13 @@ Each worker owns its named subdirectory under the proposed `research/62-forecast
 | 15 | Models | Freeze the encoder from 14, then test joint training. Compare matched-compute gauge-only and full gauge-only controls. Retain gauge labels when future radar is missing, following [Phase 48 experiment 8](../48-source-roles/RESULTS.md). |
 | 16 | Models | Pilot [LDCast](https://github.com/MeteoSwiss/ldcast) only after verifying license, checkpoint hashes, resolution and intensity conversion. Compare with 10 on the same training origins. Stop if wet coverage or numerical validity fails. |
 
-Phase 59 is on the separate research branch `codex/coast-now-transfer`, commit `00261b7`. Reproduce its fixed correction (0.121221) and hybrid (0.120505) before extending them. The hybrid lost four detections and avoided ten false alarms above 50%. These inspected scores guide diagnostics.
+Use the [Coast transfer study](../coast-transfer/README.md). Reproduce its fixed correction (0.121221) and hybrid (0.120505) before extending them. The hybrid lost four detections and avoided ten false alarms above 50%. These inspected scores guide diagnostics.
 
 ## Stage 3 · Combine and confirm
 
 **17 · Coordinator.** Select at most one finalist per worker from training folds. Compare nonnegative blend weights summing to one against the fixed correction, hybrid and Phase 51. Fit weights on out-of-fold predictions only. Freeze one candidate before opening the nine-date evaluation. Report all controls and every loss.
 
-**18 · Independent verifier.** Replay the frozen candidate and incumbent, then compare shadow predictions on new storms and dry breaks. Freeze the confirmation period before collection. Verify publication times and gauge finalization. Report paired differences by storm, a 95% block interval, missing coverage, onset, cessation, continuing rain, detections and false alarms. If evidence remains inconclusive, keep the incumbent live. Follow [review and approval rules](../../AGENTS.md) for any evaluation or champion change.
+**18 · Independent verifier.** Replay the frozen candidate and incumbent on available issues. Check publication times, receipt eligibility and gauge completeness. Report paired differences by storm, a 95% block interval, missing coverage, onset, cessation, continuing rain, detections and false alarms. Rank by overall paired Brier alone. Retain the incumbent on a tie or loss. Apply the [F1 decision pipeline](../coast-benchmark/DECISIONS.md) to the winner before publication. Follow [review and approval rules](../../AGENTS.md) for any evaluation or champion change.
 
 ## Proposed compute limits
 

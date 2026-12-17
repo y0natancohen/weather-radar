@@ -2,31 +2,31 @@
 
 **Goal.** Reduce overall probability error on the forecasts people actually receive. Publish separate scorecards for the phone grid and the Coast specialist. Improve forecasts across ordinary dry days, storms, rain starts and shower endings. A candidate can lose individual cases. Rank it by its paired overall score and disclose the tradeoffs.
 
-**First decision.** Repair input accounting and scheduled job error handling before training new models. Compare the fixed spatial correction, the +15 hybrid and the age-adjusted radar policy in parallel with Phase 51. Keep the champion and verification window unchanged. The [experiment matrix](EXPERIMENTS.md) defines 18 tests and compute budgets. The [repository approval rules](../../AGENTS.md) apply to every layer.
+**First decision.** Repair input accounting and scheduled job error handling before training new models. Compare the fixed spatial correction, the +15 hybrid and the age-adjusted radar policy in parallel with Phase 51. Keep the verification window fixed. Compare each Coast candidate against the official Phase 51 reference. Retain the [regional Phase 59 model](../59-local/README.md) for Now. The [experiment matrix](EXPERIMENTS.md) defines 18 tests and compute budgets. The [repository approval rules](../../AGENTS.md) apply to every layer.
 
 ## Evidence and priorities
 
-- The [official benchmark](../coast-benchmark/README.md) has 1,333 training issues but only 124 distinct wet target times. The 1,683 scored predictions share 188 distinct wet targets on nine issue dates. Four storm groups support the Phase 59 wet-case analysis. Report both forecasts and distinct targets. Repeated experiments on these dates cannot certify generalization.
+- The [official benchmark](../coast-benchmark/README.md) has 1,333 training issues but only 124 distinct wet target times. The 1,683 scored predictions share 188 distinct wet targets on nine issue dates. Four storm groups support the Coast transfer wet-case analysis. Report both forecasts and distinct targets. Repeated experiments on these dates cannot certify generalization.
 - The benchmark's [snapshot builder](../coast-benchmark/sensor_archive.py) selects complete historical inputs with assumed availability. Operational delays need a second, receipt-timed replay. Never make an easier evaluation by dropping failures.
-- Phase 59 found a 1.22% historical overall gain for the hybrid, with four fewer detections and ten fewer false alarms. Its paired date interval includes zero. The fixed rule gained 0.63% and detected one extra wet case. The delayed-scan experiment recovered 285 more issues in one later storm period, with one additional miss. Use these as controls.
+- The [Coast transfer study](../coast-transfer/README.md) found a 1.22% historical overall gain for the hybrid. At the historical cutoff above 50% it had four fewer detections and ten fewer false alarms. Its paired date interval includes zero. The fixed rule gained 0.63% and detected one extra wet case. The delayed-scan experiment recovered 285 more issues in one later storm period, with one additional miss. Use these as controls.
 - The Kfar donor was empty on 1,070 of 1,112 earlier issues. A later check found 20 more empty packets. Simulating the gap did not hurt +15 on the frozen benchmark. Prioritize transparent missingness, then test age directly. Do not move a timestamp forward to imitate a newer reading.
 - In 500 recent GFS revisions the only null field was low cloud. Its frozen weight is zero, as are the infrared and sounding weights. Test these fields by refitting and by masking. Changing the poll rate alone cannot activate them.
 - A December 12–14 diagnostic joined airport revision IDs to archived Phase 51 packets. For missing rain codes with LLBG and CAVOK before trend or remarks, setting the rain indicator to zero changed 191 of 330 eligible predictions. Nine targets were wet. Pooled Brier on this slice rose from 0.015910 to 0.016031. Capture CAVOK separately. Keep the existing classifier input until a controlled refit beats it.
 
 ## Agent rotation and PR stack
 
-Use one coordinator and three active workers at a time. Each gets an isolated checkout, an explicit file list and a read-only input manifest. Only the coordinator releases blind outcomes. The verifier never trains the candidate under review. Review can proceed alongside work on the next layer. A rejected layer stays out of every descendant.
+Use one coordinator and three active workers at a time. Each gets an isolated checkout, an explicit file list and a read-only input manifest. The coordinator records which outcomes informed exploration. The verifier never trains the candidate under review. Review can proceed alongside work on the next layer. A rejected layer stays out of every descendant.
 
 | Layer and branch under codex/ | Owner | Base and output | Acceptance before advancing |
 |---|---|---|---|
 | [A · weather-input-errors](https://github.com/y0natancohen/weather-radar/pull/39) | Reliability | main → collectors, scheduled jobs, private input diagnostics | Inject provider failures, malformed payloads, missing files, late observations and retries. Preserve the last usable snapshot, record each failure and prove the CLI exits nonzero. |
-| B · weather-research-stack | Coordinator | A → Phase 59 scripts, aggregate results and this plan | Rebuild the panel and match Phase 51 and both spatial controls. Keep raw receipts and tiles private. |
+| B · weather-research-stack | Coordinator | A → Coast transfer scripts, aggregate results and this plan | Rebuild the panel and match Phase 51 and both spatial controls. Keep raw receipts and tiles private. |
 | C · receipt-replay | Evidence | B → receipt manifest, replay and leakage tests, experiments 01–03 | Reproduce the archived published probabilities and all eligible issue keys. Distinguish direct acquisition from the source cache. |
 | D1 · station-age | Stations | C → experiments 04–07 | Compare all-feeds, outage and strict station exclusion. Poison hidden station values and check predictions remain invariant. |
 | D2 · radar-motion | Radar | C → experiments 08–11 | Validate spatial kernels on flat patches, translations, boundaries, failed motion and radar delays. |
 | D3 · radar-learning | Models | C → experiments 12–16 | Pass the coverage, data-license, numerical and runtime pilots before scaling up. |
 | E · coast-ensemble | Coordinator | C plus reviewed D winners → experiment 17 | Fit only to chronological out-of-fold probabilities. Show the marginal gain over every parent and a simple average. |
-| F · coast-shadow | Operations and independent verifier | E → experiment 18 | Record predictions before outcomes. Verify receipt cutoffs, slot counts, latency, safe fallback, reproducibility and rollback. |
+| F · decision replay | Operations and independent verifier | E → experiment 18 | Reproduce paired probabilities and model-specific F1 thresholds. Check receipt cutoffs, slot counts, latency, safe fallback, reproducibility and rollback. |
 | G · coast-release | Release owner | F after approval → serving integration | Require explicit decision on evaluation or champion changes, independent exact-commit review, passing checks and deployment authorization. Verify a new public issue before retiring the previous release. |
 
 Existing draft #36 targets a different base and reported merge conflicts at planning time. Audit its exported fields against the centered target before reusing code. Keep it separate from A. When a parent merges, retarget its child, reconcile the branch against the new parent and rerun the full diff review. Save both commit IDs, checks and verdict on each PR. Do not publish private directories, source packets, account details or provider credentials.
@@ -42,12 +42,12 @@ The following small work items name their inputs, output files and acceptance te
 | C3 · 3 | Write `score_receipts.py` against [rain_target.py](../rain_target.py), preserving the existing UTC observation freeze. | `test_score_receipts.py` rejects incomplete windows, duplicate predictions and missing required keys. Count immature, unmatched and unavailable separately. |
 | C4 · 4 | Freeze `splits.py` from whole storms and dry blocks. Use [earlier-only retraining](../coast-benchmark/retrain.py) as a reference. | `test_splits.py` checks all leads stay together, no crossing inputs or labels, and a held-out label change cannot alter training. |
 | D1 · 4 | Create `stations/features.py` and `stations/run.py` using native ages, recent totals, missing intervals and source masks. Reuse [source-role controls](../48-source-roles/RESULTS.md). | `stations/test_features.py` checks age 30 vs 50, zero vs absent, aliases, surface and derived peer leakage. |
-| D2 · 4 | Create `radar/project.py` and `radar/run.py` from the Phase 59 center, patch and velocity outputs. | `radar/test_project.py` checks target alignment, boundary sums, flat-patch neutrality, invalid pixels and true scan age. |
+| D2 · 4 | Create `radar/project.py` and `radar/run.py` from the Coast transfer center, patch and velocity outputs. | `radar/test_project.py` checks target alignment, boundary sums, flat-patch neutrality, invalid pixels and true scan age. |
 | D3a · 3 | Add `models/tabular.py` for pooled logistic and [histogram boosting](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html). | `models/test_tabular.py` checks held-out rows never enter calibration, stable seeds and missing-column behavior. |
 | D3b · 5 | Add `models/crops.py` and `models/train.py` for the radar encoder pilot. Index crops once and mask missing radar targets. | `models/test_train.py` checks resume equivalence, valid-time splits, finite probabilities and retention of gauge-only cases. |
 | D3c · 3 | Add `models/pilot.py` to record upstream code revision, data license, weights hash and expected units. | `models/test_pilot.py` rejects absent weights and mismatched units before training. Never label an initialized network as pretrained. |
 | E1 · 4 | Create `blend.py` and `scorecard.py` to join candidate probabilities by keys and fit nonnegative weights with a sum of one. | `test_blend.py` rejects a missing parent or validation overlap, verifies a one-parent blend is identical, and reproduces the official scorer. |
-| F1 · 4 | Create `shadow.py` and `test_shadow.py` alongside the lab. Write a new product namespace using the source store, with no calls from the phone request handler. | Simulate job interruption, concurrent duplicate runs and missing parent. Confirm publication and production snapshot bytes remain unchanged. |
+| F1 · 4 | Use the [decision pipeline](../coast-benchmark/DECISIONS.md) with a forecast archive bound to the submitted probabilities. Keep raw source packets private. | Reject mismatched archive hashes and incomplete gauge windows. Rebuild the shared threshold table. Check reader parity and retry behavior. |
 
 ### Implementation contracts
 
@@ -62,7 +62,7 @@ WHERE id IN (
 ) ORDER BY observed
 ```
 
-Use a chronological gap of at least one day. Purge longer overlapping forecast vintages or training targets explicitly. Hold storms together across date boundaries. Freeze the issue list before applying model-specific availability.
+For model-training folds use a chronological gap of at least one day. For the F1 diagnostic retain the December 15 06:00 UTC split and preceding six-hour dry gap. Purge longer overlapping forecast vintages or training targets explicitly. Hold storms together across date boundaries. Freeze the issue list before applying model-specific availability.
 
 ```python
 train = (last_label < validation_start - 86_400) & (storm_end < validation_start)
@@ -100,7 +100,7 @@ Cache immutable arrays by source hash, code SHA, model config, fold and seed. Ev
 
 ## Decision and review
 
-1. Run the following checks from the checkout. Supply the verified benchmark directory in DATASET. The Phase 59 commands require layer B.
+1. Run the following checks from the checkout. Supply the verified benchmark directory in DATASET. The Coast transfer commands require layer B.
 ```sh
 uv sync --locked --python 3.12
 uv run --locked python -m unittest discover -s serving
@@ -115,5 +115,5 @@ uv run --locked python research/coast-transfer/gridblur.py "$DATASET" "$OUT/pane
 uv run --locked python research/coast-benchmark/score.py --data "$(dirname "$DATASET")" --version v2-centered --candidate "$OUT/hybrid.csv"
 ```
 2. Keep the official score and benchmark files unchanged. Require identical keys, unchanged champion replay, clean error-path tests and a positive overall gain to open a model PR. Include baseline, parent and candidate side by side. Count all scheduled issues in the availability report. For missing candidate inputs, score the declared production fallback on eligible rows. Report base outages separately.
-3. Before a live trial, propose and freeze a calendar window, maximum extension and minimum wet-event count. A starting proposal is 42 days, extending once to 84 only if fewer than six wet storms occur. Inspect coverage during collection without tuning against results. Compare paired losses by whole storm and dry-day blocks with 5,000 resamples. Report dry-case risk, calibration, detections above 50%, missed starts, endings and p95 latency. Keep Now separate. Never tune against the confirmation period. If the paired interval includes zero, report the uncertainty and collect a new independent period before claiming reliable improvement.
-4. After approval, stage exactly one candidate. Record all forecasts before verification, verify Coast and grid independently, and compare the archived packet against the public product. Benchmark the five-minute deadline under load. On a model error, retain the approved incumbent, persist a reason and return a failing job status. Roll back by restoring the prior immutable release and schedule, then verify a newer issue. Keep bad inputs and raw credentials out of logs and Git.
+3. Use the best available archive. Rank by paired Brier alone and retain the incumbent on a tie or loss. Report storm and dry-day differences, uncertainty, calibration, missed starts, endings and p95 latency. Keep Now separate. Fit per-lead F1 thresholds on all eligible out-of-training predictions for the winner. Keep diagnostic holdout counts separate from refit counts.
+4. After approval, publish the selected model, thresholds and matching readers in one release. Check Coast and grid independently. Compare the archived packet against the public product and check a new scheduled issue. Benchmark the five-minute deadline under load. On a model error, preserve the last valid snapshot, persist a reason and return a failing job status. Roll back by restoring the prior immutable release and schedule, then check a newer issue. Keep private inputs and credentials out of logs and Git.

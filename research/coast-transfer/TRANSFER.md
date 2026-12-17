@@ -8,7 +8,7 @@ The primary candidate, `joint_contrasts`, uses two differences at the forecast l
 
 Compare recalibration alone, projected coverage alone, rank contrast alone, persistence contrast alone, both projected contrasts, the Now contrasts alone, joint contrasts, joint contrasts without decay, and the raw projected and Now feature triplets. Also report a restricted +15 correction that preserves the other two leads. The raw triplets use square-root coverage, rank divided by five and persistence. Fit no combination weights from the evaluation period. The final benchmark verdict uses the official scorer and all three leads. All variants are exploratory. Evaluate two chronological training blocks separated at November 1, 2025 UTC, before refitting on all training dates. The blocks diagnose sensitivity to a different wet season. The base models may have seen historical training cases, so this internal check cannot certify out-of-sample performance.
 
-Report matched Brier scores, wet and dry error, and uncertainty from resampling paired UTC issue dates. These dates overlap previous research. A lower retrospective score warrants testing on fresh receipts and storms. Activation requires a separate decision.
+Report matched Brier scores, wet and dry error, and uncertainty from resampling paired UTC issue dates. These dates overlap previous research. A lower retrospective score qualifies a binary candidate for [promotion review](../coast-benchmark/DECISIONS.md). Activation requires a separate decision.
 
 ## Mechanism checks defined after the first comparison
 

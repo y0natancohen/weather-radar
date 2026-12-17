@@ -8,7 +8,7 @@ from contextlib import closing
 
 import numpy as np
 from export59 import START, snapshot
-from live59 import latest_sequence, summarize
+from live59 import evaluate, latest_sequence, summarize
 from gridblur import smooth
 from motion import signals, spatial_difference
 from panel59 import GRID, live, local_ranks, nowcast, probabilities
@@ -76,6 +76,10 @@ class TestTransfer(unittest.TestCase):
             self.assertEqual(len(data["images"]), 2)
             indexed = {str(t): records for t, records in data["radar"].items()}
             self.assertEqual(latest_sequence(indexed, stamp), (0, expected))
+
+    def test_historical_replay_rejects_phase59_grid(self):
+        with self.assertRaisesRegex(ValueError, "Unexpected grid revision"):
+            evaluate({"grid": {"1": {}, "2": {"model": "regional_phase59"}}})
 
     def test_late_revision_cannot_replace_received_tile(self):
         stamp = 18000

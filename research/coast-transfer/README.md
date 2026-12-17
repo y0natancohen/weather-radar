@@ -1,10 +1,12 @@
 # What transfers from Now to +15?
 
-**Decision on December 16, 2026.** Keep Phase 51 live at Coast. Test two rules alongside it on new storms. The hybrid had the lowest overall error. The simpler fixed correction improved both wet and dry error. Both rules reuse the existing radar sequence and Phase 51 probability. This study changes no serving code, benchmark, target or champion.
+**December 17 decision.** Retain the [Phase 59 regional Now model](../59-local/README.md). Its Brier score on the same 561 Coast issues was 0.108800, lower than the smoothed Phase 57 score of 0.117599. This comparison covers one site. It does not measure regional accuracy or test smoothing Phase 59.
+
+Advance the hybrid to [Coast promotion review](../coast-benchmark/DECISIONS.md). Its equal-lead Brier score fell 1.22% relative to Phase 51. The simpler fixed correction improved both wet and dry error. Both rules reuse the existing radar sequence and Phase 51 probability. This study changes no serving code, benchmark, target or champion.
 
 ## Why the apparent gain shrank
 
-The phone shows the regional radar grid. The API also carries a separate, stronger binary forecast for the Coast gauge. Phase 57 estimates Now on the grid. At the time of the archive audit the publisher still ran the earlier Now formula. Phase 58 is a research extension for later leads. The [flow audit](FLOW.md) traces the paths and station inputs.
+The phone shows the regional radar grid. The API also carries a separate, stronger binary forecast for the Coast gauge. The current Now fit adds the mean unprojected radar rank in a 3 × 3 neighborhood at issue minus 10 and 15 minutes. The hybrid keeps the original projection-only Phase 57 mapping for its +30 and +60 corrections. At the time of the archive audit the publisher still ran the earlier Now formula. Phase 58 is a research extension for later leads. The [flow audit](FLOW.md) traces the paths and station inputs.
 
 I reconstructed the same four scans at each of 561 Coast issues on nine UTC dates, November 26 to December 6. The latest scan ends ten minutes before issue. Each forecast uses the same location and complete five-minute gauge total centered on its target. [The comparison](comparison.json) includes every eligible issue, with equal weights. Scores are binary Brier error, lower is better. Now has 142 wet windows. The future leads have 137, 148 and 151. Only the future leads count toward the official mean.
 
@@ -13,6 +15,7 @@ I reconstructed the same four scans at each of 561 Coast issues on nine UTC date
 | Old phone grid | 0.168610 | 0.159027 | 0.197451 | 0.222173 |
 | Refit on five-minute totals with coverage alone | 0.119735 | 0.105824 | 0.134771 | 0.188388 |
 | Coverage, rank and persistence | 0.120407 | 0.107293 | 0.127988 | 0.188121 |
+| Regional Phase 59 with local ranks | **0.108800** | — | — | — |
 | Add the Now features at each future lead | — | 0.108505 | 0.128814 | 0.181264 |
 | Average nearby Phase 57 / selected 58 probabilities | 0.117599 | 0.101846 | 0.129709 | 0.169102 |
 | Phase 43 radar and gauge | — | 0.097292 | 0.125842 | 0.169917 |
@@ -45,7 +48,7 @@ Averaging within a 25 × 25 projected patch reduced radar-only error at all four
 | Fixed correction | 0.094173 | 0.117313 | 0.152176 | 0.121221 | 237 | 79 |
 | Hybrid | 0.092026 | 0.117313 | 0.152176 | **0.120505** | 232 | 74 |
 
-At a strict threshold above 50%, the hybrid saved ten false alarms and lost four detections. The paired 95% interval for the change in mean Brier was −0.003267 to +0.000429. The fixed correction interval was −0.001207 to −0.000335. Both comparisons reuse the same nine dates. The hybrid was a follow-up after inspecting the equal-weight blend. Intervals resample issue dates and ignore multiple comparisons. Scores can change on a new storm.
+All detection and false alarm counts here and in the archived study outputs use a historical diagnostic cutoff of strictly above 50%. Release signals use the selected model’s own per-lead F1 thresholds with an inclusive comparison. At the diagnostic cutoff, the hybrid saved ten false alarms and lost four detections. The paired 95% interval for the change in mean Brier was −0.003267 to +0.000429. The fixed correction interval was −0.001207 to −0.000335. Both comparisons reuse the same nine dates. The hybrid was a follow-up after inspecting the equal-weight blend. Intervals resample issue dates and ignore multiple comparisons. Scores can change on a new storm.
 
 ### Rain starting and ending
 
@@ -62,7 +65,7 @@ Group by what the gauge measured at issue and at +15. These are endpoint labels,
 
 - December 3 at 04:15. The gauge was dry, then recorded 0.1 mm at +15 and 1.0 mm at +30. Phase 51 gave 57.8% at +15. The radar neighborhood gave 23.8%, pulling the hybrid down to 49.3% and turning a detection into a miss. The fixed rule held at 58.1%.
 - December 3 at 05:30. The gauge stayed dry. A strong echo raised the direct rank adjustment from 73.8% to 78.1%. The fixed correction lowered it to 71.0% and the hybrid to 63.9%. Both reduced the probability error but still triggered a false alarm.
-- December 6 at 18:30. Now estimated 0.5% rain and the gauge was dry. Fifteen minutes later the gauge recorded 0.9 mm. A strong approaching echo helped the direct rank correction, raising 70.5% to 75.0%. The hybrid reduced it to 62.6%. A low Now probability can coexist with a high short-term forecast.
+- December 6 at 18:30. Phase 57 estimated 0.5% rain and the gauge was dry. Fifteen minutes later the gauge recorded 0.9 mm. A strong approaching echo helped the direct rank correction, raising 70.5% to 75.0%. The hybrid reduced it to 62.6%. A low Now probability can coexist with a high short-term forecast.
 
 ## What the later archive showed
 
@@ -77,7 +80,7 @@ Group by what the gauge measured at issue and at +15. These are endpoint labels,
 
 **Receipt times matter.** Only 267 issues had all four expected tiles in the source ledger by issue time. The newest expected tile arrived late on 237 issues, with a median delay of 266 seconds, and was absent on 15. Older tiles could also be late. This measures ledger availability. Production could fetch scans directly. The original base forecast and the extra correction have different acquisition paths.
 
-The strict rule uses only those 267 issues for corrections, retaining the issued forecast everywhere else. A follow-up takes the most recent complete sequence received by issue. If the latest scan is 15, 20 or 25 minutes old, project the extra 5, 10 or 15 minutes to keep the target fixed. That recovered 154, 89 and 42 issues respectively, leaving 43 unchanged. It gained 1.39% across all pairs versus 0.30% for strict fallback. The calibration and spatial widths remained fixed. Recheck these age groups on fresh storms.
+The strict rule uses only those 267 issues for corrections, retaining the issued forecast everywhere else. A follow-up takes the most recent complete sequence received by issue. If the latest scan is 15, 20 or 25 minutes old, project the extra 5, 10 or 15 minutes to keep the target fixed. That recovered 154, 89 and 42 issues respectively, leaving 43 unchanged. It gained 1.39% across all pairs versus 0.30% for strict fallback. The calibration and spatial widths remained fixed. Report the age groups separately when replaying the full decision archive.
 
 **Receipt log example, December 14 at 04:00 UTC.** The ledger received the 03:50 tile at 04:00:28. The production forecast appeared in the archive at 04:03:03. Both simulations exclude the 03:50 tile, even though it arrived before archival. The strict rule left Phase 51 at 7.9% for 04:15. The older sequence used 03:30 through 03:45, all received by 03:52:26. It projected 30 minutes from the last scan, yielding a neighborhood probability of 34.2% and a hybrid of 14.5%. The gauge stayed dry. This is a case where recovering a prediction increased error.
 
@@ -85,11 +88,13 @@ The strict rule uses only those 267 issues for corrections, retaining the issued
 
 ## Next check
 
-Freeze the fixed rule and hybrid before collecting new storms. Score the full schedule with Phase 51 fallback and retain separate age groups. Record scan observation and receipt, publication time, station ages, empty subsets and the reason for each fallback. Reuse the publisher's frames without waiting for an extra fetch. Keep missing sequences distinct from clear radar. Report the overall paired score, detections and false alarms, including dry-to-wet transitions. Separately test Kfar with real age and receipt-time masking. The [delay intervention](FLOW.md) rules out the simulated Kfar delay as an explanation for the +15 loss here.
+The December 12–14 study ends before the December 15 06:00 UTC holdout. It cannot provide release cutoffs. Replay the exact candidate on the [December 12–17 Coast issues](../coast-benchmark/decisions-20261217/coast.json) and use their gauge minutes. Bind the candidate archive to the scored CSV digest. Preserve the holdout diagnostic, then refit F1 cutoffs on all eligible out-of-training predictions. Keep probability values unchanged.
+
+Score the full schedule with Phase 51 fallback and retain separate age groups. Record scan observation and receipt, publication time, station ages, empty subsets and the reason for each fallback. Reuse the publisher's frames without waiting for an extra fetch. Keep missing sequences distinct from clear radar. Report the overall paired score, detections and false alarms, including dry-to-wet transitions. Separately test Kfar with real age and receipt-time masking. The [delay intervention](FLOW.md) rules out the simulated Kfar delay as an explanation for the +15 loss here.
 
 ## Reproduction
 
-Use the verified v2-centered benchmark directory for DATASET. The training split has 1,333 issues and 3,999 forecast rows. Panel construction checks the central radar projections and all incumbent probabilities. The blend script exports the hybrid to the official scorer. The private ledger and radar images stay outside Git.
+Use the verified v2-centered benchmark directory for DATASET. The training split has 1,333 issues and 3,999 forecast rows. Panel construction checks the central radar projections and all incumbent probabilities. The blend script exports the hybrid to the official scorer. The December 17 rebuild reproduced all original hybrid CSV bytes (SHA-256 `a50f440c6becda023e06d9c5c9b5326ac994460966e68dd4eccfd7fffcdb97c2`). The private ledger and radar images stay outside Git.
 
 ```sh
 S=research/coast-transfer
@@ -103,4 +108,4 @@ uv run --locked python "$S/compare59.py" "$PANEL" > "$OUT/comparison.json"
 uv run --locked python -m unittest discover -s "$S"
 ```
 
-For the later replay, run [export59.py](export59.py) read-only on the ledger host and redirect stdout to a private gzip file. Run `uv run --locked python research/coast-transfer/live59.py "$PRIVATE_GZIP"` locally. The [source audit](FLOW.md) uses a separate, longer archive for input counts.
+For the historical December 12–14 replay, run [export59.py](export59.py) read-only on the ledger host and redirect stdout to a private gzip file. Run `uv run --locked python research/coast-transfer/live59.py "$PRIVATE_GZIP"` locally. The [source audit](FLOW.md) uses a separate, longer archive for input counts.

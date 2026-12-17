@@ -34,6 +34,15 @@ class PublisherTests(unittest.TestCase):
         self.raw["model"] = "private"
         self.assertNotIn("model", project("coast", self.raw))
 
+    def test_motion_requires_matching_lead_ids(self):
+        self.raw["model"] = "coast_motion_25_v1"
+        for row in self.raw["leads"]:
+            row["model"] = self.raw["model"]
+        self.assertEqual(project("coast", self.raw)["model"], self.raw["model"])
+        self.raw["leads"][1]["model"] = "coast_phase51_full_strength"
+        with self.assertRaisesRegex(ValueError, "Mixed"):
+            project("coast", self.raw)
+
     def test_projection_drops_private_model_inputs(self):
         result = project("coast", self.raw)
         self.assertEqual(set(result), {"issue_time", "leads"})

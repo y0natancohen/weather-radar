@@ -122,8 +122,9 @@ class LiveClientTest(unittest.TestCase):
         public = publish.project("coast", snapshot)
         private = mobile.coast_rows(snapshot)
         self.assertNotIn("input_health", private)
-        self.assertEqual(set(public), {"issue_time", "leads", "model"} if calibrated else {"issue_time", "leads"})
-        if calibrated:
+        published_model = snapshot["model"] != live_client.MODEL
+        self.assertEqual(set(public), {"issue_time", "leads", "model"} if published_model else {"issue_time", "leads"})
+        if published_model:
             self.assertEqual(public["model"], snapshot["model"])
         for raw, row, projected in zip(snapshot["leads"], private["forecasts"], public["leads"], strict=True):
             p = raw["wet_probability"]
@@ -202,7 +203,15 @@ class LiveClientTest(unittest.TestCase):
                         production = Path(folder) / "production.json"
                         live_client.refresh(production, endpoint, auxiliary_cache=store.root)
                         snapshot = json.loads(production.read_bytes())
-                        self.assertEqual(snapshot["model"], "coast_phase51_full_strength")
+                        self.assertEqual(snapshot["model"], "coast_motion_25_v1")
+                        phase51 = live_client.production_forecast(direct, store.root)
+                        self.assertEqual(phase51["model"], "coast_phase51_full_strength")
+                        self.assert_reader_contract(phase51, calibrated=False)
+                        initial = [r["wet_probability"] for r in phase51["leads"]]
+                        self.assertEqual(snapshot["motion"]["phase51_probabilities"], initial)
+                        self.assertNotEqual(snapshot["leads"][0]["wet_probability"], initial[0])
+                        self.assertEqual([r["observed"] for r in snapshot["motion"]["radar"]],
+                                         [issue_at - age*60 for age in live_client.OFFSETS])
                         self.assert_reader_contract(snapshot, calibrated=True)
                         fallback = live_client.production_forecast(direct, Path(folder) / "absent")
                         self.assertEqual(fallback["model"], live_client.MODEL)
@@ -215,7 +224,7 @@ class LiveClientTest(unittest.TestCase):
                         self.assertIn("gfs.offshore_cloud_cover_low", health["zero_weight"])
                         self.assertNotIn("metar.rain_code", health["zero_weight"])
                         self.assertNotIn("kfar_late", health["gaps"])
-                        for row, base in zip(snapshot["leads"], direct["leads"], strict=True):
+                        for row, base in zip(phase51["leads"], direct["leads"], strict=True):
                             lead = str(row["lead_minutes"])
                             self.assertEqual(snapshot["phase51"]["packet"]["champion"]["probability"][lead],
                                              base["wet_probability"])

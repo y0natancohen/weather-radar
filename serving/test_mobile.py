@@ -27,7 +27,8 @@ class MobileForecastTest(unittest.TestCase):
         self.grid = snapshot(self.issue)
 
     def test_thresholds_require_a_matching_model_and_include_equality(self):
-        model = "regional_phase59"
+        model = "regional_phase59_smooth"
+        self.assertEqual(mobile.decision("grid", "regional_phase59", 0, 1.), {})
         self.assertEqual(mobile.decision("grid", "different", 0, 1.), {})
         for lead in (0, 15, 30, 60):
             t = mobile.DECISIONS["grid"]["thresholds"][str(lead)]
@@ -37,6 +38,13 @@ class MobileForecastTest(unittest.TestCase):
         rows = mobile.forecast(self.grid, (0, 5), "home", self.issue)["forecasts"]
         self.assertTrue(rows[0]["rain_signal"])
         self.assertEqual(rows[0]["probabilities"][0], .7)
+
+    def test_coast_cutoffs_only_apply_to_the_selected_policy(self):
+        for lead in (15, 30, 60):
+            threshold = mobile.DECISIONS["coast"]["thresholds"][str(lead)]
+            self.assertEqual(mobile.decision("coast", "coast_phase51_full_strength", lead, 1.), {})
+            self.assertTrue(mobile.decision("coast", "coast_motion_25_v1", lead, threshold)["rain_signal"])
+            self.assertFalse(mobile.decision("coast", "coast_motion_25_v1", lead, threshold-1e-8)["rain_signal"])
 
     def test_cell_specific_intensity(self):
         self.grid["leads"][0]["wet_shares"] = [[[1,0,0,0], [0,1,0,0]], [[0,0,1,0], [0,0,0,1]]]

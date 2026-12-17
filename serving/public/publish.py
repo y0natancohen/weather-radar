@@ -35,12 +35,16 @@ def project(kind, raw):
     if type(issue) is not int or issue <= 0 or issue % 300 or issue > time.time():
         raise ValueError("Invalid forecast issue time")
     result = {"issue_time": issue, "leads": []}
-    if raw.get("model") in ("regional_phase59", "coast_phase51_full_strength"):
+    known = {"coast": ("coast_phase51_full_strength", "coast_motion_25_v1"),
+             "grid": ("regional_phase59", "regional_phase59_smooth")}
+    if raw.get("model") in known[kind]:
         result["model"] = raw["model"]
     if kind == "coast":
         if raw["station"] != "coast" or [r["lead_minutes"] for r in raw["leads"]] != [15, 30, 60]:
             raise ValueError("Invalid Coast forecast")
         for row in raw["leads"]:
+            if raw.get("model") == "coast_motion_25_v1" and row["model"] != raw["model"]:
+                raise ValueError("Mixed Coast model revisions")
             if not probability(row["wet_probability"]):
                 raise ValueError("Invalid Coast probability")
             result["leads"].append({k: row[k] for k in ("lead_minutes", "wet_probability")})

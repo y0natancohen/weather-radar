@@ -42,7 +42,7 @@ On a host with an active cron daemon and no persistent user manager, use the sin
 
 ## Phone forecast
 
-The private mobile page offers Home and foreground phone location. The Jetson serves a shared regional forecast snapshot. Radar acquisition and motion projection run separately from HTTP requests. The 0m estimate projects the newest scan ten minutes to issue time. It estimates total rainfall across the five gauge minutes centered on issue time. The [Phase 59 model](../research/59-local/README.md) adds observed neighborhood echo strength from the last two scans to the projected coverage, echo strength and persistence used by Phase 57. The archived calibration comes from Tel Aviv Coast. Delayed 0m estimates display their issue time. At +15 minutes the API uses the official champion. The +30 and +60 rows use their own lead-specific projections and historical calibration. The API marks these leads experimental. The forecast applies at the displayed target time. Locations outside the supported grid receive a coverage error.
+The private mobile page offers Home and foreground phone location. The Jetson serves a shared regional forecast snapshot. Radar acquisition and motion projection run separately from HTTP requests. The 0m estimate projects the newest scan ten minutes to issue time. It estimates total rainfall across the five gauge minutes centered on issue time. The [Phase 59 model](../research/59-local/README.md) adds observed neighborhood echo strength from the last two scans to the projected coverage, echo strength and persistence used by Phase 57. The spatial Now model averages wet probabilities over a 25×25 neighborhood with a one-pixel Gaussian width and reflection at the grid boundary. It retains the center cell’s conditional intensity shares. The archived calibration comes from Tel Aviv Coast. Delayed 0m estimates display their issue time. At +15 minutes the API uses the official champion. The +30 and +60 rows use their own lead-specific projections and historical calibration. The API marks these leads experimental. The forecast applies at the displayed target time. Locations outside the supported grid receive a coverage error.
 
 **HTTP API** — POST `/api/forecast` with `Content-Type: application/json` and either `{"place":"home"}` or a JSON object with numeric `latitude` and `longitude`. A successful response has `issued_at`, `scan_at` (ISO 8601 UTC), `status`, `classes`, and `forecasts`. Each forecast includes `lead_minutes`, `target_at`, `experimental`, and an ordered array of five probability fractions. The page displays local Israel times. Each colored bar segment shows its percentage and class when the label fits. HTTP 422 means outside the modeled area. HTTP 503 means data unavailable or expired. Each response carries its original issue and target times. The handler keeps request coordinates out of logs.
 
@@ -91,7 +91,7 @@ Build the local query database once from the prepared archive. Run the build aga
 python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/history.sqlite3
 ```
 
-The scheduled Coast client uses direct radar and gauge acquisition for the Phase 49 baseline. The production publisher applies the full-strength Phase 51 fit to active leads using auxiliary observations available at issue time. Quiet leads retain the baseline probability. The private snapshot records the model identity and the inputs used for the correction. [Client schedule](coast-client.cron) · [Phase 51 fit and evaluation](../research/51-coast-aux-replay/README.md)
+The scheduled Coast client uses direct radar and gauge acquisition for the Phase 49 baseline. The production publisher applies the full-strength Phase 51 fit to active leads using auxiliary observations available at issue time. Quiet leads retain the baseline at that stage. The motion policy then uses the latest eligible four-scan sequence from the existing receipt cache, ending 10, 15, 20 or 25 minutes before issue. It projects the radar to each original target. At +15, use a quarter of the motion-weighted radar probability and three quarters of Phase 51. At +30 and +60, add the neighborhood probability difference to Phase 51 log odds. If no complete sequence arrived by issue, preserve the Phase 51 probabilities and record the reason. This case is included in the motion thresholds. Missing tile files, corrupt data or an invalid fit fail the job. The last complete snapshot stays in place. [Client schedule](coast-client.cron) · [Phase 51 fit and evaluation](../research/51-coast-aux-replay/README.md)
 
 ### Check forecast inputs
 
@@ -140,6 +140,12 @@ Open the link on the phone within 15 minutes and tap **Enable weather tagging**.
 
 Check each release in a signed-out browser and a paired browser. Compare a newly published Coast issue across all three leads. For the paired browser, check the existing tag status, location controls and historical replay. Verify writes and outage retries against a temporary observation database before release. Keep the previous Worker version and Jetson release for rollback.
 
+
+### Spatial forecast release
+
+Use the [matched decision evidence](../research/coast-transfer/DECISION.md). Generate the table with `uv run --locked python research/coast-benchmark/release_thresholds.py research/coast-benchmark/decisions-20261217 --spatial`. Verify it against `serving/thresholds.json`. Keep the Coast client, spatial module, Phase 57 and 58 fit files, Phase 51 inputs, regional Phase 59 fit and all readers in the same immutable release. Keep the source collector, five-minute cutoff, lock and retry schedules unchanged.
+
+After approval, publish readers and both producers together. Verify that the public responses match the private probabilities and the matching inclusive thresholds for a newly scheduled issue. During rollover, readers accept previous model snapshots and omit unmatched signals. If a writer fails or a score differs, restore both previous writers, verify fresh previous-model snapshots, then restore the previous readers, Worker and table. Keep the source cache and issued forecasts intact.
 
 ### Issue-time grid rollout
 

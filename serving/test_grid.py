@@ -43,8 +43,13 @@ class GridTest(unittest.TestCase):
                              + grid.np.sqrt(local[1][..., None])*previous)
         probabilities = scores / scores.sum(axis=-1, keepdims=True)
         wet = grid.np.asarray(now["wet_probability"])
-        grid.np.testing.assert_allclose(1-wet, probabilities[..., 0], atol=1e-12)
-        grid.np.testing.assert_allclose(wet[..., None]*now["wet_shares"], probabilities[..., 1:], atol=1e-12)
+        self.assertEqual(result["model"], "regional_phase59_smooth")
+        from scipy.ndimage import gaussian_filter
+        expected = gaussian_filter(1-probabilities[..., 0], 1, mode="mirror", radius=12)
+        grid.np.testing.assert_allclose(wet, expected, atol=1e-12, rtol=0)
+        shares = probabilities[..., 1:] / probabilities[..., 1:].sum(axis=-1, keepdims=True)
+        grid.np.testing.assert_allclose(now["wet_shares"], shares, atol=1e-12, rtol=0)
+        self.assertGreater(grid.np.max(abs(wet - (1-probabilities[..., 0]))), .001)
         ref = champion.predict(champion.load_model(), grid.live.radar_values(self.frames, {"coast":grid.live.COAST})["coast"][0])
         q = lead15["wet_probability"][xy[0]][xy[1]]
         actual = [1-q] + [q*s for s in lead15["wet_shares"]]

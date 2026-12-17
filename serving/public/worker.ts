@@ -78,7 +78,8 @@ function coastResult(data: Coast | null, now: number) {
   return {status: state, issued_at: data ? iso(data.issue_time) : null,
     reason: data && state === "unavailable" ? "expired" : undefined,
     forecasts: data && state !== "unavailable" ? data.leads.map(row => ({
-      ...row, ...decision("coast", data.model, row.lead_minutes, row.wet_probability), target_at: iso(data.issue_time + row.lead_minutes * 60)
+      lead_minutes: row.lead_minutes, wet_probability: row.wet_probability,
+      ...decision("coast", data.model, row.lead_minutes, row.wet_probability), target_at: iso(data.issue_time + row.lead_minutes * 60)
     })) : []};
 }
 

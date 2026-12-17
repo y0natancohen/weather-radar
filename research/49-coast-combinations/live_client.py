@@ -28,8 +28,10 @@ from sources import IDS, SITES
 
 from serving.source_store import SourceStore
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "51-coast-aux-replay"))
+RESEARCH = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(RESEARCH / name) for name in ("51-coast-aux-replay", "coast-transfer")]
 from challenger import production_forecast
+from production import motion_forecast
 
 logger = logging.getLogger(__name__)
 
@@ -323,6 +325,9 @@ def publish(path, endpoint, source_cache, auxiliary_cache=None):
             if auxiliary_cache is not None:
                 stage = "phase51"
                 forecast = production_forecast(forecast, auxiliary_cache)
+                if forecast["model"] != MODEL:
+                    stage = "motion"
+                    forecast = motion_forecast(forecast, auxiliary_cache)
         except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
             reason = "missing_radar" if isinstance(exc, MissingRadar) else f"{stage}_{type(exc).__name__}"
             if store is not None:
@@ -395,7 +400,7 @@ if __name__ == "__main__":
     parser.add_argument("--endpoint", default=ENDPOINT)
     cache = parser.add_mutually_exclusive_group()
     cache.add_argument("--source-cache", type=Path, help="Read core inputs from the receipt archive")
-    cache.add_argument("--auxiliary-cache", type=Path, help="Apply the Phase 51 fit to direct core inputs")
+    cache.add_argument("--auxiliary-cache", type=Path, help="Apply Phase 51 and receipt-timed radar motion to direct core inputs")
     args = parser.parse_args()
     if args.compare_issue is None:
         refresh(args.output, args.endpoint, args.source_cache, args.auxiliary_cache)

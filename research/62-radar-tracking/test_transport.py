@@ -224,6 +224,7 @@ class MotionTests(unittest.TestCase):
         zero = uniform_flow(0, 0)
         residual, _ = tr.forecast(frames, zero, [1, 4], "residual")
         combined, _ = tr.forecast(frames, zero, [1, 4], "combined")
+        self.assertEqual(residual.dtype, np.float32)
         # A single new echo contributes one unit of mass before growth.
         np.testing.assert_allclose(residual.sum(axis=(1, 2)), [1.5, 1.25], atol=1e-6)
         np.testing.assert_allclose(combined.sum(axis=(1, 2)), [1, 1.25], atol=1e-6)
@@ -309,6 +310,16 @@ class MotionTests(unittest.TestCase):
                     expected[j, i] += (1 - abs(x - i)) * (1 - abs(y - j)) / 5
         np.testing.assert_allclose(prob[0], expected, atol=1e-7)
         np.testing.assert_allclose(rank[0], expected * 10, atol=1e-6)
+
+    def test_saturated_blur_stays_within_scoreable_bounds(self):
+        frames = impulse()
+        frames[-1][0].fill(1)
+        frames[-1][1].fill(16)
+        # A normalized float32 kernel can still overshoot by one rounding step.
+        prob, rank = tr.forecast(frames, uniform_flow(1, 0), [3, 6, 12], "blur")
+        for field, ceiling in ((prob, 1), (rank, 16)):
+            self.assertTrue((field <= ceiling).all())
+            np.testing.assert_allclose(field, ceiling, rtol=1e-6)
 
     def test_displacement_blur_and_capped_lead_blur(self):
         prob, rank = tr.forecast(impulse(), uniform_flow(4, 3), [4], "blur")

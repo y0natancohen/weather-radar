@@ -40,6 +40,7 @@ class ConsensusTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "iteration limit"):
                 fit(np.eye(4))
             np.testing.assert_allclose(solve.call_args.args[1], [1 / 3] * 3)
+            self.assertEqual(solve.call_args.kwargs["bounds"], [(0, 1)] * 3)
             solve.return_value = Mock(
                 success=True, x=np.array([-1e-7, 1.0000001, 1e-7])
             )

@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import audit
 import boundary
@@ -23,7 +23,12 @@ from inventory import minute
 
 
 class ReplayThreadPool(ThreadPoolExecutor):
-    """ThreadPoolExecutor ignores invalid batch sizes that break the process pool."""
+    """Keep worker limits explicit and catch batch sizes ignored by thread pools."""
+
+    def __init__(self, max_workers, **kwargs):
+        if max_workers is None:
+            raise ValueError("Replay must not scale up to every available CPU")
+        super().__init__(max_workers=max_workers, **kwargs)
 
     def map(self, fn, *iterables, timeout=None, chunksize=1):
         if not isinstance(chunksize, int) or chunksize < 1:
@@ -112,6 +117,7 @@ class AuxiliaryTests(unittest.TestCase):
         key = "202603020015"
         t = minute(key)
         with (
+            patch.object(cv2, "setNumThreads", wraps=cv2.setNumThreads) as threads,
             patch.object(boundary, "quartet", return_value=[frame()] * 4) as quartet,
             patch.object(boundary, "index", return_value={t + 25, t + 70}),
             patch.object(boundary, "read", return_value=frame()) as read,
@@ -125,6 +131,7 @@ class AuxiliaryTests(unittest.TestCase):
             ) as features,
         ):
             result = boundary.original(key)
+        threads.assert_called_once_with(1)
         quartet.assert_called_once_with(t)
         self.assertEqual(features.call_args.args[1], (5, 8, 14))
         self.assertEqual([c.args[0] for c in read.call_args_list], [t + 25, t + 70])
@@ -166,8 +173,12 @@ class AuxiliaryTests(unittest.TestCase):
                 warnings.warn(message, UserWarning, stacklevel=2)
             return t, names, None, steps, None
 
-        with patch.object(stress, "issue", side_effect=issue):
+        with (
+            patch.object(cv2, "setNumThreads", wraps=cv2.setNumThreads) as threads,
+            patch.object(stress, "issue", side_effect=issue),
+        ):
             observed = stress.observed((900, ("lk",), (5, 8, 14)))
+        threads.assert_called_once_with(1)
         self.assertEqual(observed, (900, (5, 8, 14), {"edge", "missing"}))
 
     def test_stress_varying_age_and_day_gap(self):
@@ -237,6 +248,7 @@ class AuxiliaryTests(unittest.TestCase):
             maps.append((data, data * 12, None))
         weights = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [0.5, 0, 0, 0.5]])
         with (
+            patch.object(cv2, "setNumThreads", wraps=cv2.setNumThreads) as threads,
             patch.object(consensus, "quartet", return_value=[frame()] * 4),
             patch.object(consensus, "predict", return_value=maps) as predict,
             patch.object(consensus, "index", return_value={1025, 1070}),
@@ -244,6 +256,7 @@ class AuxiliaryTests(unittest.TestCase):
         ):
             grams = consensus.sample((1000, None))
             reports = consensus.sample((1000, weights))
+        self.assertEqual(threads.call_args_list, [call(1), call(1)])
         self.assertEqual(
             predict.call_args.args[1:],
             (("lk", "rank", "combined", "spread"), (5, 8, 14)),
@@ -439,6 +452,7 @@ class AuxiliaryTests(unittest.TestCase):
         p[2, :, :4] = True
         p[3, :, 0] = True
         with (
+            patch.object(cv2, "setNumThreads", wraps=cv2.setNumThreads) as threads,
             patch.object(lattice_check, "index", return_value=times),
             patch.object(lattice_check, "read", return_value=frame()),
             patch.object(lattice_check, "quartet", return_value=[frame()] * 4),
@@ -446,6 +460,7 @@ class AuxiliaryTests(unittest.TestCase):
             patch.object(lattice_check, "locked_selection") as lock,
         ):
             result = lattice_check.run("confirmation")
+        threads.assert_called_once_with(1)
         lock.assert_called_once_with()
         for h, origins in [
             ("15", [t - 10]),
@@ -467,8 +482,12 @@ class AuxiliaryTests(unittest.TestCase):
         self.enterContext(patch.object(audit, "OUT", self.out))
         folder = self.out / "selection"
         folder.mkdir()
-        with self.assertRaisesRegex(ValueError, "^Incomplete selection$"):
+        with (
+            patch.object(cv2, "setNumThreads", wraps=cv2.setNumThreads) as threads,
+            self.assertRaisesRegex(ValueError, "^Incomplete selection$"),
+        ):
             audit.verify()
+        threads.assert_called_once_with(1)
         keys = [f"202501{i // 12 + 1:02}00{i % 12 * 5:02}" for i in range(150)]
         (self.out / "splits.json").write_text(json.dumps({"selection": keys}))
         forecast = (

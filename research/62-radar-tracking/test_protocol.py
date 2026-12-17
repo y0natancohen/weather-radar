@@ -151,9 +151,18 @@ class ReplayProtocolTests(unittest.TestCase):
             report.report("confirmation")
         for block in self.issues:
             task = self.task(block)
-            with patch.object(replay, "time") as clock:
+            interrupted = task[0] / f"{task[1][0]}.tmp"
+            interrupted.write_bytes(b"partial replay")
+            with (
+                patch.object(replay, "time") as clock,
+                patch.object(
+                    replay.cv2, "setNumThreads", wraps=replay.cv2.setNumThreads
+                ) as threads,
+            ):
                 clock.monotonic.side_effect = [100, 102.5]
                 self.assertEqual(replay.shard(task), 2.5)
+                threads.assert_called_once_with(1)
+            self.assertFalse(interrupted.exists())
             self.assertEqual(replay.shard(task), 0)
             stats, valid, flags, keys, _, origins, signature, bank = report.collect(
                 block
@@ -167,8 +176,9 @@ class ReplayProtocolTests(unittest.TestCase):
             self.assertEqual(origins.tolist(), [minute(keys[0])])
             self.assertEqual(valid.tolist(), [[True] * 14])
             self.assertTrue(np.isfinite(stats).all())
-            with redirect_stdout(io.StringIO()):
+            with redirect_stdout(io.StringIO()) as console:
                 report.report(block)
+            lines = iter(console.getvalue().splitlines())
             frozen = radar_run.locked_selection()
             self.assertEqual(frozen["signature"], signature)
             self.assertEqual(set(frozen["leads"]), {"15", "30", "60"})
@@ -205,7 +215,22 @@ class ReplayProtocolTests(unittest.TestCase):
                         detail["sensitivity"]["active"][method],
                         {k: detail["scores"][method][k] for k in report.METRICS},
                     )
-                selected = frozen["leads"][lead]["name"]
+                choice = frozen["leads"][lead]
+                selected = choice["name"]
+                self.assertEqual(
+                    next(lines).split(),
+                    [block, lead, selected, "maximum", choice["maximum"]],
+                )
+                for method in replay.NAMES:
+                    name, *values = next(lines).split()
+                    self.assertEqual(name, method)
+                    metrics = ("fss", "central_csi", "core_csi", "brier")
+                    for key, shown in zip(metrics, values, strict=True):
+                        score = detail["scores"][method][key]
+                        if score is None:
+                            self.assertEqual(shown, "-")
+                        else:
+                            self.assertAlmostEqual(float(shown), score, places=5)
                 if block == "selection":
                     self.assertAlmostEqual(
                         detail["scores"]["still"]["brier"], 0.6 * step / 256

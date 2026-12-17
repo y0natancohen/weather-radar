@@ -242,6 +242,24 @@ class EndpointTests(unittest.TestCase):
         self.assertGreater(result["min_loo_km"], 0)
         self.assertFalse(result["proxy_confidence"])
 
+    def test_zero_leave_one_out_gain_blocks_confidence_despite_positive_draws(self):
+        events = np.arange(10)
+        truth = np.array([[[100, 100], [104, 100]]] * len(events))
+        baseline = v.errors(truth[:, 1:], truth, 1)
+        candidate = v.errors(truth[:, 1:], truth, 1)
+        candidate["km"][:] = 0.5
+        baseline["km"][:] = np.nextafter(0.5, 1.0)
+        baseline["km"][0] = 20.5
+        # Every bootstrap draw improves, but the small gains vanish when
+        # summed with the largest before subtracting it for the deletion check.
+        gains = baseline["km"] - candidate["km"]
+        self.assertTrue((gains > 0).all())
+        self.assertEqual(gains.sum() - gains.max(), 0)
+        result = v.compare(candidate, baseline, events)
+        self.assertTrue(result["proxy_gate"])
+        self.assertEqual(result["min_loo_km"], 0)
+        self.assertFalse(result["proxy_confidence"])
+
     def test_proxy_confidence_requires_ten_paired_storms_even_with_many_links(self):
         events = np.repeat(np.arange(10), 5)
         truth = np.array([[[100, 100], [104, 100]]] * len(events))
@@ -408,6 +426,10 @@ class EvidenceTests(unittest.TestCase):
         scans = [np.zeros((328, 328), np.uint8)] * 5
         with patch.object(v.ImageDraw.ImageDraw, "text", autospec=True) as text:
             v.sheet(self.root / "blind.png", scans, [164, 164])
+        with Image.open(self.root / "blind.png") as panel:
+            self.assertEqual(panel.getpixel((40, 40)), (255, 255, 255))
+            self.assertEqual(panel.getpixel((41, 40)), (22, 24, 32))
+            self.assertEqual(panel.getpixel((40, 41)), (22, 24, 32))
         self.assertEqual(
             [call.args[2] for call in text.call_args_list],
             ["+0 min", "+5 min", "+10 min", "+15 min"],

@@ -1,0 +1,9 @@
+[Unit]
+Description=Deploy verified weather forecast releases
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/weather-radar-deployment
+ExecStart=/usr/bin/python3 -u release.py
+UMask=0077
+TimeoutStartSec=45min

@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 from contextlib import ExitStack
-from datetime import datetime, timezone
+from datetime import datetime
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
+
+import install
 
 import jetson
 import release
@@ -14,8 +17,8 @@ import release
 OLD = "a" * 40
 NEW = "b" * 40
 STATE = {"active": OLD, "worker": "stable"}
-NOW = datetime(2026, 12, 17, tzinfo=timezone.utc)
-REPORT = {"uploaded": True, "grid": {"issued_at": NOW.isoformat(), "status": "fresh"}}
+NOW = datetime(2026, 12, 17)
+REPORT = {"uploaded": True, "grid": {"issued_at": NOW.isoformat() + "Z", "status": "fresh"}}
 STABLE = ("stable", "main " + OLD)
 UPDATED = ("updated", "main " + NEW)
 
@@ -43,13 +46,84 @@ class PropagationTests(unittest.TestCase):
     def test_delayed_previous_issue_is_not_a_failed_rollout(self):
         old = NOW.replace(year=2025)
         rows = [{"lead_minutes": lead} for lead in (0, 15, 30, 60)]
-        public = {"model": "one", "grid": {"status": "delayed", "issued_at": old.isoformat(), "forecasts": rows}}
+        public = {"model": "one", "grid": {"status": "delayed", "issued_at": old.isoformat() + "Z", "forecasts": rows}}
         with patch.object(Path, "read_text", return_value="https://example.invalid"), patch.object(release, "urlopen"), patch.object(json, "load", return_value=public):
             self.assertEqual(release.check(dict(REPORT, model="one")), old)
-            public["grid"]["issued_at"] = NOW.isoformat()
+            public["grid"]["issued_at"] = NOW.isoformat() + "Z"
             self.assertEqual(release.check(dict(REPORT, model="one"), baseline=True), NOW)
             with self.assertRaisesRegex(RuntimeError, "delayed"):
                 release.check(dict(REPORT, model="one"))
+
+
+class JetsonTests(unittest.TestCase):
+    def test_only_exact_remote_main_can_be_polled(self):
+        with patch.object(release, "run", return_value=(NEW + "\trefs/heads/main\n").encode()) as run:
+            self.assertEqual(release.head(), NEW)
+            self.assertEqual(run.call_args.args[-2:], (release.REMOTE, "refs/heads/main"))
+            for output in ("bad refs/heads/main", NEW + " refs/heads/topic", ""):
+                run.return_value = output.encode()
+                with self.assertRaises(ValueError):
+                    release.head()
+
+    def test_back_off_after_rate_limit_and_raise(self):
+        error = HTTPError("https://example.invalid", 403, "limit",
+                          {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "250"}, None)
+        with TemporaryDirectory() as directory, patch.object(release, "ROOT", Path(directory)), \
+                patch.object(release.time, "time", return_value=100), patch.object(release, "urlopen", side_effect=error):
+            with self.assertRaises(HTTPError):
+                release.github("test")
+            self.assertEqual((Path(directory) / "retry-at").read_text(), "250")
+
+    def test_install_can_resume_but_never_overwrite(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            install.install_file(path, b"first")
+            install.install_file(path, b"first")
+            with self.assertRaises(FileExistsError):
+                install.install_file(path, b"different")
+            self.assertEqual(path.read_bytes(), b"first")
+
+    def test_no_handoff_of_pending_state(self):
+        with self.assertRaisesRegex(ValueError, "completed deployment"):
+            install.validate(dict(STATE, pending=NEW))
+
+    def test_stage_preserves_worker_unless_inputs_change(self):
+        with TemporaryDirectory() as directory, patch.object(jetson, "ROOT", Path(directory)), \
+                patch.object(release, "ROOT", Path(directory)), patch.object(release, "run") as run:
+            (Path(directory) / "releases").mkdir()
+            run.side_effect = [b"", b"", b"", b"", b"", b""]
+            self.assertIsNone(release.stage(OLD, NEW))
+            run.side_effect = [b"", b"", b"", b"serving/app.js"]
+            self.assertEqual(release.stage(OLD, NEW), Path(directory) / "releases" / NEW / "serving/public")
+            run.side_effect = [b"", b"", b"serving/champion.json"]
+            with self.assertRaisesRegex(RuntimeError, "migration"):
+                release.stage(OLD, NEW)
+
+    def test_worker_update_requires_private_credentials(self):
+        with TemporaryDirectory() as directory, patch.object(release, "ROOT", Path(directory)), \
+                patch.object(release, "CREDENTIALS", Path(directory) / "cloudflare.env"), patch.object(release, "run") as run:
+            public = Path(directory) / "serving/public"
+            public.mkdir(parents=True)
+            with self.assertRaises(FileNotFoundError):
+                release.cloud(public, "deploy")
+            release.CREDENTIALS.touch()
+            release.CREDENTIALS.chmod(0o644)
+            with self.assertRaises(PermissionError):
+                release.cloud(public, "deploy")
+            run.assert_not_called()
+            release.CREDENTIALS.chmod(0o600)
+            release.cloud(public, "deploy")
+            args = run.call_args.args
+            self.assertEqual(args[0:2], ("docker", "run"))
+            self.assertIn("--env-file", args)
+            self.assertNotIn(str(public.parent) + ":/app/serving", args)
+
+    def test_timer_and_service(self):
+        root = Path(__file__).resolve().parent
+        self.assertIn("OnUnitInactiveSec=60s", (root / "weather-radar-release.timer").read_text())
+        service = (root / "weather-radar-release.service").read_text()
+        self.assertIn("Type=oneshot", service)
+        self.assertIn("ExecStart=/usr/bin/python3 -u release.py", service)
 
 
 class ReleaseTests(unittest.TestCase):
@@ -58,7 +132,8 @@ class ReleaseTests(unittest.TestCase):
         self.addCleanup(stack.close)
         self.path = Path(stack.enter_context(TemporaryDirectory()))
         stack.enter_context(patch.object(release, "STATE", self.path / "state.json"))
-        for name in ("github", "head", "device", "cloud", "worker", "check", "identity", "stage"):
+        stack.enter_context(patch.object(release, "ROOT", self.path))
+        for name in ("github", "head", "device", "cloud", "worker", "check", "stage"):
             setattr(self, name, stack.enter_context(patch.object(release, name)))
         self.run_data = dict(id=5, head_sha=NEW, event="push", head_branch="main",
                              status="completed", conclusion="success")
@@ -76,7 +151,6 @@ class ReleaseTests(unittest.TestCase):
             release.tick()
         self.github.side_effect = [{"workflow_runs": [self.run_data]}, [dict(self.pr, merged_at=None)]]
         release.tick()
-        self.identity.assert_not_called()
         self.stage.assert_not_called()
 
     def test_no_repeat_or_retry_after_rollback(self):
@@ -95,7 +169,7 @@ class ReleaseTests(unittest.TestCase):
     def test_confirm_upload_and_newer_issue_before_success(self):
         self.worker.side_effect = [STABLE, UPDATED, UPDATED]
         later = NOW.replace(minute=5)
-        fresh = dict(REPORT, grid={"issued_at": later.isoformat()})
+        fresh = dict(REPORT, grid={"issued_at": later.isoformat() + "Z"})
         delayed = dict(REPORT, grid=dict(REPORT["grid"], status="delayed"))
         self.device.side_effect = [REPORT, delayed, delayed, dict(fresh, uploaded=False), fresh]
         self.check.side_effect = [NOW, NOW, later]
@@ -104,7 +178,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(self.check.call_args_list[1].kwargs, {"baseline": True})
         self.assertEqual(self.check.call_args_list[2].kwargs, {})
         self.assertEqual(json.loads(release.STATE.read_text()),
-                         {"active": NEW, "worker": "updated", "issued": later.isoformat()})
+                         {"active": NEW, "worker": "updated", "issued": later.isoformat() + "Z"})
         self.assertEqual([call.args[0] for call in self.device.call_args_list],
                          ["prepare", "activate", "probe", "probe", "probe"])
 
@@ -118,7 +192,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(json.loads(release.STATE.read_text()), dict(STATE, failed=NEW))
 
     def test_recover_interrupted_release_without_new_checkout(self):
-        release.save(dict(STATE, pending=NEW))
+        release.save(dict(STATE, pending=NEW, deploy_worker=True))
         self.worker.side_effect = [STABLE, STABLE]
         release.tick()
         self.stage.assert_not_called()
@@ -128,6 +202,25 @@ class ReleaseTests(unittest.TestCase):
     def test_do_not_overwrite_unrelated_worker(self):
         self.worker.return_value = ("other", "manual deploy")
         with self.assertRaisesRegex(RuntimeError, "outside deployment"):
-            release.restore(dict(STATE, pending=NEW), self.path)
+            release.restore(dict(STATE, pending=NEW, deploy_worker=True), self.path)
         self.cloud.assert_not_called()
         self.device.assert_not_called()
+
+    def test_local_release_does_not_need_worker_login(self):
+        self.stage.return_value = None
+        self.github.side_effect = [{"workflow_runs": [self.run_data]}, [self.pr]] * 2
+        with patch.object(release, "scheduled", return_value="2026-12-17T00:05:00Z") as scheduled:
+            release.tick()
+        scheduled.assert_called_once_with(OLD, NEW, NOW)
+        self.worker.assert_not_called()
+        self.cloud.assert_not_called()
+        result = json.loads(release.STATE.read_bytes())
+        self.assertEqual((result["active"], result["worker"]), (NEW, "stable"))
+
+    def test_recover_local_release_before_any_network_access(self):
+        release.save(dict(STATE, pending=NEW, deploy_worker=False))
+        release.tick()
+        self.device.assert_called_once_with("restore", OLD, NEW)
+        self.head.assert_not_called()
+        self.worker.assert_not_called()
+        self.github.assert_not_called()

@@ -41,7 +41,7 @@ def reader(revision):
     return int(pid)
 
 
-def restart(old, new, record):
+def restart(old, new):
     pid = reader(old)
     if pid is not None:
         os.kill(pid, signal.SIGTERM)
@@ -50,9 +50,8 @@ def restart(old, new, record):
         cmd = ["/usr/bin/flock", "-n", str(MOBILE / "web.lock"), "/usr/bin/python3",
                str(ROOT / "releases" / new / "serving/mobile.py"),
                "--snapshot", str(MOBILE / "data/champion.json"), "--location", str(MOBILE / "home.json")]
-        with (record / "reader.log").open("ab") as log:
-            subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
-                             start_new_session=True, close_fds=True)
+        # Keep the reader outside the oneshot service's process group after the check exits.
+        subprocess.check_call(["systemd-run", "--user", "--quiet"] + cmd)
         time.sleep(2)
     if reader(new) is None or reader(old) is not None:
         raise RuntimeError("Forecast reader did not switch")
@@ -107,7 +106,7 @@ def switch(action, old, new):
         subprocess.run(["crontab", "-"], input=after.read_bytes(), check=True)
     elif current != after.read_text():
         raise RuntimeError("Schedule changed outside deployment")
-    restart(old, new, record)
+    restart(old, new)
     health(new)
 
 

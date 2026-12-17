@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a verified forecast release each minute
+
+[Timer]
+OnStartupSec=15s
+OnUnitInactiveSec=60s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from http.client import HTTPConnection
 import os
+import json
 from pathlib import Path
 import re
 import shutil
@@ -9,6 +10,12 @@ import signal
 import subprocess
 from tempfile import TemporaryDirectory
 import time
+
+
+from publish import project
+from predictor import CHAMPION
+from test_predictor import inputs
+from mobile import forecast_v2
 
 
 PROBE_WORKER = """
@@ -36,9 +43,35 @@ def wait_for_port(process: subprocess.Popen, log: Path) -> int:
     raise RuntimeError("Wrangler did not start on loopback")
 
 
+def check_champion(connection: HTTPConnection) -> None:
+    issue = int(time.time()) // 300 * 300
+    grid, coast = inputs(issue)
+    grid["published_at"] = coast["published_at"] = issue
+    snapshot = CHAMPION.predict(grid, coast, issue)
+    connection.request("PUT", "/publish/champion", json.dumps(project(snapshot)),
+                       {"Authorization": "Bearer test-only"})
+    response = connection.getresponse()
+    assert response.status == 204, response.read()
+    response.read()
+    for lat, lon in [(32.058, 34.7588), (32.058, 34.755)]:
+        private = forecast_v2(snapshot, (lat, lon), "current", issue)
+        connection.request("POST", "/api/forecast?version=2",
+                           json.dumps({"latitude": lat, "longitude": lon}))
+        response = connection.getresponse()
+        public = json.loads(response.read())
+        assert response.status == 200 and public["model"] == private["model"]
+        for product in ("grid", "coast"):
+            assert public[product]["status"] == "fresh"
+            for a, b in zip(public[product]["forecasts"], private[product]["forecasts"], strict=True):
+                for key in ("lead_minutes", "rain_threshold", "rain_signal",
+                            "probabilities" if product == "grid" else "wet_probability"):
+                    assert a[key] == b[key], (product, key)
+
+
 def check_routes(port: int) -> None:
     connection = HTTPConnection("127.0.0.1", port, timeout=5)
     try:
+        check_champion(connection)
         for path in (
             "/app.js", "/bars.js", "/style.css", "/observations.js", "/sw.js",
             "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/replay.css", "/replay.js",
@@ -75,6 +108,7 @@ def main() -> None:
         )
         shutil.copytree(source, serving, ignore=ignore)
         worker_dir = serving / "public"
+        (worker_dir / ".dev.vars").write_text("PUBLISH_KEY=test-only\n")
         (worker_dir / "routing-probe.ts").write_text(PROBE_WORKER)
         log = staging / "wrangler.log"
         command = [

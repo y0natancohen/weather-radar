@@ -3,11 +3,12 @@ export {WeatherOwner} from "./weather-owner";
 import {renderPage} from "./page";
 import {apiError, isPrivateApi, privateApi} from "./private-api";
 
+import champion from "../champion.json";
 import policies from "../thresholds.json";
 
-function decision(product: keyof typeof policies, model: string | undefined, lead: number, wet: number) {
+function decision(product: keyof typeof policies, lead: number, wet: number) {
   const policy = policies[product];
-  if (model !== policy.model) return {};
+  if (policy.model !== champion[product]) throw new Error("Threshold policy mismatch");
   const thresholds: Record<string, number> = policy.thresholds;
   const threshold = thresholds[String(lead)];
   if (!Number.isFinite(threshold)) throw new Error("Unknown decision horizon");
@@ -19,11 +20,10 @@ type Bounds = {
   x0: number; y0: number; width: number; height: number;
 };
 type Grid = {
-  model?: string;
+  model: string; coast_cell: [number, number] | null;
   issue_time: number; scan_time: number; grid: Bounds;
   leads: {minutes: number; wet_shares: number[] | number[][][]; wet_probability: number[][]}[];
 };
-type Coast = {model?: string; issue_time: number; leads: {lead_minutes: number; wet_probability: number}[]};
 type Point = {latitude: number; longitude: number};
 type Store = {
   get(key: string, type: "json"): Promise<unknown>;
@@ -46,66 +46,116 @@ function point(input: unknown): Point | undefined {
   }
 }
 
-function status(issue: number | undefined, now: number, expiry: number) {
+function fields<K extends string>(value: unknown, keys: K[]): value is Record<K, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+}
+
+function validBounds(b: unknown): b is Bounds {
+  if (!fields(b, ["west", "east", "south", "north", "x0", "y0", "width", "height", "image_size"])) return false;
+  const {west, east, south, north, x0, y0, width, height, image_size} = b as Bounds;
+  return [west, east, south, north].every(Number.isFinite) && west >= -180 && west < east && east <= 180 &&
+    south > -90 && south < north && north < 90 && [x0, y0, width, height, image_size].every(Number.isSafeInteger) &&
+    x0 >= 0 && y0 >= 0 && width > 0 && height > 0 && x0 + width <= image_size && y0 + height <= image_size;
+}
+
+// A station pixel identifies a location only on the IMS overlay in serving/geometry.py.
+function stationOverlay(b: Bounds) {
+  return b.image_size === 940 && b.west === 31.766293177417886 && b.east === 37.86481324755301 &&
+    b.north === 34.531896600358266 && b.south === 29.446865695093816;
+}
+
+function probability(value: unknown): value is number {
+  return typeof value === "number" && value >= 0 && value <= 1;
+}
+
+function shares(values: unknown) {
+  return Array.isArray(values) && values.length === 4 && values.every(probability) &&
+    Math.abs(values.reduce((a, b) => a + b, 0) - 1) <= 1e-7;
+}
+
+function validSnapshot(data: unknown, now: number): data is Grid {
+  if (!fields(data, ["model", "issue_time", "scan_time", "grid", "coast_cell", "leads"]) ||
+      data.model !== champion.model || !validBounds(data.grid)) return false;
+  const {grid, coast_cell: cell, issue_time: issue, leads} = data;
+  if (typeof issue !== "number" || !Number.isSafeInteger(issue) || issue <= 0 || issue % 300 ||
+      issue > now || data.scan_time !== issue - 600) return false;
+  if (cell !== null && !(stationOverlay(grid) && Array.isArray(cell) && cell.length === 2 &&
+      cell[0] === champion.station[0] - grid.x0 && cell[1] === champion.station[1] - grid.y0 &&
+      cell[0] >= 0 && cell[0] < grid.width && cell[1] >= 0 && cell[1] < grid.height)) return false;
+  const matrix = (v: unknown, valid: (value: unknown) => boolean) =>
+    Array.isArray(v) && v.length === grid.height &&
+    v.every(line => Array.isArray(line) && line.length === grid.width && line.every(valid));
+  const horizons = [0, 15, 30, 60];
+  return Array.isArray(leads) && leads.length === horizons.length && leads.every((row, i) =>
+    fields(row, ["minutes", "wet_probability", "wet_shares"]) && row.minutes === horizons[i] &&
+    matrix(row.wet_probability, probability) && (shares(row.wet_shares) || matrix(row.wet_shares, shares)));
+}
+
+function status(issue: number, now: number, expiry: number) {
   if (!issue || issue > now || now - issue >= expiry) return "unavailable";
   return now - issue > 360 ? "delayed" : "fresh";
 }
 
-function gridResult(data: Grid | null, location: Point, now: number) {
-  const state = status(data?.issue_time, now, 1800);
-  const base = {status: state, issued_at: data ? iso(data.issue_time) : null,
-    reason: data && state === "unavailable" ? "expired" : undefined, forecasts: []};
-  if (!data || state === "unavailable") return base;
+function unavailable(reason: string, issue?: number) {
+  return {status: "unavailable", reason, issued_at: issue ? iso(issue) : null, forecasts: []};
+}
+
+function gridResult(data: Grid, location: Point, now: number) {
   const b = data.grid;
   const mercator = (lat: number) => Math.asinh(Math.tan(lat * Math.PI / 180));
   const x = Math.floor((location.longitude - b.west) / (b.east - b.west) * b.image_size) - b.x0;
   const y = Math.floor((mercator(b.north) - mercator(location.latitude)) /
     (mercator(b.north) - mercator(b.south)) * b.image_size) - b.y0;
-  if (!(x >= 0 && x < b.width && y >= 0 && y < b.height)) {
-    return {...base, status: "unavailable", reason: "outside_coverage"};
-  }
-  return {...base, scan_at: iso(data.scan_time), forecasts: data.leads.map(row => {
+  if (!(x >= 0 && x < b.width && y >= 0 && y < b.height)) return unavailable("outside_coverage", data.issue_time);
+  const fused = data.coast_cell?.[0] === x && data.coast_cell[1] === y;
+  const state = status(data.issue_time, now, fused ? 900 : 1800);
+  if (state === "unavailable") return unavailable("expired", data.issue_time);
+  return {status: state, issued_at: iso(data.issue_time), scan_at: iso(data.scan_time), forecasts: data.leads.map(row => {
     const wet = row.wet_probability[y][x];
     const shares = row.wet_shares;
     const mix = Array.isArray(shares[0]) ? (shares as number[][][])[y][x] : shares as number[];
-    return {...decision('grid', data.model, row.minutes, wet), lead_minutes: row.minutes, target_at: iso(data.issue_time + row.minutes * 60),
+    const product = fused && row.minutes > 0 ? "coast" : "grid";
+    return {...decision(product, row.minutes, wet), lead_minutes: row.minutes, target_at: iso(data.issue_time + row.minutes * 60),
       probabilities: [1 - wet, ...mix.map(share => share * wet)]};
   })};
 }
 
-function coastResult(data: Coast | null, now: number) {
-  const state = status(data?.issue_time, now, 900);
-  return {status: state, issued_at: data ? iso(data.issue_time) : null,
-    reason: data && state === "unavailable" ? "expired" : undefined,
-    forecasts: data && state !== "unavailable" ? data.leads.map(row => ({
-      lead_minutes: row.lead_minutes, wet_probability: row.wet_probability,
-      ...decision("coast", data.model, row.lead_minutes, row.wet_probability), target_at: iso(data.issue_time + row.lead_minutes * 60)
-    })) : []};
+function coastResult(data: Grid, now: number) {
+  if (!data.coast_cell) return unavailable("missing");
+  const [x, y] = data.coast_cell;
+  const state = status(data.issue_time, now, 900);
+  if (state === "unavailable") return unavailable("expired", data.issue_time);
+  return {status: state, issued_at: iso(data.issue_time), forecasts: data.leads.slice(1).map(row => {
+    const wet = row.wet_probability[y][x];
+    return {lead_minutes: row.minutes, wet_probability: wet, target_at: iso(data.issue_time + row.minutes * 60),
+      ...decision("coast", row.minutes, wet)};
+  })};
 }
 
-async function readProduct<T>(kind: string, read: () => Promise<T>) {
-  try {
-    return await read();
-  } catch (error) {
-    console.error("Forecast read failed", kind, error instanceof Error ? error.name : "unknown error");
-    return {status: "unavailable", reason: "read_failed", issued_at: null, forecasts: []};
-  }
+function outage(reason: string, now: number) {
+  return json({version: 2, as_of: iso(now), model: champion.model, grid: unavailable(reason), coast: unavailable(reason)}, 503);
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const path = new URL(request.url).pathname;
-    if (request.method === "PUT" && (path === "/publish/grid" || path === "/publish/coast")) {
+    if (request.method === "PUT" && path === "/publish/champion") {
       if (!env.PUBLISH_KEY || request.headers.get("Authorization") !== "Bearer " + env.PUBLISH_KEY) {
         return new Response(null, {status: 403});
       }
-      const key = path.slice("/publish/".length);
       const body = await request.text();
-      const data = JSON.parse(body);
-      if (!Number.isSafeInteger(data.issue_time) || !Array.isArray(data.leads)) {
-        return json({error: "Invalid snapshot"}, 400);
+      let data: unknown;
+      try { data = JSON.parse(body); }
+      catch { return json({error: "Invalid JSON"}, 400); }
+      const now = Date.now() / 1000;
+      if (!validSnapshot(data, now) || now - data.issue_time >= 1800) return json({error: "Invalid snapshot"}, 400);
+      const prior = await env.FORECASTS.get("champion", "json");
+      if (validSnapshot(prior, now) && prior.issue_time >= data.issue_time) {
+        if (JSON.stringify(prior) === JSON.stringify(data)) return new Response(null, {status: 204});
+        return json({error: "Forecast already published"}, 409);
       }
-      await env.FORECASTS.put(key, body);
+      await env.FORECASTS.put("champion", body);
       return new Response(null, {status: 204});
     }
     if (path === "/_weather/connect") {
@@ -149,11 +199,17 @@ export default {
     const location = point(input);
     if (!location) return json({error: {message: "Invalid forecast location."}}, 400);
     const now = Date.now() / 1000;
-    const [grid, coast] = await Promise.all([
-      readProduct("grid", async () => gridResult(await env.FORECASTS.get("grid", "json") as Grid | null, location, now)),
-      readProduct("coast", async () => coastResult(await env.FORECASTS.get("coast", "json") as Coast | null, now))
-    ]);
-    return json({version: 2, as_of: iso(now), grid, coast},
+    let data: unknown;
+    try { data = await env.FORECASTS.get("champion", "json"); }
+    catch (error) {
+      console.error("Forecast read failed", error instanceof Error ? error.name : "unknown error");
+      return outage("read_failed", now);
+    }
+    if (data === null) return outage("missing", now);
+    if (!validSnapshot(data, now)) return outage("invalid", now);
+    const grid = gridResult(data, location, now);
+    const coast = coastResult(data, now);
+    return json({version: 2, as_of: iso(now), model: data.model, grid, coast},
       grid.status === "unavailable" && coast.status === "unavailable" ? 503 : 200);
   }
 };

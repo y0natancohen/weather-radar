@@ -12,10 +12,15 @@ from unittest.mock import patch
 import mobile
 
 
+COAST = (32.058, 34.7588)
+NEIGHBOR = (32.058, 34.755)
+MODEL = "tel_aviv_unified_v1"
+
+
 def snapshot(issue):
     return dict(version=1, issue_time=issue, scan_time=issue-600,
-                grid=dict(width=2, height=2, x0=49, y0=49, image_size=100,
-                          west=0, east=10, south=-5, north=5),
+                model=MODEL, published_at=issue, coast_cell=None,
+                grid=dict(width=2, height=2, x0=460, y0=462, **mobile.OVERLAY),
                 leads=[dict(minutes=h, target_time=issue+60*h, experimental=h!=15,
                             wet_shares=[.1,.2,.3,.4], wet_probability=[[.1,.2],[.3,p]])
                        for h,p in [(0,.3),(15,.1),(30,.2),(60,.4)]])
@@ -26,53 +31,38 @@ class MobileForecastTest(unittest.TestCase):
         self.issue = int(time.time()/300)*300
         self.grid = snapshot(self.issue)
 
-    def test_thresholds_require_a_matching_model_and_include_equality(self):
-        model = "regional_phase59_smooth"
-        self.assertEqual(mobile.decision("grid", "regional_phase59", 0, 1.), {})
-        self.assertEqual(mobile.decision("grid", "different", 0, 1.), {})
-        for lead in (0, 15, 30, 60):
-            t = mobile.DECISIONS["grid"]["thresholds"][str(lead)]
-            self.assertTrue(mobile.decision("grid", model, lead, t)["rain_signal"])
-            self.assertFalse(mobile.decision("grid", model, lead, t-1e-8)["rain_signal"])
-        self.grid["model"] = model
-        rows = mobile.forecast(self.grid, (0, 5), "home", self.issue)["forecasts"]
+    def test_both_policies_include_threshold_equality(self):
+        for product, leads in (("grid", (0, 15, 30, 60)), ("coast", (15, 30, 60))):
+            for lead in leads:
+                threshold = mobile.POLICY[product]["thresholds"][str(lead)]
+                self.assertTrue(mobile.decision(product, lead, threshold)["rain_signal"])
+                self.assertFalse(mobile.decision(product, lead, threshold - 1e-8)["rain_signal"])
+        rows = mobile.forecast(self.grid, COAST, "home", self.issue)["forecasts"]
         self.assertTrue(rows[0]["rain_signal"])
         self.assertEqual(rows[0]["probabilities"][0], .7)
 
-    def test_coast_cutoffs_only_apply_to_the_selected_policy(self):
-        for lead in (15, 30, 60):
-            threshold = mobile.DECISIONS["coast"]["thresholds"][str(lead)]
-            self.assertEqual(mobile.decision("coast", "coast_phase51_full_strength", lead, 1.), {})
-            self.assertTrue(mobile.decision("coast", "coast_motion_25_v1", lead, threshold)["rain_signal"])
-            self.assertFalse(mobile.decision("coast", "coast_motion_25_v1", lead, threshold-1e-8)["rain_signal"])
-
     def test_cell_specific_intensity(self):
         self.grid["leads"][0]["wet_shares"] = [[[1,0,0,0], [0,1,0,0]], [[0,0,1,0], [0,0,0,1]]]
-        result = mobile.forecast(self.grid, (0,5), "home", self.issue)
+        result = mobile.forecast(self.grid, COAST, "home", self.issue)
         self.assertEqual(result["forecasts"][0]["probabilities"], [.7,0,0,0,.3])
 
-    def test_coast_uses_its_own_clock_and_station(self):
-        with TemporaryDirectory() as folder:
-            path = Path(folder)/"coast.json"
-            self.assertIsNone(mobile.coast_forecast(path, self.issue))
-            model = "coast_learned_eight_group_blend"
-            leads = [dict(model=model, lead_minutes=h, wet_probability=0.21) for h in (15,30,60)]
-            path.write_text(json.dumps(dict(issue_time=self.issue, model=model, station="coast", leads=leads)))
-            result = mobile.coast_forecast(path, self.issue+30)
-            self.assertEqual(result["forecasts"][0]["target_at"], mobile.utc(self.issue+900))
-            self.assertIsNone(mobile.coast_forecast(path, self.issue+900))
-
-    def test_phase51_coast_snapshot_requires_consistent_model(self):
-        model = "coast_phase51_full_strength"
-        leads = [dict(model=model, lead_minutes=h, wet_probability=.2) for h in (15, 30, 60)]
-        data = dict(issue_time=self.issue, station="coast", model=model, leads=leads)
-        self.assertEqual(mobile.coast_rows(data)["model"], model)
-        leads[1]["model"] = "coast_learned_eight_group_blend"
-        with self.assertRaises(ValueError):
-            mobile.coast_rows(data)
+    def test_fused_cell_switches_only_future_decisions_and_expires_at_15_minutes(self):
+        self.grid["coast_cell"] = [1, 1]
+        here = mobile.forecast(self.grid, COAST, "home", self.issue)["forecasts"]
+        nearby = mobile.forecast(self.grid, NEIGHBOR, "current", self.issue)["forecasts"]
+        self.assertEqual([r["rain_signal"] for r in here], [True, False, False, True])
+        self.assertEqual([r["rain_signal"] for r in nearby], [True] * 4)
+        for row, other in zip(here, nearby):
+            lead = str(row["lead_minutes"])
+            policy = "grid" if lead == "0" else "coast"
+            self.assertEqual(row["rain_threshold"], mobile.POLICY[policy]["thresholds"][lead])
+            self.assertEqual(other["rain_threshold"], mobile.POLICY["grid"]["thresholds"][lead])
+        with self.assertRaises(mobile.APIError) as error:
+            mobile.forecast(self.grid, COAST, "home", self.issue + 900)
+        self.assertEqual(error.exception.status, 503)
 
     def test_point_projection_and_probability_order(self):
-        result = mobile.forecast(self.grid, (0,5), "home", self.issue+60)
+        result = mobile.forecast(self.grid, COAST, "home", self.issue+60)
         self.assertEqual(result["classes"], ["dry","very light","light","moderate","heavy"])
         self.assertEqual(result["status"], "fresh")
         self.assertEqual([r["lead_minutes"] for r in result["forecasts"]], [0,15,30,60])
@@ -84,11 +74,11 @@ class MobileForecastTest(unittest.TestCase):
             self.assertEqual(row["target_at"],mobile.utc(self.issue+row["lead_minutes"]*60))
 
     def test_stale_and_expiry_preserve_scan_clock(self):
-        result=mobile.forecast(self.grid,(0,5),"current",self.issue+400)
+        result=mobile.forecast(self.grid,COAST,"current",self.issue+400)
         self.assertEqual(result["status"],"stale")
         self.assertEqual(result["issued_at"],mobile.utc(self.issue))
         with self.assertRaises(mobile.APIError) as error:
-            mobile.forecast(self.grid,(0,5),"current",self.issue+1800)
+            mobile.forecast(self.grid,COAST,"current",self.issue+1800)
         self.assertEqual(error.exception.status,503)
 
     def test_outside_crop_and_invalid_coordinates(self):
@@ -99,95 +89,137 @@ class MobileForecastTest(unittest.TestCase):
             with self.assertRaises(mobile.APIError):
                 mobile.coordinates(dict(latitude=value,longitude=5))
 
-    def test_partial_products_http(self):
-        model = "coast_learned_eight_group_blend"
-        issue = self.issue
-        grid = snapshot(issue)
-        grid["published_at"] = issue + 12
-        coast = dict(issue_time=issue, published_at=issue+15, station="coast", model=model,
-                     leads=[dict(lead_minutes=h, model=model, wet_probability=.4) for h in (15,30,60)])
-        with TemporaryDirectory() as folder:
-            path = Path(folder) / "grid.json"
-            coast_path = path.with_name("coast.json")
-            server = mobile.Server(0, path, (0,5))
-            worker = Thread(target=server.serve_forever)
-            worker.start()
+    def start_forecast_server(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "champion.json"
+        self.server = mobile.Server(0, self.path, COAST)
+        worker = Thread(target=self.server.serve_forever)
+        worker.start()
+        self.addCleanup(worker.join)
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
 
-            def post(body=None, version=2):
-                conn = HTTPConnection(*server.server_address, timeout=2)
-                try:
-                    route = "/api/forecast" if version == 1 else "/api/forecast?version=2"
-                    conn.request("POST", route, json.dumps({"place": "home"} if body is None else body),
-                                 {"Content-Type": "application/json"})
-                    response = conn.getresponse()
-                    return response.status, json.loads(response.read())
-                finally:
-                    conn.close()
+    def publish(self, **fields):
+        stage = self.path.with_suffix(".tmp")
+        stage.write_text(json.dumps(dict(self.grid, **fields)))
+        stage.replace(self.path)
 
-            try:
-                with patch.object(mobile.time, "time", return_value=issue+60):
-                    status, pair = post()
-                    self.assertEqual(status, 503)
-                    self.assertEqual([pair[k]["reason"] for k in ("grid", "coast")], ["missing", "missing"])
-                    self.assertIsNone(pair["coast"]["issued_at"])
+    def post(self, body=None, version=2):
+        conn = HTTPConnection(*self.server.server_address, timeout=2)
+        try:
+            route = "/api/forecast" if version == 1 else "/api/forecast?version=2"
+            conn.request("POST", route, json.dumps({"place": "home"} if body is None else body),
+                         {"Content-Type": "application/json"})
+            response = conn.getresponse()
+            return response.status, json.loads(response.read())
+        finally:
+            conn.close()
 
-                    coast_path.write_text(json.dumps(coast))
-                    status, pair = post()
-                    self.assertEqual(status, 200)
-                    self.assertEqual(pair["coast"]["status"], "fresh")
-                    self.assertEqual(pair["coast"]["published_at"], mobile.utc(issue+15))
-                    self.assertEqual(pair["coast"]["station"], "coast")
-                    self.assertEqual(pair["coast"]["forecasts"][0]["target_at"], mobile.utc(issue+900))
-                    self.assertEqual(post(version=1)[0], 503)
-                    self.assertEqual(post({"latitude": "bad", "longitude": 5})[0], 400)
+    def test_legacy_station_file_cannot_bypass_champion(self):
+        self.start_forecast_server()
+        self.path.with_name("coast.json").write_text(json.dumps(dict(
+            issue_time=self.issue, station="coast", model="coast_motion_25_v1",
+            leads=[dict(lead_minutes=h, model="coast_motion_25_v1", wet_probability=.9)
+                   for h in (15, 30, 60)])))
+        status, pair = self.post()
+        self.assertEqual(status, 503)
+        self.assertEqual([pair[k]["reason"] for k in ("grid", "coast")], ["missing", "missing"])
+        self.assertEqual(self.post(version=1)[0], 503)
+        self.publish()
+        status, pair = self.post()
+        self.assertEqual(status, 200)
+        self.assertEqual(pair["coast"]["reason"], "missing")
+        self.assertEqual(pair["grid"]["forecasts"][1]["rain_threshold"],
+                         mobile.POLICY["grid"]["thresholds"]["15"])
+        self.assertIsNone(self.post(version=1)[1]["coast"])
+        self.assertEqual(self.post({"latitude": "bad", "longitude": 5})[0], 400)
 
-                    path.write_text(json.dumps(grid))
-                    self.assertEqual(post(version=1)[0], 200)
-                    status, pair = post({"latitude": 0, "longitude": 8})
-                    self.assertEqual((status, pair["grid"]["reason"], pair["coast"]["status"]),
-                                     (200, "outside_coverage", "fresh"))
-                    connect = socket.socket.connect
+    def test_single_snapshot_drives_both_apis_and_omits_diagnostics(self):
+        self.start_forecast_server()
+        self.publish(coast_cell=[1, 1], published_at=self.issue + 12, input_health={"private": "ignored"})
+        with patch.object(mobile.time, "time", return_value=self.issue + 60):
+            status, pair = self.post()
+            self.assertEqual((status, pair["model"]), (200, MODEL))
+            status, legacy = self.post(version=1)
+            self.assertEqual(status, 200)
+            self.assertEqual(legacy["forecasts"], pair["grid"]["forecasts"])
+            self.assertEqual(legacy["coast"]["forecasts"], pair["coast"]["forecasts"])
+            self.assertNotIn("input_health", json.dumps([legacy, pair]))
+            self.assertEqual(pair["coast"]["model"], MODEL)
+            self.assertEqual(pair["coast"]["station"], "coast")
+            for product in ("grid", "coast"):
+                self.assertEqual(pair[product]["published_at"], mobile.utc(self.issue + 12))
+            self.assertEqual(len(pair["coast"]["forecasts"]), 3)
+            for point, station in zip(legacy["forecasts"][1:], pair["coast"]["forecasts"]):
+                self.assertAlmostEqual(1 - point["probabilities"][0], station["wet_probability"])
+                for key in ("lead_minutes", "target_at", "rain_threshold", "rain_signal"):
+                    self.assertEqual(point[key], station[key])
+            status, pair = self.post({"latitude": 0, "longitude": 8})
+            self.assertEqual((status, pair["grid"]["reason"], pair["coast"]["status"]),
+                             (200, "outside_coverage", "fresh"))
 
-                    def local_connect(client, address):
-                        self.assertEqual(address, server.server_address)
-                        return connect(client, address)
+    def test_unsupported_revision_wrong_cell_and_future_publication_reject_both_views(self):
+        self.start_forecast_server()
+        self.publish(coast_cell=[1, 1])
+        self.assertEqual(self.post()[0], 200)
+        for fields in [dict(model="regional_phase59_smooth"), dict(coast_cell=[0, 0]),
+                       dict(published_at=self.issue + 120)]:
+            with self.subTest(fields=fields), patch.object(mobile.time, "time", return_value=self.issue + 60):
+                self.publish(**fields)
+                status, pair = self.post()
+                self.assertEqual(status, 503)
+                self.assertEqual([pair[k]["reason"] for k in ("grid", "coast")], ["invalid"] * 2)
+                self.assertEqual(self.post(version=1)[0], 503)
+        self.path.write_text('{"model":"obsolete",' + json.dumps(self.grid)[1:])
+        self.assertEqual(self.post()[0], 503)
+        self.publish(coast_cell=[1, 1])
+        self.assertEqual(self.post()[0], 200)
 
-                    with patch.object(socket.socket, "connect", local_connect), ThreadPoolExecutor(10) as pool:
-                        pairs = list(pool.map(lambda _: post(), range(20)))
-                    self.assertTrue(all(code == 200 and data["grid"]["status"] == data["coast"]["status"] == "fresh"
-                                        for code, data in pairs))
-                    self.assertEqual(pairs[0][1]["grid"]["published_at"], mobile.utc(issue+12))
-                    coast_path.write_text("!")
-                    status, pair = post()
-                    self.assertEqual((status, pair["grid"]["status"], pair["coast"]["reason"]), (200, "fresh", "invalid"))
-                    coast_path.write_text(json.dumps(coast))
-                    path.write_text("!")
-                    status, pair = post()
-                    self.assertEqual((status, pair["coast"]["status"], pair["grid"]["reason"]), (200, "fresh", "invalid"))
-                    path.write_text(json.dumps(grid))
+    def test_concurrent_reads_require_no_provider_and_never_mix_revisions(self):
+        self.start_forecast_server()
+        self.publish(coast_cell=[1, 1])
+        connect = socket.socket.connect
 
-                for age, grid_state, coast_state, response_status in (
-                    (360, "fresh", "fresh", 200), (361, "delayed", "delayed", 200),
-                    (900, "delayed", "unavailable", 200), (1800, "unavailable", "unavailable", 503)
-                ):
-                    with patch.object(mobile.time, "time", return_value=issue+age):
-                        status, pair = post()
-                        self.assertEqual((status, pair["grid"]["status"], pair["coast"]["status"]),
-                                         (response_status, grid_state, coast_state))
-                        for k in ("grid", "coast"):
-                            self.assertEqual(pair[k]["issued_at"], mobile.utc(issue))
-                            if pair[k]["status"] == "unavailable":
-                                self.assertEqual(pair[k]["forecasts"], [])
-                                self.assertEqual(pair[k]["reason"], "expired")
-            finally:
-                server.shutdown()
-                server.server_close()
-                worker.join()
+        def local_connect(client, address):
+            self.assertEqual(address, self.server.server_address)
+            return connect(client, address)
+
+        with patch.object(socket.socket, "connect", local_connect), ThreadPoolExecutor(10) as pool:
+            pending = [pool.submit(self.post) for _ in range(20)]
+            self.publish(**dict(snapshot(self.issue - 300), coast_cell=[1, 1]))
+            pending.extend(pool.submit(self.post) for _ in range(20))
+            for future in pending:
+                status, pair = future.result()
+                self.assertEqual(status, 200)
+                self.assertEqual(pair["grid"]["issued_at"], pair["coast"]["issued_at"])
+        self.assertEqual(self.post()[1]["grid"]["issued_at"], mobile.utc(self.issue - 300))
+
+    def test_one_issue_with_shorter_fused_lifetime(self):
+        self.start_forecast_server()
+        self.publish(coast_cell=[1, 1])
+        for age, nearby, fused in ((360, "fresh", "fresh"), (361, "delayed", "delayed"),
+                                   (899, "delayed", "delayed"), (900, "delayed", "unavailable"),
+                                   (1800, "unavailable", "unavailable")):
+            with self.subTest(age=age), patch.object(mobile.time, "time", return_value=self.issue + age):
+                status, pair = self.post()
+                self.assertEqual(status, 503 if fused == "unavailable" else 200)
+                self.assertEqual(pair["grid"]["status"], fused)
+                self.assertEqual(pair["coast"]["status"], fused)
+                status, pair = self.post({"latitude": NEIGHBOR[0], "longitude": NEIGHBOR[1]})
+                self.assertEqual(status, 503 if nearby == "unavailable" else 200)
+                self.assertEqual(pair["grid"]["status"], nearby)
+                self.assertEqual(pair["coast"]["status"], fused)
+                for k in ("grid", "coast"):
+                    self.assertEqual(pair[k]["issued_at"], mobile.utc(self.issue))
+                    if pair[k]["status"] == "unavailable":
+                        self.assertEqual(pair[k]["forecasts"], [])
+                        self.assertEqual(pair[k]["reason"], "expired")
 
     def test_history_http(self):
         with TemporaryDirectory() as folder:
             path = Path(folder)/"grid.json"
-            server = mobile.Server(0, path, (0, 5))
+            server = mobile.Server(0, path, COAST)
             thread = Thread(target=server.serve_forever)
             thread.start()
             def get(route):
@@ -212,30 +244,14 @@ class MobileForecastTest(unittest.TestCase):
                 thread.join()
 
     def test_http_home_current_and_missing_snapshot(self):
-        with TemporaryDirectory() as temp:
-            path = Path(temp)/"grid.json"
-            server = mobile.Server(0,path,(0,5))
-            thread = Thread(target=server.serve_forever)
-            thread.start()
-            def post(data):
-                conn = HTTPConnection(*server.server_address, timeout=2)
-                try:
-                    conn.request("POST","/api/forecast",json.dumps(data),{"Content-Type":"application/json"})
-                    response=conn.getresponse()
-                    return response.status,json.loads(response.read())
-                finally:
-                    conn.close()
-            try:
-                self.assertEqual(post({"place":"home"})[0],503)
-                path.write_text(json.dumps(self.grid))
-                self.assertEqual(post({"place":"home"})[1]["place"],"home")
-                self.assertEqual(post({"latitude":0,"longitude":5})[1]["place"],"current")
-                self.assertEqual(post({"latitude":0,"longitude":8})[0],422)
-                self.assertEqual(post({"place":"somewhere"})[0],400)
-            finally:
-                server.shutdown()
-                server.server_close()
-                thread.join()
+        self.start_forecast_server()
+        self.assertEqual(self.post(version=1)[0], 503)
+        self.publish()
+        self.assertEqual(self.post(version=1)[1]["place"], "home")
+        current = {"latitude": COAST[0], "longitude": COAST[1]}
+        self.assertEqual(self.post(current, version=1)[1]["place"], "current")
+        self.assertEqual(self.post({"latitude": 0, "longitude": 8}, version=1)[0], 422)
+        self.assertEqual(self.post({"place": "somewhere"}, version=1)[0], 400)
 
 
 if __name__ == "__main__":

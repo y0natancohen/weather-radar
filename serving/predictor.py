@@ -1,0 +1,193 @@
+"""One configured forecast per issue. The Jetson publisher runs Python 3.6."""
+
+import copy
+import json
+import math
+from abc import ABC, abstractmethod
+from pathlib import Path
+
+from geometry import OVERLAY, radar_cell
+
+
+def unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate champion or threshold key")
+    return result
+
+
+def read_config(name):
+    return json.loads(Path(__file__).with_name(name).read_bytes(), object_pairs_hook=unique_keys)
+
+
+CONFIG = read_config("champion.json")
+POLICY = read_config("thresholds.json")
+LEADS = [0, 15, 30, 60]
+
+
+class ChampionPredictor(ABC):
+    @abstractmethod
+    def predict(self, grid: dict, coast, now: int) -> dict:
+        """Produce a complete grid from private expert snapshots without doing I/O."""
+
+
+def probability(value):
+    return type(value) in (float, int) and 0 <= value <= 1
+
+
+def distribution(shares):
+    return (
+        isinstance(shares, list)
+        and len(shares) == 4
+        and all(probability(s) for s in shares)
+        and math.isclose(sum(shares), 1, abs_tol=1e-7)
+    )
+
+
+def matrix(rows, bounds, valid):
+    return (
+        isinstance(rows, list)
+        and len(rows) == bounds["height"]
+        and all(
+            isinstance(line, list)
+            and len(line) == bounds["width"]
+            and all(valid(value) for value in line)
+            for line in rows
+        )
+    )
+
+
+def station_cell(bounds):
+    if any(bounds[key] != value for key, value in OVERLAY.items()):
+        raise ValueError("Station requires the IMS radar overlay")
+    x = CONFIG["station"][0] - bounds["x0"]
+    y = CONFIG["station"][1] - bounds["y0"]
+    if not (0 <= x < bounds["width"] and 0 <= y < bounds["height"]):
+        raise ValueError("Station outside forecast grid")
+    return [x, y]
+
+
+def check_clock(data):
+    issue = data["issue_time"]
+    published = data["published_at"]
+    if (
+        type(issue) is not int
+        or issue <= 0
+        or issue % 300
+        or type(published) is not int
+        or not issue <= published < issue + 300
+    ):
+        raise ValueError("Invalid issue or publication deadline")
+    return issue
+
+
+def check_grid(data, model):
+    issue = check_clock(data)
+    if (
+        data["model"] != model
+        or data["version"] != 1
+        or data["scan_time"] != issue - 600
+        or [row["minutes"] for row in data["leads"]] != LEADS
+    ):
+        raise ValueError("Invalid grid revision, scan or horizons")
+    bounds = data["grid"]
+    if (
+        any(type(bounds[k]) is not int for k in ("x0", "y0", "width", "height", "image_size"))
+        or any(type(bounds[k]) not in (int, float) for k in ("west", "east", "north", "south"))
+        or not (
+            -180 <= bounds["west"] < bounds["east"] <= 180
+            and -90 < bounds["south"] < bounds["north"] < 90
+        )
+        or not all(
+            0 <= bounds[start] < bounds[start] + bounds[size] <= bounds["image_size"]
+            for start, size in (("x0", "width"), ("y0", "height"))
+        )
+    ):
+        raise ValueError("Invalid radar bounds")
+    for row in data["leads"]:
+        h = row["minutes"]
+        shares = row["wet_shares"]
+        if (
+            type(h) is not int
+            or row["target_time"] != issue + h * 60
+            or row["experimental"] is not (h != 15)
+            or not matrix(row["wet_probability"], bounds, probability)
+            or not (distribution(shares) or matrix(shares, bounds, distribution))
+        ):
+            raise ValueError("Invalid forecast row")
+
+
+def validate_snapshot(snapshot, config=CONFIG):
+    try:
+        check_grid(snapshot, config["model"])
+        cell = snapshot["coast_cell"]
+        if cell is not None and (
+            cell != station_cell(snapshot["grid"]) or any(type(i) is not int for i in cell)
+        ):
+            raise ValueError("Unexpected station cell")
+    except (TypeError, KeyError) as exc:
+        raise ValueError("Malformed champion snapshot") from exc
+
+
+class StationGridPredictor(ChampionPredictor):
+    def __init__(self, config):
+        self.config = config.copy()
+
+    def predict(self, grid, coast, now):
+        check_grid(grid, self.config["grid"])
+        if grid["published_at"] > now or now >= grid["issue_time"] + 300:
+            raise ValueError("Grid outside publication window")
+        result = dict(grid, model=self.config["model"], published_at=now, coast_cell=None)
+        if coast is not None:
+            issue = check_clock(coast)
+            if coast["published_at"] > now:
+                raise ValueError("Coast input published in the future")
+            if issue == grid["issue_time"]:
+                self.apply_station(result, coast)
+        validate_snapshot(result, self.config)
+        return result
+
+    def apply_station(self, result, coast):
+        if (
+            coast["station"] != "coast"
+            or coast["model"] != self.config["coast"]
+            or [r["lead_minutes"] for r in coast["leads"]] != LEADS[1:]
+        ):
+            raise ValueError("Unexpected Coast model or leads")
+        x, y = result["coast_cell"] = station_cell(result["grid"])
+        # The station expert predicts occurrence. Keep the local conditional wet intensities.
+        result["leads"] = copy.deepcopy(result["leads"])
+        for row, expert in zip(result["leads"][1:], coast["leads"]):
+            if (
+                expert["model"] != self.config["coast"]
+                or type(expert["lead_minutes"]) is not int
+                or not probability(expert["wet_probability"])
+            ):
+                raise ValueError("Invalid Coast probability or mixed model revisions")
+            row["wet_probability"][y][x] = expert["wet_probability"]
+
+
+def load_predictor(config=CONFIG):
+    if (
+        not isinstance(config, dict)
+        or set(config) != {"model", "predictor", "grid", "coast", "station"}
+        or not isinstance(config["model"], str)
+        or not config["model"]
+        or config["model"] in (config["grid"], config["coast"])
+        or config["station"] != list(radar_cell(32.058, 34.7588))
+    ):
+        raise ValueError("Expected one configured champion and the Coast station")
+    for kind, leads in (("grid", LEADS), ("coast", LEADS[1:])):
+        policy = POLICY[kind]
+        if (
+            policy["model"] != config[kind]
+            or set(policy["thresholds"]) != set(map(str, leads))
+            or not all(probability(t) for t in policy["thresholds"].values())
+        ):
+            raise ValueError("Threshold policy does not match configured expert")
+    if config["predictor"] == "station_grid_v1":
+        return StationGridPredictor(config)
+    raise ValueError("Unknown champion implementation")
+
+
+CHAMPION = load_predictor()

@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "serving"))
 import champion
 import mobile
+from predictor import CHAMPION
 from serving.public import publish
 
 
@@ -119,25 +120,30 @@ class LiveClientTest(unittest.TestCase):
                 check_skip("phase51_FileNotFoundError")
 
     def assert_reader_contract(self, snapshot, *, calibrated):
-        public = publish.project("coast", snapshot)
-        private = mobile.coast_rows(snapshot)
-        self.assertNotIn("input_health", private)
-        published_model = snapshot["model"] != live_client.MODEL
-        self.assertEqual(set(public), {"issue_time", "leads", "model"} if published_model else {"issue_time", "leads"})
-        if published_model:
-            self.assertEqual(public["model"], snapshot["model"])
-        for raw, row, projected in zip(snapshot["leads"], private["forecasts"], public["leads"], strict=True):
+        issue = snapshot["issue_time"]
+        grid = dict(version=1, issue_time=issue, scan_time=issue-600, published_at=issue+5,
+                    model="regional_phase59_smooth", grid=dict(mobile.OVERLAY, x0=461, y0=463, width=1, height=1),
+                    leads=[dict(minutes=h, target_time=issue+60*h, experimental=h!=15,
+                                wet_probability=[[.2]], wet_shares=[.1,.2,.3,.4])
+                           for h in (0,15,30,60)])
+        coast = dict(snapshot, published_at=issue+5)
+        if not calibrated:
+            with self.assertRaisesRegex(ValueError, "Unexpected Coast model"):
+                CHAMPION.predict(grid, coast, issue+10)
+            return
+        combined = CHAMPION.predict(grid, coast, issue+10)
+        public = publish.project(combined)
+        private = mobile.forecast_v2(combined, (32.058, 34.7588), "current", issue+15)
+        self.assertNotIn("input_health", json.dumps([public, private]))
+        self.assertEqual(public["model"], private["model"])
+        for raw, row, projected in zip(snapshot["leads"], private["coast"]["forecasts"],
+                                       public["leads"][1:], strict=True):
             p = raw["wet_probability"]
-            lead = raw["lead_minutes"]
-            self.assertEqual(projected, dict(lead_minutes=lead, wet_probability=p))
+            self.assertEqual(projected["wet_probability"], [[p]])
             self.assertEqual(row["wet_probability"], p)
-            if calibrated:
-                threshold = mobile.DECISIONS["coast"]["thresholds"][str(lead)]
-                self.assertEqual(row["rain_threshold"], threshold)
-                self.assertEqual(row["rain_signal"], p >= threshold)
-            else:
-                self.assertNotIn("rain_signal", row)
-                self.assertNotIn("rain_threshold", row)
+            threshold = mobile.POLICY["coast"]["thresholds"][str(raw["lead_minutes"])]
+            self.assertEqual(row["rain_threshold"], threshold)
+            self.assertEqual(row["rain_signal"], p >= threshold)
 
     def test_archived_wet_quartet_and_station_packets_match_cache(self):
         self.assert_forecast_parity(wet=True)

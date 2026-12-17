@@ -20,6 +20,7 @@ sys.path[:0] = [
 import nowcast
 import previous_experiments as frozen
 from calibration import horizon_models
+from coast_spatial import project_frames
 from models import GRID
 from rain_target import require_target
 from score import LEADS, Benchmark, read_values
@@ -73,20 +74,6 @@ def local_ranks(frames):
     return np.stack(
         [live.cv2.blur(rank, (3, 3))[cells] for _, rank in frames[-1:-3:-1]]
     )
-
-
-def project_frames(frames, extra_steps=0):
-    patches = np.zeros((4, 3, 25, 25), dtype=np.float32)
-    velocity = np.zeros((4, 2), dtype=np.float32)
-    if any(mask.any() for mask, _ in frames[-2:]):
-        col, row = live.pixel(*live.COAST)
-        x = col - live.CENTER[0] + live.HALF_SCORE
-        y = row - live.CENTER[1] + live.HALF_SCORE
-        f = live.features(frames, tuple(k + extra_steps for k in (2, 5, 8, 14)))
-        for j, k in enumerate(("combined", "rank", "persistence")):
-            patches[:, j] = f[k][:, y - 12 : y + 13, x - 12 : x + 13]
-        velocity[:] = np.column_stack([f[k][:, y, x] for k in ("vx", "vy")])
-    return patches, velocity
 
 
 @lru_cache(maxsize=1)

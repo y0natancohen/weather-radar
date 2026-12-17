@@ -104,11 +104,13 @@ def averages(fields, motion, y, x):
     return np.stack(out, axis=-1)
 
 
-def extract(frames, pixels):
+def extract(frames, pixels, *, extra_steps=0):
     """Return features, regional class probabilities and xy velocity at absolute IMS pixels."""
     pixels = np.asarray(pixels)
     if (
-        len(frames) != 4
+        type(extra_steps) is not int
+        or extra_steps not in range(4)
+        or len(frames) != 4
         or pixels.ndim != 2
         or pixels.shape[1] != 2
         or not len(pixels)
@@ -129,7 +131,7 @@ def extract(frames, pixels):
             raise ValueError("Invalid decoded IMS radar frame")
     grid.live.cv2.setNumThreads(1)
     if any(mask.any() for mask, _ in frames[-2:]):
-        raw = grid.live.features(frames, (2, 5, 8, 14))
+        raw = grid.live.features(frames, tuple(k + extra_steps for k in (2, 5, 8, 14)))
     else:
         raw = {
             k: np.zeros((4, WIDTH + 4, WIDTH + 4))

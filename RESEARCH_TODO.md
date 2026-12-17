@@ -1,11 +1,33 @@
 # Research TODO
 
-## Next priority · Recover missed rain at Now and +15 across locations
+## First priority · Train one GPS predictor on the inputs available at issue time
 
-- [ ] Improve ranking with local echo growth and decay, radar age and upwind station innovations. The best [December 17 blend](research/location/RESULTS.md) could not cut both misses and false alarms at those two horizons even with hindsight. Separate rain onset, ongoing rain and rain ending.
-- [ ] Obtain explicit wet and dry one-minute logger records at Bet Dagan and an inland site. Check the clock, heartbeat, resets and totals. Exclude the target sensor and its aliases from every training and inference feature. See [the source audit](research/location/TRUTH.md).
-- [ ] Reconstruct native receipt-time packets with all station histories, METAR rain semantics and both GFS low-cloud fields. Measure exact scan coverage and implement an age-aware alternative for late radar. Compare the full trajectory model with and without the forest and distance-based Coast correction. Calibrate each independently.
-- [ ] Test continuity at Coast and at the boundaries, exact probabilities, all-source and outage behavior, CPU and memory on the target host, and the five-minute deadline. Require zero additional provider calls per GPS lookup.
+The [December 17 calibration](research/location/CALIBRATION.md) found the largest loss at +60. On the extended holdout the current Coast forecast scored .108556 at +60, the joint model .121322 and the standalone model .129457. Lower Brier is better. The joint model still needs the Coast forecast. The standalone model is the candidate for retiring both existing predictors.
+
+### 1. Build the training replay
+
+- [ ] Reconstruct earlier training issues from raw revisions. Select the latest version received by issue time. Record observation age, source availability, issue coverage and reasons for exclusion. Separate reconstructed delays from measured receipts. Never sample training delays from the evaluation period.
+- [ ] Generate features for radar sequences ending 10, 15, 20 and 25 minutes before issue. Advance projections to the same target times. Preserve episodes with missing scans for coverage reporting.
+- [ ] Represent gauge gaps, missing humidity or wind, incomplete METAR reports and missing GFS low cloud explicitly. Fit any imputation on the training fold. Check availability flags vary during training and measure sensitivity to each outage.
+- [ ] Keep every location and lead for an issue in the same chronological partition. Preserve the centered five-minute target and dry separation. Keep the December panels as retrospective diagnostics and report each storm separately.
+
+### 2. Compare training choices
+
+- [ ] Start with the frozen standalone model. Train with each source delay or outage separately, then combine the changes. Test dropping the GFS cloud field independently of accepting older stations. The previous experiment changed both at once.
+- [ ] Compare a dedicated +60 predictor with a shared model that uses lead-specific coefficients. Keep both inside the same predictor interface. Examine overprediction after rain stops and missed onset. Check dry periods and continuing rain separately.
+- [ ] At Now and +15, test local echo growth, decay, scan age and upwind rain. Measure misses at the current false-alarm count. Revisit the December 3 04:10 and 05:40 UTC Coast issues alongside the dry December 2 08:00 issue.
+- [ ] Compare with the current Coast and regional controls, the joint model and the recalibrated incumbent. Fit the probability map on earlier predictions only. Test it on separate storms before considering it for release. Refit each model's F1 thresholds separately from probability calibration.
+
+### 3. Check transfer and operating cost
+
+- [ ] Obtain explicit wet and dry one-minute records at Bet Dagan and an inland site. Check clocks, heartbeats, gaps, resets and totals. Exclude each target sensor and all aliases during fitting and inference, then compare with all sources on identical issues. See the [source audit](research/location/TRUTH.md).
+- [ ] Report paired Brier by horizon and across future leads, intensity RPS, reliability, precision, recall, false alarms and misses. Record changes in forecast coverage, including late and incomplete issues. Distinguish GPS coverage from verified accuracy.
+- [ ] Demonstrate a full-grid standalone prediction with both old probability predictors disabled. Test boundaries, stale packets, retries, concurrent refresh, memory and latency on the target host. Reuse one forecast per issue for every GPS lookup within the five-minute deadline.
+
+## Completed · Calibration and input availability
+
+- [x] Replay the [exact and extended radar panels](research/location/CALIBRATION.md) using received revisions. Count usable scans and missing source groups. The archive lacked low-cloud readings in every GFS revision.
+- [x] Fit separate decision thresholds on earlier issues and score the later holdout. Compare the trajectory, standalone, joint and current forecasts. Test probability recalibration separately. Retain the current release.
 
 ## Completed · Location-aware forecasts across the Tel Aviv grid
 
@@ -22,7 +44,7 @@ The goal is one configured predictor for every GPS point in the supported area. 
 - [x] Reproduce the strongest probability blend through a single full-grid predictor. Omit uncalibrated alerts. [Joint replay](research/location/RADAR.md#joint-replay)
 - [x] Report paired Brier, intensity score, precision, recall, F1, false alarms, misses, onset, cessation and uncertainty by lead. Identify all metric regressions.
 
-## Priority 2 · Evidence for deployment
+## Before a release
 
 - [ ] Establish geographically independent wet and dry verification with whole-station exclusion. Never substitute ten-minute reports or inferred zeros for complete centered labels.
 - [ ] Repeat the full comparison on received-by-issue inputs with publication deadlines, real fallback frequency and location coverage. Keep historical assumed lags separate.

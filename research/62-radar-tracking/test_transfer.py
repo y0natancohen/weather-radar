@@ -7,13 +7,23 @@ from types import SimpleNamespace
 import numpy as np
 
 spec = spec_from_file_location(
-    "track_transfer", Path(__file__).with_name("transfer.py")
+    f"research.{Path(__file__).parent.name}.transfer",
+    Path(__file__).with_name("transfer.py"),
 )
 t = module_from_spec(spec)
 spec.loader.exec_module(t)
 
 
 class TestWeatherTransfer(unittest.TestCase):
+    def test_subset_requires_aligned_forecasts(self):
+        predictions = {"grid": np.arange(5), "motion": np.arange(5) + 4}
+        rows = t.subset(predictions, [2, 0])
+        self.assertEqual(list(rows["grid"]), [2, 0])
+        self.assertEqual(list(rows["motion"]), [6, 4])
+        for broken in ({}, {**predictions, "bad": np.arange(4)}):
+            with self.assertRaisesRegex(ValueError, "^Expected aligned forecast rows$"):
+                t.subset(broken, [2, 0])
+
     def test_center_and_patch_share_geometry(self):
         x, y = np.asarray(t.live.pixel(*t.live.COAST)) - t.live.CENTER + 41
         masks = np.zeros((3, 82, 82))
@@ -47,7 +57,7 @@ class TestWeatherTransfer(unittest.TestCase):
         y[~mask] = -1
         self.assertEqual(refit()[1], params)
         y[0] = -1
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "^Expected complete training targets$"):
             refit()
 
     def test_storm_gap_and_missing_minute(self):
@@ -88,7 +98,9 @@ class TestWeatherTransfer(unittest.TestCase):
         self.assertEqual(scores["calibration"][0][:2], [1, 0])
         self.assertAlmostEqual(scores["brier"], (0.5 + 0.25**2 + 0.005**2) / 4)
         mm[114] = np.nan
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(
+            ValueError, "^Ineligible rows in paired evaluation$"
+        ):
             report()
 
     def test_threshold_weights_do_not_change_probabilities(self):

@@ -15,6 +15,13 @@ REGISTRY = DIR / "tracker_champion.json"
 FIRST_UNUSED = "20261218"
 BASELINE = "combined"
 METRIC = "mean-fss9-v1"
+DEPENDENCIES = (
+    "research/models.py",
+    "evaluate.py",
+    "rain.py",
+    "serving/geometry.py",
+    "uv.lock",
+)
 
 
 def fingerprint(value):
@@ -24,15 +31,31 @@ def fingerprint(value):
 def source_hash():
     files = [
         *sorted(p for p in DIR.glob("*.py") if not p.name.startswith("test_")),
-        ROOT / "research/models.py",
-        ROOT / "evaluate.py",
-        ROOT / "rain.py",
-        ROOT / "serving/geometry.py",
-        ROOT / "uv.lock",
+        *(ROOT / name for name in DEPENDENCIES),
     ]
     return fingerprint(
         {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in files}
     )
+
+
+def require_committed_sources():
+    study = DIR.relative_to(ROOT)
+    changes = subprocess.check_output(
+        [
+            "git",
+            "status",
+            "--porcelain",
+            "--ignored",
+            "--untracked-files=all",
+            "--",
+            f":(glob){study}/*.py",
+            f":(exclude,glob){study}/test_*.py",
+            *DEPENDENCIES,
+        ],
+        cwd=ROOT,
+    )
+    if changes:
+        raise ValueError("Commit the nominated implementation before evaluation")
 
 
 def champion_forecast(frames):
@@ -149,9 +172,13 @@ def registry(raw):
     return state
 
 
+def report_json(value):
+    return json.dumps(value, indent=2, allow_nan=False)
+
+
 def save(state):
     tmp = REGISTRY.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2, allow_nan=False) + "\n")
+    tmp.write_text(report_json(state) + "\n")
     tmp.replace(REGISTRY)
 
 
@@ -170,7 +197,7 @@ def main():
             sub.add_argument("--approve", required=True)
     args = parser.parse_args()
     if args.action == "standings":
-        print(json.dumps(standings(), indent=2, allow_nan=False))
+        print(report_json(standings()))
         return
     if args.action == "historical":
         names = methods("rank", BASELINE)
@@ -178,14 +205,12 @@ def main():
             names, BLOCKS["confirmation"], args.workers
         )
         print(
-            json.dumps(
+            report_json(
                 {
                     "retrospective": True,
                     "evidence": evidence,
                     "result": assess(names, totals, counts),
-                },
-                indent=2,
-                allow_nan=False,
+                }
             )
         )
         return
@@ -205,14 +230,9 @@ def main():
     )
     if committed != original:
         raise ValueError("Commit the nomination before evaluation")
+    require_committed_sources()
     decision = evaluate(state, args.workers)
-    print(
-        json.dumps(
-            {"decision": decision, "digest": fingerprint(decision)},
-            indent=2,
-            allow_nan=False,
-        )
-    )
+    print(report_json({"decision": decision, "digest": fingerprint(decision)}))
     if args.action == "record":
         if REGISTRY.read_bytes() != original:
             raise ValueError("Registry changed during evaluation")

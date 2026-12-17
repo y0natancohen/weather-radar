@@ -141,13 +141,22 @@ class ReplayProtocolTests(unittest.TestCase):
         self.assertEqual(actual.digest(), expected.digest())
 
     def test_replay_clock_and_selection_freeze(self):
-        with self.assertRaisesRegex(ValueError, "selection"):
+        with self.assertRaisesRegex(
+            ValueError, "^Run the selection report before opening confirmation$"
+        ):
             report.report("confirmation")
         for block in self.issues:
             task = self.task(block)
             replay.shard(task)
             self.assertEqual(replay.shard(task), 0)
-            stats, valid, _, keys, _, origins, signature, bank = report.collect(block)
+            stats, valid, flags, keys, _, origins, signature, bank = report.collect(
+                block
+            )
+            self.assertEqual(flags.dtype, np.bool_)
+            with np.load(task[0] / f"{keys[0]}.npz") as raw:
+                self.assertEqual(
+                    bank, sha256(str(raw["hashes"][0]).encode()).hexdigest()
+                )
             self.assertEqual(keys, [self.issues[block]])
             self.assertEqual(origins.tolist(), [minute(keys[0])])
             self.assertEqual(valid.tolist(), [[True] * 14])
@@ -159,11 +168,37 @@ class ReplayProtocolTests(unittest.TestCase):
             self.assertEqual(set(frozen["leads"]), {"15", "30", "60"})
             result = json.loads((self.results / f"{block}.json").read_text())
             self.assertEqual(result["bank"], bank)
+            self.assertEqual(result["signature"], signature)
+            private = json.loads((self.out / f"{block}.json").read_text())
             times = timing.run(block)
             self.assertEqual(times["replay_signature"], signature)
             self.assertEqual(set(times["scan_minutes"]), {"25", "40", "70"})
             for lead, step in (("15", 5), ("30", 8), ("60", 14)):
                 detail = result["leads"][lead]
+                full = private["leads"][lead]
+                self.assertEqual(private["signature"], signature)
+                self.assertIn("points", full["scores"]["still"]["lattice"])
+                self.assertNotIn("points", detail["scores"]["still"]["lattice"])
+                for zone in ("central", "ring"):
+                    self.assertIn(
+                        "reliability", full["scores"]["still"]["by_cut"]["1"][zone]
+                    )
+                    self.assertNotIn(
+                        "reliability", detail["scores"]["still"]["by_cut"]["1"][zone]
+                    )
+                for pair in ("rank-lk", "spread-blur"):
+                    for metric in ("fss", "csi", "brier"):
+                        self.assertIn(
+                            "leave_one_out", full["comparisons"][pair][metric]
+                        )
+                        self.assertIsNone(
+                            detail["comparisons"][pair][metric]["leave_one_out_range"]
+                        )
+                for method in ("lk", "rank", "combined", "still"):
+                    self.assertEqual(
+                        detail["sensitivity"]["active"][method],
+                        {k: detail["scores"][method][k] for k in report.METRICS},
+                    )
                 selected = frozen["leads"][lead]["name"]
                 if block == "selection":
                     self.assertAlmostEqual(
@@ -190,6 +225,13 @@ class ReplayProtocolTests(unittest.TestCase):
             [(name, t) for name in replay.NAMES for t in range(5, 71, 5)],
         )
 
+    def test_changed_index_invalidates_split(self):
+        report.dump(self.out / "index.json", {})
+        with self.assertRaisesRegex(
+            ValueError, "^Archive index changed after splitting$"
+        ):
+            radar_run.signature()
+
     def test_changed_split_invalidates_shard_and_lock(self):
         task = self.task("selection")
         replay.shard(task)
@@ -203,5 +245,7 @@ class ReplayProtocolTests(unittest.TestCase):
             replay.shard(self.task("selection"))
         with self.assertRaisesRegex(ValueError, "Unexpected shard"):
             report.collect("selection")
-        with self.assertRaisesRegex(ValueError, "different sources"):
+        with self.assertRaisesRegex(
+            ValueError, "^Selection uses different sources or input data$"
+        ):
             radar_run.locked_selection()

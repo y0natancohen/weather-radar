@@ -1,6 +1,7 @@
 """Build a private content-addressed scan index, independent of rain labels."""
 
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime
@@ -45,11 +46,13 @@ def scan(item):
     except (UnsupportedFrame, OSError) as exc:
         return key, {"error": type(exc).__name__, "sha": sha}
     file = OUT / "decoded" / f"{sha}.bin"
-    if not file.exists():
-        import os
-
+    decoded = rank.astype(np.uint8).tobytes()
+    if file.exists():
+        if file.read_bytes() != decoded:
+            raise ValueError("Cached radar image disagrees with source")
+    else:
         tmp = file.with_suffix(f".{os.getpid()}.tmp")
-        tmp.write_bytes(rank.astype(np.uint8).tobytes())
+        tmp.write_bytes(decoded)
         tmp.replace(file)
     inner = mask[99:229, 99:229]
     active = bool(

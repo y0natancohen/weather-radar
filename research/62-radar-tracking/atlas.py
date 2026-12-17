@@ -6,7 +6,6 @@ from datetime import datetime
 
 import numpy as np
 from inventory import minute
-from plotly.offline import get_plotlyjs
 from radar_run import OUT, RESULTS, locked_selection
 from replay import NAMES, quartet, read
 from transport import flows, forecast
@@ -84,8 +83,10 @@ def scores(block):
     key = block + "-dense"
     if key not in vectors:
         key = block
+    with (RESULTS / f"{block}.csv").open() as file:
+        rows = list(csv.DictReader(file))
     return {
-        "rows": list(csv.DictReader((RESULTS / f"{block}.csv").open())),
+        "rows": rows,
         "tracks": vectors[key]["by_scan_minute"],
         "dense": key != block,
     }
@@ -161,6 +162,8 @@ refresh();example();window.addEventListener('resize',example);
 </script>"""
 
 if __name__ == "__main__":
+    from plotly.offline import get_plotlyjs
+
     locked_selection()
     blocks = ["confirmation", "selection", "development"]
     cases = [render(b, row) for b in blocks[:2] for row in pick(b)]

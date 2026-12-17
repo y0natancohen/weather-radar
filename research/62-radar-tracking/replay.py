@@ -18,8 +18,7 @@ STEPS = tuple(range(1, 15))
 LATTICE = tuple(a + 8 for a in fields.LATTICE)
 
 
-@lru_cache(maxsize=1)
-def index():
+def load_index():
     return {
         v["t"]: v
         for v in json.loads((OUT / "index.json").read_text()).values()
@@ -27,11 +26,14 @@ def index():
     }
 
 
-@lru_cache(maxsize=50)
-def read(t):
+def load_frame(t):
     sha = index()[t]["sha"]
     rank = np.fromfile(OUT / "decoded" / f"{sha}.bin", np.uint8).reshape(328, 328)
     return (rank > 0).astype(np.uint8), rank.astype(np.float32)
+
+
+index = lru_cache(maxsize=1)(load_index)
+read = lru_cache(maxsize=50)(load_frame)
 
 
 def quartet(t):

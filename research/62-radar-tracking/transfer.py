@@ -43,8 +43,8 @@ replay = module_from_spec(spec)
 spec.loader.exec_module(replay)
 import extra_reference as live
 
-sys.path.insert(0, str(R / "unified"))
-import experiment
+sys.path.insert(0, str(ROOT))
+from research.unified import experiment
 
 # One common neighborhood operator keeps the comparison independent of the
 # velocity under test. Widths follow the existing location-error kernel.
@@ -84,9 +84,11 @@ def schedule(data, evidence, inputs):
         yield t // 60, [str(bench.verified(k)) for k in record["radar"]]
 
 
-@lru_cache(maxsize=32)
-def frame(path):
+def decode(path):
     return live.image_fields(io.BytesIO(path) if isinstance(path, bytes) else path)
+
+
+frame = lru_cache(maxsize=32)(decode)
 
 
 def extract(job):
@@ -173,7 +175,9 @@ def inputs(args):
         local = p["local"][:, :, 12, 12]
     train, test = split == "train", split == "eval"
     if (
-        (train.sum(), test.sum()) != (1333, 561)
+        times.shape != split.shape
+        or not (train | test).all()
+        or (train.sum(), test.sum()) != (1333, 561)
         or not np.all(np.diff(times) > 0)
         or times[train].max() + 62 + 360 >= times[test].min() - 25
     ):
@@ -204,6 +208,9 @@ def inputs(args):
     start = begin
     if (
         not np.all(np.isfinite(minutes))
+        or (minutes[:, 0] % 1 != 0).any()
+        or (minutes[:, 0] < start).any()
+        or (minutes[:, 0] >= start + len(mm)).any()
         or (np.diff(minutes[:, 0]) <= 0).any()
         or (minutes[:, 1] < 0).any()
     ):
@@ -481,6 +488,8 @@ def summarize(t, x, mm, start, h, forecasts, weights, locked, product):
 
 
 def subset(q, sel):
+    if len({len(v) for v in q.values()}) != 1:
+        raise ValueError("Expected aligned forecast rows")
     return {k: v[sel] for k, v in q.items()}
 
 
@@ -613,6 +622,16 @@ def coast_report(data, tracks, j):
     return report, fit, (test_t, p["tracker"]), predicted
 
 
+def paired_keys(rows):
+    if (
+        len(rows) != len(LEADS)
+        or not rows[0]
+        or any(row.keys() != rows[0].keys() for row in rows)
+    ):
+        raise ValueError("Unpaired forecast methods")
+    return rows[0].keys()
+
+
 def decisions_report(data, submissions, receipt_forecasts, output):
     from decisions import evaluate as evaluate_archive
     from promote import prepare
@@ -626,7 +645,7 @@ def decisions_report(data, submissions, receipt_forecasts, output):
     score, verdict = data["scorer"].result(path)
     archive_path = output / "coast.json.gz"
     reports = {}
-    for name in receipt_forecasts[0]:
+    for name in paired_keys(receipt_forecasts):
         matrix = np.column_stack([p[name] for p in receipt_forecasts])
         archive = {
             **data["archive"],
@@ -646,6 +665,8 @@ def decisions_report(data, submissions, receipt_forecasts, output):
             archive_path.write_bytes(
                 gzip.compress(json.dumps(archive, allow_nan=False).encode(), mtime=0)
             )
+    if "tracker" not in reports:
+        raise ValueError("Missing tracker forecast")
     decision = prepare(data["scorer"].benchmark.directory, archive_path, path)
     return {
         "brier": score,
@@ -694,12 +715,13 @@ def evaluate(args):
         coefficients[key] = {"regional": rfit, "coast": cfit}
         submissions.append(submission)
         later.append(post)
-    out["benchmark_review"] = decisions_report(data, submissions, later, args.output)
     curves = {}
     out["means"] = {}
     for product in ("regional", "coast"):
-        for panel in out[product]["15"]:
-            scores = [out[product][str(h)][panel]["scores"] for h in LEADS]
+        horizons = [out[product][str(h)] for h in LEADS]
+        for panel in paired_keys(horizons):
+            scores = [row[panel]["scores"] for row in horizons]
+            methods = paired_keys(scores)
             for h, score in zip(LEADS, scores, strict=True):
                 curves[f"{product}_{panel}_{h}"] = {
                     name: values.pop("curve") for name, values in score.items()
@@ -709,8 +731,9 @@ def evaluate(args):
                     metric: np.mean([s[name][metric] for s in scores])
                     for metric in ("brier", "rps")
                 }
-                for name in scores[0]
+                for name in methods
             }
+    out["benchmark_review"] = decisions_report(data, submissions, later, args.output)
     for model, value in [
         ("phase51", data["scorer"].incumbent),
         ("tracker", out["benchmark_review"]["brier"]),

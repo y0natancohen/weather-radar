@@ -6,8 +6,6 @@ import hashlib
 import json
 from pathlib import Path
 
-from plotly.offline import get_plotlyjs
-
 HTML = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,17 +127,19 @@ update();
 </script></body></html>"""
 
 
-def generate(folder):
+def generate(folder, plotly_js):
     report = json.loads((folder / "transfer.json").read_bytes())
     compressed = (folder / "curves.json.gz").read_bytes()
     if hashlib.sha256(compressed).hexdigest() != report["curves"]:
         raise ValueError("Curves and reported metrics come from different runs")
     markup = HTML.replace("__REPORT__", json.dumps(report))
     markup = markup.replace("__CURVES__", gzip.decompress(compressed).decode())
-    (folder / "rain.html").write_text(markup.replace("__PLOTLY__", get_plotlyjs()))
+    (folder / "rain.html").write_text(markup.replace("__PLOTLY__", plotly_js))
 
 
 if __name__ == "__main__":
+    from plotly.offline import get_plotlyjs
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    generate(parser.parse_args().folder)
+    generate(parser.parse_args().folder, get_plotlyjs())

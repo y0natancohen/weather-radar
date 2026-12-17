@@ -64,3 +64,17 @@ See [transfer instructions](TRANSFER.md) for the separate gauge experiment and `
 2. **Uncertainty.** For dense development links, estimate 50th and 90th percentile radii for endpoint error in pixels with order statistic ceil((n+1) × level). Compare a constant radius with one scaled by sqrt(4 + (0.15 × predicted distance)²). Report mean circle area and empirical coverage on later moving links, counting missing predictions as misses. Overlapping tracks and survivor selection preclude a formal coverage guarantee.
 3. **Robustness.** The alternate split treats a 24-hour gap in available data as an additional event boundary. It admits more origins without declaring the missing hours clear. Use half-hourly origins and extend verification to 85 minutes. The same-issue latency check instead takes strict confirmation origins on the half hour and withholds the latest 15 minutes of scans. Only issue times with both quartets enter. Paired truth masks must match exactly.
 4. **Numerical checks.** The stress run records warning incidence after enabling every occurrence. pySTEPS outlier detection uses local covariance inversions. Its singular-matrix branch assigns zero Mahalanobis distance. Warnings remain visible and nonfinite maps fail scoring. A 100-issue audit checks finite vectors, clipping and runtime under contention. Ten replays check forecast digests and sufficient statistics. A simulated partial write tests restart and a changed signature tests refusal.
+
+## Mutation tests
+
+Run the code-review skill's cold mutation gate on Linux. On macOS, forked workers crashed in OpenCV even with a one-thread test setting. The unittest suite above does not use mutmut.
+
+Stage new files first. From the repository root, pass the path to the skill's `mutate-changed` executable and the PR base.
+
+```sh
+research/62-radar-tracking/mutate.sh "$gate" origin/main
+```
+
+The script replays the tracked diff in a disposable worktree. It adds Phase 62 to the existing mutation targets and pytest selection there. This keeps the release manifest unchanged. The root mutation command alone covers only the older studies. Review survivors, missing tests and abnormal exits separately.
+
+On success the script removes its worktree. If the gate fails, it prints the worktree path and cleanup command. Inspect `mutants/` there and run `uv run --locked mutmut show "$id"` for a reported mutation. Save the evidence before cleanup.

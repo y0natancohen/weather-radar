@@ -28,7 +28,7 @@ jobs:
           uv run --locked python -m unittest discover -s research/42-centered
           uv run --locked python -m unittest discover -s research/45-forward60
           uv run --locked python -m unittest discover -s research/58-future
-          uv run --locked python -m unittest discover -s research/59-now-transfer
+          uv run --locked python -m unittest discover -s research/coast-transfer
       - name: Check production Coast forecasts and receipt-time inputs
         run: |
           uv run --locked python research/49-coast-combinations/live_client.py --help

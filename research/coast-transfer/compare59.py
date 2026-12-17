@@ -87,6 +87,7 @@ def evaluate(path):
         "old_now": a["old_now"],
         "coverage": coverage_fit(a["fields"]),
         "p57": a["p57"],
+        "p59": a["p59"],
         "average": avg[:, 0],
     }
     future = {

@@ -52,6 +52,12 @@
         "detections": 78,
         "false_alarms": 18
       },
+      "p59": {
+        "brier": 0.10880014682760844,
+        "mean": 0.1664223542459199,
+        "detections": 73,
+        "false_alarms": 10
+      },
       "average": {
         "brier": 0.11759851004205686,
         "mean": 0.1609471278703886,

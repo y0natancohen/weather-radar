@@ -20,6 +20,7 @@ sys.path[:0] = [
 import nowcast
 import previous_experiments as frozen
 from calibration import horizon_models
+from models import GRID
 from rain_target import require_target
 from score import LEADS, Benchmark, read_values
 from sensor_archive import csv_rows, json_rows, minute
@@ -61,7 +62,17 @@ def project(job):
         [arms[str(h)][k] for h in LEADS]
         for k in ("phase43", "phase47", "phase49_learned", "champion")
     ]
-    return patches, velocity, forecasts
+    return patches, velocity, forecasts, local_ranks(frames)
+
+
+def local_ranks(frames):
+    col, row = live.pixel(*live.COAST)
+    x = col - live.CENTER[0] + live.HALF_SCORE
+    y = row - live.CENTER[1] + live.HALF_SCORE
+    cells = np.ix_(GRID[y - 12 : y + 13], GRID[x - 12 : x + 13])
+    return np.stack(
+        [live.cv2.blur(rank, (3, 3))[cells] for _, rank in frames[-1:-3:-1]]
+    )
 
 
 def project_frames(frames, extra_steps=0):
@@ -78,6 +89,20 @@ def project_frames(frames, extra_steps=0):
     return patches, velocity
 
 
+@lru_cache(maxsize=1)
+def phase57_coefficients():
+    path = ROOT / "research/57-now/model.json"
+    return np.asarray(json.loads(path.read_bytes()), dtype=float)
+
+
+def phase57(growth, rank, persistence):
+    # The frozen spatial correction uses the projection-only fit at every lead.
+    logits = nowcast.features(growth, rank, persistence) @ phase57_coefficients()
+    if not np.isfinite(logits).all():
+        raise ValueError("Invalid Phase 57 features")
+    return 1 - softmax(logits, axis=-1)[..., 0]
+
+
 def probabilities(fields):
     local = nowcast.features(*fields[:, 0].T)
     results = json.loads((ROOT / "research/58-future/results.json").read_text())
@@ -92,7 +117,7 @@ def probabilities(fields):
         return 1 / (1 + np.exp(-(coeff["beta"][0] + coeff["beta"][1] * z)))
 
     out = {
-        "p57": nowcast.predict(*fields[:, 0].T)[0],
+        "p57": phase57(*fields[:, 0].T),
         "old_now": growth(fields[:, 0, 0], old),
     }
     out["grid"] = np.column_stack(
@@ -139,7 +164,7 @@ def build(directory, output, workers):
             rows.append(row)
             if i % 256 == 0:
                 print(i, len(jobs), flush=True)
-    patches, velocity, values = map(np.asarray, zip(*rows))
+    patches, velocity, values, local = map(np.asarray, zip(*rows, strict=True))
     fields = patches[:, :, :, 12, 12].astype(float)
     arms = dict(
         zip(("p43", "p47", "p49", "p51"), values.transpose(1, 0, 2), strict=True)
@@ -160,6 +185,8 @@ def build(directory, output, workers):
         fields=fields,
         patches=patches,
         velocity=velocity,
+        local=local,
+        p59=nowcast.predict(*fields[:, 0].T, *local[:, :, 12, 12].astype(float).T)[0],
         **arms,
         **probabilities(fields),
     )

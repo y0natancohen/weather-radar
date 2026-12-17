@@ -54,5 +54,5 @@ The adjustment is deliberately small. At +60 on December 2, 05:40, the projected
 Use the panel from `panel59.py`. Pass a disposable CSV path for scoring. The command runs the official benchmark scorer on every correction, leaves the primary predictions in the CSV and writes [the paired results](motion.json).
 
 ```sh
-uv run --locked python research/59-now-transfer/motion.py "$DATASET" "$PANEL" "$PREDICTIONS"
+uv run --locked python research/coast-transfer/motion.py "$DATASET" "$PANEL" "$PREDICTIONS"
 ```

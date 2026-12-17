@@ -9,12 +9,47 @@ from contextlib import closing
 import numpy as np
 from export59 import START, snapshot
 from live59 import latest_sequence, summarize
-from motion import spatial_difference
+from gridblur import smooth
+from motion import signals, spatial_difference
+from panel59 import GRID, live, local_ranks, nowcast, probabilities
 from source_store import SourceStore
 from transfer import predict
 
 
 class TestTransfer(unittest.TestCase):
+    def test_frozen_hybrid_with_nonuniform_radar(self):
+        patches = np.tile([0.1, 0.2, 0.3], (1, 4, 25, 25, 1)).transpose(0, 1, 4, 2, 3)
+        patches[:, :, :, :12, :] *= 2
+        point = probabilities(patches[:, :, :, 12, 12])
+        self.assertAlmostEqual(point["p57"][0], 0.03503542520116021, places=12)
+        average = smooth(patches, np.column_stack([point["p57"], point["p58"]]))
+        controls, _, _ = signals(patches, np.zeros((1, 4, 2)))
+        base = np.array([[0.2, 0.3, 0.4]])
+        hybrid = predict(controls["displacement"], base, np.ones(1))
+        hybrid[:, 0] = 0.75 * base[:, 0] + 0.25 * average[:, 1]
+        np.testing.assert_allclose(
+            hybrid,
+            [[0.15294672512023846, 0.3051504755773418, 0.40612277237496114]],
+            atol=1e-12,
+            rtol=0,
+        )
+
+    def test_phase59_uses_unprojected_ranks_newest_first(self):
+        col, row = live.pixel(*live.COAST)
+        x = GRID[col - live.CENTER[0] + live.HALF_SCORE]
+        y = GRID[row - live.CENTER[1] + live.HALF_SCORE]
+        blank = np.zeros((GRID[-1] + 16,) * 2, dtype=np.float32)
+        latest = blank.copy()
+        latest[y, x + 1] = 9
+        previous = blank.copy()
+        previous[y - 1, x] = 18
+        frames = [(r > 0, r) for r in (blank, blank, previous, latest)]
+        local = local_ranks(frames)
+        self.assertEqual(local.shape, (2, 25, 25))
+        np.testing.assert_array_equal(local[:, 12, 12], [1, 2])
+        np.testing.assert_array_equal(local[:, 12, 11], [0, 2])
+        self.assertTrue(np.isfinite(nowcast.predict(0.1, 0.2, 0.3, *local[:, 12, 12])[0]))
+
     def test_export_matches_production_for_revision_ties_and_keys(self):
         stamp = START + 3600
         with tempfile.TemporaryDirectory() as folder:

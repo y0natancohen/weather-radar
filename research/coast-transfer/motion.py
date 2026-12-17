@@ -11,7 +11,7 @@ from scipy.ndimage import map_coordinates
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "coast-benchmark"), str(HERE.parents[1] / "serving")]
-from nowcast import predict as radar_probability
+from panel59 import phase57
 from score import LEADS, TARGET, VERSION, Benchmark, Scorer, read_values
 from transfer import SPLIT, fit, predict, summarize, timestamps, verified_matrix
 
@@ -48,7 +48,7 @@ def timing(probability, velocity):
 
 def signals(patches, velocity):
     coverage, rank, persistence = np.moveaxis(patches[:, 1:], 2, 0)
-    wet = radar_probability(coverage, rank, persistence)[0]
+    wet = phase57(coverage, rank, persistence)
     blur = spatial_difference(wet)
     zero = np.zeros_like(coverage)
     speed, direction, inside = timing(wet, velocity[:, 1:])
@@ -56,10 +56,10 @@ def signals(patches, velocity):
         PRIMARY: [blur],
         "coverage": [spatial_difference(coverage)],
         "without_rank": [
-            spatial_difference(radar_probability(coverage, zero, persistence)[0])
+            spatial_difference(phase57(coverage, zero, persistence))
         ],
         "without_persistence": [
-            spatial_difference(radar_probability(coverage, rank, zero)[0])
+            spatial_difference(phase57(coverage, rank, zero))
         ],
         "time_average": [speed],
         "time_shift": [direction],

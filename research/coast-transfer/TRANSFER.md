@@ -66,7 +66,7 @@ The examples below show the largest +15 squared-error improvements and regressio
 Build the shared panel with `panel59.py`. Run from the repository root with the verified benchmark directory in `DATASET` and the generated panel path in `PANEL`.
 
 ```sh
-uv run --locked python research/59-now-transfer/transfer.py --dataset "$DATASET" --panel "$PANEL" --predictions "$PREDICTIONS"
+uv run --locked python research/coast-transfer/transfer.py --dataset "$DATASET" --panel "$PANEL" --predictions "$PREDICTIONS"
 uv run --locked python research/coast-benchmark/score.py --data "$(dirname "$DATASET")" --version v2-centered --candidate "$PREDICTIONS"
 ```
 

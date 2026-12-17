@@ -110,8 +110,8 @@ uv run --locked python -m unittest discover -s research/50-live-inputs
 uv run --locked --with scikit-learn==1.7.2 python -m unittest discover -s research/51-coast-aux-replay
 uv run --locked python -m unittest discover -s research/coast-benchmark
 OUT=$(mktemp -d)
-uv run --locked python research/59-now-transfer/panel59.py "$DATASET" "$OUT/panel.npz"
-uv run --locked python research/59-now-transfer/gridblur.py "$DATASET" "$OUT/panel.npz" "$OUT/hybrid.csv"
+uv run --locked python research/coast-transfer/panel59.py "$DATASET" "$OUT/panel.npz"
+uv run --locked python research/coast-transfer/gridblur.py "$DATASET" "$OUT/panel.npz" "$OUT/hybrid.csv"
 uv run --locked python research/coast-benchmark/score.py --data "$(dirname "$DATASET")" --version v2-centered --candidate "$OUT/hybrid.csv"
 ```
 2. Keep the official score and benchmark files unchanged. Require identical keys, unchanged champion replay, clean error-path tests and a positive overall gain to open a model PR. Include baseline, parent and candidate side by side. Count all scheduled issues in the availability report. For missing candidate inputs, score the declared production fallback on eligible rows. Report base outages separately.

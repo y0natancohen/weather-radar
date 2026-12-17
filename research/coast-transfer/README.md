@@ -92,7 +92,7 @@ Freeze the fixed rule and hybrid before collecting new storms. Score the full sc
 Use the verified v2-centered benchmark directory for DATASET. The training split has 1,333 issues and 3,999 forecast rows. Panel construction checks the central radar projections and all incumbent probabilities. The blend script exports the hybrid to the official scorer. The private ledger and radar images stay outside Git.
 
 ```sh
-S=research/59-now-transfer
+S=research/coast-transfer
 OUT=$(mktemp -d)
 PANEL="$OUT/panel.npz"
 uv run --locked python "$S/panel59.py" "$DATASET" "$PANEL"
@@ -103,4 +103,4 @@ uv run --locked python "$S/compare59.py" "$PANEL" > "$OUT/comparison.json"
 uv run --locked python -m unittest discover -s "$S"
 ```
 
-For the later replay, run [export59.py](export59.py) read-only on the ledger host and redirect stdout to a private gzip file. Run `uv run --locked python research/59-now-transfer/live59.py "$PRIVATE_GZIP"` locally. The [source audit](FLOW.md) uses a separate, longer archive for input counts.
+For the later replay, run [export59.py](export59.py) read-only on the ledger host and redirect stdout to a private gzip file. Run `uv run --locked python research/coast-transfer/live59.py "$PRIVATE_GZIP"` locally. The [source audit](FLOW.md) uses a separate, longer archive for input counts.

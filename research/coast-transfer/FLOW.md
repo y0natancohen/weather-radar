@@ -42,7 +42,7 @@ The delay hurts the average on this benchmark, with the loss concentrated at +60
 Run from the weather-radar directory. The ledger command runs read-only on the ledger host. It prints only counts. The private snapshot uses [the Phase 51 export schema](../51-coast-aux-replay/export_live.py) with the archived `phase51` object retained on each production record. The standard reduced export omits this metadata. The snapshot audit does not use labels.
 
 ```sh
-python3 research/59-now-transfer/flow.py --ledger "$LEDGER" --cutoff 1797450300
-uv run --locked python research/59-now-transfer/flow.py --snapshot "$PRIVATE_SNAPSHOT"
-uv run --locked python research/59-now-transfer/flow.py --benchmark "$BENCHMARK_V2_CENTERED"
+python3 research/coast-transfer/flow.py --ledger "$LEDGER" --cutoff 1797450300
+uv run --locked python research/coast-transfer/flow.py --snapshot "$PRIVATE_SNAPSHOT"
+uv run --locked python research/coast-transfer/flow.py --benchmark "$BENCHMARK_V2_CENTERED"
 ```

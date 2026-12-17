@@ -1,5 +1,7 @@
 name: Verify rain forecast release
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -22,6 +24,7 @@ jobs:
           uv run --locked python -m unittest discover -s research/38-forward
           uv run --locked python -m unittest discover -s serving
           uv run --locked python -m unittest discover -s serving/public
+          uv run --locked python -m unittest discover -s deploy
       - name: Check the Coast research benchmark
         run: |
           uv run --locked python -m unittest discover -s research/coast-benchmark

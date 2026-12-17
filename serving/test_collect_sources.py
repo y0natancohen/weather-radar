@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import io
 import json
 import tempfile
@@ -5,11 +7,13 @@ import time
 import unittest
 from datetime import UTC, datetime
 from pathlib import Path
-
-from PIL import Image
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 import collect_sources as c
-from source_store import SourceStore
+from optional_sources import GFS_UNITS, VARIABLES
+from PIL import Image
+from source_store import Record, SourceStore
 
 
 def body(rows):
@@ -29,7 +33,6 @@ class CollectorTest(unittest.TestCase):
 
     def test_low_space_defers_municipal_acquisition(self):
         from types import SimpleNamespace
-        from unittest.mock import patch
         with patch("collect_sources.shutil.disk_usage", return_value=SimpleNamespace(free=1000)):
             errors = c.run_tick(self.root, ["municipal"], get=lambda *a, **kw: self.fail("Unexpected fetch"))
         self.assertEqual(errors, 1)
@@ -84,6 +87,171 @@ class CollectorTest(unittest.TestCase):
         self.assertEqual(c.run_tick(self.root, ["municipal"], get=lambda url, timeout=15: (packet, {}),
                                     clock=lambda: max(now + 601, at(stamp) + 601)), 0)
         self.assertEqual(self.store.poll("municipal")["failures"], 0)
+
+    @patch("collect_sources.shutil.disk_usage")
+    def test_empty_metar_does_not_advance_success_and_can_recover(self, usage):
+        usage.return_value.free = 8 * 1024**3
+        now = int(time.time())
+        last_success = now - 600
+        self.store.set_poll("metar", now, 0, last_success, None)
+        for expected, payload in enumerate((b"", b"[]"), 1):
+            with (
+                self.subTest(payload=payload),
+                self.assertLogs("collect_sources", level="ERROR"),
+            ):
+                errors = c.run_tick(
+                    self.root,
+                    ["metar"],
+                    get=Mock(return_value=(payload, {})),
+                    clock=Mock(return_value=now),
+                )
+                self.assertEqual(errors, 1)
+                state = self.store.poll("metar")
+                self.assertEqual(state["failures"], expected)
+                self.assertIsNotNone(state["error"])
+                self.assertEqual(state["last_success"], last_success)
+                self.assertGreater(state["next_due"], now)
+                now = state["next_due"]
+        self.assertEqual(self.store.rows("metar", 0, now, now), [])
+
+        observation = datetime.fromtimestamp(now - 120, UTC)
+        report = {
+            "icaoId": "LLBG",
+            "obsTime": now - 120,
+            "receiptTime": datetime.fromtimestamp(now - 60, UTC).isoformat(),
+            "rawOb": f"METAR LLBG {observation:%d%H%M}Z 20004KT CAVOK 20/09 Q1018",
+        }
+        errors = c.run_tick(
+            self.root,
+            ["metar"],
+            get=Mock(return_value=(json.dumps([report]).encode(), {})),
+            clock=lambda: now,
+        )
+        self.assertEqual(errors, 0)
+        state = self.store.poll("metar")
+        self.assertEqual(
+            (state["last_success"], state["failures"], state["error"]), (now, 0, None)
+        )
+        report = self.store.rows("metar", 0, now, now)[0].value
+        self.assertIsNone(report["rain"])
+        self.assertTrue(report["observed_cavok"])
+
+    @patch("collect_sources.shutil.disk_usage")
+    def test_malformed_metar_does_not_block_sounding(self, usage):
+        usage.return_value.free = 8 * 1024**3
+        now = 18000
+        sounding = (
+            b"time,longitude,latitude,pressure_hPa\n"
+            b"1970-01-01 00:00:00,34.81,32.0,850\n"
+        )
+
+        def get(url, timeout):
+            return (b"[null]" if "/metar" in url else sounding), {}
+
+        with self.assertLogs("collect_sources", level="ERROR"):
+            errors = c.run_tick(
+                self.root, ["metar", "sounding"], get=get, clock=lambda: now
+            )
+        self.assertEqual(errors, 1)
+        self.assertIsNone(self.store.poll("metar")["last_success"])
+        self.assertGreater(self.store.poll("metar")["next_due"], now)
+        self.assertEqual(self.store.poll("sounding")["last_success"], now)
+        self.assertEqual(len(self.store.rows("sounding", 0, now, 2**40)), 1)
+
+    @patch("collect_sources.shutil.disk_usage")
+    def test_partial_gfs_retains_prior_observation_and_marks_poll_failed(self, usage):
+        usage.return_value.free = 8 * 1024**3
+        now = 3600
+        self.store.set_poll("gfs", now, 0, 0, None)
+        prior = {
+            "model": "gfs_seamless",
+            "previous_day": 1,
+            "fields": {"precipitation": 1.2},
+        }
+        self.store.put("gfs", [Record("onshore", now, prior)], received=now - 1)
+
+        def location(lon, values):
+            return {
+                "latitude": 32.08,
+                "longitude": lon,
+                "utc_offset_seconds": 0,
+                "hourly_units": {
+                    "time": "iso8601",
+                    **{k + "_previous_day1": v for k, v in GFS_UNITS.items()},
+                },
+                "hourly": {
+                    "time": ["1970-01-01T01:00", "1970-01-01T02:00"],
+                    **{k + "_previous_day1": values for k in VARIABLES},
+                },
+            }
+
+        response = [location(34.78, [None, 0]), location(34.40, [2, 3])]
+        with self.assertLogs("collect_sources", level="ERROR"):
+            errors = c.run_tick(
+                self.root,
+                ["gfs"],
+                get=Mock(return_value=(json.dumps(response).encode(), {})),
+                clock=lambda: now,
+            )
+        self.assertEqual(errors, 1)
+        poll = self.store.poll("gfs")
+        self.assertEqual((poll["failures"], poll["last_success"]), (1, 0))
+        self.assertIn("GFS omitted 1 empty", poll["error"])
+        self.assertIn("saved 3 revisions", poll["error"])
+        self.assertGreater(poll["next_due"], now)
+        rows = {
+            (r.key, r.observed): r.value for r in self.store.rows("gfs", 0, 7200, 2**40)
+        }
+        self.assertEqual(rows["onshore", now], prior)
+        self.assertEqual(rows["onshore", 7200]["fields"]["precipitation"], 0)
+        self.assertEqual(rows["offshore", now]["fields"]["precipitation"], 2)
+        self.assertEqual(rows["offshore", 7200]["fields"]["precipitation"], 3)
+
+    def test_malformed_retry_after_keeps_provider_cooldown(self):
+        now = int(time.time())
+
+        def limited(url, timeout):
+            raise HTTPError(url, 429, "busy", {"Retry-After": "not-a-date"}, None)
+
+        with self.assertLogs("collect_sources", level="ERROR"):
+            errors = c.run_tick(self.root, ["kfar"], get=limited, clock=lambda: now)
+        self.assertEqual(errors, 1)
+        cooldown = self.store.poll("provider:ims.gov.il")
+        self.assertIn("429", cooldown["error"])
+        self.assertIn("invalid Retry-After", cooldown["error"])
+        self.assertGreater(cooldown["next_due"], now)
+        self.assertEqual(
+            c.run_tick(
+                self.root,
+                ["stations"],
+                get=lambda *args, **kwargs: self.fail("Provider polled too soon"),
+                clock=lambda: cooldown["next_due"] - 1,
+            ),
+            0,
+        )
+
+    def test_due_source_past_deadline_records_a_failed_poll(self):
+        now = int(time.time())
+        for name, times in [
+            ("kfar", [now, now + 50]),
+            ("stations", [now, now, now + 55, now + 55]),
+        ]:
+            with (
+                self.subTest(name=name),
+                self.assertLogs("collect_sources", level="ERROR"),
+            ):
+                errors = c.run_tick(
+                    self.root,
+                    [name],
+                    get=lambda *args, **kwargs: self.fail("Exceeded budget"),
+                    clock=Mock(side_effect=times),
+                )
+                self.assertEqual(errors, 1)
+                state = self.store.poll(name)
+                self.assertIn("deadline", state["error"])
+                self.assertIsNone(state["last_success"])
+                self.assertEqual(state["failures"], 1)
+                self.assertGreater(state["next_due"], times[-1])
 
     def test_schema_failure_does_not_record_success(self):
         now = int(time.time())

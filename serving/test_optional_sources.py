@@ -1,14 +1,29 @@
+from __future__ import annotations
+
 import io
-import os
-from unittest.mock import patch
-from urllib.error import HTTPError
 import json
-import unittest
+import os
 import tempfile
-from datetime import datetime, timezone
+import unittest
+from datetime import UTC, datetime
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
+
+from optional_sources import (
+    GFS_UNITS,
+    LOCAL,
+    VARIABLES,
+    PartialCoverage,
+    airport,
+    gfs,
+    infrared,
+    personal_station,
+    pws_records,
+    pws_samples,
+    pws_transport,
+    sounding,
+)
 from PIL import Image
-from optional_sources import (airport, gfs, infrared, sounding, personal_station, pws_samples,
-                              pws_records, pws_transport, GFS_UNITS, VARIABLES, LOCAL)
 from source_store import SourceStore
 
 
@@ -26,13 +41,125 @@ class SourcesTest(unittest.TestCase):
         value=self.store.rows("metar",0,200,2**40)[0].value
         self.assertEqual((value["rain"],value["raw"],value["relh"]),(1,"corrected",100))
 
+    def test_metar_revision_order_uses_utc_instants(self):
+        first = dict(icaoId="LLBG", obsTime=600, receiptTime="1970-01-01T02:12:00+02:00",
+                     rawOb="LLBG 010010Z CAVOK")
+        corrected = dict(first, receiptTime="1970-01-01T00:14:00Z", rawOb="LLBG 010010Z RA", wxString="RA")
+        for rows, changed in [([corrected, first], 1), ([first, corrected], 0)]:
+            self.assertEqual(airport(self.store, 900, lambda url: (json.dumps(rows), {})), changed)
+            value = self.store.rows("metar", 0, 900, 2**40)[0].value
+            self.assertEqual(value["rain"], 1)
+            self.assertEqual(value["provider_receipt"], corrected["receiptTime"])
+
+    def test_metar_distinguishes_observation_from_trend_and_missing_code(self):
+        cases = [
+            ("CAVOK NOSIG", None, None),
+            ("CAVOK TEMPO 4000 RA", "M", 0),
+            ("9999 BKN030", None, None),
+            ("9999 BKN030 TEMPO CAVOK", None, None),
+            ("9999 BKN030 BECMG CAVOK", None, None),
+            ("9999 BKN030 RMK CAVOK", None, None),
+            ("9999 BKN030 PROB30 CAVOK", None, None),
+            ("9999 BKN030 FM010600 CAVOK", None, None),
+            ("5000 -RA TEMPO CAVOK", "-RA", 1),
+            ("7000 DZ", "DZ", 1),
+            ("5000 BR", "BR", 0),
+        ]
+        reports = []
+        for i, (tokens, code, _) in enumerate(cases):
+            moment = datetime.fromtimestamp(i * 60, UTC)
+            report = {
+                "icaoId": "LLBG",
+                "obsTime": i * 60,
+                "receiptTime": moment.isoformat(),
+                "rawOb": f"METAR LLBG {moment:%d%H%M}Z 24004KT {tokens}",
+            }
+            if code is not None:
+                report["wxString"] = code
+            reports.append(report)
+        airport(self.store, 3600, lambda url: (json.dumps(reports).encode(), {}))
+        saved = self.store.rows("metar", 0, 3600, 2**40)
+        self.assertEqual([r.value["rain"] for r in saved], [v for _, _, v in cases])
+        self.assertEqual([r.value["observed_cavok"] for r in saved],
+                         [tokens.startswith("CAVOK") for tokens, _, _ in cases])
+
+    def test_metar_rejects_invalid_records_before_sorting_or_writing(self):
+        valid = {
+            "icaoId": "LLBG",
+            "obsTime": 600,
+            "rawOb": "LLBG 010010Z CAVOK",
+            "receiptTime": "1970-01-01T00:12:00Z",
+        }
+        for row in [
+            None,
+            {},
+            {**valid, "receiptTime": None},
+            {**valid, "receiptTime": "1970-01-01T00:14:00"},
+            {**valid, "receiptTime": "1970-01-01T02:12:00+02:00", "rawOb": "LLBG 010010Z RA"},
+            {**valid, "obsTime": True},
+        ]:
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                airport(
+                    self.store,
+                    900,
+                    Mock(return_value=(json.dumps([valid, row]).encode(), {})),
+                )
+        self.assertEqual(self.store.rows("metar", 0, 900, 2**40), [])
+
+    def test_partial_gfs_exposes_missing_count_and_idempotent_writes(self):
+        point = {
+            "latitude": 32.08,
+            "longitude": 34.78,
+            "utc_offset_seconds": 0,
+            "hourly_units": {
+                "time": "iso8601",
+                **{k + "_previous_day1": v for k, v in GFS_UNITS.items()},
+            },
+            "hourly": {
+                "time": ["1970-01-01T09:00", "1970-01-01T10:00"],
+                **{k + "_previous_day1": [0, None] for k in VARIABLES},
+            },
+        }
+        body = json.dumps([point, {**point, "longitude": 34.4}]).encode()
+        for changed in (2, 0):
+            with self.assertRaises(PartialCoverage) as failure:
+                gfs(self.store, 0, Mock(return_value=(body, {})))
+            self.assertEqual(failure.exception.missing_hours, 2)
+            self.assertEqual(failure.exception.saved, changed)
+        self.assertEqual(self.store.rows("gfs", 36000, 36000, 2**40), [])
+
+    def test_unavailable_gfs_location_rejects_whole_batch(self):
+        units = {
+            "time": "iso8601",
+            **{k + "_previous_day1": v for k, v in GFS_UNITS.items()},
+        }
+        times = ["1970-01-01T09:00"]
+        onshore = {
+            "latitude": 32.08,
+            "longitude": 34.78,
+            "utc_offset_seconds": 0,
+            "hourly": {"time": times, **{k + "_previous_day1": [0] for k in VARIABLES}},
+            "hourly_units": units,
+        }
+        for stamps, fields in [([], []), (times, [None])]:
+            with self.subTest(stamps=stamps):
+                hourly = {
+                    "time": stamps,
+                    **{k + "_previous_day1": fields for k in VARIABLES},
+                }
+                offshore = {**onshore, "longitude": 34.40, "hourly": hourly}
+                with self.assertRaisesRegex(ValueError, "GFS"):
+                    response = json.dumps([onshore, offshore]).encode()
+                    gfs(self.store, 0, Mock(return_value=(response, {})))
+                self.assertEqual(self.store.rows("gfs", 0, 86400, 2**40), [])
+
     def test_infrared_rejects_substitution(self):
         with self.assertRaisesRegex(ValueError,"time"):
             infrared(self.store,18000,lambda url:(b"",{"warning":"nearest value used: time=1970-01-01T00:00:00Z ISO8601"}))
         tile=io.BytesIO()
         Image.new("L",(160,112),2).save(tile,format="PNG")
         def get(url):
-            from urllib.parse import urlparse,parse_qs
+            from urllib.parse import parse_qs, urlparse
             stamp=parse_qs(urlparse(url).query)["TIME"][0]
             return tile.getvalue(),{"warning":f"Nearest value used: time={stamp} ISO8601 (mtg_fd:ir105_hrfi)"}
         infrared(self.store,18000,get)
@@ -83,13 +210,13 @@ class SourcesTest(unittest.TestCase):
 
     @staticmethod
     def obs(stamp, amount, station="IGIVAT1", qc=1, freq=5):
-        time = datetime.fromtimestamp(stamp, timezone.utc)
+        time = datetime.fromtimestamp(stamp, UTC)
         return dict(stationID=station, epoch=stamp, obsTimeUtc=time.isoformat(),
                     obsTimeLocal=time.astimezone(LOCAL).isoformat(), qcStatus=qc,
                     realtimeFrequency=freq, metric={"precipTotal": amount})
 
     def test_pws_intervals(self):
-        start = int(datetime(2026, 12, 10, 13, tzinfo=timezone.utc).timestamp())
+        start = int(datetime(2026, 12, 10, 13, tzinfo=UTC).timestamp())
         values = [self.obs(start+i*300, amt) for i, amt in enumerate([1, 1, 1.1, 1.3])]
         def outcome(rows):
             points = pws_samples(json.dumps({"observations": rows}), "IGIVAT1", start+86400)
@@ -132,7 +259,7 @@ class SourcesTest(unittest.TestCase):
             pws_transport("fixture-private-key")("https://untrusted.invalid")
 
     def test_pws_previous_rain_qualifies_later_dry_morning_without_future_leakage(self):
-        first = int(datetime(2026,12,9,12,tzinfo=timezone.utc).timestamp())
+        first = int(datetime(2026,12,9,12,tzinfo=UTC).timestamp())
         prior = [self.obs(first + i*300,a) for i, a in enumerate([0,0,.2,.2])]
         points = pws_samples(json.dumps({"observations": prior}), "IGIVAT1", first+900)
         prior_records = pws_records(points,"IGIVAT1",first)

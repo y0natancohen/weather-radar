@@ -1,4 +1,8 @@
+from __future__ import annotations
+
 import json
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -22,6 +26,39 @@ class CaptureTest(unittest.TestCase):
             self.assertIn("error", result["grid"])
             self.assertEqual(result["auxiliary"]["status"], "collecting")
             self.assertIsNotNone(SourceStore(data/"cache").get_issue("coast-auxiliary-inputs-v1", issue))
+
+    def test_missing_coast_exits_nonzero_and_archives_the_grid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            cache = data / "cache"
+            issue = int(time.time()) // 300 * 300
+            grid = {
+                "issue_time": issue,
+                "leads": [{"minutes": h} for h in (0, 15, 30, 60)],
+            }
+            (data / "grid.json").write_text(json.dumps(grid))
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    Path(__file__).with_name("record_live.py"),
+                    "--root",
+                    cache,
+                    "--data",
+                    data,
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["coast"]["error"], "FileNotFoundError")
+            self.assertEqual(report["grid"], issue)
+            store = SourceStore(cache)
+            self.assertEqual(
+                store.get_issue("production_grid", issue)["leads"], grid["leads"]
+            )
+            self.assertIsNone(store.get_issue("production_coast", issue))
 
     def test_bad_coast_leaves_grid_record(self):
         with tempfile.TemporaryDirectory() as tmp:

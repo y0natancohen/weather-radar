@@ -1,5 +1,7 @@
 """Archive the forecasts that were visible on the phone during the shadow comparison."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import sys
@@ -34,9 +36,6 @@ def capture(root, data):
     for product in ("coast", "grid"):
         try:
             payload = read_product(data / (product + ".json"), product)
-        except FileNotFoundError:
-            status[product] = "missing"
-            continue
         except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
             status[product] = {"error": type(exc).__name__}
             continue

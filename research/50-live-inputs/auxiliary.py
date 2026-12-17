@@ -1,5 +1,7 @@
 """Prospective Coast calibration and auxiliary-source ablations."""
 
+from __future__ import annotations
+
 import argparse
 import fcntl
 import hashlib
@@ -95,7 +97,11 @@ def brightness(path, digest):
 
 
 def bounded(value, scale, maximum=2):
-    return None if value is None else min(maximum, max(0.0, float(value) / scale))
+    if value is None:
+        return None
+    if isinstance(value, bool) or not math.isfinite(float(value)):
+        raise ValueError("Invalid auxiliary measurement")
+    return min(maximum, max(0.0, float(value) / scale))
 
 
 def features(store, issue):

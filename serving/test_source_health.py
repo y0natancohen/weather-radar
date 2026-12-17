@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 import sqlite3
 import tempfile
@@ -38,6 +40,16 @@ class HealthTest(unittest.TestCase):
         self.assertEqual(report["products"]["coast"]["receipt_eligible"], 0)
         self.assertEqual(report["products"]["coast"]["skipped_by_reason"], {"gauge": 1})
         self.assertEqual(report["sources"]["municipal"]["224"]["latest_valid_time"], None)
+
+    def test_production_health_counts_distinct_issues_and_legacy_coverage(self):
+        for t, gaps in ((300, ["kfar_late", "kfar_late"]), (600, []), (900, None), (1200, ["kfar_late"])):
+            payload = {"archived_at": t + 10}
+            if gaps is not None:
+                payload["input_health"] = {"gaps": gaps}
+            self.store.save_issue("production_coast", t, payload)
+        result = health.status(self.root, 1, 1200)
+        self.assertEqual(result["production_observer"]["coast"]["input_health"],
+                         {"tracked": 2, "untracked": 1, "issues_with_gap": {"kfar_late": 1}})
 
     def test_freshness_is_field_clock_and_revisions_do_not_inflate_coverage(self):
         now = 30000

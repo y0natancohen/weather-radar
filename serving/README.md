@@ -93,6 +93,14 @@ python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/hist
 
 The scheduled Coast client uses direct radar and gauge acquisition for the Phase 49 baseline. The production publisher applies the full-strength Phase 51 fit to active leads using auxiliary observations available at issue time. Quiet leads retain the baseline probability. The private snapshot records the model identity and the inputs used for the correction. [Client schedule](coast-client.cron) · [Phase 51 fit and evaluation](../research/51-coast-aux-replay/README.md)
 
+### Check forecast inputs
+
+Run `python serving/source_health.py status --root /data/sources --hours 24` in the collector environment. Check `current_poll_state` for failed polls, then `production_observer.coast.input_health` for the number of archived issues with each gap. The health report counts a gap once per issue. Older snapshots without input diagnostics count as untracked.
+
+The private Coast snapshot records the Kfar reading age, missing Coast minutes, missing auxiliary features by lead and fields with zero weights on every lead. A measured zero is valid. The publisher can use the trained missing-input policy when an expected reading is absent. A missing auxiliary cache keeps the existing Phase 49 fallback and records the reason. Never shift an observation to a newer slot. The public projection excludes all these diagnostics.
+
+The collector records deadlines and provider failures without advancing the last successful poll. A partial GFS response can supply good hours. Empty hours preserve prior revisions and the poll reports a failure. Missing capture files also fail the job after the other product has been checked. The cron pipelines use Bash pipefail to preserve errors through syslog. Install the updated schedules together with the matching application release. No changes take effect on the device from editing the checkout.
+
 ### Independently refreshed forecasts
 
 The phone requests `POST /api/forecast?version=2` with the existing Home or coordinate body. The response contains the grid and Tel Aviv Coast products. Each carries its issue, publication and target times, forecast rows and status. A single usable product returns HTTP 200. If both are unavailable, HTTP 503 includes both reasons. The original endpoint remains available for installed older pages. Legacy snapshot writers may omit publication time.

@@ -25,11 +25,19 @@ class RadarGPSTest(unittest.TestCase):
         pixels = np.column_stack((x.ravel() + meta["x0"], y.ravel() + meta["y0"]))
         X, p, motion = radar.extract(self.frames, pixels)
         self.assertEqual(X.shape, (pixels.shape[0], 4, len(radar.NAMES)))
+        # The archived GPS experiment uses the Phase 59 grid for its references.
+        # Only its Now lead is still the live forecast.
+        _, controls = radar.parameters()
         for j, lead in enumerate(published["leads"]):
             q = np.asarray(lead["wet_probability"])
             expected = np.concatenate(
                 [(1 - q)[..., None], q[..., None] * lead["wet_shares"]], axis=-1
             )
+            if j:
+                coeff, mix = controls[lead["minutes"]]
+                prior = radar.grid.live.compare.study.prior
+                wet = prior.growth_probability(X[:,j,radar.NAMES.index("growth")], coeff)
+                expected = np.column_stack([1-wet, wet[:,None]*mix])
             np.testing.assert_allclose(p[:, j], expected.reshape(-1, 5), rtol=0, atol=1e-14)
         coast = radar.grid.live.pixel(*radar.grid.live.COAST)
         self.assertEqual(coast, radar.PIXELS[0])

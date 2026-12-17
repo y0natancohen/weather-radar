@@ -16,7 +16,7 @@ function snapshot(time = issue) {
   const shares = matrix([0, 0, 0.25, 0.75]);
   shares[4][0] = [1, 0, 0, 0];
   return {
-    model: "tel_aviv_unified_v1", issue_time: time, scan_time: time - 600,
+    model: "tel_aviv_unified_v2", issue_time: time, scan_time: time - 600,
     grid: bounds, coast_cell: [0, 4],
     leads: [0, 15, 30, 60].map(minutes => {
       const wet = matrix(0.2);
@@ -27,7 +27,7 @@ function snapshot(time = issue) {
 }
 
 function setup(initial: unknown = snapshot()) {
-  const data = new Map<string, unknown>([["champion", initial]]);
+  const data = new Map<string, unknown>([["champion-v2", initial]]);
   const reads: string[] = [];
   const writes: string[] = [];
   const env = {PUBLISH_KEY: "test-only", ASSETS: {fetch: async () => new Response(null)}, FORECASTS: {
@@ -53,8 +53,8 @@ function setup(initial: unknown = snapshot()) {
 test("a single snapshot supplies both phone intensity and the matching station forecast", async () => {
   const {forecast, reads} = setup();
   const result = await (await forecast(station)).json();
-  expect(reads).toEqual(["champion"]);
-  expect(result.model).toBe("tel_aviv_unified_v1");
+  expect(reads).toEqual(["champion-v2"]);
+  expect(result.model).toBe("tel_aviv_unified_v2");
   expect(result.grid.model).toBe(result.model);
   expect(result.coast.model).toBe(result.model);
   expect(result.grid.issued_at).toBe(result.coast.issued_at);
@@ -71,6 +71,23 @@ test("a single snapshot supplies both phone intensity and the matching station f
       rain_threshold: future[i].rain_threshold, rain_signal: future[i].rain_signal
     });
     expect(future[i].rain_signal).toBe(i > 0);
+  }
+});
+
+test("the station and city retain distinct wet intensity distributions at each lead", async () => {
+  const data = snapshot();
+  for (const row of data.leads.slice(1)) {
+    const spatial = matrix([0, 1, 0, 0]);
+    spatial[4][0] = [0, 0, 1, 0];
+    row.wet_shares = spatial;
+  }
+  const {forecast, publish} = setup(null);
+  expect((await publish(data)).status).toBe(204);
+  const coast = await (await forecast(station)).json();
+  const regional = await (await forecast(city)).json();
+  for (const i of [1, 2, 3]) {
+    expect(coast.grid.forecasts[i].probabilities).toEqual([0.5, 0, 0, 0.5, 0]);
+    expect(regional.grid.forecasts[i].probabilities).toEqual([0.8, 0, 0.2, 0, 0]);
   }
 });
 
@@ -132,7 +149,7 @@ test("only the publisher can write the configured champion and observations requ
   revised.leads[0].wet_probability[0][0] = 0.7;
   expect((await publish(revised)).status).toBe(409);
   expect((await publish(snapshot(issue - 300))).status).toBe(409);
-  expect(writes).toEqual(["champion"]);
+  expect(writes).toEqual(["champion-v2"]);
 });
 
 test("invalid snapshots cannot replace or impersonate the active champion", async () => {
@@ -144,7 +161,7 @@ test("invalid snapshots cannot replace or impersonate the active champion", asyn
   expect(malformed.status).toBe(400);
   const first = good.leads[0];
   for (const patch of [
-    {model: "regional_phase59_smooth"}, {coast_cell: [1, 4]}, {coast_cell: [0, 5]}, {private: true},
+    {model: "tel_aviv_unified_v1"}, {model: "regional_phase64_horizons"}, {coast_cell: [1, 4]}, {coast_cell: [0, 5]}, {private: true},
     {grid: {...bounds, west: 32}}, {grid: {...bounds, image_size: 941}},
     {grid: {...bounds, width: 5}}, {grid: {...bounds, north: bounds.south}},
     {issue_time: issue + 1, scan_time: issue - 599}, {scan_time: issue}, snapshot(issue + 600),

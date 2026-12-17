@@ -1,6 +1,7 @@
 import unittest
 from copy import deepcopy
 
+from calibration import horizon_models
 from geometry import OVERLAY, radar_cell
 from predictor import CONFIG, ChampionPredictor, load_predictor, validate_snapshot
 
@@ -42,6 +43,7 @@ class PredictionTest(unittest.TestCase):
         self.assertIsInstance(load_predictor(), ChampionPredictor)
         for changes in (
             {"predictor": "unknown"},
+            {"predictor": "station_grid_v1"},
             {"grid": "different"},
             {"station": [464, 459]},
             {"model": ["a", "b"]},
@@ -65,10 +67,39 @@ class PredictionTest(unittest.TestCase):
         self.assertEqual(result["model"], CONFIG["model"])
         self.assertEqual(result["coast_cell"], [1, 1])
         self.assertEqual(grid, original)
-        for row, expected in zip(result["leads"], (0.4, 0.9, 0.7, 0.5)):
+        self.assertEqual(result["leads"][0], original["leads"][0])
+        cell = [0.1, 0.2, 0.3, 0.4]
+        station = horizon_models()
+        for row, expected in zip(result["leads"][1:], (0.9, 0.7, 0.5)):
             self.assertEqual(row["wet_probability"], [[0.1, 0.2], [0.3, expected]])
-            self.assertEqual(row["wet_shares"], [0.1, 0.2, 0.3, 0.4])
+            self.assertEqual(row["wet_shares"], [[cell, cell], [cell, station[row["minutes"]][1]]])
         validate_snapshot(result)
+
+    def test_spatial_intensities_preserve_station_distribution_and_all_neighbors(self):
+        grid, coast = inputs()
+        for row in grid["leads"]:
+            row["wet_shares"] = [
+                [[0, 0, 0, 1], [0, 0, 1, 0]],
+                [[0, 1, 0, 0], [1, 0, 0, 0]],
+            ]
+        original = deepcopy(grid)
+        result = load_predictor().predict(grid, coast, 1840)
+        self.assertEqual(grid, original)
+        self.assertEqual(result["leads"][0], grid["leads"][0])
+        for row in result["leads"][1:]:
+            expected = horizon_models()[row["minutes"]][1]
+            self.assertEqual(row["wet_shares"], [
+                [[0, 0, 0, 1], [0, 0, 1, 0]],
+                [[0, 1, 0, 0], expected],
+            ])
+        without_station = load_predictor().predict(grid, None, 1950)
+        self.assertEqual(without_station["leads"], original["leads"])
+
+    def test_old_grid_cannot_be_rebranded_as_new_champion(self):
+        grid, coast = inputs()
+        grid["model"] = "regional_phase59_smooth"
+        with self.assertRaisesRegex(ValueError, "Invalid grid revision"):
+            load_predictor().predict(grid, coast, 1840)
 
     def test_other_issues_never_supply_station_values(self):
         grid, _ = inputs()

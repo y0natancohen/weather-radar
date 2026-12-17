@@ -18,7 +18,7 @@ def build(directory, destination):
     issues = np.unique([r.issue for r in rows])
     if [(r.issue, r.lead) for r in rows] != [(t, h) for t in issues for h in LEADS]:
         raise ValueError("Incomplete or duplicate control forecasts")
-    thresholds = json.loads((ROOT / "serving/thresholds.json").read_bytes())
+    thresholds = json.loads((ROOT / "research/unified/thresholds-v1.json").read_bytes())
     if (thresholds["grid"]["model"], thresholds["coast"]["model"]) != (
         "regional_phase59_smooth",
         "coast_motion_25_v1",

@@ -32,6 +32,8 @@ jobs:
           uv run --locked python -m unittest discover -s research/45-forward60
           uv run --locked python -m unittest discover -s research/58-future
           uv run --locked python -m unittest discover -s research/62-radar-tracking
+          uv run --locked python -m unittest discover -s research/63-learned-radar
+          uv run --locked python -m unittest discover -s research/64-regional
           uv run --locked python -m unittest discover -s research/coast-transfer
           uv run --locked python -m unittest discover -s research/unified
           uv run --locked python -m unittest discover -s research/location
@@ -51,7 +53,7 @@ jobs:
       - name: Replay five-minute rainfall comparisons
         run: |
           uv run --locked python research/59-local/train.py
-          uv run --locked python research/coast-benchmark/release_thresholds.py research/coast-benchmark/decisions-20261217 --spatial | cmp - serving/thresholds.json
+          uv run --locked python research/64-regional/decision.py | cmp - serving/thresholds.json
           uv run --locked python research/57-now/fit.py
           uv run --locked python research/58-future/replay.py --check
           git diff --exit-code -- research/57-now/model.json

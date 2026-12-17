@@ -32,6 +32,8 @@ type Store = {
 type FetchBinding = {fetch(request: Request): Promise<Response>};
 type Env = OwnerEnv & {FORECASTS: Store; PUBLISH_KEY?: string; ASSETS: FetchBinding; WEATHER_BRIDGE_KEY?: string};
 
+// The previous KV value must remain intact for coordinated rollback.
+const forecastKey = "champion-v2";
 const cityCentre = {latitude: 32.08, longitude: 34.78};
 const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
 const json = (body: unknown, status = 200) =>
@@ -150,12 +152,12 @@ export default {
       catch { return json({error: "Invalid JSON"}, 400); }
       const now = Date.now() / 1000;
       if (!validSnapshot(data, now) || now - data.issue_time >= 1800) return json({error: "Invalid snapshot"}, 400);
-      const prior = await env.FORECASTS.get("champion", "json");
+      const prior = await env.FORECASTS.get(forecastKey, "json");
       if (validSnapshot(prior, now) && prior.issue_time >= data.issue_time) {
         if (JSON.stringify(prior) === JSON.stringify(data)) return new Response(null, {status: 204});
         return json({error: "Forecast already published"}, 409);
       }
-      await env.FORECASTS.put("champion", body);
+      await env.FORECASTS.put(forecastKey, body);
       return new Response(null, {status: 204});
     }
     if (path === "/_weather/connect") {
@@ -200,7 +202,7 @@ export default {
     if (!location) return json({error: {message: "Invalid forecast location."}}, 400);
     const now = Date.now() / 1000;
     let data: unknown;
-    try { data = await env.FORECASTS.get("champion", "json"); }
+    try { data = await env.FORECASTS.get(forecastKey, "json"); }
     catch (error) {
       console.error("Forecast read failed", error instanceof Error ? error.name : "unknown error");
       return outage("read_failed", now);

@@ -1,0 +1,274 @@
+{
+  "storms": 2,
+  "origins": {
+    "15": 2480,
+    "30": 2446,
+    "60": 2375
+  },
+  "scores": {
+    "dual": {
+      "mean_fss": 0.3543393894209408,
+      "leads": {
+        "15": {
+          "fss": 0.5762075965047109,
+          "central_csi": 0.23642291569632046,
+          "core_csi": 0.007450356975572367
+        },
+        "30": {
+          "fss": 0.35310071618600475,
+          "central_csi": 0.10863784103220724,
+          "core_csi": 0.005341246290801187
+        },
+        "60": {
+          "fss": 0.13370985557210668,
+          "central_csi": 0.0428078250863061,
+          "core_csi": 0.00030721966205837174
+        }
+      }
+    },
+    "combined": {
+      "mean_fss": 0.360554237788333,
+      "leads": {
+        "15": {
+          "fss": 0.49261737907141634,
+          "central_csi": 0.17577297755188478,
+          "core_csi": 0.014927661205327201
+        },
+        "30": {
+          "fss": 0.3141784149291046,
+          "central_csi": 0.08188976377952756,
+          "core_csi": 0.0047093451066961
+        },
+        "60": {
+          "fss": 0.2748669193644781,
+          "central_csi": 0.0991206270311604,
+          "core_csi": 0.0003076923076923077
+        }
+      }
+    },
+    "rank": {
+      "mean_fss": 0.4299414496950944,
+      "leads": {
+        "15": {
+          "fss": 0.5619565037679453,
+          "central_csi": 0.19176387416048074,
+          "core_csi": 0.007450356975572367
+        },
+        "30": {
+          "fss": 0.4054818217536159,
+          "central_csi": 0.10859158478206098,
+          "core_csi": 0.005341246290801187
+        },
+        "60": {
+          "fss": 0.3223860235637219,
+          "central_csi": 0.10629326119818601,
+          "core_csi": 0.00030721966205837174
+        }
+      }
+    },
+    "still": {
+      "mean_fss": 0.1785298654805242,
+      "leads": {
+        "15": {
+          "fss": 0.2703484208964034,
+          "central_csi": 0.0574543929544978,
+          "core_csi": 0.00017115960633290545
+        },
+        "30": {
+          "fss": 0.16371050214375052,
+          "central_csi": 0.03328931822920286,
+          "core_csi": 0.0032772746873652434
+        },
+        "60": {
+          "fss": 0.10153067340141872,
+          "central_csi": 0.021122921777050968,
+          "core_csi": 0.0006855184233076265
+        }
+      }
+    },
+    "smooth2": {
+      "mean_fss": 0.4207510619938802,
+      "leads": {
+        "15": {
+          "fss": 0.5524785802861691,
+          "central_csi": 0.21385838021251896,
+          "core_csi": 0.007450356975572367
+        },
+        "30": {
+          "fss": 0.3920285288997992,
+          "central_csi": 0.118688139573897,
+          "core_csi": 0.005341246290801187
+        },
+        "60": {
+          "fss": 0.31774607679567235,
+          "central_csi": 0.11589825119236884,
+          "core_csi": 0.00030721966205837174
+        }
+      }
+    },
+    "smooth5": {
+      "mean_fss": 0.3957590693857424,
+      "leads": {
+        "15": {
+          "fss": 0.5117687660099002,
+          "central_csi": 0.19175157690441533,
+          "core_csi": 0.007450356975572367
+        },
+        "30": {
+          "fss": 0.36148524017146805,
+          "central_csi": 0.1099675475197033,
+          "core_csi": 0.005341246290801187
+        },
+        "60": {
+          "fss": 0.314023201975859,
+          "central_csi": 0.12652735965999645,
+          "core_csi": 0.00030721966205837174
+        }
+      }
+    },
+    "smooth10": {
+      "mean_fss": 0.3630833873546416,
+      "leads": {
+        "15": {
+          "fss": 0.47547842384186834,
+          "central_csi": 0.16874371859296483,
+          "core_csi": 0.007450356975572367
+        },
+        "30": {
+          "fss": 0.3340730264412943,
+          "central_csi": 0.1024538078013491,
+          "core_csi": 0.005341246290801187
+        },
+        "60": {
+          "fss": 0.2796987117807621,
+          "central_csi": 0.11193875439685495,
+          "core_csi": 0.00030721966205837174
+        }
+      }
+    },
+    "single": {
+      "mean_fss": 0.3541405517064195,
+      "leads": {
+        "15": {
+          "fss": 0.5347604629033079,
+          "central_csi": 0.19631599684791173,
+          "core_csi": 0.007450356975572367
+        },
+        "30": {
+          "fss": 0.3590966357419647,
+          "central_csi": 0.10934150076569678,
+          "core_csi": 0.005341246290801187
+        },
+        "60": {
+          "fss": 0.16856455647398574,
+          "central_csi": 0.061576645786550054,
+          "core_csi": 0.00030721966205837174
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "combined": {
+      "gain": -0.006214848367392223,
+      "ci95": [
+        -0.011407187354732784,
+        0.03727847014445368
+      ],
+      "valid_fraction": 0.9008,
+      "worst_deletion": -0.011404246427438425
+    },
+    "rank": {
+      "gain": -0.07560206027415362,
+      "ci95": [
+        -0.07806655427064116,
+        -0.06019414866737954
+      ],
+      "valid_fraction": 0.9008,
+      "worst_deletion": -0.07803429477613066
+    },
+    "still": {
+      "gain": 0.17580952394041657,
+      "ci95": [
+        0.17179987104282016,
+        0.20237093203788956
+      ],
+      "valid_fraction": 0.9008,
+      "worst_deletion": 0.17180012732312872
+    },
+    "smooth2": {
+      "gain": -0.0664116725729394,
+      "ci95": [
+        -0.07051957541624626,
+        -0.04131867989323612
+      ],
+      "valid_fraction": 0.9008,
+      "worst_deletion": -0.07049649463172031
+    },
+    "smooth5": {
+      "gain": -0.04141967996480167,
+      "ci95": [
+        -0.050181342182140265,
+        0.015096620962130658
+      ],
+      "valid_fraction": 0.9008,
+      "worst_deletion": -0.0501794991273139
+    },
+    "smooth10": {
+      "gain": -0.008743997933700787,
+      "ci95": [
+        -0.030337141792011944,
+        0.2523954843378939
+      ],
+      "valid_fraction": 0.9008,
+      "worst_deletion": -0.030335408996879254
+    },
+    "single": {
+      "gain": 0.00019883771452128274,
+      "ci95": [
+        -0.007851100186673522,
+        0.07302378800711284
+      ],
+      "valid_fraction": 0.9008,
+      "worst_deletion": -0.007850818289578232
+    }
+  },
+  "failures": [
+    "insufficient observed storms",
+    "combined: insufficient mean FSS gain",
+    "combined: uncertain gain",
+    "combined: unstable under group deletion",
+    "combined: +60 fss undefined or degraded",
+    "combined: +60 central_csi undefined or degraded",
+    "rank: insufficient mean FSS gain",
+    "rank: uncertain gain",
+    "rank: unstable under group deletion",
+    "rank: +30 fss undefined or degraded",
+    "rank: +60 fss undefined or degraded",
+    "rank: +60 central_csi undefined or degraded",
+    "still: uncertain gain",
+    "smooth2: insufficient mean FSS gain",
+    "smooth2: uncertain gain",
+    "smooth2: unstable under group deletion",
+    "smooth2: +30 fss undefined or degraded",
+    "smooth2: +30 central_csi undefined or degraded",
+    "smooth2: +60 fss undefined or degraded",
+    "smooth2: +60 central_csi undefined or degraded",
+    "smooth5: insufficient mean FSS gain",
+    "smooth5: uncertain gain",
+    "smooth5: unstable under group deletion",
+    "smooth5: +60 fss undefined or degraded",
+    "smooth5: +60 central_csi undefined or degraded",
+    "smooth10: insufficient mean FSS gain",
+    "smooth10: uncertain gain",
+    "smooth10: unstable under group deletion",
+    "smooth10: +60 fss undefined or degraded",
+    "smooth10: +60 central_csi undefined or degraded",
+    "single: insufficient mean FSS gain",
+    "single: uncertain gain",
+    "single: unstable under group deletion",
+    "single: +60 fss undefined or degraded",
+    "single: +60 central_csi undefined or degraded"
+  ],
+  "primary": "dual",
+  "arms_sha256": "33ba20d7526680697ebf320ea9b86b1ff7c945150926172734fadf6781242f5d"
+}

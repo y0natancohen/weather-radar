@@ -24,6 +24,15 @@ def read_config(name):
 CONFIG = read_config("champion.json")
 POLICY = read_config("thresholds.json")
 LEADS = [0, 15, 30, 60]
+REGIONAL_WEIGHT_60 = 0.2642137976492278
+
+
+def blend60(coast, regional):
+    return (1 - REGIONAL_WEIGHT_60) * coast + REGIONAL_WEIGHT_60 * regional
+
+
+def wet60(coast, regional):
+    return 1 - blend60(1 - coast, 1 - regional)
 
 
 class ChampionPredictor(ABC):
@@ -183,10 +192,21 @@ class StationGridPredictor(ChampionPredictor):
         x, y = result["coast_cell"] = station_cell(result["grid"])
         result["leads"] = copy.deepcopy(result["leads"])
         for row, expert in zip(result["leads"][1:], coast["leads"]):
-            row["wet_probability"][y][x] = expert["wet_probability"]
+            wet = expert["wet_probability"]
             # Coast predicts occurrence only. Its approved intensity mix predates the regional refit.
             station = self.station_shares[row["minutes"]]
             shares = row["wet_shares"]
+            if row["minutes"] == 60:
+                regional = row["wet_probability"][y][x]
+                local = shares if distribution(shares) else shares[y][x]
+                # Mix class masses before conditioning on rain. The two experts differ in wet probability.
+                if station != local:
+                    masses = [blend60(wet * a, regional * b) for a, b in zip(station, local)]
+                    total = sum(masses)
+                    if total:
+                        station = [mass / total for mass in masses]
+                wet = wet60(wet, regional)
+            row["wet_probability"][y][x] = wet
             if shares != station:
                 if distribution(shares):
                     shares = [[shares for _ in line] for line in row["wet_probability"]]
@@ -212,7 +232,9 @@ def load_predictor(config=CONFIG):
             or not all(probability(t) for t in policy["thresholds"].values())
         ):
             raise ValueError("Threshold policy does not match configured expert")
-    if config["predictor"] == "station_grid_v2":
+    if config["predictor"] == "station_grid_v3":
+        if POLICY["coast"]["predictor"] != config["predictor"]:
+            raise ValueError("Coast thresholds do not match predictor")
         return StationGridPredictor(config)
     raise ValueError("Unknown champion implementation")
 

@@ -1,14 +1,14 @@
 # Tel Aviv rain research roadmap
 
-The December 17 production baseline uses smoothed Phase 59 for Now, radar projections for regional future leads and motion-aware Coast probabilities for station future leads. The merged [single predictor](serving/UNIFIED.md) combines these internal experts. Merge and production activation are separate. Compare future work against both existing forecasts on identical rows using complete five-minute labels. Evaluation and champion changes need explicit approval.
+The December 17 production baseline uses smoothed Phase 59 for Now, radar projections for regional future leads and motion-aware Coast probabilities at +15 and +30 and the [Phase 65 blend](research/65-coast60/README.md) at matched Coast +60. The merged [single predictor](serving/UNIFIED.md) combines these internal experts. Merge and production activation are separate. Compare future work against both existing forecasts on identical rows using complete five-minute labels. Evaluation and champion changes need explicit approval.
 
 See the dedicated [research TODO](RESEARCH_TODO.md) and [location experiment plan](research/location/PLAN.md).
 
 The [location-aware study](research/location/RESULTS.md) improved retrospective Coast Brier but missed more wet windows at the training cutoffs. The remaining gaps include missed Now and +15 rain and limited wet and dry verification beyond Coast. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
 
-The [receipt-time calibration](research/location/CALIBRATION.md) favored the current Coast reference over the standalone and joint models on later storms. Next, [train the standalone GPS predictor](RESEARCH_TODO.md) with measured source delays and outages. Compare a dedicated +60 predictor against a shared model and use the recalibrated incumbent as a control.
+The [receipt-time calibration](research/location/CALIBRATION.md) favored the current Coast reference over the standalone and joint models on later storms. Next, [train the standalone GPS predictor](RESEARCH_TODO.md) with measured source delays and outages. Use the matched Phase 65 +60 baseline in future comparisons. Investigate onset misses separately from continuing rain.
 
-**Regional rain.** [Phase 64](research/64-regional/README.md) selected a refit at +15, combined tracking at +30 and dual-flow neural coverage at +60. Use this regional baseline alongside the unchanged Now and matched Coast experts. Pooled Brier and F1 improved, but precision fell at each lead and receipt-only F1 fell at +15 and +60. Next compare wet-to-wet continuity, clearing and false alarms across sites with complete dry readings.
+**Regional rain.** [Phase 64](research/64-regional/README.md) selected a refit at +15, combined tracking at +30 and dual-flow neural coverage at +60. Use this regional baseline for unmatched cells and as the regional component of matched Coast +60. Pooled Brier and F1 improved, but precision fell at each lead and receipt-only F1 fell at +15 and +60. Next compare wet-to-wet continuity, clearing and false alarms across sites with complete dry readings.
 
 **Learned tracking.** [Phase 63](research/63-learned-radar/README.md) found a dual-flow network improved December mean FSS and lost to rank LK in March. Compare the two on unseen storms. Measure predicted echo area separately from location. Keep the independent tracker champion.
 

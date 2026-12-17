@@ -9,6 +9,8 @@ import policies from "../thresholds.json";
 function decision(product: keyof typeof policies, lead: number, wet: number) {
   const policy = policies[product];
   if (policy.model !== champion[product]) throw new Error("Threshold policy mismatch");
+  if (product === "coast" && policies.coast.predictor !== champion.predictor)
+    throw new Error("Coast thresholds do not match predictor");
   const thresholds: Record<string, number> = policy.thresholds;
   const threshold = thresholds[String(lead)];
   if (!Number.isFinite(threshold)) throw new Error("Unknown decision horizon");
@@ -33,7 +35,7 @@ type FetchBinding = {fetch(request: Request): Promise<Response>};
 type Env = OwnerEnv & {FORECASTS: Store; PUBLISH_KEY?: string; ASSETS: FetchBinding; WEATHER_BRIDGE_KEY?: string};
 
 // The previous KV value must remain intact for coordinated rollback.
-const forecastKey = "champion-v2";
+const forecastKey = "champion-v3";
 const cityCentre = {latitude: 32.08, longitude: 34.78};
 const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
 const json = (body: unknown, status = 200) =>

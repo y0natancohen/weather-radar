@@ -16,7 +16,7 @@ class DecisionTest(unittest.TestCase):
             old["grid"]["thresholds"]["0"], policy["grid"]["thresholds"]["0"]
         )
         self.assertEqual(
-            policy, json.loads((decision.ROOT / "serving/thresholds.json").read_bytes())
+            policy, json.loads((decision.ROOT / "research/unified/thresholds-v2.json").read_bytes())
         )
         self.assertEqual(
             evidence, json.loads((decision.HERE / "decision.json").read_bytes())

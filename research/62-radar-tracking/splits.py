@@ -30,11 +30,11 @@ def events(index, gap=None):
     return result
 
 
-def split(data, gap=None):
+def split(data, gap=None, *, blocks=BLOCKS):
     index = {r["t"]: dict(r, key=k) for k, r in data.items() if "error" not in r}
     storms = events(index, gap)
     splits, report = {}, {}
-    for block, (begin, end) in BLOCKS.items():
+    for block, (begin, end) in blocks.items():
         lo, hi = [minute(k + "0000") for k in (begin, end)]
         times = [t for t in sorted(index) if lo <= t < hi]
         keys = [

@@ -1,6 +1,6 @@
 # Phase 62 · Radar motion and forecast transfer
 
-[Results](RESULTS.md) · [Radar protocol](PROTOCOL.md) · [Flow and landmarks](VECTORS.md) · [Nine points](LATTICE.md) · [Transitions](TIMING.md) · [Rain transfer](TRANSFER.md)
+[Standalone benchmark and champion](TRACKING.md) · [Results](RESULTS.md) · [Radar protocol](PROTOCOL.md) · [Flow and landmarks](VECTORS.md) · [Nine points](LATTICE.md) · [Transitions](TIMING.md) · [Rain transfer](TRANSFER.md)
 
 This worktree contains an offline retrospective experiment. The radar study reads four consecutive five-minute images ending at scan S. The latest image is ten minutes old at nominal issue time. Issue +15, +30 and +60 therefore verify at S+25, +40 and +70. A surface rain label enters only the transfer stage. No process talks to a provider, edits a serving artifact or schedules a job.
 

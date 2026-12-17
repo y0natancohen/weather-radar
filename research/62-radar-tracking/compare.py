@@ -86,8 +86,14 @@ def _validate(stats):
 def summarize(stats):
     """Pool by zone before applying fixed geographic weights. Undefined scores stay null."""
     _validate(stats)
-    n = len(stats)
-    sums = stats.sum(axis=0, dtype=np.float64)
+    return summarize_totals(stats.sum(axis=0, dtype=np.float64), len(stats))
+
+
+def summarize_totals(sums, n):
+    if n <= 0 or sums.shape != (SIZE,) or not np.isfinite(sums).all():
+        raise ValueError(
+            "Expected finite pooled statistics and a positive origin count"
+        )
     overlaps = sums[OVERLAP].reshape(3, 2, 9)
     losses = sums[LOSS].reshape(2, 3)
     reliability = sums[BINS].reshape(2, N_BINS, 3)
@@ -129,13 +135,17 @@ def summarize(stats):
     )
 
 
+def fss_terms(stats):
+    rows = stats[..., OVERLAP].reshape(*stats.shape[:-1], 3, 2, 9)[..., 0, :, :]
+    return np.stack((rows[..., 6] - rows[..., 5], rows[..., 6]), axis=-1)
+
+
 def _terms(stats):
     """n × metric × zone × (numerator, denominator), additive before weighting."""
     rows = stats[:, OVERLAP].reshape(-1, 3, 2, 9)[:, 0]
     losses = stats[:, LOSS].reshape(-1, 2, 3)
     terms = np.empty((len(stats), 3, 2, 2))
-    terms[:, 0, :, 0] = rows[:, :, 6] - rows[:, :, 5]
-    terms[:, 0, :, 1] = rows[:, :, 6]
+    terms[:, 0] = fss_terms(stats)
     terms[:, 1, :, 0] = rows[:, :, 0]
     terms[:, 1, :, 1] = rows[:, :, :3].sum(axis=-1)
     terms[:, 2, :, 0] = losses[:, :, :2].sum(axis=-1)

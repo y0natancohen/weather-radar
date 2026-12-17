@@ -103,7 +103,7 @@ At 15 minutes LK had speed MAE 1.59 m/s, speed bias +0.23 m/s and p90 error 4.20
 
 Retain mask LK for direction. The synthetic translation gains for rank LK did not hold consistently on independent storm blocks. No interval and coverage result passed all confidence conditions, even before requiring independent human landmarks. Use the full spatial scorecard for field comparisons through 70 minutes.
 
-Run from the repository root after the inventory and split scripts have generated the private radar cache. Each invocation updates its own entries in [vectors.json](vectors.json). Run serially to preserve all entries. The script saves individual tracks, forecasts and blind sheets under the ignored `.radar-week/62/vectors/` folder.
+Run from the repository root after the [archive, inventory and split steps](README.md#reproduce). Run the commands serially. Each invocation updates its own entries in `.radar-week/62/results/vectors.json`. Compare that file with the [published scorecard](vectors.json). The script saves tracks, forecasts and blind sheets under `.radar-week/62/vectors/`.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -111,6 +111,11 @@ script=research/62-radar-tracking/vectors.py
 uv run --locked python -m unittest discover -s research/62-radar-tracking -p test_vectors.py
 uv run --locked python "$script" synthetic development selection
 uv run --locked python "$script" development selection --dense --arms lk rank smooth
+```
+
+Before confirmation, complete the [selection replay and report](README.md#reproduce) through `report.py selection`. The report creates the required private lock at `.radar-week/62/results/freeze.json`.
+
+```sh
 uv run --locked python "$script" confirmation --arms still lk rank guard
 uv run --locked python "$script" confirmation --dense --arms lk rank guard
 ```

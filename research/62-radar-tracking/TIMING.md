@@ -30,4 +30,4 @@ At +60, spread avoided 55 false arrivals and missed 34 additional observed arriv
 
 At the longest cutoff the observations contained 1,329 isolated arrival spikes across 1,055 point paths. Among 18,464 right-censored arrival paths, 122 changed only at the end without confirmation. The two-scan definition excludes brief echoes. This test cannot judge surface rainfall.
 
-[All methods and counts](timing.json) include matched and unmatched cases, complete origins, censoring and common matches. Rebuild after the replay using `uv run --locked python research/62-radar-tracking/timing.py development selection confirmation`.
+[All methods and counts](timing.json) include matched and unmatched cases, complete origins, censoring and common matches. Follow the [replay and report steps](README.md#reproduce) through `report.py confirmation`. Run `uv run --locked python research/62-radar-tracking/timing.py development selection confirmation` to write `.radar-week/62/results/timing.json`.

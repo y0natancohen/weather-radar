@@ -52,11 +52,7 @@ jobs:
         run: uv run --locked python serving/public/asset_routing_test.py
       - name: Replay five-minute rainfall comparisons
         run: |
-          # L-BFGS termination varies across runner CPUs. Pin this replay to
-          # the x86-64-v2 baseline while preserving the frozen coefficient check.
-          OPENBLAS_CORETYPE=Nehalem OPENBLAS_NUM_THREADS=4 \
-            NPY_DISABLE_CPU_FEATURES=X86_V3,X86_V4,AVX512_ICL,AVX512_SPR \
-            uv run --locked python research/59-local/train.py
+          uv run --locked python research/59-local/train.py
           uv run --locked python research/64-regional/decision.py | cmp - serving/thresholds.json
           uv run --locked python research/57-now/fit.py
           uv run --locked python research/58-future/replay.py --check

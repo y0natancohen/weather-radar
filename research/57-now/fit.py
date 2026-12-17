@@ -49,7 +49,7 @@ def sample():
     return growth, rank, persistence, y, w, train
 
 
-def fit(x, y, w):
+def fit(x, y, w, *, ftol=1e-12):
     def loss(flat):
         b = flat.reshape(x.shape[1], 5)
         logp = log_softmax(x @ b, axis=1)
@@ -59,7 +59,7 @@ def fit(x, y, w):
         gradient = x.T @ (w[:, None]*(np.exp(logp)-y)) + penalty
         return value, gradient.ravel()
     result = minimize(loss, np.zeros(x.shape[1]*5), jac=True, method="L-BFGS-B",
-                      options={"maxiter": 1000, "ftol": 1e-12})
+                      options={"maxiter": 1000, "ftol": ftol})
     if not result.success:
         raise RuntimeError(result.message)
     return result.x.reshape(-1, 5)

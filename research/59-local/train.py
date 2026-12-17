@@ -96,7 +96,9 @@ if __name__ == "__main__":
         raise ValueError("Selected features differ from the serving model")
     refit = train | validation
     design = np.column_stack([x, np.sqrt(local[:, columns])])
-    beta = fit(design[refit], np.eye(5)[y[refit]], w[refit]/penalty)
+    # The default loss tolerance can stop before the low-magnitude
+    # coefficients converge across BLAS implementations.
+    beta = fit(design[refit], np.eye(5)[y[refit]], w[refit]/penalty, ftol=1e-14)
     np.testing.assert_allclose(beta, coefficients(), atol=1e-5, rtol=1e-4)
     score(x[test], local[test], y[test], w[test], coefficients())
     score(*recent(), coefficients())

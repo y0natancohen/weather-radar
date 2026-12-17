@@ -192,8 +192,7 @@ def sensitivity(data, tracks, j, primary):
     }
 
 
-def evaluate(args):
-    args.panel = args.output / "panel.npz"
+def verified_inputs(args):
     ref = json.loads((REF / "transfer.json").read_bytes())
     if t.checksum(args.panel) != ref["panel"] or any(
         t.checksum(args.evidence / k) != v for k, v in ref["phase61"].items()
@@ -204,6 +203,13 @@ def evaluate(args):
         raise ValueError("Unregistered radar selection")
     data = t.inputs(args)
     tracks = predictors(args, data["stamps"], ref, selection)
+    return data, tracks, selection
+
+
+def evaluate(args):
+    args.panel = args.output / "panel.npz"
+    data, tracks, selection = verified_inputs(args)
+    ref = json.loads((REF / "transfer.json").read_bytes())
     print("Matched controls and projections", list(tracks), flush=True)
     report = {
         "target_id": t.TARGET,

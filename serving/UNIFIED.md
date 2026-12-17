@@ -2,6 +2,12 @@
 
 The phone needs one forecast for the requested point. The former API read two independent snapshots. The phone rendered only the regional one. The station has no Now or intensity model and lies about 3.2 km from the guest default. Use one location-aware predictor that accepts expert outputs internally. An HTTP request must never select a model.
 
+## Regional release
+
+The `tel_aviv_unified_v2` champion uses `station_grid_v2` and the [regional Phase 64 fit](../research/64-regional/README.md). Keep Coast occurrence and its previous intensity mix at the matched pixel. Other pixels and any unmatched issue use the regional fit. Keep Phase 59 for Now everywhere.
+
+The Worker reads and writes `champion-v2`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-v4`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
+
 ## Implementation plan
 
 Follow the rows in order. Each row depends on the preceding contract. Complexity uses a 1–10 scale.

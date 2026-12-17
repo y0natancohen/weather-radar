@@ -10,6 +10,8 @@ if sys.version_info < (3, 12):
     raise unittest.SkipTest("Radar grid generation uses the Python 3.12 research environment")
 
 import grid
+import predictor
+import source_health
 
 
 class GridTest(unittest.TestCase):
@@ -21,12 +23,15 @@ class GridTest(unittest.TestCase):
         self.frames = [grid.live.image_fields(path) for path in paths]
 
     def test_wet_snapshot_uses_each_projection_and_calibration(self):
-        result = grid.build_grid(self.slot, self.frames)
+        issue = int(self.slot.timestamp())
+        with patch.object(grid.time, "time", return_value=issue + 7):
+            result = grid.build_grid(self.slot, self.frames)
+        self.assertEqual(result["generated_at"], issue + 7)
+        self.assertEqual(result["issue_time"], issue)
+        predictor.check_grid(dict(result, published_at=issue+8), predictor.CONFIG["grid"])
         geometry = result["grid"]
-        col,row = grid.live.pixel(*grid.live.COAST)
-        xy = row-geometry["y0"], col-geometry["x0"]
+        self.assertEqual((geometry["width"], geometry["height"]), (62, 62))
         now, lead15, lead30, lead60 = result["leads"]
-        import champion
         self.assertEqual(now["target_time"], result["issue_time"])
         fields = grid.live.features(self.frames, (2,))
         coverage, rank, persistence = (fields[key][0, 2:-2, 2:-2].astype(float)
@@ -43,25 +48,46 @@ class GridTest(unittest.TestCase):
                              + grid.np.sqrt(local[1][..., None])*previous)
         probabilities = scores / scores.sum(axis=-1, keepdims=True)
         wet = grid.np.asarray(now["wet_probability"])
-        self.assertEqual(result["model"], "regional_phase59_smooth")
+        self.assertEqual(result["model"], "regional_phase64_horizons")
         from scipy.ndimage import gaussian_filter
         expected = gaussian_filter(1-probabilities[..., 0], 1, mode="mirror", radius=12)
         grid.np.testing.assert_allclose(wet, expected, atol=1e-12, rtol=0)
         shares = probabilities[..., 1:] / probabilities[..., 1:].sum(axis=-1, keepdims=True)
         grid.np.testing.assert_allclose(now["wet_shares"], shares, atol=1e-12, rtol=0)
         self.assertGreater(grid.np.max(abs(wet - (1-probabilities[..., 0]))), .001)
-        ref = champion.predict(champion.load_model(), grid.live.radar_values(self.frames, {"coast":grid.live.COAST})["coast"][0])
-        q = lead15["wet_probability"][xy[0]][xy[1]]
-        actual = [1-q] + [q*s for s in lead15["wet_shares"]]
-        grid.np.testing.assert_allclose(actual, ref["probabilities"], atol=1e-14)
-        archive = json.loads((grid.ROOT/"research/32-maximum/model.json").read_bytes())
-        for h, lead in [(30, lead30), (60, lead60)]:
-            field = grid.live.features(self.frames, ((10+h)//5,))["combined"][0]
-            v = grid.live.compare.study.prior.growth_probability(float(field[xy[0]+2, xy[1]+2]),archive["growth_coefficients"][str(h)])
-            self.assertAlmostEqual(lead["wet_probability"][xy[0]][xy[1]], v)
+        from scipy.special import softmax
+        features = grid.regional.design(self.frames, grid.live.features(self.frames, (2, 5, 8, 14)))
+        fit = json.loads((grid.ROOT/"serving/regional.json").read_bytes())
+        for h, lead in [(15, lead15), (30, lead30), (60, lead60)]:
+            expected = softmax(features[h] @ fit["coefficients"][str(h)], axis=-1)
+            q = grid.np.array(lead["wet_probability"])
+            shares = grid.np.array(lead["wet_shares"])
+            self.assertEqual(q.shape, (62, 62))
+            self.assertEqual(shares.shape, (62, 62, 4))
+            grid.np.testing.assert_allclose(1-q, expected[..., 0], atol=1e-14)
+            grid.np.testing.assert_allclose(q[..., None]*shares, expected[..., 1:], atol=1e-14)
+            self.assertEqual(lead["minutes"], h)
             self.assertEqual(lead["target_time"], int(self.slot.timestamp())+h*60)
-            self.assertTrue(lead["experimental"])
-            self.assertAlmostEqual(sum(lead["wet_shares"]),1)
+            self.assertEqual(lead["experimental"], h != 15)
+            grid.np.testing.assert_allclose(shares.sum(axis=-1), 1)
+
+    def test_same_timestamp_cannot_relabel_an_older_model(self):
+        slot = self.slot
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"grid.json"
+            previous = {"issue_time": int(slot.timestamp()), "model": "regional_phase59_smooth"}
+            grid.write_snapshot(path, previous)
+            with patch.object(grid, "datetime") as clock:
+                clock.now.return_value = slot
+                with self.assertRaisesRegex(ValueError, "^Grid already issued by another revision$"):
+                    grid.refresh(path)
+                self.assertEqual(json.loads(path.read_bytes()), previous)
+                path.unlink()
+                store = grid.SourceStore(path.parent / "cache")
+                store.save_issue("grid", int(slot.timestamp()), previous)
+                with self.assertRaisesRegex(ValueError, "another revision"):
+                    grid.refresh(path, store.root)
+                self.assertFalse(path.exists())
 
     def test_strength_changes_both_occurrence_and_intensity_at_equal_coverage(self):
         wet, shares = grid.nowcast.predict(grid.np.array([.9998476]*3),
@@ -135,8 +161,16 @@ class GridTest(unittest.TestCase):
                 self.assertEqual(result["published_at"], issue + 7)
                 self.assertEqual(result["inputs"]["as_of"], issue)
                 self.assertEqual(len(result["inputs"]["radar"]), 4)
+                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-v4")
+                self.assertEqual(store.get_issue("grid", issue), result)
+                with source_health.readonly(store.dbpath) as db:
+                    health = source_health.window_report(db, issue, issue+8)["products"]["grid"]
+                self.assertEqual(health["published_receipt_eligible"], 1)
+                self.assertEqual(health["publication_lag_p50_seconds"], 7)
+                self.assertEqual(health["unaccounted"], 0)
                 path.unlink()
-                self.assertEqual(grid.refresh(path, store.root), issue)
+                with patch.object(grid.live, "cached_frames", side_effect=AssertionError("recomputed")):
+                    self.assertEqual(grid.refresh(path, store.root), issue)
                 self.assertEqual(json.loads(path.read_bytes()), result)
 
 

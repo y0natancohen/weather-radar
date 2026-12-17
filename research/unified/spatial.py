@@ -119,10 +119,10 @@ def regional(directory, issues, controls):
             for row in csv.DictReader(stream)
         }
 
-    def cell(site, bounds):
+    def cell(site):
         left, top = grid.live.pixel(*site)
-        x, y = left - bounds["x0"], top - bounds["y0"]
-        if not (0 <= x < bounds["width"] and 0 <= y < bounds["height"]):
+        x, y = left-grid.live.CENTER[0]+33, top-grid.live.CENTER[1]+33
+        if not (2 <= x < 64 and 2 <= y < 64):
             raise ValueError("Station outside forecast grid")
         return x, y
 
@@ -133,17 +133,19 @@ def regional(directory, issues, controls):
         if experiment.stamp(packet["issue_utc"]) != t or len(packet["radar"]) != 4:
             raise ValueError("Invalid issue or radar history")
         frames = [grid.live.image_fields(bench.verified(p)) for p in packet["radar"]]
-        snapshot = grid.build_grid(datetime.fromtimestamp(t, UTC), frames)
-        x, y = cell((LAT, LON), snapshot["grid"])
-        cx, cy = cell(grid.live.COAST, snapshot["grid"])
-        for lead in snapshot["leads"][1:]:
-            key = t, lead["minutes"]
-            wet = lead["wet_probability"]
+        # The archived controls and blends refer to the pre-Phase 64 calibration.
+        fields = grid.live.features(frames, (5, 8, 14))["combined"]
+        x, y = cell((LAT, LON))
+        cx, cy = cell(grid.live.COAST)
+        for h, field in zip(LEADS, fields, strict=True):
+            key = t, h
+            coeff, shares = experiment.horizon_models()[h]
+            wet = grid.live.compare.study.prior.growth_probability(field.astype(float), coeff)
             if not math.isclose(
                 wet[cy][cx], controls[key]["grid"], rel_tol=0, abs_tol=1e-6
             ):
                 raise ValueError("Coast projection mismatch")
-            predictions[key] = wet[y][x], lead["wet_shares"]
+            predictions[key] = float(wet[y][x]), shares
     return predictions
 
 

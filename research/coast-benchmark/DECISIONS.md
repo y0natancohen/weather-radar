@@ -46,7 +46,11 @@ The deployed Phase 51 Coast archive starts December 12 after the model switch. T
 
 False positives and misses count five-minute windows at the fitted threshold. The Coast thresholds lost F1 on every lead. The grid uses a different model and improved F1 on this split, with many false positives at future leads. Publish the refit as part of the same approved release.
 
-## Release
+## Horizon-specific release
+
+Run `uv run --locked python research/64-regional/decision.py | cmp - serving/thresholds.json`. This replays the spatial Now and Coast policies and fits the regional future cutoffs from [Phase 64](../64-regional/README.md). Historical replays read the [v1 policy](../unified/thresholds-v1.json).
+
+## Historical release
 
 Run the following after archiving the selected Coast and grid reports and their inputs under the capture directory. Use a new directory for a new decision. Compare the generated file in CI. The grid archive supplies the unchanged future leads. Phase 59 replaces the old Now forecast, so its threshold uses predictions on the historical out-of-training split with the original sampling weights and the separate recent archive with unit weights. Keep the model IDs in the publisher, reader and decision table synchronized.
 

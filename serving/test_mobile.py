@@ -14,7 +14,7 @@ import mobile
 
 COAST = (32.058, 34.7588)
 NEIGHBOR = (32.058, 34.755)
-MODEL = "tel_aviv_unified_v1"
+MODEL = "tel_aviv_unified_v2"
 
 
 def snapshot(issue):
@@ -42,16 +42,19 @@ class MobileForecastTest(unittest.TestCase):
         self.assertEqual(rows[0]["probabilities"][0], .7)
 
     def test_cell_specific_intensity(self):
-        self.grid["leads"][0]["wet_shares"] = [[[1,0,0,0], [0,1,0,0]], [[0,0,1,0], [0,0,0,1]]]
+        for row in self.grid["leads"]:
+            row["wet_shares"] = [[[1,0,0,0], [0,1,0,0]], [[0,0,1,0], [0,0,0,1]]]
         result = mobile.forecast(self.grid, COAST, "home", self.issue)
-        self.assertEqual(result["forecasts"][0]["probabilities"], [.7,0,0,0,.3])
+        for row, wet in zip(result["forecasts"], (.3, .1, .2, .4)):
+            self.assertEqual(row["probabilities"], [1-wet, 0, 0, 0, wet])
 
     def test_fused_cell_switches_only_future_decisions_and_expires_at_15_minutes(self):
         self.grid["coast_cell"] = [1, 1]
         here = mobile.forecast(self.grid, COAST, "home", self.issue)["forecasts"]
         nearby = mobile.forecast(self.grid, NEIGHBOR, "current", self.issue)["forecasts"]
         self.assertEqual([r["rain_signal"] for r in here], [True, False, False, True])
-        self.assertEqual([r["rain_signal"] for r in nearby], [True] * 4)
+        self.assertEqual([r["rain_signal"] for r in nearby],
+                         [.3 >= mobile.POLICY["grid"]["thresholds"][str(h)] for h in (0, 15, 30, 60)])
         for row, other in zip(here, nearby):
             lead = str(row["lead_minutes"])
             policy = "grid" if lead == "0" else "coast"
@@ -166,7 +169,8 @@ class MobileForecastTest(unittest.TestCase):
         self.start_forecast_server()
         self.publish(coast_cell=[1, 1])
         self.assertEqual(self.post()[0], 200)
-        for fields in [dict(model="regional_phase59_smooth"), dict(coast_cell=[0, 0]),
+        for fields in [dict(model="tel_aviv_unified_v1"), dict(model="regional_phase64_horizons"),
+                       dict(coast_cell=[0, 0]),
                        dict(published_at=self.issue + 120)]:
             with self.subTest(fields=fields), patch.object(mobile.time, "time", return_value=self.issue + 60):
                 self.publish(**fields)

@@ -63,7 +63,8 @@ def parameters():
     )
     require_target(fit)
     grid.nowcast.coefficients()
-    return fit, grid.horizon_models()
+    from calibration import horizon_models
+    return fit, horizon_models()
 
 
 def refitted(growth, rank, persistence, local):

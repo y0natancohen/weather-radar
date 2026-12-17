@@ -74,11 +74,11 @@ def archive(directory, name, leads):
         data = json.load(stream)
     if evaluate(data, leads, 0) != report["decisions"]:
         raise ValueError("Decision replay differs")
-    policy = json.loads((ROOT / "serving/thresholds.json").read_bytes())[name]
+    policy = json.loads((R / "unified/thresholds-v1.json").read_bytes())[name]
     for h in LEADS:
         cutoff = report["decisions"]["leads"][str(h)]["release_threshold"]
         if policy["thresholds"][str(h)] != cutoff:
-            raise ValueError("Serving threshold differs from the comparison release")
+            raise ValueError("Archived threshold differs from the comparison release")
     if name == "coast" and data["benchmark_sha256"] != report["candidate_sha256"]:
         raise ValueError("Unmatched Coast submission")
     return data
@@ -271,7 +271,7 @@ def diagnostics(rows, readings, diff):
 
 def panel(rows, readings, split=None):
     models = horizon_models()
-    policies = json.loads((ROOT / "serving/thresholds.json").read_bytes())
+    policies = json.loads((R / "unified/thresholds-v1.json").read_bytes())
     active = [r for r in rows if split is None or r.issue >= split]
     names = list(active[0].probabilities)
     if active[0].phase43 is not None:
@@ -359,7 +359,7 @@ def run(directory):
             "coast_archive": checksum(COAST / "coast.json.gz"),
             "coefficients_15": checksum(R / "37-transitions/lock.json"),
             "coefficients_30_60": checksum(R / "32-maximum/model.json"),
-            "release_cutoffs": checksum(ROOT / "serving/thresholds.json"),
+            "release_cutoffs": checksum(R / "unified/thresholds-v1.json"),
         },
         "benchmark": CONTENT_SHA256,
         "split": datetime.fromtimestamp(split, UTC).isoformat(),

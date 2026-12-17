@@ -33,6 +33,16 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(result["leads"][1]["wet_probability"][1][1], 0.9)
         self.assertEqual(result["coast_cell"], [1, 1])
 
+    def test_migration_requires_a_separate_staging_directory(self):
+        old = dict(build(self.root, 1850), model="tel_aviv_unified_v1")
+        self.save("champion", old)
+        grid, coast = inputs(2100)
+        self.save("grid", grid)
+        self.save("coast", coast)
+        with self.assertRaisesRegex(ValueError, "Invalid grid revision"):
+            build(self.root, 2150)
+        self.assertEqual(json.loads((self.root / "champion.json").read_bytes()), old)
+
     def test_bad_challenger_cannot_overwrite_complete_issue(self):
         first = build(self.root, 1850)
         grid, coast = inputs(2100)

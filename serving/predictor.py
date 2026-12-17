@@ -6,6 +6,7 @@ import math
 from abc import ABC, abstractmethod
 from pathlib import Path
 
+from calibration import horizon_models
 from geometry import OVERLAY, radar_cell
 
 
@@ -161,6 +162,7 @@ def station_input(coast, now):
 class StationGridPredictor(ChampionPredictor):
     def __init__(self, config):
         self.config = config.copy()
+        self.station_shares = {h: fit[1] for h, fit in horizon_models().items()}
 
     def predict(self, grid, coast, now):
         check_grid(grid, self.config["grid"])
@@ -179,10 +181,17 @@ class StationGridPredictor(ChampionPredictor):
     def apply_station(self, result, coast):
         check_station(coast, self.config["coast"])
         x, y = result["coast_cell"] = station_cell(result["grid"])
-        # The station expert predicts occurrence. Keep the local conditional wet intensities.
         result["leads"] = copy.deepcopy(result["leads"])
         for row, expert in zip(result["leads"][1:], coast["leads"]):
             row["wet_probability"][y][x] = expert["wet_probability"]
+            # Coast predicts occurrence only. Its approved intensity mix predates the regional refit.
+            station = self.station_shares[row["minutes"]]
+            shares = row["wet_shares"]
+            if shares != station:
+                if distribution(shares):
+                    shares = [[shares for _ in line] for line in row["wet_probability"]]
+                    row["wet_shares"] = shares
+                shares[y][x] = station.copy()
 
 
 def load_predictor(config=CONFIG):
@@ -203,7 +212,7 @@ def load_predictor(config=CONFIG):
             or not all(probability(t) for t in policy["thresholds"].values())
         ):
             raise ValueError("Threshold policy does not match configured expert")
-    if config["predictor"] == "station_grid_v1":
+    if config["predictor"] == "station_grid_v2":
         return StationGridPredictor(config)
     raise ValueError("Unknown champion implementation")
 

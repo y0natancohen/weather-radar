@@ -1,5 +1,14 @@
+import gzip
+import io
+import json
+import sqlite3
 import unittest
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
+import export_native
 import numpy as np
 import receipt_calibration as cal
 import replay_scans
@@ -7,6 +16,48 @@ import weather_gps
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_ledger_export_uses_host_gzip_and_respects_cutoff(self):
+        with TemporaryDirectory() as home:
+            path = (
+                Path(home)
+                / ".local/share/weather-radar-mobile/data/sources/sources.sqlite3"
+            )
+            path.parent.mkdir(parents=True)
+            with closing(sqlite3.connect(path)) as db, db:
+                db.execute(
+                    "CREATE TABLE revision(id INTEGER PRIMARY KEY, source, key, observed, received, value)"
+                )
+                db.executemany(
+                    "INSERT INTO revision VALUES(?,?,?,?,?,?)",
+                    [
+                        (2, "coast_minute", "299", 1797486900, 1797488100, "0.1"),
+                        (1, "coast_minute", "299", 1797486900, 1797488100, "0.0"),
+                        (3, "coast_minute", "299", 1797486900, 1797488101, "0.5"),
+                        (4, "other", "private", 1797486900, 1797488100, "1"),
+                    ],
+                )
+            output = io.BytesIO()
+            with (
+                patch.object(Path, "home", return_value=Path(home)),
+                patch.object(export_native.sys, "stdout") as stdout,
+                patch.object(
+                    gzip,
+                    "compress",
+                    side_effect=AssertionError("Use Python 3.6 gzip stream"),
+                ),
+            ):
+                stdout.buffer = output
+                export_native.export()
+            data = output.getvalue()
+            self.assertEqual(data[4:8], bytes(4))
+            self.assertEqual(
+                json.loads(gzip.decompress(data)),
+                [
+                    ["coast_minute", "299", 1797486900, 1797488100, 0.0],
+                    ["coast_minute", "299", 1797486900, 1797488100, 0.1],
+                ],
+            )
+
     def test_radar_revisions_at_issue(self):
         issue = 1800000000
         rows = {

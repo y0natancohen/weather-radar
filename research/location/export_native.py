@@ -21,9 +21,12 @@ def export():
         items = [
             [src, k, t, r, json.loads(val)] for src, k, t, r, val in db.execute(query)
         ]
-        sys.stdout.buffer.write(
-            gzip.compress(json.dumps(items, allow_nan=False).encode(), mtime=0)
-        )
+        # The ledger host runs Python 3.6, where gzip.compress cannot set mtime.
+        payload = json.dumps(items, allow_nan=False).encode()
+        with gzip.GzipFile(
+            filename="", fileobj=sys.stdout.buffer, mode="wb", mtime=0
+        ) as stream:
+            stream.write(payload)
     finally:
         db.close()
 

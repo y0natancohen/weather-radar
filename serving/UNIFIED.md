@@ -1,0 +1,64 @@
+# One champion for the phone
+
+The phone needs one forecast for the requested point. The former API read two independent snapshots. The phone rendered only the regional one. The station has no Now or intensity model and lies about 3.2 km from the guest default. Use one location-aware predictor that accepts expert outputs internally. An HTTP request must never select a model.
+
+## Implementation plan
+
+Follow the rows in order. Each row depends on the preceding contract. Complexity uses a 1–10 scale.
+
+| Step | Complexity | Input and change | Done when |
+|---|---:|---|---|
+| 1 | 2 | Pin one identity, implementation and component revisions in new serving/champion.json. Amend AGENTS.md. | Unknown, multiple and incompatible selections fail before publication. |
+| 2 | 5 | In new serving/predictor.py implement ChampionPredictor.predict(grid, coast, now) and the configured station and grid ensemble. | serving/test_predictor.py checks issue matching, pixel boundaries, stale observations, malformed input, intensity and missing Coast. |
+| 3 | 4 | Change serving/public/publish.py and publish.cron to compile a single immutable champion.json locally and send its public projection under one key. | serving/public/test_publish.py checks retry, idempotence, ordering, redaction and no partial writes. |
+| 4 | 3 | Point serving/mobile.cron at the new file. Archive the result alongside internal inputs in serving/record_live.py. | serving/test_record_live.py checks a captured issue never changes. |
+| 5 | 5 | Read one snapshot in serving/mobile.py. Preserve v1 and v2 shapes and derive the station view. | serving/test_mobile.py and research/49-coast-combinations/test_live_client.py exercise clocks, mixed versions and archived radar and simulated station packets. |
+| 6 | 5 | Replace both publish routes and KV reads in serving/public/worker.ts with one authenticated write and one location lookup. | serving/public/worker.test.ts checks same issue, parity, expiry, unavailable station and errors. |
+| 7 | 4 | Reproduce both baselines and run research/unified/PLAN.md plus Now and spatial checks. Update .github/workflows/verify.yml, README.md, serving/README.md, RESEARCH_ROADMAP.md and experiments_log/DECISIONS.md. | Replay counts and report reproduce. Regressions and unsupported capabilities appear in the decision. |
+
+The shared page continues to render the v2 grid field. Research scripts, input collection, historic model artifacts and the loopback expert used by the Coast job keep their existing inputs. The grid and Coast jobs write private intermediate files. Neither file is a publication endpoint.
+
+## Extension contract
+
+A replacement must implement the abstract predictor in serving/predictor.py and register its implementation key with the factory. The release selects exactly one implementation and model ID. The following shows the call at the serving boundary.
+
+```python
+predictor = load_predictor()
+snapshot = predictor.predict(grid, coast, now)
+validate_snapshot(snapshot)
+```
+
+Return four lead fields (0, 15, 30, 60 minutes), each with one wet probability per cell and four conditional wet shares, either shared or per cell. For each cell the five probabilities are dry 1−p and p times the four wet shares. Pin the geometry and issue. Keep decision thresholds separate from probabilities. New predictors need the same contract tests, an offline replay, release-specific cutoffs, a distinct ID and explicit approval. Never load arbitrary code from a client or snapshot.
+
+## Delivery and acceptance
+
+- Compute once per issue on the Jetson. Keep network acquisition in the existing rate-limited collectors. The request path performs a cached lookup, with no new provider requests. The compiler operates on 3,844 cells and four horizons. Serialize local updates under a lock and replace the file atomically. Retry an unacknowledged upload. Never revise an issued forecast or mix issue times.
+- Wait up to the first two minutes of a slot for the matching Coast expert. The explicit Phase 49 auxiliary-cache-missing packet counts as unavailable after validation. In the final minute poll the local file up to six more times at nine-second intervals, ending by second 294 under normal scheduler timing. A late arrival can still miss the deadline. If still missing, publish the regional forecast with no station attribution. Never substitute a previous station reading. Reject malformed components, preserve the last valid file and report failure. Enforce the five-minute build deadline. Mark a result delayed after six minutes and suppress alerts. Expire the station view and fused cell at fifteen minutes and other cells at thirty.
+- Before activation run the checks in .github/workflows/verify.yml, replay the frozen evaluation, and review the exact PR commits. A strict all-metrics win requires improvement versus both relevant baselines per horizon, including Now, calibration, classification and intensity, with independent station evidence for spatial claims. Report ties, missing evidence and regressions. Follow the repository Brier policy separately. No release or evaluation policy change without explicit approval.
+- Preserve old release files, scheduler, Worker version and KV keys. Before switching readers, build and validate the new file in an isolated release directory. Seed the new KV key with its public projection using the deployment binding. Switch the Worker, publisher, private server and capture together. Check signed-out and owner views at Coast and another point, including threshold equality, status, timestamps and a subsequent scheduled issue. Compare the digest of the archived snapshot’s public projection with the uploaded body digest. If any fail, restore the prior release, cron, readers, publisher and Worker together. Restart the previous writers and verify the next issue. Do not combine configurations across releases.
+
+## Capability checks
+
+The release supports these capabilities across its internal experts. A check indicates an implemented path, not an improvement at every location. A request for the default Tel Aviv point stays on the local radar forecast. Station inputs currently influence only the Coast cell and only future leads with a matched expert. Availability depends on receipt times and quality checks.
+
+| Capability | Path | Evidence |
+|---|---|---|
+| Radar | ✅ IMS input | serving/test_grid.py |
+| Motion projection | ✅ Per lead | serving/test_grid.py |
+| Recent Coast gauge | ✅ Station expert | research/49-coast-combinations/test_live_client.py |
+| Kfar Hayarok | ✅ When timely | research/49-coast-combinations/test_live_client.py |
+| Other weather stations | ✅ Station expert | research/49-coast-combinations/test_live_client.py |
+| GFS | ✅ Phase 51 | research/coast-transfer/FLOW.md |
+| METAR | ✅ Phase 51 | research/coast-transfer/FLOW.md |
+| Learned multisource ensemble | ✅ Coast blend | serving/test_coast_binary.py |
+| Motion-dependent averaging | ✅ Station expert with receipt checks | research/coast-transfer/test_production.py |
+| Current rain | ✅ Smoothed Phase 59 | research/unified/NOW.md |
+| Intensity | ✅ Five probabilities per lead | research/unified/RESULTS.md |
+| GPS | ✅ Inside the regional grid | serving/test_mobile.py |
+| Calibrated rain decisions | ✅ Inclusive per-lead and expert cutoffs | serving/public/asset_routing_test.py |
+
+A station-only forecast cannot replace a missing grid. This reduces station availability in grid outages. The independent publication paths previously kept a station forecast available. Compare issue coverage and match delays before approving activation. A matched-issue replay tests probabilities conditional on availability. It cannot estimate the share that would meet the new compilation deadline.
+
+## Changing revisions and recovering state
+
+The compiler rejects any existing snapshot from another release. It also rejects corrupt state. Never point a new compiler at the prior release's live file. Stop the scheduled publisher under its lock, preserve the last file and receipt outside the data directory and prepare a new staging directory on the same filesystem. Copy only the new issue's two inputs into staging. Run `build(staging, int(time.time()))` from serving/public/publish.py. Require the new issue to be strictly newer than the saved receipt and pass `validate_snapshot`. Atomically replace data/champion.json with the staged file and move the old champion.receipt aside before enabling the new writer. Keep the lock until the file, readers and public key agree. Let the first authenticated upload write a fresh receipt. On failure restore the previous release and its matching file, receipt and KV value together. For corrupt state retain the rejected bytes privately for inspection and repeat the procedure using a newer issue of the approved release.

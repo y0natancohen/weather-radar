@@ -1,4 +1,4 @@
-"""Archive the forecasts that were visible on the phone during the shadow comparison."""
+"""Archive the served champion and its private expert inputs."""
 
 from __future__ import annotations
 
@@ -8,7 +8,10 @@ import sys
 import time
 from pathlib import Path
 
+from predictor import validate_snapshot
 from source_store import SourceStore
+
+PRODUCTS = ("champion", "coast", "grid")
 
 
 def read_product(path, product):
@@ -18,7 +21,11 @@ def read_product(path, product):
     issue = payload["issue_time"]
     if type(issue) is not int or issue % 300 or not 0 < issue <= received:
         raise ValueError("Invalid live issue clock")
-    if product == "coast":
+    if product == "champion":
+        validate_snapshot(payload)
+        if payload["published_at"] > received:
+            raise ValueError("Invalid champion publication clock")
+    elif product == "coast":
         if [row["lead_minutes"] for row in payload["leads"]] != [15, 30, 60]:
             raise ValueError("Invalid Coast lead times")
         if any(type(row["wet_probability"]) not in (float, int) or not 0 <= row["wet_probability"] <= 1
@@ -33,7 +40,7 @@ def read_product(path, product):
 def capture(root, data):
     store = SourceStore(root)
     status = {}
-    for product in ("coast", "grid"):
+    for product in PRODUCTS:
         try:
             payload = read_product(data / (product + ".json"), product)
         except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
@@ -64,4 +71,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = observe(args.root, args.data, args.auxiliary_model)
     print(json.dumps(result))
-    sys.exit(int(any(isinstance(result[p], dict) and "error" in result[p] for p in ("coast", "grid"))))
+    sys.exit(int(any(isinstance(result[p], dict) and "error" in result[p] for p in PRODUCTS)))

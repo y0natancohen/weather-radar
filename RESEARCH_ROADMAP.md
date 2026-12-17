@@ -1,6 +1,8 @@
 # Tel Aviv rain research roadmap
 
-Decision checkpoint · 17 December 2026 · Keep the full-strength Phase 51 Coast champion. Only complete five-minute totals qualify for evaluation and champion decisions. Evaluation changes and champion updates each require explicit user approval.
+The December 17 production baseline uses smoothed Phase 59 for Now, radar projections for regional future leads and motion-aware Coast probabilities for station future leads. The [one-champion draft](serving/UNIFIED.md) combines these internal experts. No activation follows from the draft. Compare future work against both existing forecasts on identical rows using complete five-minute labels. Evaluation and champion changes need explicit approval.
+
+Next, test location-aware corrections using timestamped observations that cover dry and wet periods away from Coast. Exclude each verifying site from the model inputs in turn. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
 
 ## Start here
 
@@ -10,7 +12,7 @@ For Now, use [Phase 59](research/59-local/README.md). For future phone leads, co
 
 | Role | Model and inputs at issue | Evidence and artifact |
 |---|---|---|
-| Official Tel Aviv Coast binary champion, +15/+30/+60 | Apply the frozen full-strength Phase 51 correction to the Phase 49 baseline on active leads. Quiet leads use the baseline. | [Official decision](experiments_log/CURRENT_STATE.md) · [Inference contract](serving/README.md) |
+| Phase 51 reference before the motion correction, +15/+30/+60 | Apply the frozen full-strength Phase 51 correction to the Phase 49 baseline on active leads. Quiet leads use the baseline. | [Official decision](experiments_log/CURRENT_STATE.md) · [Inference contract](serving/README.md) |
 | Official +15 five-class champion, used by the phone's radar forecast family | Four IMS scans ending ten minutes before issue. Project radar motion and growth, calibrate wet probability and distribute it using fitted wet-class shares. The mobile grid also provides lead-specific forecasts. | [Serving grid](serving/grid.py) · [Official decision and parameters](research/37-transitions/lock.json) · [Lead-specific calibration](serving/calibration.py) |
 | Peak-target research finalist, +15/+30/+60 | Equal probability blend of nonlinear radar growth and a radar–gauge interaction model. Uses projected radar at and around Coast and an hour of local gauge history ending twenty minutes before issue. | [Frozen phase 43 fit](research/43-peak/selection.json) · [Scores by lead](research/43-peak/RESULTS.md) |
 | Prospectively tested challenger | Fixed echo-strength correction to the finalist at the three leads. The same trial also records two experimental +60 motion configurations and last-scan persistence for comparison. | [Parameters](research/44-spatial/lock.json) · [Issued forecast definitions](research/45-forward60/acquire.py) · [Trial protocol](research/45-forward60/PROTOCOL.md) |
@@ -36,4 +38,4 @@ For binary Coast model comparisons, use the provisional full-input train and eva
 * **Error and uncertainty checks.** Report wet cases, storm counts and class counts. Break out onset, continuing rain, cessation, active dry conditions and fully dry days. Include wet-probability calibration, threshold Brier scores, paired differences by storm and a paired interval. Targets five minutes apart use disjoint readings but may share a storm. The February selection panel had six wet storms and no heavy targets. The later November–December panel had five wet storms and has been inspected repeatedly. Treat both as retrospective. [Coverage inventory](research/46-multisource/inventory.json)
 * **Decision.** Follow AGENTS.md. Rank by Brier on paired eligible rows. Report F1, calibration and uncertainty separately. Use the available data to publish the winner after approval and review. Record the fit, data and decision in the ledger.
 
-**Spatial candidates.** The [eight experiments](research/coast-transfer/EXTENSIONS.md) selected motion-aware radar averaging for Coast and smoothed Phase 59 for regional Now. Review the [paired replays and decision thresholds](research/coast-transfer/DECISION.md) together before activation. The incumbent remains the reference until approval.
+**Spatial candidates.** The [eight experiments](research/coast-transfer/EXTENSIONS.md) selected motion-aware radar averaging for Coast and smoothed Phase 59 for regional Now. Review the [paired replays and decision thresholds](research/coast-transfer/DECISION.md) together before activation. The December 17 deployment uses both spatial corrections.

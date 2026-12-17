@@ -19,16 +19,11 @@ import reminders
 from geometry import OVERLAY, radar_cell
 
 from champion import CLASSES
+from predictor import CONFIG, POLICY, unique_keys, validate_snapshot
 
-DECISIONS = json.loads(Path(__file__).with_name("thresholds.json").read_bytes())
 
-
-def decision(product, model, lead, probability):
-    policy = DECISIONS[product]
-    # Rolling updates can still expose a snapshot from the previous model.
-    if model != policy["model"]:
-        return {}
-    threshold = policy["thresholds"][str(lead)]
+def decision(product, lead, probability):
+    threshold = POLICY[product]["thresholds"][str(lead)]
     return dict(rain_threshold=threshold, rain_signal=probability >= threshold)
 
 
@@ -88,58 +83,41 @@ def utc(seconds):
 
 
 def forecast(snapshot, location, place, now):
+    """Render one cell from a validated champion snapshot."""
     issue = snapshot["issue_time"]
     scan = snapshot["scan_time"]
-    if snapshot["version"] != 1 or scan != issue-600 or issue % 300 or issue > now:
-        raise ValueError("Unexpected snapshot version or clock")
     age = now - issue
-    if age >= MAX_AGE_SECONDS:
-        raise APIError(503, "unavailable", "Radar updates are delayed. Try again later.")
     x, y = cell(snapshot["grid"], *location)
+    fused = [x, y] == snapshot["coast_cell"]
+    if age >= (COAST_MAX_AGE_SECONDS if fused else MAX_AGE_SECONDS):
+        raise APIError(503, "expired", "Radar updates are delayed. Try again later.")
     rows = []
     for row in snapshot["leads"]:
         lead = row["minutes"]
         shares = row["wet_shares"]
-        if shares and isinstance(shares[0], list):
+        if isinstance(shares[0], list):
             shares = shares[y][x]
         wet = row["wet_probability"][y][x]
-        if (row["target_time"] != issue+lead*60 or row["experimental"] is not (lead != 15)
-                or len(shares) != 4 or not all(0 <= s <= 1 for s in shares)
-                or not math.isclose(sum(shares), 1, abs_tol=1e-7) or not 0 <= wet <= 1):
-            raise ValueError("Invalid forecast parameters")
+        policy = "coast" if fused and lead else "grid"
         rows.append(dict(lead_minutes=lead, target_at=utc(row["target_time"]),
                          experimental=row["experimental"], probabilities=[1-wet]+[wet*s for s in shares],
-                         **decision("grid", snapshot.get("model"), lead, wet)))
-    if [r["lead_minutes"] for r in rows] != [0, 15, 30, 60]:
-        raise ValueError("Incomplete forecast horizons")
+                         **decision(policy, lead, wet)))
     return dict(place=place, status="fresh" if age <= FRESH_SECONDS else "stale",
                 issued_at=utc(issue), scan_at=utc(scan), classes=CLASSES, forecasts=rows)
 
 
-def coast_forecast(path, now):
-    try:
-        data = json.loads(path.read_text())
-    except FileNotFoundError:
+def coast_forecast(snapshot, now):
+    """Expose the fused pixel to installed clients that expect a station view."""
+    if snapshot["coast_cell"] is None or now - snapshot["issue_time"] >= COAST_MAX_AGE_SECONDS:
         return None
-    if not 0 <= now - data["issue_time"] < COAST_MAX_AGE_SECONDS:
-        return None
-    return coast_rows(data)
-
-
-def coast_rows(data):
-    issue = data["issue_time"]
-    model = data["model"]
-    leads = data["leads"]
-    if (model not in ("coast_learned_eight_group_blend", "coast_phase51_full_strength", "coast_motion_25_v1")
-            or data["station"] != "coast"
-            or [r["lead_minutes"] for r in leads] != [15, 30, 60]
-            or any(r["model"] != model or not 0 <= r["wet_probability"] <= 1 for r in leads)):
-        raise ValueError("Invalid Coast forecast snapshot")
-    return dict(station="coast", model=model, issued_at=utc(issue),
-                forecasts=[dict(lead_minutes=r["lead_minutes"], target_at=utc(issue + 60*r["lead_minutes"]),
-                                wet_probability=r["wet_probability"],
-                                **decision("coast", model, r["lead_minutes"], r["wet_probability"]))
-                           for r in leads])
+    x, y = snapshot["coast_cell"]
+    rows = []
+    for row in snapshot["leads"][1:]:
+        wet = row["wet_probability"][y][x]
+        rows.append(dict(lead_minutes=row["minutes"], target_at=utc(row["target_time"]),
+                         wet_probability=wet, **decision("coast", row["minutes"], wet)))
+    return dict(station="coast", model=snapshot["model"], issued_at=utc(snapshot["issue_time"]),
+                forecasts=rows)
 
 
 class SnapshotFile:
@@ -156,42 +134,38 @@ class SnapshotFile:
             stat = os.fstat(stream.fileno())
             identity = (stat.st_ino, stat.st_mtime_ns, stat.st_size)
             if identity != self.identity:
-                self.data = json.load(stream)
+                data = json.load(stream, object_pairs_hook=unique_keys)
+                validate_snapshot(data)
+                self.data = data
                 self.identity = identity
             return self.data
 
 
-def product_forecast(kind, source, location, place, now):
-    result = dict(product=kind, status="unavailable", issued_at=None, published_at=None, forecasts=[])
+def unavailable(kind, reason, snapshot=None):
+    return dict(product=kind, status="unavailable", reason=reason, forecasts=[],
+                issued_at=utc(snapshot["issue_time"]) if snapshot else None,
+                published_at=utc(snapshot["published_at"]) if snapshot else None)
+
+
+def forecast_v2(snapshot, location, place, now):
+    status = "fresh" if now - snapshot["issue_time"] <= FRESH_SECONDS else "delayed"
+    published = utc(snapshot["published_at"])
     try:
-        data = source.read()
-        issue = data["issue_time"]
-        published = data.get("published_at")  # Older publishers only recorded the issue time.
-        if type(issue) is not int or issue % 300 or not 0 < issue <= now:
-            raise ValueError("Invalid issue time")
-        if published is not None and (type(published) not in (int, float) or not issue <= published <= now):
-            raise ValueError("Invalid publication time")
-        result["issued_at"] = utc(issue)
-        result["published_at"] = utc(published) if published is not None else None
-        expiry = MAX_AGE_SECONDS if kind == "grid" else COAST_MAX_AGE_SECONDS
-        if now - issue >= expiry:
-            return dict(result, reason="expired")
-        if kind == "grid":
-            values = forecast(data, location, place, now)
-        else:
-            values = coast_rows(data)
-        result.update(values)
-        result["status"] = "fresh" if now - issue <= FRESH_SECONDS else "delayed"
-    except FileNotFoundError:
-        result["reason"] = "missing"
+        grid = forecast(snapshot, location, place, now)
     except APIError as exc:
-        if exc.code != "outside_coverage":
+        if exc.code not in ("outside_coverage", "expired"):
             raise
-        result["reason"] = exc.code
-    except (OSError, ValueError, KeyError, IndexError, TypeError, OverflowError) as exc:
-        logging.error("%s forecast unavailable (%s)", kind, type(exc).__name__)
-        result.update(reason="invalid", issued_at=None, published_at=None)
-    return result
+        grid = unavailable("grid", exc.code, snapshot)
+    else:
+        grid.update(product="grid", published_at=published, status=status)
+    coast = coast_forecast(snapshot, now)
+    if coast is not None:
+        coast.update(product="coast", published_at=published, status=status)
+    elif snapshot["coast_cell"] is None:
+        coast = unavailable("coast", "missing")
+    else:
+        coast = unavailable("coast", "expired", snapshot)
+    return dict(version=2, model=snapshot["model"], as_of=utc(now), grid=grid, coast=coast)
 
 
 def observation_response(result):
@@ -214,8 +188,7 @@ class Server(ThreadingMixIn, HTTPServer):
         self.observations_db = snapshot.with_name("observations.sqlite3")
         self.reminders_db = snapshot.with_name("reminders.sqlite3")
         eyewitness.initialize(self.observations_db)
-        self.snapshot = snapshot
-        self.products = {"grid": SnapshotFile(snapshot), "coast": SnapshotFile(snapshot.with_name("coast.json"))}
+        self.snapshot = SnapshotFile(snapshot)
         self.home = home
         super().__init__(("127.0.0.1", port), Handler)
 
@@ -332,27 +305,35 @@ class Handler(BaseHTTPRequestHandler):
             data = self.read_json()
             home = data == {"place":"home"}
             location = self.server.home if home else coordinates(data)
-            if version_two:
-                now = time.time()
-                products = {name: product_forecast(name, source, location, "home" if home else "current", now)
-                            for name, source in self.server.products.items()}
-                available = any(product["status"] != "unavailable" for product in products.values())
-                self.json_reply(200 if available else 503, dict(version=2, as_of=utc(now), **products))
-                return
-            snapshot = self.server.products["grid"].read()
-            result = forecast(snapshot, location, "home" if home else "current", time.time())
         except APIError as exc:
             self.fail(exc)
             return
-        except (OSError, ValueError, KeyError, IndexError, TypeError, OverflowError) as exc:
-            logging.error("Radar snapshot unavailable: %s", exc)
-            self.fail(APIError(503, "unavailable", "A complete radar forecast is unavailable. Try again later."))
+        try:
+            snapshot = self.server.snapshot.read()
+            now = time.time()
+            if snapshot["published_at"] > now:
+                raise ValueError("Forecast clock is in the future")
+        except (OSError, ValueError) as exc:
+            reason = "missing" if isinstance(exc, FileNotFoundError) else "invalid"
+            logging.error("Champion snapshot unavailable (%s)", type(exc).__name__)
+            if version_two:
+                self.json_reply(503, dict(version=2, model=CONFIG["model"], as_of=utc(time.time()),
+                                          grid=unavailable("grid", reason), coast=unavailable("coast", reason)))
+            else:
+                self.fail(APIError(503, "unavailable", "A complete radar forecast is unavailable. Try again later."))
+            return
+        place = "home" if home else "current"
+        if version_two:
+            result = forecast_v2(snapshot, location, place, now)
+            available = any(result[kind]["status"] != "unavailable" for kind in ("grid", "coast"))
+            self.json_reply(200 if available else 503, result)
             return
         try:
-            result["coast"] = coast_forecast(self.server.snapshot.with_name("coast.json"), time.time())
-        except (OSError, ValueError, TypeError, KeyError) as exc:
-            logging.error("Coast snapshot unavailable: %s", exc)
-            result["coast"] = None
+            result = forecast(snapshot, location, place, now)
+        except APIError as exc:
+            self.fail(APIError(503, "unavailable", str(exc)) if exc.code == "expired" else exc)
+            return
+        result["coast"] = coast_forecast(snapshot, now)
         self.json_reply(200, result)
 
 

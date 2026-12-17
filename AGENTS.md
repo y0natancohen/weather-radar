@@ -29,3 +29,7 @@ When asked to release a change, the agent owns the process from review through p
 # Research sessions
 
 Read [the research roadmap](RESEARCH_ROADMAP.md) before choosing a baseline, interpreting a score or opening a new experiment. It links the frozen fits, the evaluation contract and the next research question. Record each completed decision in [the ledger](experiments_log/DECISIONS.md). Update the roadmap when the decision changes what the next session should do.
+
+# One serving champion
+
+Serve exactly one configured champion at a time. Select it in serving/champion.json. Each replacement must implement ChampionPredictor, pass the shared prediction and reader contracts, and ship with matching decision thresholds. An ensemble may use multiple internal experts. Publish one immutable forecast per issue through that predictor. Derive every client view from it. Never expose an expert as an independent serving choice. Keep research comparisons offline and require explicit approval before changing the deployed champion.

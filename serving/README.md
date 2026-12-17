@@ -1,4 +1,8 @@
-# Local champion inference
+# Phone champion
+
+The [release plan](UNIFIED.md) defines one predictor, one immutable snapshot and one public key. The [configuration](champion.json) selects the implementation. The phone consumes five probabilities and a calibrated rain decision per lead. Only the station pixel can use the same-issue Coast probability.
+
+## Internal loopback experts
 
 Run `python3 serving/champion.py` from a checkout of the reviewed release. The service uses Python 3.6 or later and the frozen parameter file in the repository. It listens on loopback port 8766. A GET to `/health` returns the model checksum. POST a projected, calibrated-model input named `growth` between 0 and 1 to receive five class probabilities summing to one. The units are fractions. Use the +15-minute radar feature returned by the [paired live forecaster](../research/38-forward/live_inputs.py). The HTTP service accepts a prepared feature; radar download, motion estimation and gauge collection run separately.
 
@@ -7,7 +11,7 @@ curl --fail http://127.0.0.1:8766/health
 curl --fail -H 'Content-Type: application/json' -d '{"growth":0.1}' http://127.0.0.1:8766/predict
 ```
 
-## Official Coast rain probability
+## Internal Coast reference
 
 POST prepared inputs to `/predict/coast` on the same loopback service. It returns `wet_probability` for Tel Aviv Coast for the ten minutes from target −4 through +5. Supply `lead_minutes` (15, 30 or 60), `reference_wet_probability` (1 minus the phase 43 dry-class probability), and the reference's per-lead Boolean `active` flag. A quiet issue returns the reference exactly. The [Coast reference producer](../research/45-forward60/acquire.py) computes the reference and flag from the same issue's observations.
 
@@ -42,15 +46,25 @@ On a host with an active cron daemon and no persistent user manager, use the sin
 
 ## Phone forecast
 
-The private mobile page offers Home and foreground phone location. The Jetson serves a shared regional forecast snapshot. Radar acquisition and motion projection run separately from HTTP requests. The 0m estimate projects the newest scan ten minutes to issue time. It estimates total rainfall across the five gauge minutes centered on issue time. The [Phase 59 model](../research/59-local/README.md) adds observed neighborhood echo strength from the last two scans to the projected coverage, echo strength and persistence used by Phase 57. The spatial Now model averages wet probabilities over a 25×25 neighborhood with a one-pixel Gaussian width and reflection at the grid boundary. It retains the center cell’s conditional intensity shares. The archived calibration comes from Tel Aviv Coast. Delayed 0m estimates display their issue time. At +15 minutes the API uses the official champion. The +30 and +60 rows use their own lead-specific projections and historical calibration. The API marks these leads experimental. The forecast applies at the displayed target time. Locations outside the supported grid receive a coverage error.
+The private mobile page offers Home and foreground phone location. The Jetson serves a shared regional forecast snapshot. Radar acquisition and motion projection run separately from HTTP requests. The 0m estimate projects the newest scan ten minutes to issue time. It estimates total rainfall across the five gauge minutes centered on issue time. The [Phase 59 model](../research/59-local/README.md) adds observed neighborhood echo strength from the last two scans to the projected coverage, echo strength and persistence used by Phase 57. The spatial Now model averages wet probabilities over a 25×25 neighborhood with a one-pixel Gaussian width and reflection at the grid boundary. It retains the center cell’s conditional intensity shares. The archived calibration comes from Tel Aviv Coast. Delayed 0m estimates display their issue time. At the matched gauge cell the station expert supplies future occurrence. Other cells keep radar occurrence. The +30 and +60 rows use their own lead-specific projections and historical calibration. The API marks these leads experimental. The forecast applies at the displayed target time. Locations outside the supported grid receive a coverage error.
 
 **HTTP API** — POST `/api/forecast` with `Content-Type: application/json` and either `{"place":"home"}` or a JSON object with numeric `latitude` and `longitude`. A successful response has `issued_at`, `scan_at` (ISO 8601 UTC), `status`, `classes`, and `forecasts`. Each forecast includes `lead_minutes`, `target_at`, `experimental`, and an ordered array of five probability fractions. The page displays local Israel times. Each colored bar segment shows its percentage and class when the label fits. HTTP 422 means outside the modeled area. HTTP 503 means data unavailable or expired. Each response carries its original issue and target times. The handler keeps request coordinates out of logs.
 
 **Local preview.** Prepare a private home location file with numeric latitude and longitude fields, and run these commands from the checkout. The research environment needs Python 3.12. The host web process and expiry worker support Python 3.6+ and use the system python3-cryptography package to sign Web Push requests.
 
 ```sh
-uv run --locked python serving/grid.py --output /tmp/rain-grid.json
-uv run --locked python serving/mobile.py --snapshot /tmp/rain-grid.json --location .location.json
+preview=$(mktemp -d)
+uv run --locked python serving/grid.py --output "$preview/grid.json"
+PYTHONPATH=serving uv run --locked python - "$preview" <<'PYTHON'
+import json, sys, time
+from pathlib import Path
+from predictor import CHAMPION
+root = Path(sys.argv[1])
+grid = json.loads((root / 'grid.json').read_bytes())
+snapshot = CHAMPION.predict(grid, None, int(time.time()))
+(root / 'champion.json').write_text(json.dumps(snapshot))
+PYTHON
+uv run --locked python serving/mobile.py --snapshot "$preview/champion.json" --location .location.json
 ```
 
 **Headless Jetson.** Place the checkout in `~/weather-radar-mobile` and the private location in `~/.local/share/weather-radar-mobile/home.json` with mode 600. Create the private data directory and build the grid worker once from a minimal context. The container uses the locked research environment and a read-only checkout. The host serves the page on loopback port 8767.
@@ -101,15 +115,11 @@ The private Coast snapshot records the Kfar reading age, missing Coast minutes, 
 
 The collector records deadlines and provider failures without advancing the last successful poll. A partial GFS response can supply good hours. Empty hours preserve prior revisions and the poll reports a failure. Missing capture files also fail the job after the other product has been checked. The cron pipelines use Bash pipefail to preserve errors through syslog. Install the updated schedules together with the matching application release. No changes take effect on the device from editing the checkout.
 
-### Independently refreshed forecasts
+### Scheduled publication
 
-The phone requests `POST /api/forecast?version=2` with the existing Home or coordinate body. The response contains the grid and Tel Aviv Coast products. Each carries its issue, publication and target times, forecast rows and status. A single usable product returns HTTP 200. If both are unavailable, HTTP 503 includes both reasons. The original endpoint remains available for installed older pages. Legacy snapshot writers may omit publication time.
+The existing station and grid processes write private inputs. Run [publish.cron](public/publish.cron) from the full release checkout. It builds the local champion under the publication lock before uploading. The [private server](mobile.cron) reads only that file. The [collector](source-collector.cron) records observations. The [capture](production-capture.cron) archives the champion and both inputs separately. Use a single writer per file. Install all scheduled jobs from the same release.
 
-The Jetson marks each product delayed after six minutes. The Coast product expires at fifteen minutes and the grid at thirty minutes. The regional product depends on location coverage. The Coast product always refers to the Coast gauge. A foreground refresh reads local snapshots. Weather providers receive no requests from the web handler.
-
-Keep one writer for each production snapshot. Install the [source collector](source-collector.cron) and [production capture](production-capture.cron) once in the service user's crontab. The collector stores timestamped weather observations. The capture archives the grid and Coast forecasts that users received. Remove the two receipt-based candidate publishers and the three prospective fit/study entries during this migration. Preserve the source database and forecast history.
-
-Deploy the full release at an immutable revision. Start the compatible phone reader first and switch the locked Coast client job to the new revision. Keep the previous client command and release for rollback. Verify the next scheduled issue at all three leads against the frozen fit, the private snapshot and the signed-out public forecast. The Coast and grid writers have independent locks. Keep the regional writer on its existing acquisition path.
+POST to `/api/forecast?version=2` with Home or coordinates. The response identifies the model. The grid field gives the forecast for the point. The Coast field projects the same forecast at the station for installed clients, if fused. Both views share an issue. Delayed status starts after six minutes. The fused pixel expires after fifteen minutes. Other cells expire after thirty. HTTP 503 means neither view is available. No forecast request contacts providers.
 
 ### Public forecast
 
@@ -117,7 +127,7 @@ The Cloudflare Worker in `serving/public` serves the regional and Coast forecast
 
 Deploy from `serving/public` with `bunx wrangler@4.173.1 deploy` on the Workers Free plan. Wrangler provisions the `FORECASTS` KV binding and serves the shared browser assets prepared by `prepare_assets.py`. Use a dedicated random publisher credential for the Worker secret `PUBLISH_KEY`.
 
-On the Jetson, install `publish.py` under `~/.local/share/weather-radar/public/`. Store the Worker HTTPS origin in `origin` and the matching credential in `publish-key` in that directory. Restrict the directory to its owner and give the key file mode 600. Add the entry from `publish.cron` to the existing crontab. It checks once a minute and retries failed uploads. Each product has its own receipt. An unchanged issue incurs no additional writes.
+On the Jetson, keep the Worker HTTPS origin in `origin` and the matching credential in `publish-key` under `~/.local/share/weather-radar/public/`. Restrict the directory to its owner and give the key file mode 600. Add the entry from `publish.cron` to the existing crontab. It checks once a minute and retries failed uploads. The publisher checks one champion receipt. An unchanged issue incurs no additional writes.
 
 Check publication errors with `journalctl -t weather-radar-public`. Open the public page in a signed-out browser and compare the forecast issue times with the source snapshots. The regional forecast expires after 30 minutes and Coast after 15 minutes.
 
@@ -145,8 +155,4 @@ Check each release in a signed-out browser and a paired browser. Compare a newly
 
 Use the [matched decision evidence](../research/coast-transfer/DECISION.md). Generate the table with `uv run --locked python research/coast-benchmark/release_thresholds.py research/coast-benchmark/decisions-20261217 --spatial`. Verify it against `serving/thresholds.json`. Keep the Coast client, spatial module, Phase 57 and 58 fit files, Phase 51 inputs, regional Phase 59 fit and all readers in the same immutable release. Keep the source collector, five-minute cutoff, lock and retry schedules unchanged.
 
-After approval, publish readers and both producers together. Verify that the public responses match the private probabilities and the matching inclusive thresholds for a newly scheduled issue. During rollover, readers accept previous model snapshots and omit unmatched signals. If a writer fails or a score differs, restore both previous writers, verify fresh previous-model snapshots, then restore the previous readers, Worker and table. Keep the source cache and issued forecasts intact.
-
-### Issue-time grid rollout
-
-Update the public Worker, private forecast reader and publisher before switching the grid producer. Deploy `serving/thresholds.json` with both readers and `research/59-local/model.json` with the matching producer. Rebuild the Worker, replace the private reader and public publisher, then switch the producer. Old snapshots without a matching model ID carry no decision. The API returns rain_signal and rain_threshold alongside unchanged probabilities. Readers accept the existing four shared wet shares and the new height × width × 4 array for Now. A rollback must restore the old producer first and allow a fresh grid to replace the per-cell snapshot before reverting readers. The phone response still has five probabilities per row.
+Follow the [single champion rollout and rollback procedure](UNIFIED.md#delivery-and-acceptance). Readers reject snapshots from a different release. Keep the source cache and historical forecasts intact.

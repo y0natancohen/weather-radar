@@ -1,74 +1,137 @@
 import json
-from pathlib import Path
 import tempfile
-import time
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from publish import project, publish
+from publish import build, project, publish
+from test_predictor import inputs
 
 
 class PublisherTests(unittest.TestCase):
     def setUp(self):
-        self.issue = int(time.time()) // 300 * 300
-        self.raw = {"station": "coast", "issue_time": self.issue, "private": "ignored",
-                    "leads": [{"lead_minutes": lead, "wet_probability": 0.2,
-                               "request": {"private": "ignored"}} for lead in (15, 30, 60)]}
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.grid, self.coast = inputs()
+        self.grid["private"] = "sensitive"
+        self.grid["grid"]["private"] = "sensitive"
+        self.grid["leads"][0]["request"] = "sensitive"
+        self.coast["input_health"] = "sensitive"
+        self.save("grid", self.grid)
+        self.save("coast", self.coast)
 
-    def test_cell_distributions_must_cover_the_grid_and_sum_to_one(self):
-        raw = dict(version=1, issue_time=self.issue, scan_time=self.issue-600,
-                   grid=dict(width=1, height=1, x0=0, y0=0, image_size=1, west=0, east=1, south=0, north=1),
-                   leads=[dict(minutes=h, target_time=self.issue+60*h, wet_probability=[[.8]],
-                               wet_shares=[.1,.2,.3,.4]) for h in (0,15,30,60)])
-        now = raw["leads"][0]
-        now["wet_shares"] = [[[0,0,.5,.5]]]
-        self.assertEqual(project("grid", raw)["leads"][0]["wet_shares"], now["wet_shares"])
-        for invalid in [[], [[]], [[[0,0,0,0]]], [[[0,0,-1,2]]], [[[0,0,.5,.5],[0,0,.5,.5]]]]:
-            now["wet_shares"] = invalid
-            with self.assertRaises(ValueError):
-                project("grid", raw)
+    def save(self, name, value):
+        (self.root / (name + ".json")).write_text(json.dumps(value))
 
-    def test_only_known_model_ids_are_public(self):
-        self.raw["model"] = "coast_phase51_full_strength"
-        self.assertEqual(project("coast", self.raw)["model"], self.raw["model"])
-        self.raw["model"] = "private"
-        self.assertNotIn("model", project("coast", self.raw))
+    def test_only_fused_fields_leave_device(self):
+        result = project(build(self.root, 1850))
+        self.assertEqual(
+            set(result), {"model", "issue_time", "scan_time", "coast_cell", "grid", "leads"}
+        )
+        self.assertNotIn("sensitive", json.dumps(result))
+        self.assertEqual(result["leads"][1]["wet_probability"][1][1], 0.9)
+        self.assertEqual(result["coast_cell"], [1, 1])
 
-    def test_motion_requires_matching_lead_ids(self):
-        self.raw["model"] = "coast_motion_25_v1"
-        for row in self.raw["leads"]:
-            row["model"] = self.raw["model"]
-        self.assertEqual(project("coast", self.raw)["model"], self.raw["model"])
-        self.raw["leads"][1]["model"] = "coast_phase51_full_strength"
-        with self.assertRaisesRegex(ValueError, "Mixed"):
-            project("coast", self.raw)
+    def test_bad_challenger_cannot_overwrite_complete_issue(self):
+        first = build(self.root, 1850)
+        grid, coast = inputs(2100)
+        self.save("grid", grid)
+        coast["leads"][1]["model"] = "other"
+        self.save("coast", coast)
+        with self.assertRaises(ValueError):
+            build(self.root, 2140)
+        self.assertEqual(json.loads((self.root / "champion.json").read_bytes()), first)
 
-    def test_projection_drops_private_model_inputs(self):
-        result = project("coast", self.raw)
-        self.assertEqual(set(result), {"issue_time", "leads"})
-        for row in result["leads"]:
-            self.assertEqual(set(row), {"lead_minutes", "wet_probability"})
+    def test_late_station_cannot_revise_an_issued_forecast(self):
+        self.save("coast", inputs(1500)[1])
+        self.assertIsNone(build(self.root, 1919))
+        first = build(self.root, 1920)
+        self.assertIsNone(first["coast_cell"])
+        self.save("coast", self.coast)
+        self.assertEqual(first, build(self.root, 1960))
+        self.save("grid", inputs(1500)[0])
+        self.assertEqual(first, build(self.root, 1990))
+
+    def test_missing_station_and_expired_issue(self):
+        (self.root / "coast.json").unlink()
+        self.assertIsNone(build(self.root, 1840))
+        self.assertIsNone(build(self.root, 2100))
+        self.assertFalse((self.root / "champion.json").exists())
 
     def test_failed_publication_retries_and_acknowledged_issue_is_deduplicated(self):
-        with tempfile.TemporaryDirectory() as tmp, patch("publish.build_opener") as opener:
-            directory = Path(tmp)
-            source = directory / "coast.json"
-            source.write_text(json.dumps(self.raw))
+        with patch("publish.build_opener") as opener:
             send = opener.return_value.open
             send.side_effect = TimeoutError
-            args = ("coast", directory, directory, "https://example.org", "test-key")
+            args = (build(self.root, 1840), self.root, "https://example.org", "test-key")
             with self.assertRaises(TimeoutError):
                 publish(*args)
-            self.assertFalse((directory / "coast.receipt").exists())
+            self.assertFalse((self.root / "champion.receipt").exists())
             send.side_effect = None
             send.return_value.__enter__.return_value.status = 204
             publish(*args)
             publish(*args)
-            self.raw["issue_time"] -= 300
-            source.write_text(json.dumps(self.raw))
-            publish(*args)
             self.assertEqual(send.call_count, 2)
+            self.assertEqual(send.call_args[0][0].full_url, "https://example.org/publish/champion")
+            other = dict(args[0], coast_cell=None)
+            with self.assertRaises(ValueError):
+                publish(other, *args[1:])
 
+    def test_late_grid_gets_a_final_attempt_before_next_slot(self):
+        from publish import scheduled_build
 
-if __name__ == "__main__":
-    unittest.main()
+        self.save("grid", inputs(1500)[0])
+        self.coast["published_at"] = 1800 + 152
+        self.save("coast", self.coast)
+        self.grid["published_at"] = 1800 + 265
+        clock = [1800 + 240]
+
+        def tick(delay):
+            clock[0] += delay
+            if clock[0] >= self.grid["published_at"]:
+                self.save("grid", self.grid)
+
+        with (
+            patch("publish.time.time", side_effect=lambda: clock[0]),
+            patch("publish.time.sleep", side_effect=tick),
+        ):
+            result = scheduled_build(self.root)
+        self.assertEqual(result["coast_cell"], [1, 1])
+        self.assertLess(result["published_at"], 2100)
+        self.assertGreaterEqual(result["published_at"], self.grid["published_at"])
+
+    def test_missing_auxiliary_cache_does_not_block_grid_or_borrow_signals(self):
+        fallback = "coast_learned_eight_group_blend"
+        self.coast.update(model=fallback, phase51={"fallback_reason": "auxiliary_cache_missing"})
+        for row in self.coast["leads"]:
+            row["model"] = fallback
+        self.save("coast", self.coast)
+        self.assertIsNone(build(self.root, 1850))
+        result = build(self.root, 1920)
+        self.assertIsNone(result["coast_cell"])
+        self.assertEqual(result["leads"], self.grid["leads"])
+
+    def test_invalid_station_revision_does_not_impersonate_missing_cache(self):
+        self.coast.update(model="other", phase51={"fallback_reason": "auxiliary_cache_missing"})
+        self.save("coast", self.coast)
+        with self.assertRaises(ValueError):
+            build(self.root, 1920)
+
+    def test_cell_distributions_must_cover_the_grid_and_sum_to_one(self):
+        snapshot = build(self.root, 1850)
+        now = snapshot["leads"][0]
+        cell = [0.0, 0.0, 0.5, 0.5]
+        now["wet_shares"] = [[cell, cell], [cell, cell]]
+        self.assertEqual(project(snapshot)["leads"][0]["wet_shares"], now["wet_shares"])
+        for invalid in [
+            [],
+            [[]],
+            [[cell, cell]],
+            [[cell], [cell, cell]],
+            [[cell, cell], [cell, [0, 0, 0, 0]]],
+            [[cell, cell], [cell, [0, 0, -1, 2]]],
+            [[cell, cell], [cell, [True, 0, 0, 0]]],
+        ]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                now["wet_shares"] = invalid
+                project(snapshot)

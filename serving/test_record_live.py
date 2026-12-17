@@ -9,10 +9,28 @@ import unittest
 from pathlib import Path
 
 from record_live import observe
+from test_predictor import inputs
+from predictor import CHAMPION
 from source_store import SourceStore
 
 
 class CaptureTest(unittest.TestCase):
+    def test_champion_is_archived_once_and_separately_from_experts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            grid, coast = inputs()
+            path = data / "champion.json"
+            path.write_text(json.dumps(CHAMPION.predict(grid, coast, 1840)))
+            for name, payload in (("grid", grid), ("coast", coast)):
+                (data / (name + ".json")).write_text(json.dumps(payload))
+            cache = data / "cache"
+            self.assertEqual(observe(cache, data, None)["champion"], 1800)
+            path.write_text(json.dumps(CHAMPION.predict(grid, None, 1920)))
+            observe(cache, data, None)
+            store = SourceStore(cache)
+            self.assertEqual(store.get_issue("production_champion", 1800)["coast_cell"], [1,1])
+            self.assertEqual(store.get_issue("production_grid", 1800)["model"], grid["model"])
+
     def test_bad_grid_keeps_timely_coast_research_packet(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp)

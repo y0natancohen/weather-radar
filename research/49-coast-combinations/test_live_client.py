@@ -6,6 +6,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from contextlib import closing
 from datetime import UTC, datetime
 from http.server import HTTPServer
 from pathlib import Path
@@ -21,6 +22,8 @@ from serving.source_store import Record, SourceStore
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "serving"))
 import champion
+import mobile
+from serving.public import publish
 
 
 class LiveClientTest(unittest.TestCase):
@@ -83,6 +86,57 @@ class LiveClientTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "observations unavailable"):
                 live_client.refresh(path, "http://127.0.0.1:1", root / "empty-cache")
             self.assertEqual(json.loads(path.read_bytes()), prior)
+
+    def test_missing_radar_and_missing_fit_are_distinct_failed_issues(self):
+        issue = int(datetime(2024, 2, 5, 16, 50, tzinfo=UTC).timestamp())
+        with tempfile.TemporaryDirectory() as folder, patch.object(live_client, "time") as clock:
+            clock.time.return_value = issue + 5
+            root = Path(folder)
+            store = SourceStore(root)
+            store.put("station", [Record("275", issue - 1800, {})], received=issue)
+            store.put("coast_minute", [Record("299", issue - 1200, 0)], received=issue)
+            path = root / "coast.json"
+            prior = {"issue_time": issue - 300}
+            path.write_text(json.dumps(prior))
+            with closing(store.connect()) as db:
+                def check_skip(reason):
+                    self.assertEqual(json.loads(path.read_bytes()), prior)
+                    self.assertIsNone(store.get_issue("coast", issue))
+                    self.assertEqual(db.execute(
+                        "SELECT reason FROM skipped WHERE product=? AND issued=?", ("coast", issue)
+                    ).fetchone(), (reason,))
+
+                with self.assertRaisesRegex(FileNotFoundError, "radar"):
+                    live_client.refresh(path, "unused", root)
+                check_skip("missing_radar")
+                base = dict(model=live_client.MODEL, issue_time=issue, leads=[
+                    dict(lead_minutes=h, wet_probability=.2, active=True) for h in (15, 30, 60)
+                ])
+                with patch.object(live_client, "issue_forecast", return_value=base), patch(
+                    "challenger.load_fit", side_effect=FileNotFoundError("fit.json")
+                ), self.assertRaisesRegex(FileNotFoundError, "fit.json"):
+                    live_client.refresh(path, "unused", source_cache=root, auxiliary_cache=root)
+                check_skip("phase51_FileNotFoundError")
+
+    def assert_reader_contract(self, snapshot, *, calibrated):
+        public = publish.project("coast", snapshot)
+        private = mobile.coast_rows(snapshot)
+        self.assertNotIn("input_health", private)
+        self.assertEqual(set(public), {"issue_time", "leads", "model"} if calibrated else {"issue_time", "leads"})
+        if calibrated:
+            self.assertEqual(public["model"], snapshot["model"])
+        for raw, row, projected in zip(snapshot["leads"], private["forecasts"], public["leads"], strict=True):
+            p = raw["wet_probability"]
+            lead = raw["lead_minutes"]
+            self.assertEqual(projected, dict(lead_minutes=lead, wet_probability=p))
+            self.assertEqual(row["wet_probability"], p)
+            if calibrated:
+                threshold = mobile.DECISIONS["coast"]["thresholds"][str(lead)]
+                self.assertEqual(row["rain_threshold"], threshold)
+                self.assertEqual(row["rain_signal"], p >= threshold)
+            else:
+                self.assertNotIn("rain_signal", row)
+                self.assertNotIn("rain_threshold", row)
 
     def test_archived_wet_quartet_and_station_packets_match_cache(self):
         self.assert_forecast_parity(wet=True)
@@ -149,6 +203,11 @@ class LiveClientTest(unittest.TestCase):
                         live_client.refresh(production, endpoint, auxiliary_cache=store.root)
                         snapshot = json.loads(production.read_bytes())
                         self.assertEqual(snapshot["model"], "coast_phase51_full_strength")
+                        self.assert_reader_contract(snapshot, calibrated=True)
+                        fallback = live_client.production_forecast(direct, Path(folder) / "absent")
+                        self.assertEqual(fallback["model"], live_client.MODEL)
+                        self.assertIn("auxiliary_cache_missing", fallback["input_health"]["gaps"])
+                        self.assert_reader_contract(fallback, calibrated=False)
                         health = snapshot["input_health"]
                         self.assertEqual(health["kfar_age_seconds"], 1800)
                         self.assertEqual(health["coast_missing_minutes"], 0)

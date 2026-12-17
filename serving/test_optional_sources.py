@@ -41,6 +41,16 @@ class SourcesTest(unittest.TestCase):
         value=self.store.rows("metar",0,200,2**40)[0].value
         self.assertEqual((value["rain"],value["raw"],value["relh"]),(1,"corrected",100))
 
+    def test_metar_revision_order_uses_utc_instants(self):
+        first = dict(icaoId="LLBG", obsTime=600, receiptTime="1970-01-01T02:12:00+02:00",
+                     rawOb="LLBG 010010Z CAVOK")
+        corrected = dict(first, receiptTime="1970-01-01T00:14:00Z", rawOb="LLBG 010010Z RA", wxString="RA")
+        for rows, changed in [([corrected, first], 1), ([first, corrected], 0)]:
+            self.assertEqual(airport(self.store, 900, lambda url: (json.dumps(rows), {})), changed)
+            value = self.store.rows("metar", 0, 900, 2**40)[0].value
+            self.assertEqual(value["rain"], 1)
+            self.assertEqual(value["provider_receipt"], corrected["receiptTime"])
+
     def test_metar_distinguishes_observation_from_trend_and_missing_code(self):
         cases = [
             ("CAVOK NOSIG", None, None),
@@ -84,6 +94,8 @@ class SourcesTest(unittest.TestCase):
             None,
             {},
             {**valid, "receiptTime": None},
+            {**valid, "receiptTime": "1970-01-01T00:14:00"},
+            {**valid, "receiptTime": "1970-01-01T02:12:00+02:00", "rawOb": "LLBG 010010Z RA"},
             {**valid, "obsTime": True},
         ]:
             with self.subTest(row=row), self.assertRaises(ValueError):

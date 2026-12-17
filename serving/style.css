@@ -59,6 +59,8 @@ h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 650; }
 .forecast-row { padding: 15px 0; border-bottom: 1px solid #416060; display:grid; grid-template-columns: 154px minmax(0,1fr); gap:14px; align-items:center; }
 .forecast-row:last-child { border-bottom:0; }
 .row-label { display:grid; gap:5px; }
+.rain-signal { color:#ffdf96; font-size:14px; font-weight:700; }
+.forecast-page .row-label { flex-wrap:wrap; }
 .row-title { display:flex; align-items:baseline; gap:8px; }
 .clock { font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.035em; }
 .lead,.exp { font-size:12px; color:#c1d3ce; }

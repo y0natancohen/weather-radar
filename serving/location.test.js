@@ -215,3 +215,19 @@ test("fresh Coast data cannot mask an unavailable location forecast", async () =
   expect(getElementById("notice").textContent).toBe("This location is outside radar coverage.");
   expect(getElementById("retry").hidden).toBe(false);
 });
+
+test.each(["fresh", "delayed"])("only timely decisions signal rain (%s)", async status => {
+  const issue = "2026-12-13T01:05:00Z";
+  const forecasts = [0, 15, 30, 60].map(lead_minutes => ({
+    lead_minutes, rain_signal: lead_minutes !== 30,
+    target_at: new Date(Date.parse(issue) + lead_minutes * 60000).toISOString(),
+    probabilities: [.8, .05, .05, .05, .05]
+  }));
+  const response = Response.json({version: 2, as_of: issue, grid: {status, issued_at: issue, forecasts}});
+  const {positions, getElementById} = openPage({response});
+  positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
+  await Bun.sleep(0);
+  const labels = getElementById("chart").children.map(row => row.children[0].children[1].textContent);
+  expect(labels[0]).toBe(status === "fresh" ? "Rain signal · 20% chance" : "20% rain");
+  expect(labels[2]).toBe("20% rain");
+});

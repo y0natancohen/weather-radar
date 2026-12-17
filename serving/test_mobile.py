@@ -26,6 +26,18 @@ class MobileForecastTest(unittest.TestCase):
         self.issue = int(time.time()/300)*300
         self.grid = snapshot(self.issue)
 
+    def test_thresholds_require_a_matching_model_and_include_equality(self):
+        model = "regional_phase59"
+        self.assertEqual(mobile.decision("grid", "different", 0, 1.), {})
+        for lead in (0, 15, 30, 60):
+            t = mobile.DECISIONS["grid"]["thresholds"][str(lead)]
+            self.assertTrue(mobile.decision("grid", model, lead, t)["rain_signal"])
+            self.assertFalse(mobile.decision("grid", model, lead, t-1e-8)["rain_signal"])
+        self.grid["model"] = model
+        rows = mobile.forecast(self.grid, (0, 5), "home", self.issue)["forecasts"]
+        self.assertTrue(rows[0]["rain_signal"])
+        self.assertEqual(rows[0]["probabilities"][0], .7)
+
     def test_cell_specific_intensity(self):
         self.grid["leads"][0]["wet_shares"] = [[[1,0,0,0], [0,1,0,0]], [[0,0,1,0], [0,0,0,1]]]
         result = mobile.forecast(self.grid, (0,5), "home", self.issue)

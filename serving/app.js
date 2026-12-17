@@ -107,7 +107,14 @@ function renderGrid(data, now) {
     labels.append(targetTime);
     const dry = row.probabilities[0];
     const chance = displayPercentages([dry, 1 - dry])[1];
-    labels.append(element("span", chance + " rain", "lead"));
+    const signal = row.rain_signal === true && !stale &&
+      (row.lead_minutes === 0 || new Date(row.target_at) > now);
+    const risk = element("span", chance + " rain", "lead");
+    if (signal) {
+      risk.textContent = "Rain signal · " + chance + " chance";
+      risk.className = "rain-signal";
+    }
+    labels.append(risk);
     if (row.lead_minutes > 0 && new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
     panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);

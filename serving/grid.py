@@ -15,6 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/38-forward"))
 import live_inputs as live
+from models import GRID
 import nowcast
 from calibration import HORIZONS, horizon_models
 from geometry import OVERLAY
@@ -43,7 +44,10 @@ def build_grid(slot, frames):
     issue = int(slot.timestamp())
     # Reserve the same two-cell margin as the point forecaster.
     growth = growth[:, 2:-2, 2:-2].astype(float)
-    wet, shares = nowcast.predict(growth[0], rank[2:-2, 2:-2], persistence[2:-2, 2:-2])
+    # Measure echoes in the fixed neighborhood before motion moves them away.
+    cells = np.ix_(GRID[2:-2], GRID[2:-2])
+    local = [live.cv2.blur(frame[1], (3, 3))[cells].astype(float) for frame in frames[-1:-3:-1]]
+    wet, shares = nowcast.predict(growth[0], rank[2:-2, 2:-2], persistence[2:-2, 2:-2], *local)
     leads = [dict(minutes=0, target_time=issue, experimental=True,
                   wet_shares=shares.tolist(), wet_probability=wet.tolist())]
     for horizon, field in zip(HORIZONS, growth[1:], strict=True):
@@ -53,7 +57,7 @@ def build_grid(slot, frames):
                           experimental=horizon != 15, wet_shares=shares,
                           wet_probability=wet.tolist()))
     size = shape[0] - 4
-    return dict(version=1, issue_time=issue, scan_time=issue-600, generated_at=int(time.time()),
+    return dict(version=1, model='regional_phase59', issue_time=issue, scan_time=issue-600, generated_at=int(time.time()),
                 grid=dict(width=size, height=size, x0=live.CENTER[0]-live.HALF_SCORE+2,
                           y0=live.CENTER[1]-live.HALF_SCORE+2, **OVERLAY),
                 leads=leads)
@@ -114,7 +118,7 @@ def refresh(path, source_cache=None):
                 raise TimeoutError("The +15 minute target has already passed")
             if store is not None:
                 snapshot["inputs"] = {"as_of": issue, "radar": manifest,
-                                      "feature_version": "regional-grid-v1"}
+                                      "feature_version": "regional-grid-v2"}
                 snapshot = store.save_issue("grid", issue, snapshot)
             write_snapshot(path, snapshot)
             return issue

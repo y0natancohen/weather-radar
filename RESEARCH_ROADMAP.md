@@ -4,6 +4,8 @@ The December 17 production baseline uses smoothed Phase 59 for Now, radar projec
 
 Next, test location-aware corrections using timestamped observations that cover dry and wet periods away from Coast. Exclude each verifying site from the model inputs in turn. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
 
+**Radar tracking.** [Phase 62](research/62-radar-tracking/RESULTS.md) retained mask Lucas–Kanade. Compare the Phase 61 feature refit at +15 and the projected features at +30 and +60 with the existing regional model at held-out sites. Separate wet-to-wet cases from clearances. No tested mixture beat the serving Coast forecast on frozen v2. Keep rank and uncertainty as experimental inputs.
+
 ## Start here
 
 For each Coast promotion review, run [the Brier and F1 pipeline](research/coast-benchmark/DECISIONS.md). Publish the best available fit and decision thresholds in the same release. Use archived outcomes for comparisons. Historical study protocols below do not impose future data requirements.

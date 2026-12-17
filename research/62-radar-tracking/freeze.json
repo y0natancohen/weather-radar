@@ -1,0 +1,41 @@
+{
+  "leads": {
+    "15": {
+      "flow": "lk",
+      "variant": "combined",
+      "name": "combined",
+      "eligible": [
+        "combined",
+        "adaptive"
+      ],
+      "maximum": "guard"
+    },
+    "30": {
+      "flow": "lk",
+      "variant": "combined",
+      "name": "combined",
+      "eligible": [
+        "combined",
+        "blur",
+        "adaptive"
+      ],
+      "maximum": "guard"
+    },
+    "60": {
+      "flow": "lk",
+      "variant": "spread",
+      "name": "spread",
+      "eligible": [
+        "spread",
+        "adaptive",
+        "combined",
+        "blur"
+      ],
+      "maximum": "spread"
+    }
+  },
+  "split": "selection",
+  "signature": "f00de04e30e96764dc0d1bbfd44e1c4f20e1bdc6c20decf952d840bf3a7638d3",
+  "bank": "81eb48a3e45160fa455d9ee09cc33af8c0c146105b33c5ebec78017ea3542752",
+  "selector": "91d25f9b1d5027516b5d37e9c83b9284280919769ada749de3baabdf4fc91326"
+}

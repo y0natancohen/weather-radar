@@ -1,0 +1,518 @@
+{
+  "5": {
+    "fixed": {
+      "0.5": {
+        "multiplier": 1.355417851849956,
+        "calibration": 2819,
+        "results": {
+          "selection": {
+            "moving": 763,
+            "events": 10,
+            "valid": 763,
+            "coverage": 0.4875491480996068,
+            "mean_area_px2": 5.7716006723485265
+          },
+          "confirmation": {
+            "moving": 134,
+            "events": 3,
+            "valid": 134,
+            "coverage": 0.5671641791044776,
+            "mean_area_px2": 5.771600672348527
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 6.257970831229899,
+        "calibration": 2819,
+        "results": {
+          "selection": {
+            "moving": 763,
+            "events": 10,
+            "valid": 763,
+            "coverage": 0.8977719528178244,
+            "mean_area_px2": 123.03167643970747
+          },
+          "confirmation": {
+            "moving": 134,
+            "events": 3,
+            "valid": 134,
+            "coverage": 0.9253731343283582,
+            "mean_area_px2": 123.03167643970743
+          }
+        }
+      }
+    },
+    "travel": {
+      "0.5": {
+        "multiplier": 0.6269073758434146,
+        "calibration": 2819,
+        "results": {
+          "selection": {
+            "moving": 763,
+            "events": 10,
+            "valid": 763,
+            "coverage": 0.49017038007863695,
+            "mean_area_px2": 5.8141692398058735
+          },
+          "confirmation": {
+            "moving": 134,
+            "events": 3,
+            "valid": 134,
+            "coverage": 0.5895522388059702,
+            "mean_area_px2": 6.394624855883018
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 3.0009283319142415,
+        "calibration": 2819,
+        "results": {
+          "selection": {
+            "moving": 763,
+            "events": 10,
+            "valid": 763,
+            "coverage": 0.9056356487549148,
+            "mean_area_px2": 133.22697207310338
+          },
+          "confirmation": {
+            "moving": 134,
+            "events": 3,
+            "valid": 134,
+            "coverage": 0.9328358208955224,
+            "mean_area_px2": 146.5276416895537
+          }
+        }
+      }
+    }
+  },
+  "10": {
+    "fixed": {
+      "0.5": {
+        "multiplier": 2.3771177624600637,
+        "calibration": 1748,
+        "results": {
+          "selection": {
+            "moving": 471,
+            "events": 10,
+            "valid": 471,
+            "coverage": 0.47558386411889597,
+            "mean_area_px2": 17.752162599626132
+          },
+          "confirmation": {
+            "moving": 81,
+            "events": 3,
+            "valid": 81,
+            "coverage": 0.5925925925925926,
+            "mean_area_px2": 17.752162599626132
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 7.089283561688028,
+        "calibration": 1748,
+        "results": {
+          "selection": {
+            "moving": 471,
+            "events": 10,
+            "valid": 471,
+            "coverage": 0.8726114649681529,
+            "mean_area_px2": 157.8899795433981
+          },
+          "confirmation": {
+            "moving": 81,
+            "events": 3,
+            "valid": 81,
+            "coverage": 0.9135802469135802,
+            "mean_area_px2": 157.8899795433981
+          }
+        }
+      }
+    },
+    "travel": {
+      "0.5": {
+        "multiplier": 0.9628813735496163,
+        "calibration": 1748,
+        "results": {
+          "selection": {
+            "moving": 471,
+            "events": 10,
+            "valid": 471,
+            "coverage": 0.4968152866242038,
+            "mean_area_px2": 19.80945183257076
+          },
+          "confirmation": {
+            "moving": 81,
+            "events": 3,
+            "valid": 81,
+            "coverage": 0.654320987654321,
+            "mean_area_px2": 24.329999537007293
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 2.9425450560376105,
+        "calibration": 1748,
+        "results": {
+          "selection": {
+            "moving": 471,
+            "events": 10,
+            "valid": 471,
+            "coverage": 0.8832271762208068,
+            "mean_area_px2": 185.00059689901772
+          },
+          "confirmation": {
+            "moving": 81,
+            "events": 3,
+            "valid": 81,
+            "coverage": 0.9259259259259259,
+            "mean_area_px2": 227.21802071769142
+          }
+        }
+      }
+    }
+  },
+  "15": {
+    "fixed": {
+      "0.5": {
+        "multiplier": 3.278700385814115,
+        "calibration": 1088,
+        "results": {
+          "selection": {
+            "moving": 292,
+            "events": 10,
+            "valid": 292,
+            "coverage": 0.4623287671232877,
+            "mean_area_px2": 33.77173215955566
+          },
+          "confirmation": {
+            "moving": 49,
+            "events": 3,
+            "valid": 49,
+            "coverage": 0.5714285714285714,
+            "mean_area_px2": 33.77173215955567
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 8.350198500753065,
+        "calibration": 1088,
+        "results": {
+          "selection": {
+            "moving": 292,
+            "events": 10,
+            "valid": 292,
+            "coverage": 0.863013698630137,
+            "mean_area_px2": 219.05010817577732
+          },
+          "confirmation": {
+            "moving": 49,
+            "events": 3,
+            "valid": 49,
+            "coverage": 0.9387755102040817,
+            "mean_area_px2": 219.05010817577735
+          }
+        }
+      }
+    },
+    "travel": {
+      "0.5": {
+        "multiplier": 1.1351245520393658,
+        "calibration": 1088,
+        "results": {
+          "selection": {
+            "moving": 292,
+            "events": 10,
+            "valid": 292,
+            "coverage": 0.5068493150684932,
+            "mean_area_px2": 41.67484696435058
+          },
+          "confirmation": {
+            "moving": 49,
+            "events": 3,
+            "valid": 49,
+            "coverage": 0.6122448979591837,
+            "mean_area_px2": 53.90606296480646
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 2.9096180172733668,
+        "calibration": 1088,
+        "results": {
+          "selection": {
+            "moving": 292,
+            "events": 10,
+            "valid": 292,
+            "coverage": 0.8595890410958904,
+            "mean_area_px2": 273.8160705934149
+          },
+          "confirmation": {
+            "moving": 49,
+            "events": 3,
+            "valid": 49,
+            "coverage": 0.9591836734693877,
+            "mean_area_px2": 354.17877730446827
+          }
+        }
+      }
+    }
+  },
+  "25": {
+    "fixed": {
+      "0.5": {
+        "multiplier": 5.079071680272156,
+        "calibration": 487,
+        "results": {
+          "selection": {
+            "moving": 128,
+            "events": 7,
+            "valid": 128,
+            "coverage": 0.4140625,
+            "mean_area_px2": 81.04356871419184
+          },
+          "confirmation": {
+            "moving": 20,
+            "events": 3,
+            "valid": 20,
+            "coverage": 0.65,
+            "mean_area_px2": 81.04356871419185
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 10.994220286844733,
+        "calibration": 487,
+        "results": {
+          "selection": {
+            "moving": 128,
+            "events": 7,
+            "valid": 128,
+            "coverage": 0.7734375,
+            "mean_area_px2": 379.73335093298635
+          },
+          "confirmation": {
+            "moving": 20,
+            "events": 3,
+            "valid": 20,
+            "coverage": 0.95,
+            "mean_area_px2": 379.7333509329863
+          }
+        }
+      }
+    },
+    "travel": {
+      "0.5": {
+        "multiplier": 1.3564496780363966,
+        "calibration": 487,
+        "results": {
+          "selection": {
+            "moving": 128,
+            "events": 7,
+            "valid": 128,
+            "coverage": 0.4921875,
+            "mean_area_px2": 126.34154650159138
+          },
+          "confirmation": {
+            "moving": 20,
+            "events": 3,
+            "valid": 20,
+            "coverage": 0.85,
+            "mean_area_px2": 207.13078265617054
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 3.5509659175940667,
+        "calibration": 487,
+        "results": {
+          "selection": {
+            "moving": 128,
+            "events": 7,
+            "valid": 128,
+            "coverage": 0.8984375,
+            "mean_area_px2": 865.8283918059522
+          },
+          "confirmation": {
+            "moving": 20,
+            "events": 3,
+            "valid": 20,
+            "coverage": 1.0,
+            "mean_area_px2": 1419.483276931721
+          }
+        }
+      }
+    }
+  },
+  "40": {
+    "fixed": {
+      "0.5": {
+        "multiplier": 8.317635666610519,
+        "calibration": 176,
+        "results": {
+          "selection": {
+            "moving": 41,
+            "events": 6,
+            "valid": 41,
+            "coverage": 0.5121951219512195,
+            "mean_area_px2": 217.34500273273136
+          },
+          "confirmation": {
+            "moving": 5,
+            "events": 2,
+            "valid": 5,
+            "coverage": 0.4,
+            "mean_area_px2": 217.3450027327314
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 15.380166894299501,
+        "calibration": 176,
+        "results": {
+          "selection": {
+            "moving": 41,
+            "events": 6,
+            "valid": 41,
+            "coverage": 0.6097560975609756,
+            "mean_area_px2": 743.1422772710356
+          },
+          "confirmation": {
+            "moving": 5,
+            "events": 2,
+            "valid": 5,
+            "coverage": 1.0,
+            "mean_area_px2": 743.1422772710356
+          }
+        }
+      }
+    },
+    "travel": {
+      "0.5": {
+        "multiplier": 1.7057147687673238,
+        "calibration": 176,
+        "results": {
+          "selection": {
+            "moving": 41,
+            "events": 6,
+            "valid": 41,
+            "coverage": 0.5121951219512195,
+            "mean_area_px2": 410.1311968970546
+          },
+          "confirmation": {
+            "moving": 5,
+            "events": 2,
+            "valid": 5,
+            "coverage": 0.6,
+            "mean_area_px2": 743.2134559265226
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 4.119036631178739,
+        "calibration": 176,
+        "results": {
+          "selection": {
+            "moving": 41,
+            "events": 6,
+            "valid": 41,
+            "coverage": 0.9024390243902439,
+            "mean_area_px2": 2391.6702112227767
+          },
+          "confirmation": {
+            "moving": 5,
+            "events": 2,
+            "valid": 5,
+            "coverage": 1.0,
+            "mean_area_px2": 4334.031394265197
+          }
+        }
+      }
+    }
+  },
+  "70": {
+    "fixed": {
+      "0.5": {
+        "multiplier": 16.937358768322337,
+        "calibration": 31,
+        "results": {
+          "selection": {
+            "moving": 5,
+            "events": 3,
+            "valid": 5,
+            "coverage": 0.2,
+            "mean_area_px2": 901.2416343274547
+          },
+          "confirmation": {
+            "moving": 0,
+            "events": 0,
+            "valid": 0,
+            "coverage": null,
+            "mean_area_px2": null
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 27.57339827863797,
+        "calibration": 31,
+        "results": {
+          "selection": {
+            "moving": 5,
+            "events": 3,
+            "valid": 5,
+            "coverage": 0.6,
+            "mean_area_px2": 2388.5286811148744
+          },
+          "confirmation": {
+            "moving": 0,
+            "events": 0,
+            "valid": 0,
+            "coverage": null,
+            "mean_area_px2": null
+          }
+        }
+      }
+    },
+    "travel": {
+      "0.5": {
+        "multiplier": 2.600677109375331,
+        "calibration": 31,
+        "results": {
+          "selection": {
+            "moving": 5,
+            "events": 3,
+            "valid": 5,
+            "coverage": 0.2,
+            "mean_area_px2": 1683.077592613854
+          },
+          "confirmation": {
+            "moving": 0,
+            "events": 0,
+            "valid": 0,
+            "coverage": null,
+            "mean_area_px2": null
+          }
+        }
+      },
+      "0.9": {
+        "multiplier": 5.388226783221449,
+        "calibration": 31,
+        "results": {
+          "selection": {
+            "moving": 5,
+            "events": 3,
+            "valid": 5,
+            "coverage": 1.0,
+            "mean_area_px2": 7224.752941503412
+          },
+          "confirmation": {
+            "moving": 0,
+            "events": 0,
+            "valid": 0,
+            "coverage": null,
+            "mean_area_px2": null
+          }
+        }
+      }
+    }
+  }
+}

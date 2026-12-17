@@ -102,13 +102,21 @@ class JetsonTests(unittest.TestCase):
     def test_worker_update_requires_private_credentials(self):
         with TemporaryDirectory() as directory, patch.object(release, "ROOT", Path(directory)), \
                 patch.object(release, "CREDENTIALS", Path(directory) / "cloudflare.env"), patch.object(release, "run") as run:
+            public = Path(directory) / "serving/public"
+            public.mkdir(parents=True)
             with self.assertRaises(FileNotFoundError):
-                release.cloud(Path(directory), "deploy")
+                release.cloud(public, "deploy")
             release.CREDENTIALS.touch()
             release.CREDENTIALS.chmod(0o644)
             with self.assertRaises(PermissionError):
-                release.cloud(Path(directory), "deploy")
+                release.cloud(public, "deploy")
             run.assert_not_called()
+            release.CREDENTIALS.chmod(0o600)
+            release.cloud(public, "deploy")
+            args = run.call_args.args
+            self.assertEqual(args[0:2], ("docker", "run"))
+            self.assertIn("--env-file", args)
+            self.assertNotIn(str(public.parent) + ":/app/serving", args)
 
     def test_timer_and_service(self):
         root = Path(__file__).resolve().parent

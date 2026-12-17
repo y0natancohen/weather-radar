@@ -111,7 +111,7 @@ function gridResult(data: Grid, location: Point, now: number) {
   const fused = data.coast_cell?.[0] === x && data.coast_cell[1] === y;
   const state = status(data.issue_time, now, fused ? 900 : 1800);
   if (state === "unavailable") return unavailable("expired", data.issue_time);
-  return {status: state, issued_at: iso(data.issue_time), scan_at: iso(data.scan_time), forecasts: data.leads.map(row => {
+  return {status: state, model: data.model, issued_at: iso(data.issue_time), scan_at: iso(data.scan_time), forecasts: data.leads.map(row => {
     const wet = row.wet_probability[y][x];
     const shares = row.wet_shares;
     const mix = Array.isArray(shares[0]) ? (shares as number[][][])[y][x] : shares as number[];
@@ -126,7 +126,7 @@ function coastResult(data: Grid, now: number) {
   const [x, y] = data.coast_cell;
   const state = status(data.issue_time, now, 900);
   if (state === "unavailable") return unavailable("expired", data.issue_time);
-  return {status: state, issued_at: iso(data.issue_time), forecasts: data.leads.slice(1).map(row => {
+  return {status: state, model: data.model, issued_at: iso(data.issue_time), forecasts: data.leads.slice(1).map(row => {
     const wet = row.wet_probability[y][x];
     return {lead_minutes: row.minutes, wet_probability: wet, target_at: iso(data.issue_time + row.minutes * 60),
       ...decision("coast", row.minutes, wet)};

@@ -138,8 +138,17 @@ function render(data) {
       : "The radar forecast is unavailable. Try again shortly.");
   }
   renderGrid(grid, new Date(data.as_of));
+  if (data.model) document.body.dataset.forecastModel = data.model;
+  else delete document.body.dataset.forecastModel;
   byId("result").hidden = false;
   byId("notice").hidden = true;
+}
+
+function hideForecast() {
+  clearRainTheme();
+  delete document.body.dataset.forecastModel;
+  byId("result").hidden = true;
+  byId("notice").hidden = false;
 }
 
 async function load(showLoading) {
@@ -152,9 +161,7 @@ async function load(showLoading) {
   byId("current").textContent = place === "current" ? "My location" : "Use my location";
   byId("retry").hidden = true;
   if (showLoading) {
-    clearRainTheme();
-    byId("result").hidden = true;
-    byId("notice").hidden = false;
+    hideForecast();
     byId("notice").textContent = place === "current" ? "Finding your location… Allow location access if your browser asks." : `Loading ${defaultPlaceLabel} forecast…`;
   }
   let timeout;
@@ -198,9 +205,7 @@ async function load(showLoading) {
     if (token === sequence) render(data);
   } catch (error) {
     if (token !== sequence) return;
-    clearRainTheme();
-    byId("result").hidden = true;
-    byId("notice").hidden = false;
+    hideForecast();
     byId("notice").textContent = error instanceof TypeError || error.name === "AbortError"
       ? "Couldn’t reach the forecast service. Check your connection and try again." : error.message;
     byId("retry").hidden = false;

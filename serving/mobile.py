@@ -130,7 +130,7 @@ def coast_rows(data):
     issue = data["issue_time"]
     model = data["model"]
     leads = data["leads"]
-    if (model not in ("coast_learned_eight_group_blend", "coast_phase51_full_strength")
+    if (model not in ("coast_learned_eight_group_blend", "coast_phase51_full_strength", "coast_motion_25_v1")
             or data["station"] != "coast"
             or [r["lead_minutes"] for r in leads] != [15, 30, 60]
             or any(r["model"] != model or not 0 <= r["wet_probability"] <= 1 for r in leads)):

@@ -80,12 +80,22 @@ test("both failed reads return a structured outage", async () => {
 
 test("model-specific signals preserve the original probabilities", async () => {
   const {data, forecast} = setup();
-  data.set("grid", {...grid, model: "regional_phase59"});
-  data.set("coast", {...coast, model: "coast_phase51_full_strength"});
+  data.set("grid", {...grid, model: "regional_phase59_smooth"});
+  data.set("coast", {...coast, model: "coast_motion_25_v1"});
   const result = await (await forecast()).json();
   expect(result.grid.forecasts[0].rain_signal).toBe(true);
   expect(result.grid.forecasts[0].probabilities[0]).toBe(0.8);
-  expect(result.coast.forecasts[0].rain_signal).toBe(true);
+  expect(result.coast.forecasts.map((row: {rain_signal: boolean}) => row.rain_signal)).toEqual([false, true, true]);
+  const threshold = result.coast.forecasts[0].rain_threshold;
+  data.set("coast", {...coast, model: "coast_motion_25_v1", leads:
+    coast.leads.map(row => ({...row, wet_probability: threshold}))});
+  expect((await (await forecast()).json()).coast.forecasts[0].rain_signal).toBe(true);
+  data.set("coast", {...coast, model: "coast_phase51_full_strength", leads:
+    coast.leads.map(row => ({...row, rain_signal: true, rain_threshold: 0.01}))});
+  const old = (await (await forecast()).json()).coast.forecasts[0];
+  expect(old.wet_probability).toBe(.5);
+  expect(old.rain_signal).toBeUndefined();
+  expect(old.rain_threshold).toBeUndefined();
   data.set("grid", {...grid, model: "different"});
   expect((await (await forecast()).json()).grid.forecasts[0].rain_signal).toBeUndefined();
 });

@@ -77,3 +77,15 @@ test("both failed reads return a structured outage", async () => {
   expect(result.grid.reason).toBe("read_failed");
   expect(result.coast.reason).toBe("read_failed");
 });
+
+test("model-specific signals preserve the original probabilities", async () => {
+  const {data, forecast} = setup();
+  data.set("grid", {...grid, model: "regional_phase59"});
+  data.set("coast", {...coast, model: "coast_phase51_full_strength"});
+  const result = await (await forecast()).json();
+  expect(result.grid.forecasts[0].rain_signal).toBe(true);
+  expect(result.grid.forecasts[0].probabilities[0]).toBe(0.8);
+  expect(result.coast.forecasts[0].rain_signal).toBe(true);
+  data.set("grid", {...grid, model: "different"});
+  expect((await (await forecast()).json()).grid.forecasts[0].rain_signal).toBeUndefined();
+});

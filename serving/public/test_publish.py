@@ -28,6 +28,12 @@ class PublisherTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 project("grid", raw)
 
+    def test_only_known_model_ids_are_public(self):
+        self.raw["model"] = "coast_phase51_full_strength"
+        self.assertEqual(project("coast", self.raw)["model"], self.raw["model"])
+        self.raw["model"] = "private"
+        self.assertNotIn("model", project("coast", self.raw))
+
     def test_projection_drops_private_model_inputs(self):
         result = project("coast", self.raw)
         self.assertEqual(set(result), {"issue_time", "leads"})

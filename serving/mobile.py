@@ -20,6 +20,18 @@ from geometry import OVERLAY, radar_cell
 
 from champion import CLASSES
 
+DECISIONS = json.loads(Path(__file__).with_name("thresholds.json").read_bytes())
+
+
+def decision(product, model, lead, probability):
+    policy = DECISIONS[product]
+    # Rolling updates can still expose a snapshot from the previous model.
+    if model != policy["model"]:
+        return {}
+    threshold = policy["thresholds"][str(lead)]
+    return dict(rain_threshold=threshold, rain_signal=probability >= threshold)
+
+
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/observations.js": ("observations.js", "application/javascript; charset=utf-8"),
@@ -96,7 +108,8 @@ def forecast(snapshot, location, place, now):
                 or not math.isclose(sum(shares), 1, abs_tol=1e-7) or not 0 <= wet <= 1):
             raise ValueError("Invalid forecast parameters")
         rows.append(dict(lead_minutes=lead, target_at=utc(row["target_time"]),
-                         experimental=row["experimental"], probabilities=[1-wet]+[wet*s for s in shares]))
+                         experimental=row["experimental"], probabilities=[1-wet]+[wet*s for s in shares],
+                         **decision("grid", snapshot.get("model"), lead, wet)))
     if [r["lead_minutes"] for r in rows] != [0, 15, 30, 60]:
         raise ValueError("Incomplete forecast horizons")
     return dict(place=place, status="fresh" if age <= FRESH_SECONDS else "stale",
@@ -124,7 +137,9 @@ def coast_rows(data):
         raise ValueError("Invalid Coast forecast snapshot")
     return dict(station="coast", model=model, issued_at=utc(issue),
                 forecasts=[dict(lead_minutes=r["lead_minutes"], target_at=utc(issue + 60*r["lead_minutes"]),
-                                wet_probability=r["wet_probability"]) for r in leads])
+                                wet_probability=r["wet_probability"],
+                                **decision("coast", model, r["lead_minutes"], r["wet_probability"]))
+                           for r in leads])
 
 
 class SnapshotFile:

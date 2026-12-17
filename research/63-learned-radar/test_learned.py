@@ -27,9 +27,11 @@ class TestRadar(unittest.TestCase):
                     for a, b in zip(p[:, j], y[:, j])
                     if b[0, 0] != 255
                 )
-                np.testing.assert_array_equal(
-                    result[i, j], measure.benchmark.fss_terms(sums)
-                )
+                # OpenCV's squared norm can be a few ulps off an integer on x86.
+                reference = measure.benchmark.fss_terms(sums)
+                counts = np.rint(reference)
+                np.testing.assert_allclose(reference, counts, rtol=0, atol=1e-7)
+                np.testing.assert_array_equal(result[i, j], counts)
         np.testing.assert_array_equal(result[:, 2], 0)
 
     def test_quantization_preserves_strong_rank_and_half_coverage(self):
@@ -94,10 +96,16 @@ class TestLearnedProjection(unittest.TestCase):
         speed[0], speed[1] = 2, -3
         alternate = np.empty_like(speed)
         alternate[0], alternate[1] = -1, -2
-        with patch.object(
-            learned.tr, "flows", return_value={"rank": speed, "lk": alternate}
-        ) as flow:
+        with (
+            patch.object(
+                learned.tr, "flows", return_value={"rank": speed, "lk": alternate}
+            ) as flow,
+            patch.object(learned.tr, "sample", wraps=learned.tr.sample) as sample,
+        ):
             actual = learned.features(frames)
+        # Remapping in float64 can change byte rounding at half boundaries.
+        for call in sample.call_args_list:
+            self.assertEqual(call.args[0].dtype, np.float32)
         # Unused motion estimators must stay off the production path.
         self.assertCountEqual(flow.call_args.args[1], ["rank", "lk"])
         self.assertEqual(actual.dtype, np.uint8)

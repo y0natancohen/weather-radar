@@ -87,6 +87,15 @@ class RegionalEvaluation(unittest.TestCase):
             np.testing.assert_allclose(
                 archive["candidate"], evaluation.softmax(expected @ beta, axis=1)
             )
+            control = t.replay.horizon_models()[h]
+            growth = x[idx, {15: 3, 30: 6, 60: 9}[h]]
+            previous = [
+                t.replay.predict(control, float(g))["probabilities"] for g in growth
+            ]
+            np.testing.assert_array_equal(archive["baseline"], previous)
+            np.testing.assert_array_equal(
+                archive["baseline_p"], 1 - np.array(previous)[:, 0]
+            )
             self.assertEqual(summary["pooled"]["n"], 5)
             self.assertEqual(summary["receipt"]["n"], 3)
             self.assertIn("phase43", summary["historical"]["scores"])

@@ -47,15 +47,20 @@ def _issue(time, names):
     return stats, forecast_hash
 
 
+def schedule(data, window):
+    groups, inventory = split(data, blocks={"evaluation": window})
+    report = inventory["evaluation"]
+    if not all(report["targets"][step - 1] for step in STEPS):
+        raise ValueError("Every horizon needs an eligible forecast and target")
+    return groups["evaluation"], report
+
+
 def run_window(names, window, workers):
     """Stream paired forecasts into event totals, retaining no individual maps."""
     source = OUT / "index.json"
     raw = source.read_bytes()
     data = json.loads(raw)
-    groups, inventory = split(data, blocks={"evaluation": window})
-    keys = groups["evaluation"]
-    if not keys:
-        raise ValueError("No complete input quartets")
+    keys, inventory = schedule(data, window)
     totals = {}
     hashes = sha256()
     times = [data[key]["t"] for key in keys]
@@ -82,7 +87,7 @@ def run_window(names, window, workers):
     evidence = {
         "index": digest(raw),
         "forecasts": hashes.hexdigest(),
-        "split": inventory["evaluation"],
+        "split": inventory,
     }
     return totals, counts, evidence
 

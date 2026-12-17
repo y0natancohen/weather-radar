@@ -5,10 +5,11 @@ import json
 import subprocess
 from datetime import datetime
 
+import numpy as np
 import replay
 from inventory import BLOCKS, minute
 from radar_run import DIR, OUT, ROOT, digest
-from tracker_benchmark import STEPS, assess, run_window, standings
+from tracker_benchmark import STEPS, assess, run_window, schedule, standings
 
 REGISTRY = DIR / "tracker_champion.json"
 FIRST_UNUSED = "20261218"
@@ -63,17 +64,20 @@ def nomination(state, candidate, window):
     validate_window(window, state["used_before"])
     methods(candidate, state["champion"])
     index = (OUT / "index.json").read_bytes()
-    rows = [r for r in json.loads(index).values() if "error" not in r]
+    data = json.loads(index)
+    rows = [r for r in data.values() if "error" not in r]
     start, end = (minute(x + "0000") for x in window)
     times = [r["t"] for r in rows]
     if not times or min(times) >= start or max(times) < end:
         raise ValueError("Archive must bracket both evaluation boundaries")
+    schedule(data, window)
     images = {r["sha"] for r in rows if start <= r["t"] < end}
-    if not images:
-        raise ValueError("Empty radar window")
-    decoded = {
-        sha: digest((OUT / "decoded" / f"{sha}.bin").read_bytes()) for sha in images
-    }
+    decoded = {}
+    for sha in images:
+        raw = (OUT / "decoded" / f"{sha}.bin").read_bytes()
+        if len(raw) != 328**2 or np.frombuffer(raw, np.uint8).max() > 16:
+            raise ValueError("Invalid decoded radar image")
+        decoded[sha] = digest(raw)
     return {
         "decoded": fingerprint(decoded),
         "candidate": candidate,

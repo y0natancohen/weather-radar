@@ -1,55 +1,58 @@
-"""Install the release controller for the current macOS user."""
+"""Install the Jetson user timer from reviewed files and a verified release record."""
 
-from __future__ import annotations
-
-import argparse
 import json
 import os
 from pathlib import Path
-import plistlib
 import re
-import shutil
 import subprocess
 import sys
 
-import release
+import jetson
 
-LABEL = "local.weather-radar.release"
+LABEL = "weather-radar-release"
 DEST = Path.home() / ".local/share/weather-radar-deployment"
 
 
+def validate(state):
+    if "pending" in state or not re.fullmatch("[a-f0-9]{40}", state["active"]):
+        raise ValueError("Expected a completed deployment")
+    if not re.fullmatch("[a-f0-9-]{36}", state["worker"]):
+        raise ValueError("Invalid Worker version")
+    current = subprocess.check_output(["crontab", "-l"]).decode()
+    jetson.schedule(current, state["active"], state["active"])
+    if jetson.reader(state["active"]) is None:
+        raise RuntimeError("Active revision does not match running reader")
+    linger = subprocess.check_output(["loginctl", "show-user", str(os.getuid()), "-p", "Linger"])
+    if linger.strip() != b"Linger=yes":
+        raise RuntimeError("Enable user lingering before installing the timer")
+
+
+def install_file(path, content):
+    if path.exists():
+        if path.read_bytes() != content:
+            raise FileExistsError("Refusing to replace an existing controller or state")
+        return
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_bytes(content)
+    temporary.replace(path)
+
+
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("active", help="full main revision running in production")
-    parser.add_argument("inventory", type=Path)
-    args = parser.parse_args()
     os.umask(0o077)
-    if not re.fullmatch("[a-f0-9]{40}", args.active):
-        parser.error("Supply the full deployed revision")
-    rows = [row.split("|") for row in args.inventory.read_text().splitlines()]
-    [hostname] = [row[2].strip() for row in rows if len(row) >= 3 and row[1].strip() == "Hostname"]
-    if not hostname or release.run(*release.SSH, "hostname").decode().strip() != hostname:
-        raise RuntimeError("Jetson identity mismatch")
-    worker, message = release.worker(release.ROOT.parent / "serving/public")
-    if message != "main " + args.active:
-        raise RuntimeError("Unexpected live Worker")
-    DEST.mkdir(parents=True, exist_ok=False)
-    (DEST / "hostname").write_text(hostname)
-    (DEST / "state.json").write_text(json.dumps({"active": args.active, "worker": worker}))
-    shutil.copyfile(release.ROOT.parent / "serving/public/wrangler.jsonc", DEST / "wrangler.jsonc")
-    for filename in ("release.py", "jetson.py"):
-        shutil.copyfile(release.ROOT / filename, DEST / filename)
-    path = Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    log = str(DEST / "release.log")
-    with path.open("xb") as stream:
-        plistlib.dump(dict(Label=LABEL, RunAtLoad=True, StartInterval=120,
-                          ProgramArguments=[str(Path(sys.executable).resolve()), str(DEST / "release.py")],
-                          EnvironmentVariables={"PATH": ":".join([str(Path.home() / ".local/bin"),
-                                                str(Path.home() / ".bun/bin"), "/opt/homebrew/bin",
-                                                "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"])},
-                          WorkingDirectory=str(DEST), StandardOutPath=log, StandardErrorPath=log), stream)
-    subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", path], check=True)
+    state = json.load(sys.stdin)
+    validate(state)
+    source = Path(__file__).resolve().parent
+    units = Path.home() / ".config/systemd/user"
+    units.mkdir(parents=True, exist_ok=True)
+    DEST.mkdir(mode=0o700, exist_ok=True)
+    for name in ("release.py", "jetson.py"):
+        install_file(DEST / name, (source / name).read_bytes())
+    install_file(DEST / "state.json", (json.dumps(state) + "\n").encode())
+    for suffix in (".service", ".timer"):
+        path = units / (LABEL + suffix)
+        install_file(path, (source / path.name).read_bytes())
+    subprocess.check_call(["systemctl", "--user", "daemon-reload"])
+    subprocess.check_call(["systemctl", "--user", "enable", "--now", LABEL + ".timer"])
 
 
 if __name__ == "__main__":

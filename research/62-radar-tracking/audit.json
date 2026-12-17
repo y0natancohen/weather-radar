@@ -1,0 +1,40 @@
+{
+  "repeated_identical": 10,
+  "resumed": true,
+  "stale_rejected": true,
+  "timing_sample": 100,
+  "seven_flows_ms_p50_p90": [
+    88.9406250207685,
+    834.1979913413527
+  ],
+  "counts": {
+    "still": {
+      "stationary": 100,
+      "at_limit": 0
+    },
+    "shift": {
+      "stationary": 4,
+      "at_limit": 19
+    },
+    "lk": {
+      "stationary": 53,
+      "at_limit": 4
+    },
+    "rank": {
+      "stationary": 53,
+      "at_limit": 4
+    },
+    "farneback": {
+      "stationary": 0,
+      "at_limit": 23
+    },
+    "smooth": {
+      "stationary": 52,
+      "at_limit": 3
+    },
+    "guard": {
+      "stationary": 53,
+      "at_limit": 3
+    }
+  }
+}

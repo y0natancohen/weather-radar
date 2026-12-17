@@ -1,0 +1,123 @@
+{
+  "engineering": {
+    "scheduled": 105408,
+    "decoded": 6534,
+    "quartets": 3038,
+    "purged": 3038,
+    "eligible": 0,
+    "groups": 0,
+    "storms": 0,
+    "targets": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "common": 0,
+    "continuous": 0,
+    "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "development": {
+    "scheduled": 105120,
+    "decoded": 37482,
+    "quartets": 29771,
+    "purged": 7315,
+    "eligible": 22456,
+    "groups": 98,
+    "storms": 37,
+    "targets": [
+      21988,
+      21974,
+      21963,
+      21965,
+      21964,
+      21961,
+      21962,
+      21956,
+      21945,
+      21941,
+      21934,
+      21940,
+      21930,
+      21930
+    ],
+    "common": 21086,
+    "continuous": 17944,
+    "digest": "b2740f0121dbb9b4774342d2dc28d924e71c1eb4ce18288049176515802c7346"
+  },
+  "selection": {
+    "scheduled": 16992,
+    "decoded": 13979,
+    "quartets": 12323,
+    "purged": 2778,
+    "eligible": 9545,
+    "groups": 53,
+    "storms": 17,
+    "targets": [
+      9391,
+      9359,
+      9340,
+      9324,
+      9307,
+      9291,
+      9277,
+      9262,
+      9248,
+      9238,
+      9220,
+      9207,
+      9197,
+      9186
+    ],
+    "common": 8890,
+    "continuous": 7879,
+    "digest": "039ba1603879e6f92258ceb45617ee16cdc52c037ce237011a1c1ee72c1a97d1"
+  },
+  "confirmation": {
+    "scheduled": 77760,
+    "decoded": 13342,
+    "quartets": 8579,
+    "purged": 6007,
+    "eligible": 2572,
+    "groups": 9,
+    "storms": 3,
+    "targets": [
+      2533,
+      2520,
+      2506,
+      2492,
+      2480,
+      2467,
+      2457,
+      2446,
+      2433,
+      2422,
+      2412,
+      2399,
+      2386,
+      2375
+    ],
+    "common": 2315,
+    "continuous": 2137,
+    "digest": "b837ad83c7cd9666aabccf729a9283215cc9c86c8c5ed753b9b475fba1803e5d"
+  },
+  "source": {
+    "scans": 75346,
+    "errors": {
+      "UnsupportedFrame": 533,
+      "clock": 1
+    },
+    "decoder": "53a4e2018f8e357c236a9687236157461a3bec9e5e8cce09350d26a57abbe20c",
+    "index": "9d0d081a5828ec816cc1cf13cfb6a9da617cd83b04aae232e3ff2f9977079f58"
+  }
+}

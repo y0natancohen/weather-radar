@@ -8,6 +8,8 @@ The [location-aware study](research/location/RESULTS.md) improved retrospective 
 
 The [receipt-time calibration](research/location/CALIBRATION.md) favored the current Coast reference over the standalone and joint models on later storms. Next, [train the standalone GPS predictor](RESEARCH_TODO.md) with measured source delays and outages. Compare a dedicated +60 predictor against a shared model and use the recalibrated incumbent as a control.
 
+**Radar tracking.** [Phase 62](research/62-radar-tracking/RESULTS.md) retained mask Lucas–Kanade. Use the [standalone mean FSS benchmark](research/62-radar-tracking/TRACKING.md) to challenge the combined projection independently of rain models. Compare the Phase 61 feature refit at +15 and the projected features at +30 and +60 with the existing regional model at held-out sites. Separate wet-to-wet cases from clearances. No tested mixture beat the serving Coast forecast on frozen v2. Keep rank and uncertainty as experimental inputs.
+
 ## Start here
 
 For each Coast promotion review, run [the Brier and F1 pipeline](research/coast-benchmark/DECISIONS.md). Publish the best available fit and decision thresholds in the same release. Use archived outcomes for comparisons. Historical study protocols below do not impose future data requirements.

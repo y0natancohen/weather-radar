@@ -1,8 +1,10 @@
 # Tel Aviv rain research roadmap
 
-The December 17 production baseline uses smoothed Phase 59 for Now, radar projections for regional future leads and motion-aware Coast probabilities for station future leads. The [one-champion draft](serving/UNIFIED.md) combines these internal experts. No activation follows from the draft. Compare future work against both existing forecasts on identical rows using complete five-minute labels. Evaluation and champion changes need explicit approval.
+The December 17 production baseline uses smoothed Phase 59 for Now, radar projections for regional future leads and motion-aware Coast probabilities for station future leads. The merged [single predictor](serving/UNIFIED.md) combines these internal experts. Merge and production activation are separate. Compare future work against both existing forecasts on identical rows using complete five-minute labels. Evaluation and champion changes need explicit approval.
 
-Next, test location-aware corrections using timestamped observations that cover dry and wet periods away from Coast. Exclude each verifying site from the model inputs in turn. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
+See the dedicated [research TODO](RESEARCH_TODO.md) and [location experiment plan](research/location/PLAN.md).
+
+The [location-aware study](research/location/RESULTS.md) improved retrospective Coast Brier but missed more wet windows at the training cutoffs. Next, improve the ranking of missed Now and +15 rain, recover receipt-time packets and test wet and dry periods away from Coast with each verifying site excluded. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
 
 **Radar tracking.** [Phase 62](research/62-radar-tracking/RESULTS.md) retained mask Lucas–Kanade. Compare the Phase 61 feature refit at +15 and the projected features at +30 and +60 with the existing regional model at held-out sites. Separate wet-to-wet cases from clearances. No tested mixture beat the serving Coast forecast on frozen v2. Keep rank and uncertainty as experimental inputs.
 

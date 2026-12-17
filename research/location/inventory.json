@@ -1,0 +1,362 @@
+{
+  "benchmark": "cb999521c1c7e7e1e292aaa7de3348f030a8dc7ee65a8395f851e9ca730f54e1",
+  "eval": {
+    "coast": {
+      "distinct_scored_targets": 921,
+      "leads": {
+        "0": {
+          "classes": [
+            419,
+            55,
+            23,
+            30,
+            34
+          ],
+          "missing": 0,
+          "observed_storms": 4
+        },
+        "15": {
+          "classes": [
+            424,
+            51,
+            19,
+            32,
+            35
+          ],
+          "missing": 0,
+          "observed_storms": 4
+        },
+        "30": {
+          "classes": [
+            413,
+            53,
+            21,
+            34,
+            40
+          ],
+          "missing": 0,
+          "observed_storms": 4
+        },
+        "60": {
+          "classes": [
+            410,
+            57,
+            27,
+            29,
+            38
+          ],
+          "missing": 0,
+          "observed_storms": 4
+        }
+      },
+      "minutes_positive": 502,
+      "minutes_present": 4605,
+      "minutes_requested": 4605,
+      "observed_storms": 4
+    },
+    "dagan": {
+      "distinct_scored_targets": 24,
+      "leads": {
+        "0": {
+          "classes": [
+            0,
+            0,
+            0,
+            3,
+            11
+          ],
+          "missing": 547,
+          "observed_storms": 10
+        },
+        "15": {
+          "classes": [
+            0,
+            0,
+            0,
+            4,
+            9
+          ],
+          "missing": 548,
+          "observed_storms": 8
+        },
+        "30": {
+          "classes": [
+            0,
+            0,
+            0,
+            4,
+            14
+          ],
+          "missing": 543,
+          "observed_storms": 12
+        },
+        "60": {
+          "classes": [
+            0,
+            0,
+            0,
+            5,
+            10
+          ],
+          "missing": 546,
+          "observed_storms": 12
+        }
+      },
+      "minutes_positive": 550,
+      "minutes_present": 550,
+      "minutes_requested": 4605,
+      "observed_storms": 18
+    },
+    "issues": 561,
+    "kfar": {
+      "distinct_scored_targets": 0,
+      "leads": {
+        "0": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 561,
+          "observed_storms": 0
+        },
+        "15": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 561,
+          "observed_storms": 0
+        },
+        "30": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 561,
+          "observed_storms": 0
+        },
+        "60": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 561,
+          "observed_storms": 0
+        }
+      },
+      "minutes_positive": 0,
+      "minutes_present": 0,
+      "minutes_requested": 4605,
+      "observed_storms": 0
+    }
+  },
+  "pixels": {
+    "coast": [
+      461,
+      463
+    ],
+    "dagan": [
+      469,
+      473
+    ],
+    "kfar": [
+      472,
+      450
+    ]
+  },
+  "sha256": {
+    "212-Rain_1_min-202601312000-202602080000.json.gz": "5c5a9e91073b7317363ff20d883bb018bda8e88711bec7be6aca2b10fa90ee67",
+    "212-Rain_1_min-202602080000-202602150000.json.gz": "5ea9e0895275028e43d2ab768c226b8c47b3f183027ccc73c8e67b10945e3fc3",
+    "212-Rain_1_min-202602150000-202602220000.json.gz": "b454b7afedde11d3554e18a15e438c813c35ea8101faaebefcdb2533065a06c9",
+    "212-Rain_1_min-202602220000-202603010400.json.gz": "cb31d19265173427a6dd4659bbb516ff2a217718ee567dafd9456c43dd6ed139",
+    "212-Rain_1_min-202611222000-202611300000.json.gz": "7c63b7a2c171ef37aae276aa41ce6e2f3b3f06631ca407f27e754d016c2b54fd",
+    "212-Rain_1_min-202611300000-202612070400.json.gz": "0edaa889fea2be4920895101815600ab98c9e814ef1722283a080efd9c4937e6",
+    "gauge.csv.gz": "7f1a01da7061130795b603837457cec1a5acbd0577aa67f52ebb104cf3dc18b5",
+    "truth-212-202410.json": "3ab3653659ac5b1130ffd603deed6be7754c1ac144b2de45ac8a5ea15b8987a3",
+    "truth-212-202411.json": "632a187727d0cec1e9700e5bfc557cc50c09e3934cf9a7406baee25c1f73ef16",
+    "truth-212-202412.json": "16759b79d8fe9b5b940c549d5df2fd36de8abc5a158167b06dc17d806ee6eae2",
+    "truth-212-202501.json": "e8ce9d0c7bc1c7b2c6e7521b48807606efe87086dc1b4140b5b1c419a7a9caa7",
+    "truth-212-202502.json": "6ddcb267f5e2a4ed0717dd0bcccd766f13622b26686bcfbf5754225b04c0d8a7",
+    "truth-212-202503.json": "4a0ba7b345e5265656d157486833e5c15bb99516f36e8103bf60b8cfab9a4fa4",
+    "truth-212-202508.json": "6f2870fc0f29af161f7fdb1464d0deffbfb825f67ef778f14aba7cb08385e76e",
+    "truth-212-202509.json": "a5831a5481e59679729adb8c0978ea8ffe3e4c9cab43b022b870d5af232f3da0",
+    "truth-212-202510.json": "56ed8bc9bba74e49e414e44f5fc09a10b2f933eaee7ec6a993b216144b60a09a",
+    "truth-212-202511.json": "bee5055331c99097f2c33c04f91fadab2faa94702d6c0e235e17714d74d88650",
+    "truth-212-202512.json": "fda67029a59a02e5833a99545f5ca011cdaed780ffa6c2d4d6a2e499cb6c47ee"
+  },
+  "target_id": "rain_sum_m2_p2_v1",
+  "train": {
+    "coast": {
+      "distinct_scored_targets": 4141,
+      "leads": {
+        "0": {
+          "classes": [
+            1277,
+            20,
+            6,
+            20,
+            7
+          ],
+          "missing": 3,
+          "observed_storms": 9
+        },
+        "15": {
+          "classes": [
+            1282,
+            17,
+            4,
+            17,
+            13
+          ],
+          "missing": 0,
+          "observed_storms": 14
+        },
+        "30": {
+          "classes": [
+            1279,
+            19,
+            8,
+            17,
+            10
+          ],
+          "missing": 0,
+          "observed_storms": 11
+        },
+        "60": {
+          "classes": [
+            1294,
+            14,
+            12,
+            8,
+            5
+          ],
+          "missing": 0,
+          "observed_storms": 11
+        }
+      },
+      "minutes_positive": 398,
+      "minutes_present": 20717,
+      "minutes_requested": 20720,
+      "observed_storms": 15
+    },
+    "dagan": {
+      "distinct_scored_targets": 26,
+      "leads": {
+        "0": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            9
+          ],
+          "missing": 1324,
+          "observed_storms": 5
+        },
+        "15": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            16
+          ],
+          "missing": 1317,
+          "observed_storms": 8
+        },
+        "30": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "missing": 1321,
+          "observed_storms": 7
+        },
+        "60": {
+          "classes": [
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          "missing": 1329,
+          "observed_storms": 3
+        }
+      },
+      "minutes_positive": 427,
+      "minutes_present": 427,
+      "minutes_requested": 20720,
+      "observed_storms": 14
+    },
+    "issues": 1333,
+    "kfar": {
+      "distinct_scored_targets": 0,
+      "leads": {
+        "0": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 1333,
+          "observed_storms": 0
+        },
+        "15": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 1333,
+          "observed_storms": 0
+        },
+        "30": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 1333,
+          "observed_storms": 0
+        },
+        "60": {
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": 1333,
+          "observed_storms": 0
+        }
+      },
+      "minutes_positive": 0,
+      "minutes_present": 0,
+      "minutes_requested": 20720,
+      "observed_storms": 0
+    }
+  }
+}

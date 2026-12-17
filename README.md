@@ -81,3 +81,5 @@ The evaluation uses Python 3.12 and pySTEPS 1.19, whose source build requires an
 On 7 December 2026 the owner promoted the experimental three-scan Lucas–Kanade tracker with Gaussian smoothing (sigma 2 pixels) and an echo threshold of 0.35. The historical judge recorded HOLD because 522 of 670 blind starts met the input requirements, below the required 536. On those cases the weighted 15-minute CSI increased from 0.455 to 0.518.
 
 The primary and previous forecasts use the same three consecutive scans. The logger prints the exact verification time, rounded to the five-minute radar grid closest to 15 minutes after the check. `primary` and `previous` each predict an echo at the home pixel at that time. The cutoff is an internal decision threshold. A missing historical scan leaves the current observation available and the forecast marked unavailable. Use the replay's Python 3.12 and pySTEPS build prerequisites for this CLI.
+
+[Automatic releases from main](deploy/README.md)

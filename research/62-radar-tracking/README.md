@@ -6,6 +6,8 @@ This worktree contains an offline retrospective experiment. The radar study read
 
 ## Reproduce
 
+The committed scorecards, source hashes and selection lock record the original run at commit `f9bc991916cd18b811bc5f9094c9b22297d1fb35`. The review revisions isolate reruns and expand input checks. A rerun writes new scorecards and a selection lock under `.radar-week/62/results/`. Compare the selected methods and scores against the committed evidence. The source signatures differ after code changes. The transfer study evaluates the published choice in the committed `freeze.json`.
+
 Use the locked Python environment at the repository root. The official benchmark, historical images, receipt archives and Phase 61 input caches are private. None are test fixtures. The first command below takes a checkout containing the dated IMS images. Use a fresh worktree for another archive. Preserve the original evidence before changing an input.
 
 ```sh
@@ -23,7 +25,7 @@ uv run --locked python "$s/report.py" selection
 uv run --locked python "$s/report.py" development
 uv run --locked python "$s/audit.py"
 uv run --locked python "$s/consensus.py" train
-uv run --locked python "$s/vectors.py" confirmation
+uv run --locked python "$s/vectors.py" confirmation --arms still lk rank guard
 uv run --locked python "$s/vectors.py" confirmation --dense --arms lk rank guard
 uv run --locked python "$s/uncertainty.py"
 uv run --locked python "$s/replay.py" confirmation --workers 4
@@ -44,7 +46,7 @@ See [transfer instructions](TRANSFER.md) for the separate gauge experiment and `
 
 - The importer repeats Phase 32 duplicate resolution on the same public radar crop without loading any station settings. It rejects distinct decoded rank arrays at one timestamp. The index hashes original bytes and records clock errors and decoder rejections. It cannot recover missing provenance or scanned revisions absent from that archive. Never derive receipt times from filenames.
 - Store decoded 328-square ranks as bytes under the source image hash. An LRU shares frames across adjacent origins. Each worker uses one OpenCV thread. Allow about 10 GB for private artifacts and memory for the contiguous statistics tensor during analysis, about 4.5 GB for the largest block. Many concurrent workers can slow the dense-flow estimator on wet scenes.
-- Use one writer per block. A 64-origin shard is renamed atomically. A restart skips completed matching shards and recomputes incomplete ones. Shards contain timestamps, the variant order, forecast hashes, edge flags, masks on the nine public pixels and additive statistics. The signature covers the image index through inventory.json, the replay, transport and field scoring code. A different environment or base revision requires a fresh run. Full collection checks the row order, signature, lead support and all target masks. An incompatible shard or failed calculation stops comparison. Rebuild that shard after correcting the input or computation.
+- Use one writer per block. A 64-origin shard is renamed atomically. A restart skips completed matching shards and recomputes incomplete ones. Shards contain timestamps, the variant order, forecast hashes, edge flags, masks on the nine public pixels and additive statistics. The signature covers the image index through inventory.json, the split list, replay, motion and scoring code, and the Python lockfile. A different environment or base revision requires a fresh run. Full collection checks the row order, signature, lead support and all target masks. An incompatible shard or failed calculation stops comparison. Rebuild that shard after correcting the input or computation.
 - The primary study fixes the candidates in [PROTOCOL.md](PROTOCOL.md). The command order above reproduces the scientific dependencies. In the actual run, deterministic development and selection forecasts shared a queue. Selection finished first. The selection script records [the frozen choices](freeze.json) before confirmation. It rejects an inconsistent lock. The supplemental fit uses only the earlier development scans.
 - The tracked CSV files contain every arm at five-minute intervals. The corresponding JSON files contain the three primary horizons with per-zone overlap, intensity errors, paired event intervals and sensitivity checks. Full binned reliability, point counts and individual event deletions remain under `.radar-week/62/{block}.json`. The raw forecast hash covers both coverage and rank before each verifying field is read. A process may already have the same scan cached from another origin. The input function reads only the current quartet.
 

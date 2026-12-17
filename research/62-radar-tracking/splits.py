@@ -1,8 +1,10 @@
 """Block active echoes until six continuously observed clear hours."""
 
-from collections import Counter
 import json
-from inventory import BLOCKS, OUT, ROOT, minute, digest
+from collections import Counter
+
+from inventory import BLOCKS, minute
+from radar_run import OUT, RESULTS, ROOT, digest
 
 
 def events(index, gap=None):
@@ -56,19 +58,21 @@ def split(data, gap=None):
         }
         result = splits[block] = {index[t]["key"]: g for t, g in kept.items()}
         targets = [sum(t + i * 5 in index for t in kept) for i in range(1, 15)]
-        report[block] = dict(
-            scheduled=(hi - lo) // 5,
-            decoded=len(times),
-            quartets=len(keys),
-            purged=len(keys) - len(kept),
-            eligible=len(result),
-            groups=len(set(result.values())),
-            storms=len({g for g in result.values() if g.startswith("storm")}),
-            targets=targets,
-            common=sum(all(t + i * 5 in index for i in (5, 8, 14)) for t in kept),
-            continuous=sum(all(t + i * 5 in index for i in range(1, 15)) for t in kept),
-            digest=digest(json.dumps(result, sort_keys=True).encode()),
-        )
+        report[block] = {
+            "scheduled": (hi - lo) // 5,
+            "decoded": len(times),
+            "quartets": len(keys),
+            "purged": len(keys) - len(kept),
+            "eligible": len(result),
+            "groups": len(set(result.values())),
+            "storms": len({g for g in result.values() if g.startswith("storm")}),
+            "targets": targets,
+            "common": sum(all(t + i * 5 in index for i in (5, 8, 14)) for t in kept),
+            "continuous": sum(
+                all(t + i * 5 in index for i in range(1, 15)) for t in kept
+            ),
+            "digest": digest(json.dumps(result, sort_keys=True).encode()),
+        }
     return splits, report
 
 
@@ -76,13 +80,12 @@ if __name__ == "__main__":
     data = json.loads((OUT / "index.json").read_text())
     splits, report = split(data)
     (OUT / "splits.json").write_text(json.dumps(splits))
-    report["source"] = dict(
-        scans=len(data),
-        errors=Counter(r["error"] for r in data.values() if "error" in r),
-        decoder=digest((ROOT / "research/models.py").read_bytes()),
-        index=digest((OUT / "index.json").read_bytes()),
-    )
-    (ROOT / "research/62-radar-tracking/inventory.json").write_text(
-        json.dumps(report, indent=2) + "\n"
-    )
+    report["source"] = {
+        "scans": len(data),
+        "errors": Counter(r["error"] for r in data.values() if "error" in r),
+        "decoder": digest((ROOT / "research/models.py").read_bytes()),
+        "index": digest((OUT / "index.json").read_bytes()),
+    }
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / "inventory.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report)

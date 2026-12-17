@@ -12,6 +12,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
+from radar_run import RESULTS, locked_selection
 from scipy.spatial.distance import cdist
 
 HERE = Path(__file__).resolve().parent
@@ -580,7 +581,9 @@ if __name__ == "__main__":
         parser.error("Dense replay is only for radar partitions starting in 2025")
     if "lk" not in args.arms:
         parser.error("Use lk as a paired reference")
-    target = HERE / "vectors.json"
+    if "confirmation" in args.blocks:
+        locked_selection()
+    target = RESULTS / "vectors.json"
     report = json.loads(target.read_text()) if target.exists() else {}
     for block in args.blocks:
         result = (

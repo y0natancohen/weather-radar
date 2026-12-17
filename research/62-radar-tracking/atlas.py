@@ -3,11 +3,12 @@
 import csv
 import json
 from datetime import datetime
-import numpy as np
-from plotly.offline import get_plotlyjs
 
-from inventory import OUT, minute
-from replay import DIR, NAMES, quartet, read
+import numpy as np
+from inventory import minute
+from plotly.offline import get_plotlyjs
+from radar_run import OUT, RESULTS, locked_selection
+from replay import NAMES, quartet, read
 from transport import flows, forecast
 
 
@@ -69,25 +70,25 @@ def render(block, row):
             if 0 <= x + u < 66 and 0 <= y + v < 66 and np.hypot(u, v) > 0.5:
                 arrows.append([x, y, float(x + u), float(y + v)])
     time = datetime.strptime(key, "%Y%m%d%H%M").strftime("%d %b %Y  ·  %H:%M")
-    return dict(
-        label=f"{block.title()}  /  {label}  /  {time}",
-        base=base,
-        path=path,
-        arrows=arrows,
-        maps=[np.round(a.astype(float), 2).tolist() for a in maps],
-    )
+    return {
+        "label": f"{block.title()}  /  {label}  /  {time}",
+        "base": base,
+        "path": path,
+        "arrows": arrows,
+        "maps": [np.round(a.astype(float), 2).tolist() for a in maps],
+    }
 
 
 def scores(block):
-    vectors = json.loads((DIR / "vectors.json").read_text())
+    vectors = json.loads((RESULTS / "vectors.json").read_text())
     key = block + "-dense"
     if key not in vectors:
         key = block
-    return dict(
-        rows=list(csv.DictReader((DIR / f"{block}.csv").open())),
-        tracks=vectors[key]["by_scan_minute"],
-        dense=key != block,
-    )
+    return {
+        "rows": list(csv.DictReader((RESULTS / f"{block}.csv").open())),
+        "tracks": vectors[key]["by_scan_minute"],
+        "dense": key != block,
+    }
 
 
 PAGE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -160,9 +161,10 @@ refresh();example();window.addEventListener('resize',example);
 </script>"""
 
 if __name__ == "__main__":
+    locked_selection()
     blocks = ["confirmation", "selection", "development"]
     cases = [render(b, row) for b in blocks[:2] for row in pick(b)]
-    data = dict(scores={b: scores(b) for b in blocks}, cases=cases)
+    data = {"scores": {b: scores(b) for b in blocks}, "cases": cases}
     (OUT / "atlas.html").write_text(
         PAGE.replace("__PLOTLY__", get_plotlyjs()).replace(
             "__DATA__", json.dumps(data, allow_nan=False)

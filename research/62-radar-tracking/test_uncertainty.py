@@ -1,6 +1,7 @@
 import unittest
+
 import numpy as np
-from uncertainty import region, errors
+from uncertainty import errors, region
 
 
 class RegionTests(unittest.TestCase):

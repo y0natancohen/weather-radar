@@ -10,7 +10,8 @@ import cv2
 import numpy as np
 import transport
 from fields import LATTICE, POINTS
-from inventory import OUT, ROOT, minute
+from inventory import minute
+from radar_run import OUT, ROOT, locked_selection
 from replay import index, quartet, read
 
 sys.path.insert(0, str(ROOT / "research/05-sequence"))
@@ -65,8 +66,8 @@ def summarize(counts, n, historical):
 
 
 def run(block):
-    if block == "confirmation" and not (HERE / "freeze.json").is_file():
-        raise ValueError("overlapping confirmation requires a frozen radar comparison")
+    if block == "confirmation":
+        locked_selection()
     cv2.setNumThreads(1)
     lo, hi = [minute(date + "0000") for date in DATES[block]]
     frames = index()

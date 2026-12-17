@@ -4,13 +4,15 @@ import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from unittest.mock import patch
+
 import cv2
 import numpy as np
 import transport
-from inventory import OUT, minute
-from replay import DIR, NAMES, index, quartet, read
-from fields import score, SIZE
-from compare import summarize, paired
+from compare import paired, summarize
+from fields import SIZE, score
+from inventory import minute
+from radar_run import DIR, OUT, RESULTS, locked_selection
+from replay import NAMES, index, quartet, read
 from report import dump
 
 sys.path.insert(0, str(DIR.parent / "05-sequence"))
@@ -35,6 +37,7 @@ def original(key):
 
 
 def main():
+    locked_selection()
     groups = json.loads((OUT / "splits.json").read_text())["confirmation"]
     baseline = []
     keys = []
@@ -65,12 +68,12 @@ def main():
             }
             for name, data in [("original", old), ("extended", a), ("spread", b)]
         }
-        out[str(step * 5 - 10)] = dict(
-            scores=metrics,
-            changed_coverage_stats=int((old[:, :18] != a[:, :18]).any(axis=1).sum()),
-            spread_vs_original=paired(b, old, g),
-        )
-    dump(DIR / "boundary.json", out)
+        out[str(step * 5 - 10)] = {
+            "scores": metrics,
+            "changed_coverage_stats": int((old[:, :18] != a[:, :18]).any(axis=1).sum()),
+            "spread_vs_original": paired(b, old, g),
+        }
+    dump(RESULTS / "boundary.json", out)
 
 
 if __name__ == "__main__":

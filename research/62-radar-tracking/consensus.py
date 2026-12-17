@@ -6,12 +6,13 @@ from concurrent.futures import ProcessPoolExecutor
 
 import cv2
 import numpy as np
-from scipy.optimize import minimize
+from compare import paired, summarize
 from fields import score
-from compare import summarize, paired
-from inventory import OUT, minute, digest
-from replay import DIR, predict, quartet, index, read
+from inventory import minute
+from radar_run import DIR, OUT, RESULTS, digest, locked_selection
+from replay import index, predict, quartet, read
 from report import METRICS, dump
+from scipy.optimize import minimize
 
 ARMS = ("lk", "rank", "combined", "spread")
 STEPS = (5, 8, 14)
@@ -33,8 +34,8 @@ def fit(gram):
         initial,
         method="SLSQP",
         bounds=[(0, 1)] * k,
-        constraints=dict(type="eq", fun=lambda w: w.sum() - 1),
-        options=dict(ftol=1e-12),
+        constraints={"type": "eq", "fun": lambda w: w.sum() - 1},
+        options={"ftol": 1e-12},
     )
     if not result.success:
         raise RuntimeError(result.message)
@@ -89,13 +90,17 @@ def train(pool, splits):
             valid = [row for row in rows if row is not None]
             weights.append(fit(np.mean(valid, axis=0)).tolist())
             counts.append(len(valid))
-        fits[cut] = dict(counts=counts, weights=weights)
-    return dict(
-        arms=ARMS, cuts=fits, transport=digest((DIR / "transport.py").read_bytes())
-    )
+        fits[cut] = {"counts": counts, "weights": weights}
+    return {
+        "arms": ARMS,
+        "cuts": fits,
+        "transport": digest((DIR / "transport.py").read_bytes()),
+    }
 
 
 def evaluate(pool, splits, block, model):
+    if block == "confirmation":
+        locked_selection()
     groups = splits[block]
     keys = [k for k in groups if int(k[-2:]) % 15 == 0]
     w = np.array(model["cuts"][CUTS[-1]]["weights"])
@@ -112,7 +117,7 @@ def evaluate(pool, splits, block, model):
         comparison = paired(a[:, -1], a[:, 2], g)
         for m in ("brier", "fss", "csi"):
             comparison[m].pop("leave_one_out")
-        output[str(step * 5 - 10)] = dict(summary=stats, against_combined=comparison)
+        output[str(step * 5 - 10)] = {"summary": stats, "against_combined": comparison}
     return output
 
 
@@ -149,7 +154,7 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
     splits = json.loads((OUT / "splits.json").read_text())
-    path = DIR / "weights.json"
+    path = RESULTS / "weights.json"
     if args.stage == "export":
         export(json.loads(path.read_text()))
     elif args.stage == "train":
@@ -159,4 +164,4 @@ if __name__ == "__main__":
         model = json.loads(path.read_text())
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
             for b in ("selection", "confirmation"):
-                dump(DIR / f"consensus-{b}.json", evaluate(pool, splits, b, model))
+                dump(RESULTS / f"consensus-{b}.json", evaluate(pool, splits, b, model))

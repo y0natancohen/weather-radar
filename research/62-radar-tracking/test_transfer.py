@@ -1,11 +1,14 @@
 import unittest
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 import numpy as np
 
-spec = spec_from_file_location("track_transfer", Path(__file__).with_name("transfer.py"))
+spec = spec_from_file_location(
+    "track_transfer", Path(__file__).with_name("transfer.py")
+)
 t = module_from_spec(spec)
 spec.loader.exec_module(t)
 
@@ -30,7 +33,14 @@ class TestWeatherTransfer(unittest.TestCase):
         mask = np.arange(len(panel)) < 100
 
         def refit():
-            return t.models(panel, {"combined": tracks, "tracker": tracks}, 2, y, np.ones(len(y)), mask)
+            return t.models(
+                panel,
+                {"combined": tracks, "tracker": tracks},
+                2,
+                y,
+                np.ones(len(y)),
+                mask,
+            )
 
         q, params = refit()
         np.testing.assert_array_equal(q["tracker"], q["combined"])
@@ -85,25 +95,57 @@ class TestWeatherTransfer(unittest.TestCase):
         p = np.array([0.2, 0.3, 0.8])
         q = t.wet_distribution(p, 60)
         before = q.copy()
-        locked = t.thresholds({"tracker": q}, np.array([1, 0, 1]), np.array([1, 5, 1]), np.ones(3, bool))
+        locked = t.thresholds(
+            {"tracker": q}, np.array([1, 0, 1]), np.array([1, 5, 1]), np.ones(3, bool)
+        )
         self.assertAlmostEqual(locked["tracker"], 0.8)
         np.testing.assert_array_equal(before, q)
 
-    def test_mismatched_keys_rejected(self):
-        from unittest.mock import MagicMock, patch
+    def test_nearest_tip_across_gap_uses_date_even_if_farther_tip_is_reachable(self):
+        mm = np.zeros(200)
+        mm[[90, 130]] = 1
+        mm[95] = np.nan
+        groups, dates = t.clusters(mm, np.array([100, 120]), 1440)
+        self.assertEqual(groups[0], -dates[0])
+        self.assertEqual(groups[1], 2)
+        mm[90] = 0
+        groups, _ = t.clusters(mm, np.array([100]), 1440)
+        self.assertEqual(groups[0], 1)
 
-        archive = MagicMock()
-        archive.__enter__.return_value = {"issue": np.array([1, 2])}
-        with patch.object(np, "load", return_value=archive), self.assertRaises(AssertionError):
-            t.projected(
-                SimpleNamespace(output=Path("."), consensus=False),
-                {"flow": "lk", "variant": "pure"},
-                [1, 3],
+    def test_projection_files_round_trip_and_reject_mismatches(self):
+        with TemporaryDirectory() as temp:
+            output = Path(temp)
+            args = SimpleNamespace(output=output, consensus=False)
+            choice = {"flow": "lk", "variant": "spread"}
+            stamps = [100, 105]
+            cube = np.arange(24, dtype=float).reshape(2, 3, 4) / 24
+            names = ("lk_pure", "lk_combined", "lk_spread", "lk_adaptive", "rank_pure")
+            for i, name in enumerate(names):
+                t.save_projection(output, name, stamps, cube / (i + 1), "matched")
+            arrays, fingerprint = t.projected(args, choice, stamps)
+            self.assertEqual(fingerprint, "matched")
+            np.testing.assert_allclose(arrays["tracker"], np.sqrt(cube / 3))
+            np.testing.assert_array_equal(arrays["tracker"], arrays["spread"])
+            with self.assertRaises(AssertionError):
+                t.projected(args, choice, stamps[::-1])
+            t.save_projection(output, "lk_spread", stamps, cube, "different")
+            with self.assertRaisesRegex(ValueError, "Unpaired tracker inputs"):
+                t.projected(args, choice, stamps)
+            np.savez(
+                output / "lk_spread.npz",
+                issue=stamps,
+                projected=cube,
+                inputs="matched",
+                source="stale",
             )
+            with self.assertRaisesRegex(ValueError, "Tracker changed"):
+                t.projected(args, choice, stamps)
 
     def test_equal_probabilities_enter_together(self):
         curve = t.precision_recall(
-            np.array([0.3, 0.3, 0.6]), np.array([True, False, False]), np.array([2, 1, 1])
+            np.array([0.3, 0.3, 0.6]),
+            np.array([True, False, False]),
+            np.array([2, 1, 1]),
         )
         self.assertEqual(curve, [[0.6, 0.3], [0, 0.5], [0, 1]])
 

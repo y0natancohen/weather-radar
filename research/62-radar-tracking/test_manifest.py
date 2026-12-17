@@ -1,4 +1,5 @@
 import unittest
+
 from inventory import minute
 from splits import events, split
 
@@ -11,17 +12,17 @@ class EligibilityTests(unittest.TestCase):
         self.assertEqual(minute("202601021205") - minute("202601021200"), 5)
 
     def test_silence_is_not_dry(self):
-        slots = {0: dict(active=True), 1000: dict(active=True)}
+        slots = {0: {"active": True}, 1000: {"active": True}}
         self.assertEqual(events(slots), {0: 1000})
-        slots.update({i * 5: dict(active=False) for i in range(1, 72)})
+        slots.update({i * 5: {"active": False} for i in range(1, 72)})
         self.assertEqual(events(slots), {0: 1000})
-        slots[360] = dict(active=False)
+        slots[360] = {"active": False}
         self.assertEqual(events(slots), {0: 0, 1000: 1000})
 
     def test_crossing_event_and_incomplete_targets(self):
         start = minute("202603010000")
         data = {
-            str(t): dict(t=start + t, active=t in (-80, 10))
+            str(t): {"t": start + t, "active": t in (-80, 10)}
             for t in range(-120, 121, 5)
             if t != 45
         }
@@ -39,10 +40,11 @@ class EligibilityTests(unittest.TestCase):
 
 class InventoryTests(unittest.TestCase):
     def test_only_identical_decoded_revisions_are_interchangeable(self):
-        import archive
-        from tempfile import TemporaryDirectory
         from pathlib import Path
+        from tempfile import TemporaryDirectory
         from unittest.mock import patch
+
+        import archive
         import numpy as np
 
         with TemporaryDirectory() as root:
@@ -54,8 +56,10 @@ class InventoryTests(unittest.TestCase):
                 )
             with patch.object(archive, "supported", return_value=np.array([1])):
                 self.assertEqual(list(dict(archive.inventory(root))), ["202603010000"])
-            with patch.object(
-                archive, "supported", side_effect=[np.array([1]), np.array([2])]
+            with (
+                patch.object(
+                    archive, "supported", side_effect=[np.array([1]), np.array([2])]
+                ),
+                self.assertRaisesRegex(ValueError, "Conflicting scans"),
             ):
-                with self.assertRaisesRegex(ValueError, "Conflicting scans"):
-                    dict(archive.inventory(root))
+                dict(archive.inventory(root))

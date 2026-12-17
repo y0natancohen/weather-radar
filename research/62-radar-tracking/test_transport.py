@@ -1,8 +1,9 @@
-from importlib.util import module_from_spec, spec_from_file_location
-from pathlib import Path
 import sys
 import unittest
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
 from unittest.mock import patch
+
 import numpy as np
 import transport as tr
 
@@ -85,12 +86,12 @@ class ReplayTests(unittest.TestCase):
         replay = local_module(HERE / "replay.py")
         with patch.dict(sys.modules, {"replay": replay}):
             select = local_module(HERE / "report.py").choose
-        base = dict(fss=0.5, brier=0.1, core_csi=0.3, central_csi=0.2)
-        rows = dict(
-            combined=base,
-            still={**base, "fss": 0.4},
-            rank={**base, "fss": 0.7, "core_csi": 0.28},
-        )
+        base = {"fss": 0.5, "brier": 0.1, "core_csi": 0.3, "central_csi": 0.2}
+        rows = {
+            "combined": base,
+            "still": {**base, "fss": 0.4},
+            "rank": {**base, "fss": 0.7, "core_csi": 0.28},
+        }
         self.assertEqual(select(rows)["name"], "combined")
         self.assertEqual(select(rows)["maximum"], "rank")
         rows["rank"]["core_csi"] = 0.3

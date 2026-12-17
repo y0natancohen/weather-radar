@@ -1,13 +1,15 @@
 """Recompute selected replay rows and exercise crash recovery on a private scratch shard."""
 
-from tempfile import TemporaryDirectory
-from pathlib import Path
 import json
 import time
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import cv2
 import numpy as np
-from inventory import OUT, minute
-from replay import DIR, NAMES, STEPS, shard, issue, quartet, index
+from inventory import minute
+from radar_run import OUT, RESULTS
+from replay import NAMES, STEPS, index, issue, quartet, shard
 from report import dump
 from transport import flows
 
@@ -68,20 +70,21 @@ def verify():
             if not np.isfinite(v).all():
                 raise ValueError("Nonfinite vector")
             speed[n].append([not v.any(), (abs(v) >= 10).any()])
-    return dict(
-        repeated_identical=identical,
-        resumed=True,
-        stale_rejected=True,
-        timing_sample=len(keys),
-        seven_flows_ms_p50_p90=(np.percentile(costs, [50, 90]) * 1000).tolist(),
-        counts={
-            k: dict(
-                stationary=int(np.sum(v, axis=0)[0]), at_limit=int(np.sum(v, axis=0)[1])
-            )
+    return {
+        "repeated_identical": identical,
+        "resumed": True,
+        "stale_rejected": True,
+        "timing_sample": len(keys),
+        "seven_flows_ms_p50_p90": (np.percentile(costs, [50, 90]) * 1000).tolist(),
+        "counts": {
+            k: {
+                "stationary": int(np.sum(v, axis=0)[0]),
+                "at_limit": int(np.sum(v, axis=0)[1]),
+            }
             for k, v in speed.items()
         },
-    )
+    }
 
 
 if __name__ == "__main__":
-    dump(DIR / "audit.json", verify())
+    dump(RESULTS / "audit.json", verify())

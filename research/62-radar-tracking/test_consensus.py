@@ -1,4 +1,5 @@
 import unittest
+
 import numpy as np
 from consensus import fit, gram_matrix
 

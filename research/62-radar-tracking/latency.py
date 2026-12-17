@@ -4,15 +4,16 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-from inventory import OUT, minute
-from replay import DIR, NAMES
-from report import dump, TARGETS
+from compare import paired, summarize
+from inventory import minute
+from radar_run import OUT, RESULTS, locked_selection
+from replay import NAMES
+from report import TARGETS, dump
 from stress import observed
-from compare import summarize, paired
 
 
 def run():
-    choices = json.loads((DIR / "freeze.json").read_text())["leads"]
+    choices = locked_selection()["leads"]
     cases = json.loads((OUT / "splits.json").read_text())["confirmation"]
     rows = {minute(k): g for k, g in cases.items()}
     names = [choices[str(lead)]["name"] for lead in TARGETS]
@@ -43,10 +44,10 @@ def run():
         p = paired(a[valid], b[valid], groups)
         for name in ("fss", "csi", "brier"):
             p[name].pop("leave_one_out")
-        out[lead] = dict(
-            gain_from_fresh=p,
-            forecast=names[j],
-            scores={
+        out[lead] = {
+            "gain_from_fresh": p,
+            "forecast": names[j],
+            "scores": {
                 age: {
                     k: v
                     for k, v in summarize(data[valid]).items()
@@ -54,8 +55,8 @@ def run():
                 }
                 for age, data in [(10, a), (25, b)]
             },
-        )
-    dump(DIR / "latency.json", out)
+        }
+    dump(RESULTS / "latency.json", out)
 
 
 if __name__ == "__main__":

@@ -2,11 +2,10 @@
 
 import json
 import math
-import numpy as np
-from inventory import OUT, digest
-from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+import numpy as np
+from radar_run import OUT, RESULTS, digest, locked_selection
+
 LEADS = (5, 10, 15, 25, 40, 70)
 
 
@@ -38,7 +37,7 @@ def errors(raw, paths, step):
         )
     error = np.asarray([r[0] for r in rows])
     travel = np.asarray([r[1] for r in rows])
-    return error, travel, len(set(r[2] for r in rows))
+    return error, travel, len({r[2] for r in rows})
 
 
 def region(training, tests, adaptive, level):
@@ -55,21 +54,24 @@ def region(training, tests, adaptive, level):
     for block, (err, motion, n) in tests.items():
         radii = radius * scale(motion)
         valid = np.isfinite(err)
-        results[block] = dict(
-            moving=len(err),
-            events=n,
-            valid=int(valid.sum()),
-            coverage=float(np.mean(err <= radii)) if len(err) else None,
-            mean_area_px2=float(np.mean(np.pi * radii[valid] ** 2))
+        results[block] = {
+            "moving": len(err),
+            "events": n,
+            "valid": int(valid.sum()),
+            "coverage": float(np.mean(err <= radii)) if len(err) else None,
+            "mean_area_px2": float(np.mean(np.pi * radii[valid] ** 2))
             if valid.any()
             else None,
-        )
-    return dict(
-        multiplier=float(radius), calibration=len(standardized), results=results
-    )
+        }
+    return {
+        "multiplier": float(radius),
+        "calibration": len(standardized),
+        "results": results,
+    }
 
 
 def main():
+    locked_selection()
     blocks = {b: tracks(b) for b in ("development", "selection", "confirmation")}
     report = {}
     for lead in LEADS:
@@ -81,7 +83,7 @@ def main():
             }
             for k, adaptive in [("fixed", False), ("travel", True)]
         }
-    (HERE / "uncertainty.json").write_text(
+    (RESULTS / "uncertainty.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )
 

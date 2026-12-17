@@ -4,13 +4,15 @@ import json
 import warnings
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+
 import cv2
 import numpy as np
-from inventory import OUT, minute, BLOCKS
+from compare import paired, summarize
+from inventory import BLOCKS, minute
+from radar_run import OUT, RESULTS, locked_selection
+from replay import issue
+from report import METRICS, dump
 from splits import split
-from replay import DIR, issue
-from report import dump, METRICS
-from compare import summarize, paired
 
 STEPS = (5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17)
 
@@ -24,7 +26,7 @@ def observed(job):
 
 
 def run():
-    decision = json.loads((DIR / "freeze.json").read_text())["leads"]
+    decision = locked_selection()["leads"]
     names = list(
         dict.fromkeys(
             ["still", "combined", "lk", "rank"] + [d["name"] for d in decision.values()]
@@ -40,12 +42,12 @@ def run():
         )
         a, b, warns = zip(*results)
         stats, flags = np.stack(a), np.stack(b)
-    report = dict(
-        counts=counts["confirmation"],
-        sample=len(keys),
-        issues_with_warning=Counter(m for r in warns for m in r),
-        leads={},
-    )
+    report = {
+        "counts": counts["confirmation"],
+        "sample": len(keys),
+        "issues_with_warning": Counter(m for r in warns for m in r),
+        "leads": {},
+    }
     for lead, choice in decision.items():
         part = {}
         for age in (10, 15, 20, 25):
@@ -64,9 +66,9 @@ def run():
             )
             for m in ("brier", "fss", "csi"):
                 p[m].pop("leave_one_out")
-            part[str(age)] = dict(scores=scores, against_combined=p)
+            part[str(age)] = {"scores": scores, "against_combined": p}
         report["leads"][lead] = part
-    dump(DIR / "stress.json", report)
+    dump(RESULTS / "stress.json", report)
 
 
 if __name__ == "__main__":

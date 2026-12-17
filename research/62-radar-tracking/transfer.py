@@ -21,7 +21,9 @@ from scipy.special import softmax
 HERE = Path(__file__).resolve().parent
 R = HERE.parent
 ROOT = R.parent
-sys.path[:0] = [str(R / name) for name in ("coast-benchmark", "coast-transfer", "58-future")]
+sys.path[:0] = [
+    str(R / name) for name in ("coast-benchmark", "coast-transfer", "58-future")
+]
 import coast_spatial
 from decisions import best_threshold, counts
 from rain_target import labels, require_target
@@ -71,7 +73,9 @@ def schedule(data, evidence, inputs):
             paths.append(raw)
         yield int(t), paths
     bench = Benchmark(data / "v2-centered")
-    for name in sorted(k for k in bench.manifest["sha256"] if k.startswith("snapshots/")):
+    for name in sorted(
+        k for k in bench.manifest["sha256"] if k.startswith("snapshots/")
+    ):
         with gzip.open(bench.verified(name)) as f:
             record = json.load(f)
         t = int(datetime.fromisoformat(record["issue_utc"]).timestamp())
@@ -94,7 +98,10 @@ def extract(job):
     if len(frames) != 4:
         raise ValueError("Expected four scans")
     flow = transport.flows(frames, [name])[name]
-    return [summaries(transport.forecast(frames, flow, (5, 8, 14), v)) for v in variant.split(",")]
+    return [
+        summaries(transport.forecast(frames, flow, (5, 8, 14), v))
+        for v in variant.split(",")
+    ]
 
 
 def summaries(pair):
@@ -113,7 +120,9 @@ def fingerprint(jobs):
         h.update(str(t).encode())
         for path in paths:
             h.update(
-                hashlib.sha256(path if isinstance(path, bytes) else Path(path).read_bytes()).digest()
+                hashlib.sha256(
+                    path if isinstance(path, bytes) else Path(path).read_bytes()
+                ).digest()
             )
     return h.hexdigest()
 
@@ -129,13 +138,27 @@ def cache(args):
             if i % 512 == 0:
                 print(i, len(jobs), flush=True)
     for i, variant in enumerate(args.variant.split(",")):
+        save_projection(
+            args.output,
+            f"{args.flow}_{variant}",
+            [t for t, _ in jobs],
+            np.stack(rows)[:, i],
+            key,
+        )
+
+
+def save_projection(output, name, stamps, projected, inputs):
+    path = output / f"{name}.npz"
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("wb") as stream:
         np.savez_compressed(
-            args.output / f"{args.flow}_{variant}.npz",
-            issue=np.array([t for t, _ in jobs]),
-            projected=np.stack(rows)[:, i],
-            inputs=key,
+            stream,
+            issue=np.asarray(stamps),
+            projected=projected,
+            inputs=inputs,
             source=checksum(HERE / "transport.py"),
         )
+    tmp.replace(path)
 
 
 def inputs(args):
@@ -157,7 +180,9 @@ def inputs(args):
         raise ValueError("Unexpected v2 schedule")
     kernel = coast_spatial.motion_kernel(velocity)
     area = np.einsum("nhyx,nhfyx->nhf", kernel, patch[:, 1:])
-    coast = np.column_stack([patch[:, :, :, 12, 12].reshape(-1, 12), local, area.reshape(-1, 9)])
+    coast = np.column_stack(
+        [patch[:, :, :, 12, 12].reshape(-1, 12), local, area.reshape(-1, 9)]
+    )
     with np.load(args.evidence / "panel.npz") as f:
         past, recent, minutes = f["past"], f["recent"], f["minutes"]
     with np.load(args.evidence / "tracks.npz") as f:
@@ -200,7 +225,9 @@ def inputs(args):
         keys = [utc(t) for t in times[mask]]
         if len(truth) != values.size or (values < 0).any():
             raise ValueError("Incomplete centered labels")
-        np.testing.assert_array_equal(values > 0, [[truth[t, h] for h in LEADS] for t in keys])
+        np.testing.assert_array_equal(
+            values > 0, [[truth[t, h] for h in LEADS] for t in keys]
+        )
     archive = experiment.archive(experiment.COAST, "coast", LEADS)
     motion = {t // 60: p for t, p in archive["issues"]}
     return {
@@ -246,7 +273,11 @@ def projected(args, choice, stamps):
             if str(data["source"]) != checksum(HERE / "transport.py"):
                 raise ValueError("Tracker changed since extraction")
             x = data["projected"]
-            if x.shape != (len(stamps), 3, 4) or not np.isfinite(x).all() or (x < 0).any():
+            if (
+                x.shape != (len(stamps), 3, 4)
+                or not np.isfinite(x).all()
+                or (x < 0).any()
+            ):
                 raise ValueError("Invalid tracker features")
             arrays[name] = np.sqrt(x)
     if len(digests) != 1:
@@ -288,13 +319,18 @@ def wet_distribution(p, lead):
 
 
 def alerts(y, w, p):
-    return list(zip(np.repeat(p, w).tolist(), np.repeat(y > 0, w).tolist(), strict=True))
+    return list(
+        zip(np.repeat(p, w).tolist(), np.repeat(y > 0, w).tolist(), strict=True)
+    )
 
 
 def thresholds(forecasts, y, w, mask):
     if (y[mask] < 0).any():
         raise ValueError("Cannot fit cutoffs on incomplete outcomes")
-    return {k: best_threshold(alerts(y[mask], w[mask], 1 - q[mask, 0])) for k, q in forecasts.items()}
+    return {
+        k: best_threshold(alerts(y[mask], w[mask], 1 - q[mask, 0]))
+        for k, q in forecasts.items()
+    }
 
 
 def clusters(mm, index, start):
@@ -353,7 +389,9 @@ def summarize(t, x, mm, start, h, forecasts, weights, locked, product):
         "dry_break": (now == 0) & ~wet & active,
         "dry_days": quiet,
     }
-    served = json.loads((ROOT / "serving/thresholds.json").read_bytes())[product]["thresholds"][str(h)]
+    served = json.loads((ROOT / "serving/thresholds.json").read_bytes())[product][
+        "thresholds"
+    ][str(h)]
     scores, losses = {}, {}
     for name, q in forecasts.items():
         if q.shape != (len(t), 5) or not np.all((0 <= q) & (q <= 1)):
@@ -379,7 +417,9 @@ def summarize(t, x, mm, start, h, forecasts, weights, locked, product):
         def stats(mask, p=p, loss=losses[name]):
             if not mask.any():
                 return None
-            means = np.average(np.column_stack([p, wet, loss])[mask], weights=weights[mask], axis=0)
+            means = np.average(
+                np.column_stack([p, wet, loss])[mask], weights=weights[mask], axis=0
+            )
             return [int(mask.sum()), int(wet[mask].sum()), *means.tolist()]
 
         edges = [0, 0.01, 0.1, 0.25, 0.5, 0.75, 1.01]
@@ -390,7 +430,9 @@ def summarize(t, x, mm, start, h, forecasts, weights, locked, product):
             "cumulative": np.average(cumulative, axis=0, weights=weights).tolist(),
             "alerts": decisions,
             "groups": {k: stats(m) for k, m in masks.items()},
-            "calibration": [stats((p >= a) & (p < b)) for a, b in itertools.pairwise(edges)],
+            "calibration": [
+                stats((p >= a) & (p < b)) for a, b in itertools.pairwise(edges)
+            ],
             "low_during_rain": stats((p < 0.01) & (now > 0)),
             "curve": precision_recall(p, wet, weights),
             "precision_recall": [
@@ -405,7 +447,9 @@ def summarize(t, x, mm, start, h, forecasts, weights, locked, product):
         return {
             "mean": np.average(delta, weights=weights),
             "interval": interval(groups, weights, delta),
-            "wet_storm": [[int(m.sum()), np.average(delta[m], weights=weights[m])] for m in storms],
+            "wet_storm": [
+                [int(m.sum()), np.average(delta[m], weights=weights[m])] for m in storms
+            ],
         }
 
     deltas = {k: difference(losses["tracker"] - base) for k, base in losses.items()}
@@ -464,14 +508,26 @@ def regional_report(data, tracks, args, j):
     locked = thresholds(forecasts, y, w, validation)
     historic = np.arange(len(x)) < n
     results = {}
-    for name, use in [("historical", test & historic), ("receipt", test & ~historic), ("pooled", test)]:
+    for name, use in [
+        ("historical", test & historic),
+        ("receipt", test & ~historic),
+        ("pooled", test),
+    ]:
         q = subset(forecasts, use)
         if name == "historical":
             q["phase43"] = replay.base_probs(data["refs"][h][use[:n]], h)
-        results[name] = summarize(t[use], x[use], mm, start, h, q, w[use], locked, "grid")
-    for name, prior_name in [("grid", "served"), ("proposal", prior["choice"]), ("refit", "phase61")]:
+        results[name] = summarize(
+            t[use], x[use], mm, start, h, q, w[use], locked, "grid"
+        )
+    for name, prior_name in [
+        ("grid", "served"),
+        ("proposal", prior["choice"]),
+        ("refit", "phase61"),
+    ]:
         score = results["pooled"]["scores"][name]["brier"]
-        np.testing.assert_allclose(score, prior["pooled"][prior_name]["brier"], atol=1e-7)
+        np.testing.assert_allclose(
+            score, prior["pooled"][prior_name]["brier"], atol=1e-7
+        )
     refit = thresholds(forecasts, y, w, validation | test)
     for name, threshold in refit.items():
         mask = validation | test
@@ -509,7 +565,15 @@ def receipt(data, h, radar, locked):
     for name, mask in [("receipt", eligible), ("strict", eligible & fresh)]:
         scores = {k: wet_distribution(v[mask], h) for k, v in p.items()}
         results[name] = summarize(
-            t[mask], x[mask], mm, start, h, scores, np.ones(mask.sum(), dtype=int), locked, "coast"
+            t[mask],
+            x[mask],
+            mm,
+            start,
+            h,
+            scores,
+            np.ones(mask.sum(), dtype=int),
+            locked,
+            "coast",
         )
     return results, p
 
@@ -523,7 +587,9 @@ def coast_report(data, tracks, j):
     rows = np.r_[np.arange(n, len(data["stamps"])), recent]
     t = data["stamps"][rows]
     y, w = labels(mm, t + h - start), np.ones(len(t), dtype=int)
-    q, fit = models(x, subset(tracks, rows), j, y, w, np.r_[train, np.zeros(len(recent), bool)])
+    q, fit = models(
+        x, subset(tracks, rows), j, y, w, np.r_[train, np.zeros(len(recent), bool)]
+    )
     use = np.r_[test, np.zeros(len(recent), bool)]
     reference = sorted([r for r in data["rows"] if r.lead == h], key=lambda r: r.issue)
     np.testing.assert_array_equal(t[use] * 60, [r.issue for r in reference])
@@ -538,7 +604,9 @@ def coast_report(data, tracks, j):
     scores = {k: wet_distribution(v, h) for k, v in p.items()}
     scores["phase43"] = np.array([r.phase43 for r in reference])
     test_y, test_t, test_w = y[use], t[use], w[use]
-    report = {"frozen": summarize(test_t, x[use], mm, start, h, scores, test_w, {}, "coast")}
+    report = {
+        "frozen": summarize(test_t, x[use], mm, start, h, scores, test_w, {}, "coast")
+    }
     locked = {k: best_threshold(alerts(test_y, test_w, v)) for k, v in p.items()}
     later, predicted = receipt(data, h, subset(q, slice(-len(recent), None)), locked)
     report.update(later)
@@ -564,7 +632,9 @@ def decisions_report(data, submissions, receipt_forecasts, output):
             **data["archive"],
             "issues": [
                 [t * 60, values]
-                for t, values in zip(sorted(data["motion"]), matrix.tolist(), strict=True)
+                for t, values in zip(
+                    sorted(data["motion"]), matrix.tolist(), strict=True
+                )
             ],
         }
         if name != "motion":
@@ -598,7 +668,8 @@ def evaluate(args):
         "transport": checksum(HERE / "transport.py"),
         "panel": checksum(args.panel),
         "phase61": {
-            k: checksum(args.evidence / k) for k in ("panel.npz", "tracks.npz", "tracking.json")
+            k: checksum(args.evidence / k)
+            for k in ("panel.npz", "tracks.npz", "tracking.json")
         },
         "regional": {},
         "coast": {},
@@ -634,16 +705,23 @@ def evaluate(args):
                     name: values.pop("curve") for name, values in score.items()
                 }
             out["means"][f"{product}_{panel}"] = {
-                name: {metric: np.mean([s[name][metric] for s in scores]) for metric in ("brier", "rps")}
+                name: {
+                    metric: np.mean([s[name][metric] for s in scores])
+                    for metric in ("brier", "rps")
+                }
                 for name in scores[0]
             }
     for model, value in [
         ("phase51", data["scorer"].incumbent),
         ("tracker", out["benchmark_review"]["brier"]),
     ]:
-        np.testing.assert_allclose(out["means"]["coast_frozen"][model]["brier"], value, atol=1e-12)
+        np.testing.assert_allclose(
+            out["means"]["coast_frozen"][model]["brier"], value, atol=1e-12
+        )
     curves_path = args.output / "curves.json.gz"
-    curves_path.write_bytes(gzip.compress(json.dumps(curves, allow_nan=False).encode(), mtime=0))
+    curves_path.write_bytes(
+        gzip.compress(json.dumps(curves, allow_nan=False).encode(), mtime=0)
+    )
     out["curves"] = checksum(curves_path)
     path = args.output / "coefficients.json"
     path.write_text(json.dumps(coefficients, allow_nan=False))

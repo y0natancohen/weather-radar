@@ -6,9 +6,11 @@ import os
 import re
 from collections import defaultdict
 from pathlib import Path
+
 import numpy as np
-from inventory import OUT, digest, image_fields, UnsupportedFrame
+from inventory import UnsupportedFrame, image_fields
 from PIL import UnidentifiedImageError
+from radar_run import OUT, digest
 
 
 def supported(path):

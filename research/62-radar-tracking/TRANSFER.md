@@ -38,7 +38,7 @@ The Coast frozen panel uses the exact forecast archive, the benchmark scorer and
 
 In the [aggregate results](transfer.json), each group or calibration bin contains the number of windows, wet count, mean probability, observed frequency and Brier score. The last three values use the sample weights. Bins start at 0%, 1%, 10%, 25%, 50% and 75%. Empty bins are null. A dry break requires dry endpoints with a positive issue-time radar feature. A complete dry date requires all 1,440 UTC target-day minute readings to be zero. The false-alert rate per dry day counts actual sampled alerts without extrapolation to missing issues. For receipt issues outside the strict subset the radar activity flag is unavailable. Those rows stay in overall, quiet-day and transition scores.
 
-For each lead, resample paired storm groups 5,000 times with seed 62. A gap in observations or more than six hours between positive minutes separates storms. Assign windows to the nearest measured tip within six hours with no missing minute between them. Other windows form UTC date blocks. Recompute the weighted paired difference for each draw. Negative changes favor the first arm. The small number of wet storms limits generalization.
+For each lead, resample paired storm groups 5,000 times with seed 62. A gap in observations or more than six hours between positive minutes separates storms. Find the globally nearest measured tip first, breaking a tie in favor of the earlier tip. Assign a window to its storm only when that tip is within six hours and the interval contains no missing minute. Otherwise assign the window to its UTC date, even when the tip on the opposite side would qualify. Recompute the weighted paired difference for each draw. Negative changes favor the first arm. The small number of wet storms limits generalization.
 
 ### Probability scores
 
@@ -95,7 +95,7 @@ Each triplet gives precision, recall and F1. Fit cutoffs on earlier rows for the
 
 ## Reproduction
 
-Run in this checkout with the locked environment. Set `DATA` to the directory containing `v2-centered` and `EVIDENCE` to the separate Phase 61 regional study folder containing `panel.npz`, `tracks.npz` and `tracking.json`. These archives are required for the full replay. They are unnecessary for the unit tests. Use the Phase 32 conflict-checked historical inventory at `.radar-week/62/manifest.json` and the Phase 61 receipt capture at `.radar-week/62/recent.gz`. Reuse the Phase 59 Coast panel or rebuild it locally from the verified snapshots. Check source and feature hashes in the report. Keep private captures, derived arrays, forecasts and HTML outside version control.
+Run the radar study through `consensus.py train` first to create the private weights file for the ensemble. Then run in this checkout with the locked environment. Set `DATA` to the directory containing `v2-centered` and `EVIDENCE` to the separate Phase 61 regional study folder containing `panel.npz`, `tracks.npz` and `tracking.json`. These archives are required for the full replay. They are unnecessary for the unit tests. Use the Phase 32 conflict-checked historical inventory at `.radar-week/62/manifest.json` and the Phase 61 receipt capture at `.radar-week/62/recent.gz`. Reuse the Phase 59 Coast panel or rebuild it locally from the verified snapshots. Check source and feature hashes in the report. Keep private captures, derived arrays, forecasts and HTML outside version control.
 
 ```sh
 s=research/62-radar-tracking

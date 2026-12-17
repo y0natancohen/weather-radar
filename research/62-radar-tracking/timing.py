@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from radar_run import RESULTS, locked_selection
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / ".radar-week/62"
@@ -106,10 +107,10 @@ def evaluate(obs, lattice, names):
 
 
 def run(block):
-    if block == "confirmation" and not (HERE / "freeze.json").is_file():
-        raise ValueError("freeze the radar comparison before opening confirmation")
+    if block == "confirmation":
+        locked_selection()
     splits = json.loads((OUT / "splits.json").read_text())[block]
-    expected = json.loads((HERE / "inventory.json").read_text())[block]
+    expected = json.loads((RESULTS / "inventory.json").read_text())[block]
     digest = hashlib.sha256(json.dumps(splits, sort_keys=True).encode()).hexdigest()
     if expected["digest"] != digest:
         raise ValueError(f"stale split for {block}")
@@ -139,7 +140,7 @@ def run(block):
                 raise ValueError(f"incorrect row count at {path.name}")
     if sorted(keys) != sorted(splits):
         raise ValueError(f"replay issues differ from the {block} split")
-    lock = HERE / "freeze.json"
+    lock = RESULTS / "freeze.json"
     if lock.exists() and json.loads(lock.read_text())["signature"] not in signatures:
         raise ValueError(f"replay differs from the frozen signature in {block}")
     results = evaluate(np.concatenate(obs), np.concatenate(lattice), names)
@@ -159,6 +160,6 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     report = {block: run(block) for block in args.blocks}
-    (HERE / "timing.json").write_text(
+    (RESULTS / "timing.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )

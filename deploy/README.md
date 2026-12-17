@@ -1,70 +1,86 @@
 # Forecast releases from main
 
-GitHub Actions checks each PR and runs the same suite again on a push to main.
-The release Mac checks GitHub every two minutes while the operator is logged
-in and online. It picks the latest main commit with a merged PR and successful
-push verification for that exact SHA. It skips superseded commits. A red or
-pending main run leaves the last release in place. Rerun a failed check on
-the same SHA after resolving an infrastructure outage.
+The Jetson checks the public main ref when its user timer starts and 60 seconds
+after each run ends. No Mac, inbound webhook or GitHub runner is required.
+Git ref discovery avoids spending REST requests while main stays unchanged.
+For a new head the controller checks the matching merged PR and the latest
+push run of verify.yml. It checks both again before activation. It skips
+superseded heads and leaves the last release running when CI fails.
+Retry the same CI run after an infrastructure outage. The controller honors
+GitHub rate limit reset and retry times and retries network errors on later ticks.
 
-The controller trusts reviewed main code. Restrict repository write and merge
-access accordingly. GitHub receives no production credentials. The Mac uses
-its existing GitHub CLI and Wrangler sessions and the pinned SSH host key.
-The controller never runs PR branches. It installs a separate copy of its
-own code so edits in a checkout cannot change the running controller.
+Only reviewed main code may run in production. Restrict repository write and
+merge access. GitHub receives no production credentials. Keep controller
+files separate from the checked-out release. Changes to the controller need
+a local update on the Jetson.
 
-## Scope and installation
+## Installation and handoff
 
-This updates the public Worker and assets, private phone reader, grid, Coast
-client, collector, receipt capture and publisher. It requires the unified
-snapshot format, six revision-pinned cron jobs, an existing grid container,
-a live Worker deployed with message `main <full SHA>`, and the private owner
-origin. Provision the device according to [the serving guide](../serving/README.md)
-and [the cutover procedure](../serving/UNIFIED.md) first.
+Start with the [unified serving setup](../serving/UNIFIED.md), six
+revision-pinned cron jobs, the grid image, a running phone reader and a
+verified release record. The system user needs Git, tar, Python 3.6 or
+newer, systemd user services, crontab and Docker. Use the existing forecast
+account. The user timer must continue after logout.
 
-Install once with a persistent Python 3.12+ interpreter, Git, gh, bunx,
-the jetson SSH wrapper and the authenticated operator account. Run from
-the reviewed checkout. Keep the inventory and generated state private.
+1. Check the current Worker version, active Git SHA, private reader and
+   public forecast. Wait for any pending deployment to finish. On the Mac,
+   stop the old agent with
+   `launchctl bootout "gui/$(id -u)/local.weather-radar.release"`.
+   Move the plist out of ~/Library/LaunchAgents so login cannot restart it.
+   Keep the old controller and state private for recovery.
+2. Copy the reviewed deploy directory to a private staging directory on
+   the Jetson. Transfer the verified state.json through the trusted SSH
+   connection. The record needs the full active commit in `active` and the
+   live Worker version ID in `worker`. Never transfer personal login sessions.
+3. Run these commands on the Jetson from the staged directory.
 
 ```sh
-python3 deploy/install.py "$LIVE_COMMIT" "$PRIVATE_INVENTORY"
-launchctl print "gui/$(id -u)/local.weather-radar.release"
+loginctl enable-linger
+python3 install.py < "$VERIFIED_STATE"
+systemctl --user status weather-radar-release.timer
+journalctl --user -u weather-radar-release.service
 ```
 
-The installer creates a user LaunchAgent and a private directory under
-`~/.local/share/weather-radar-deployment`. Inspect `state.json` for the
-verified SHA, Worker version and last checked issue. Inspect `release.log`
-locally for errors. The job serializes runs with a lock. A sleeping Mac,
-expired login or unreachable Jetson delays deployment. It retries staging
-on subsequent ticks. Each new revision needs about 120 MB on the device.
-Keep the active and previous release and any pending release during cleanup.
+The installer checks the active reader, all six cron paths and lingering.
+It copies the controller under ~/.local/share/weather-radar-deployment and
+enables the timer. Repeat the same installation to resume a partial copy.
+Inspect state.json for the verified revision and last checked issue. Each
+new checkout uses about 120 MB plus the local Git cache. Retain the current,
+previous and pending releases when reclaiming disk space.
+
+## Cloudflare access
+
+A release with unchanged Worker inputs retains the live Worker version.
+The forecast publisher continues using its existing upload key. A change to
+the Worker or browser assets requires Docker image node:22 and a dedicated
+Cloudflare Workers deployment token. Provision a private cloudflare.env in
+the installed controller directory, mode 600. Set CLOUDFLARE_API_TOKEN and
+CLOUDFLARE_ACCOUNT_ID there. Keep this file outside Git. The controller
+runs the pinned Wrangler CLI in a disposable container with a copy of the
+serving files. Missing permissions or credentials block the switch before
+changing the scheduler. Once access is restored the timer retries.
 
 ## Verification and recovery
 
-The controller checks the current receipt and public forecast, then rechecks
-main and CI before publishing. It saves a pending record, deploys the Worker,
-switches the six jobs and restarts the reader. It requires a newer issue
-within 15 minutes with a matching local upload digest and public timestamp.
-A missing station packet can produce a valid radar-only issue. The public
-check requires all four leads. For release acceptance also check the signed-out
-phone page, paired view, thresholds and archived projection as described in
-the cutover procedure.
+The controller stages a clean archive on the same filesystem and checks the
+current public issue and receipt. It records a pending transaction, updates
+the Worker if needed and switches the six cron jobs and private reader.
+A separate systemd unit keeps the reader alive after the controller exits.
+The release needs a newer scheduled issue within 15 minutes, a matching
+upload digest, a fresh public timestamp and all four grid leads. Missing
+station input can produce a valid radar-only issue. Also follow the signed-out,
+paired and archive checks in the [cutover procedure](../serving/UNIFIED.md).
 
-If verification fails, the controller restores the prior Worker and schedule
-and restarts the prior reader. Compatible releases share the immutable
-forecast history. If interrupted, it resumes rollback on the next tick.
-It refuses to overwrite unrelated Worker or schedule changes. A rolled-back
-SHA stays blocked. Review the failure and merge a fix. To retry a transient
-failure, first stop the job, check the restored versions and health, and
-remove only the failed field from private state. Never clear pending state
-to skip recovery.
+On failure the controller restores the previous schedule, reader and any
+changed Worker. A pending transaction takes priority on the next tick,
+including after a reboot. A rolled-back SHA stays blocked. Check the journal
+and merge a fix. For a transient failure, stop the timer, wait for the
+service to exit, check the restored release, remove only the failed field
+in the private state and restart the timer. Never discard pending state.
 
-The paths in `MIGRATIONS` cover the publisher, predictor, policy, dependencies,
-container, scheduler, Worker bindings and separately managed services.
-Changes there stop the automatic switch. Follow the coordinated migration
-procedure for those releases. Obtain explicit approval for champion or
-evaluation changes. Controller updates also require a local install.
-To replace the controller, wait for any pending release to finish, run
-`launchctl bootout "gui/$(id -u)/local.weather-radar.release"`, move the
-state directory and LaunchAgent plist to a private backup, and reinstall
-against the verified running SHA.
+To replace the controller stop weather-radar-release.timer with systemctl
+--user and wait for the service to finish. Preserve the state, private
+credentials, units and controller in a private backup. Install the reviewed
+replacement against the verified live state. Keep only one controller active.
+The MIGRATIONS paths in release.py still require the coordinated procedure.
+Champion and evaluation changes require explicit approval.

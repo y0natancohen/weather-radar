@@ -1,0 +1,311 @@
+{
+  "version": "v2-centered",
+  "target_id": "rain_sum_m2_p2_v1",
+  "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.121734774597 | incumbent 0.121990911872",
+  "leads": [
+    15,
+    30,
+    60
+  ],
+  "eval_rows": 1683,
+  "wet_rows": 436,
+  "timing_outside_patch": 0,
+  "arms": {
+    "phase51": {
+      "brier": 0.12199091187207461,
+      "by_lead": [
+        0.09446331146918638,
+        0.11848817573456605,
+        0.1530212484124717
+      ],
+      "wet_brier": 0.2999463054606155,
+      "dry_brier": 0.05977074218113328,
+      "dry_mean_probability": 0.16223195702056517,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        0.0,
+        0.0
+      ],
+      "days_improved": 0,
+      "leave_one_date_out_delta_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "coverage": {
+      "coefficients": [
+        0.8566020496589372
+      ],
+      "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.121218725459 | incumbent 0.121990911872",
+      "brier": 0.12121872545907085,
+      "by_lead": [
+        0.09411334852005107,
+        0.11768601002117846,
+        0.1518568178359831
+      ],
+      "wet_brier": 0.29867830853564514,
+      "dry_brier": 0.05917191052612267,
+      "dry_mean_probability": 0.16213316802007946,
+      "dry_false_alarms_above_half": 78,
+      "detected_above_half": 234,
+      "paired_day_delta_95": [
+        -0.0011858959130600785,
+        -0.000324593280075309
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0008775184407517587,
+        -0.0006276749731123482
+      ],
+      "coefficient_stability": {
+        "early": 0.8401093265046415,
+        "late": 0.12398840578422349
+      }
+    },
+    "without_rank": {
+      "coefficients": [
+        0.6565492055852905
+      ],
+      "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.121489518242 | incumbent 0.121990911872",
+      "brier": 0.12148951824241953,
+      "by_lead": [
+        0.09426244151780976,
+        0.11775399100001706,
+        0.15245212220943158
+      ],
+      "wet_brier": 0.29876747410172927,
+      "dry_brier": 0.059506207292412266,
+      "dry_mean_probability": 0.16231532829529385,
+      "dry_false_alarms_above_half": 81,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -0.0007767547192483827,
+        -0.0001836712657120065
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0005664881036283101,
+        -0.0003740325298895874
+      ]
+    },
+    "without_persistence": {
+      "coefficients": [
+        0.34291775775412137
+      ],
+      "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.121633535429 | incumbent 0.121990911872",
+      "brier": 0.12163353542857562,
+      "by_lead": [
+        0.09431184697136158,
+        0.1179571501808865,
+        0.15263160913347876
+      ],
+      "wet_brier": 0.2991810383667127,
+      "dry_brier": 0.059555980271376076,
+      "dry_mean_probability": 0.16224668532164332,
+      "dry_false_alarms_above_half": 81,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -0.0005220739725768224,
+        -0.0001561964695995367
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0003907224303770137,
+        -0.0002942310120909016
+      ]
+    },
+    "time_average": {
+      "coefficients": [
+        0.4418407164484023
+      ],
+      "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.121727488926 | incumbent 0.121990911872",
+      "brier": 0.12172748892563831,
+      "by_lead": [
+        0.09410760383662543,
+        0.11819696766656212,
+        0.15287789527372742
+      ],
+      "wet_brier": 0.2990386434699855,
+      "dry_brier": 0.05973257041614724,
+      "dry_mean_probability": 0.16241483820368205,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 235,
+      "paired_day_delta_95": [
+        -0.00044037799469509006,
+        -8.355881397365936e-06
+      ],
+      "days_improved": 4,
+      "leave_one_date_out_delta_range": [
+        -0.0003053648138098623,
+        -0.00017044138157395846
+      ]
+    },
+    "time_shift": {
+      "coefficients": [
+        0.2211782686908376
+      ],
+      "verdict": "NOT BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.122298275573 | incumbent 0.121990911872",
+      "brier": 0.12229827557295556,
+      "by_lead": [
+        0.09477110932045078,
+        0.1189273713032498,
+        0.1531963460951665
+      ],
+      "wet_brier": 0.3008434361280299,
+      "dry_brier": 0.05987190027062006,
+      "dry_mean_probability": 0.16234910972610378,
+      "dry_false_alarms_above_half": 83,
+      "detected_above_half": 235,
+      "paired_day_delta_95": [
+        2.5995486199824648e-05,
+        0.0006777849563390818
+      ],
+      "days_improved": 2,
+      "leave_one_date_out_delta_range": [
+        0.0001518459707771872,
+        0.00040486025830586373
+      ]
+    },
+    "joint": {
+      "coefficients": [
+        0.2215164749530787,
+        0.40094416214044826,
+        0.2200133457981881
+      ],
+      "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.121877786178 | incumbent 0.121990911872",
+      "brier": 0.12187778617768284,
+      "by_lead": [
+        0.09438541181890586,
+        0.11839270846257573,
+        0.15285523825156702
+      ],
+      "wet_brier": 0.2996292228811704,
+      "dry_brier": 0.05972892779538888,
+      "dry_mean_probability": 0.16253067723496084,
+      "dry_false_alarms_above_half": 83,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -0.00034859846838538255,
+        0.00014662611248210798
+      ],
+      "days_improved": 3,
+      "leave_one_date_out_delta_range": [
+        -0.00017506353709774124,
+        3.395535225002706e-05
+      ]
+    },
+    "fixed_unit": {
+      "coefficients": [
+        1.0
+      ],
+      "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.121220542328 | incumbent 0.121990911872",
+      "brier": 0.12122054232759548,
+      "by_lead": [
+        0.09417265689381654,
+        0.11731272108927827,
+        0.15217624899969176
+      ],
+      "wet_brier": 0.2982880003821682,
+      "dry_brier": 0.059310829647728824,
+      "dry_mean_probability": 0.1623067724437578,
+      "dry_false_alarms_above_half": 79,
+      "detected_above_half": 237,
+      "paired_day_delta_95": [
+        -0.0012068480025065815,
+        -0.0003346503039533054
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0008560431512748714,
+        -0.0006095041594812244
+      ]
+    },
+    "displacement": {
+      "coefficients": [
+        0.30406891831194643
+      ],
+      "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.121734774597 | incumbent 0.121990911872",
+      "brier": 0.12173477459746328,
+      "by_lead": [
+        0.09437092874903384,
+        0.11811162439740233,
+        0.15272177064595366
+      ],
+      "wet_brier": 0.29938420481397443,
+      "dry_brier": 0.059621581674930105,
+      "dry_mean_probability": 0.16225432930449465,
+      "dry_false_alarms_above_half": 82,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -0.00039417121567819727,
+        -0.00010863018998124397
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0002874781730025876,
+        -0.00020632333345969395
+      ],
+      "coefficient_stability": {
+        "early": 0.5176149524800638,
+        "late": -0.18243384847804697
+      }
+    }
+  },
+  "largest_gain_and_loss_per_lead": [
+    {
+      "issue_utc": "2026-12-03T05:30:00Z",
+      "lead": 15,
+      "wet": 0,
+      "center": 0.7750242861245772,
+      "displacement_delta": -0.14148708247166197,
+      "phase51": 0.737872997189964,
+      "corrected": 0.7294671424735574
+    },
+    {
+      "issue_utc": "2026-12-03T06:45:00Z",
+      "lead": 15,
+      "wet": 1,
+      "center": 0.4737927770695428,
+      "displacement_delta": -0.0810836008260939,
+      "phase51": 0.5704526154672153,
+      "corrected": 0.5644010365202783
+    },
+    {
+      "issue_utc": "2026-12-06T19:10:00Z",
+      "lead": 30,
+      "wet": 0,
+      "center": 0.6992594313801133,
+      "displacement_delta": -0.2819228993219397,
+      "phase51": 0.6601537183502008,
+      "corrected": 0.6406658569628689
+    },
+    {
+      "issue_utc": "2026-12-02T05:50:00Z",
+      "lead": 30,
+      "wet": 0,
+      "center": 0.1812567639543895,
+      "displacement_delta": 0.1432408711242793,
+      "phase51": 0.6321661500888642,
+      "corrected": 0.6422345580599113
+    },
+    {
+      "issue_utc": "2026-12-02T05:40:00Z",
+      "lead": 60,
+      "wet": 0,
+      "center": 0.7404417201574254,
+      "displacement_delta": -0.4272806485229885,
+      "phase51": 0.7702680434817438,
+      "corrected": 0.7464755461581116
+    },
+    {
+      "issue_utc": "2026-12-04T15:15:00Z",
+      "lead": 60,
+      "wet": 1,
+      "center": 0.7152745484873422,
+      "displacement_delta": -0.45545682368713636,
+      "phase51": 0.6177802069986933,
+      "corrected": 0.5845904610165858
+    }
+  ]
+}

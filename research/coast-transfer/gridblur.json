@@ -1,0 +1,446 @@
+{
+  "version": "v2-centered",
+  "target_id": "rain_sum_m2_p2_v1",
+  "leads": [
+    15,
+    30,
+    60
+  ],
+  "issues": 561,
+  "wet_now": 142,
+  "wet_future": 436,
+  "now": {
+    "center": {
+      "brier": 0.12040741988701097,
+      "by_lead": [
+        0.12040741988701097
+      ],
+      "wet_brier": 0.39643360868547295,
+      "dry_brier": 0.02686155160686393,
+      "dry_mean_probability": 0.05968811279975434,
+      "dry_false_alarms_above_half": 18,
+      "detected_above_half": 78,
+      "paired_day_delta_95": [
+        0.0,
+        0.0
+      ],
+      "days_improved": 0,
+      "leave_one_date_out_delta_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "average": {
+      "brier": 0.11759851004205686,
+      "by_lead": [
+        0.11759851004205686
+      ],
+      "wet_brier": 0.3894989801801298,
+      "dry_brier": 0.02545085667784123,
+      "dry_mean_probability": 0.059942990209456655,
+      "dry_false_alarms_above_half": 18,
+      "detected_above_half": 78,
+      "paired_day_delta_95": [
+        -0.004375945966472676,
+        -0.0011023108622961646
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0031984432130290363,
+        -0.002160459389421104
+      ]
+    }
+  },
+  "future": {
+    "phase51": {
+      "brier": 0.12199091187207461,
+      "by_lead": [
+        0.09446331146918638,
+        0.11848817573456605,
+        0.1530212484124717
+      ],
+      "wet_brier": 0.2999463054606155,
+      "dry_brier": 0.05977074218113328,
+      "dry_mean_probability": 0.16223195702056517,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        0.0,
+        0.0
+      ],
+      "days_improved": 0,
+      "leave_one_date_out_delta_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "center_direct": {
+      "radar_weight": 1,
+      "brier": 0.14151346153943706,
+      "by_lead": [
+        0.10850546294814852,
+        0.13477121181315835,
+        0.18126370985700435
+      ],
+      "wet_brier": 0.4697417150652473,
+      "dry_brier": 0.026752019248135347,
+      "dry_mean_probability": 0.0772463542927387,
+      "dry_false_alarms_above_half": 43,
+      "detected_above_half": 165,
+      "paired_day_delta_95": [
+        0.0014557137364510373,
+        0.031826336043535366
+      ],
+      "days_improved": 4,
+      "leave_one_date_out_delta_range": [
+        0.013270669851599054,
+        0.02162281953210323
+      ]
+    },
+    "center_half": {
+      "radar_weight": 0.5,
+      "brier": 0.12589676886894216,
+      "by_lead": [
+        0.09461373887719192,
+        0.12131377943707715,
+        0.16176278829255755
+      ],
+      "wet_brier": 0.37452219345839477,
+      "dry_brier": 0.03896759074464278,
+      "dry_mean_probability": 0.11973915565665193,
+      "dry_false_alarms_above_half": 54,
+      "detected_above_half": 200,
+      "paired_day_delta_95": [
+        -0.0002926833215623623,
+        0.006365480474961909
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        0.002649837022679999,
+        0.004733006984396161
+      ]
+    },
+    "center_fit": {
+      "radar_weight": 0.5808143735297124,
+      "brier": 0.12762743755825376,
+      "by_lead": [
+        0.09592803435127704,
+        0.12276855495564987,
+        0.16418572336783427
+      ],
+      "wet_brier": 0.3885137487271069,
+      "dry_brier": 0.03641137366922411,
+      "dry_mean_probability": 0.11287109741315762,
+      "dry_false_alarms_above_half": 51,
+      "detected_above_half": 193,
+      "paired_day_delta_95": [
+        -0.00013488664073674393,
+        0.009171268776375913
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        0.00382641444992982,
+        0.006627835645772409
+      ]
+    },
+    "average_direct": {
+      "radar_weight": 1,
+      "brier": 0.13355226889780933,
+      "by_lead": [
+        0.10184633336437342,
+        0.1297085241489945,
+        0.16910194918006013
+      ],
+      "wet_brier": 0.4463018874752901,
+      "dry_brier": 0.024202763124127228,
+      "dry_mean_probability": 0.08073393799933305,
+      "dry_false_alarms_above_half": 33,
+      "detected_above_half": 164,
+      "paired_day_delta_95": [
+        -0.00034540606955817604,
+        0.021744830956056335
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        0.006210394340122502,
+        0.013698121213969404
+      ]
+    },
+    "average_half": {
+      "radar_weight": 0.5,
+      "brier": 0.12255958707021904,
+      "by_lead": [
+        0.0924445152350029,
+        0.11886195286881182,
+        0.15637229310684236
+      ],
+      "wet_brier": 0.36436131558207785,
+      "dry_brier": 0.03801624013263249,
+      "dry_mean_probability": 0.1214829475099491,
+      "dry_false_alarms_above_half": 50,
+      "detected_above_half": 203,
+      "paired_day_delta_95": [
+        -0.0027717445829710473,
+        0.0027173778029082126
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0004211419559243789,
+        0.0015314796713798585
+      ]
+    },
+    "average_fit": {
+      "radar_weight": 0.696535442815929,
+      "brier": 0.12563708261150214,
+      "by_lead": [
+        0.09477781013118826,
+        0.12187619708248293,
+        0.1602572406208353
+      ],
+      "wet_brier": 0.39447926571902275,
+      "dry_brier": 0.03163933454824715,
+      "dry_mean_probability": 0.10546569825299022,
+      "dry_false_alarms_above_half": 41,
+      "detected_above_half": 187,
+      "paired_day_delta_95": [
+        -0.002092004940939685,
+        0.008114435253815267
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        0.001344256689048338,
+        0.005045237349462953
+      ]
+    },
+    "center_quarter": {
+      "radar_weight": 0.25,
+      "brier": 0.12247998591130495,
+      "by_lead": [
+        0.09282086309032007,
+        0.11857199900162506,
+        0.15604709564196942
+      ],
+      "wet_brier": 0.33465379525837097,
+      "dry_brier": 0.048295718970390145,
+      "dry_mean_probability": 0.14098555633860854,
+      "dry_false_alarms_above_half": 58,
+      "detected_above_half": 217,
+      "paired_day_delta_95": [
+        -0.0008819323943886588,
+        0.0011253910944969288
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        0.00014658948435384555,
+        0.0008620786812086638
+      ]
+    },
+    "average_quarter": {
+      "radar_weight": 0.25,
+      "brier": 0.12097224864246608,
+      "by_lead": [
+        0.09202633655665035,
+        0.11736596503344675,
+        0.1535244443373011
+      ],
+      "wet_brier": 0.329963115299878,
+      "dry_brier": 0.047900863026883435,
+      "dry_mean_probability": 0.14185745226525714,
+      "dry_false_alarms_above_half": 56,
+      "detected_above_half": 221,
+      "paired_day_delta_95": [
+        -0.0024398966861586204,
+        4.895833173169091e-05
+      ],
+      "days_improved": 8,
+      "leave_one_date_out_delta_range": [
+        -0.0015197810739912218,
+        -0.0005636553982112819
+      ]
+    },
+    "half15_phase51": {
+      "radar_weight": [
+        0.5,
+        0,
+        0
+      ],
+      "brier": 0.12131797979401342,
+      "by_lead": [
+        0.0924445152350029,
+        0.11848817573456605,
+        0.1530212484124717
+      ],
+      "wet_brier": 0.31615962630262806,
+      "dry_brier": 0.05319371525691962,
+      "dry_mean_probability": 0.15000680802719607,
+      "dry_false_alarms_above_half": 79,
+      "detected_above_half": 228,
+      "paired_day_delta_95": [
+        -0.003802182709844441,
+        0.0023547035633213697
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0020477382071172035,
+        0.0006486754055468519
+      ]
+    },
+    "half15_unit": {
+      "radar_weight": [
+        0.5,
+        0,
+        0
+      ],
+      "brier": 0.12064449510799091,
+      "by_lead": [
+        0.0924445152350029,
+        0.11731272108927827,
+        0.15217624899969176
+      ],
+      "wet_brier": 0.31484625956497087,
+      "dry_brier": 0.052743958377242516,
+      "dry_mean_probability": 0.14998183992664585,
+      "dry_false_alarms_above_half": 74,
+      "detected_above_half": 229,
+      "paired_day_delta_95": [
+        -0.004436352510481234,
+        0.001816684877937915
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0027883448930285004,
+        -3.396287822252266e-05
+      ]
+    },
+    "quarter15_unit": {
+      "radar_weight": [
+        0.25,
+        0,
+        0
+      ],
+      "brier": 0.12050510221520673,
+      "by_lead": [
+        0.09202633655665035,
+        0.11731272108927827,
+        0.15217624899969176
+      ],
+      "wet_brier": 0.30588598018702423,
+      "dry_brier": 0.055688692595549635,
+      "dry_mean_probability": 0.15609441442333039,
+      "dry_false_alarms_above_half": 74,
+      "detected_above_half": 232,
+      "paired_day_delta_95": [
+        -0.0032669352711180155,
+        0.0004289467316650049
+      ],
+      "days_improved": 6,
+      "leave_one_date_out_delta_range": [
+        -0.002298164749206061,
+        -0.000723389765458686
+      ],
+      "verdict": "BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.120505102215 | incumbent 0.121990911872"
+    }
+  },
+  "fifteen": {
+    "phase51": {
+      "brier": 0.09446331146918638,
+      "by_lead": [
+        0.09446331146918638
+      ],
+      "wet_brier": 0.21682839688021577,
+      "dry_brier": 0.05492553623024532,
+      "dry_mean_probability": 0.14139300486140172,
+      "dry_false_alarms_above_half": 26,
+      "detected_above_half": 96,
+      "paired_day_delta_95": [
+        0.0,
+        0.0
+      ],
+      "days_improved": 0,
+      "leave_one_date_out_delta_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "average_quarter": {
+      "brier": 0.09202633655665036,
+      "by_lead": [
+        0.09202633655665036
+      ],
+      "wet_brier": 0.23991106898483425,
+      "dry_brier": 0.044242826314524926,
+      "dry_mean_probability": 0.12341569260346388,
+      "dry_false_alarms_above_half": 21,
+      "detected_above_half": 91,
+      "paired_day_delta_95": [
+        -0.007703362026659444,
+        0.0027494892555860865
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.004672674189884293,
+        -0.00012225444506793796
+      ]
+    },
+    "average_half": {
+      "brier": 0.09244451523500286,
+      "by_lead": [
+        0.09244451523500286
+      ],
+      "wet_brier": 0.2684269945964017,
+      "dry_brier": 0.035582251856437666,
+      "dry_mean_probability": 0.10543838034552608,
+      "dry_false_alarms_above_half": 21,
+      "detected_above_half": 88,
+      "paired_day_delta_95": [
+        -0.011406548129533315,
+        0.007064110689964104
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.006143214621351608,
+        0.0019460262166405512
+      ]
+    }
+  },
+  "average_vs_center": {
+    "brier": 0.13355226889780933,
+    "by_lead": [
+      0.10184633336437342,
+      0.1297085241489945,
+      0.16910194918006013
+    ],
+    "wet_brier": 0.4463018874752901,
+    "dry_brier": 0.024202763124127228,
+    "dry_mean_probability": 0.08073393799933305,
+    "dry_false_alarms_above_half": 33,
+    "detected_above_half": 164,
+    "paired_day_delta_95": [
+      -0.011662351487318123,
+      -0.002874557340151205
+    ],
+    "days_improved": 6,
+    "leave_one_date_out_delta_range": [
+      -0.009147417754789207,
+      -0.0058447008632403034
+    ]
+  },
+  "quarter15_largest_gain_and_loss": [
+    {
+      "issue": "2026-12-02T05:15:00Z",
+      "wet": 0,
+      "phase51": 0.8599472480413192,
+      "center": 0.10851930795269238,
+      "average": 0.2586317173902794,
+      "blend": 0.7096183653785593
+    },
+    {
+      "issue": "2026-12-04T05:20:00Z",
+      "wet": 1,
+      "phase51": 0.3408817334188771,
+      "center": 0.03285456912422691,
+      "average": 0.04394059700284099,
+      "blend": 0.2666464493148681
+    }
+  ]
+}

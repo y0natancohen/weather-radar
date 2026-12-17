@@ -1,0 +1,492 @@
+{
+  "version": "v2-centered",
+  "target_id": "rain_sum_m2_p2_v1",
+  "train_rows": 3999,
+  "validation_rows": 1854,
+  "validation_wet": 77,
+  "validation_incumbent": 0.016947671312819837,
+  "eval_rows": 1683,
+  "eval_wet": 436,
+  "eval_dates": 9,
+  "incumbent": {
+    "brier": 0.12199091187207461,
+    "by_lead": [
+      0.09446331146918638,
+      0.11848817573456605,
+      0.1530212484124717
+    ],
+    "wet_brier": 0.2999463054606155,
+    "dry_brier": 0.05977074218113328,
+    "dry_mean_probability": 0.16223195702056517,
+    "dry_false_alarms_above_half": 84,
+    "detected_above_half": 236,
+    "paired_day_delta_95": [
+      0.0,
+      0.0
+    ],
+    "days_improved": 0,
+    "leave_one_date_out_delta_range": [
+      0.0,
+      0.0
+    ]
+  },
+  "primary": "joint_contrasts",
+  "models": {
+    "calibration": {
+      "validation_brier": 0.015915110312172066,
+      "weights": [
+        -0.6169330408854302,
+        1.2521474514331157
+      ],
+      "brier": 0.13235103249223903,
+      "by_lead": [
+        0.0986828187472081,
+        0.12599401432681184,
+        0.17237626440269713
+      ],
+      "wet_brier": 0.41187822637373983,
+      "dry_brier": 0.03461738651602867,
+      "dry_mean_probability": 0.08999668755982113,
+      "dry_false_alarms_above_half": 49,
+      "detected_above_half": 195,
+      "paired_day_delta_95": [
+        -0.0007793169701525627,
+        0.019934960276349688
+      ],
+      "days_improved": 6,
+      "leave_one_date_out_delta_range": [
+        0.005321643437853315,
+        0.01231894129713971
+      ]
+    },
+    "coverage": {
+      "validation_brier": 0.016728710180186703,
+      "weights": [
+        -0.5735446751078782
+      ],
+      "brier": 0.12231956271158485,
+      "by_lead": [
+        0.0943746333783583,
+        0.11886204254360168,
+        0.15372201221279472
+      ],
+      "wet_brier": 0.3240969018728276,
+      "dry_brier": 0.05177030860228105,
+      "dry_mean_probability": 0.15103255785554517,
+      "dry_false_alarms_above_half": 69,
+      "detected_above_half": 219,
+      "paired_day_delta_95": [
+        -0.001126103040337949,
+        0.0014333598300027826
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0003443304134427697,
+        0.0007299345743296736
+      ]
+    },
+    "rank": {
+      "validation_brier": 0.016799963188247533,
+      "weights": [
+        0.5529638954852757
+      ],
+      "brier": 0.12220911708353348,
+      "by_lead": [
+        0.09465159434909172,
+        0.11886679127295875,
+        0.15310896562854992
+      ],
+      "wet_brier": 0.30495422973799136,
+      "dry_brier": 0.058314274166658096,
+      "dry_mean_probability": 0.16007233847150365,
+      "dry_false_alarms_above_half": 82,
+      "detected_above_half": 232,
+      "paired_day_delta_95": [
+        -0.00014946692969143417,
+        0.000507377281024172
+      ],
+      "days_improved": 3,
+      "leave_one_date_out_delta_range": [
+        3.705732827367099e-05,
+        0.00030402295466672673
+      ]
+    },
+    "persistence": {
+      "validation_brier": 0.016949953196937168,
+      "weights": [
+        -0.1120826639311743
+      ],
+      "brier": 0.12195696314445265,
+      "by_lead": [
+        0.09449768028947937,
+        0.11832507094004298,
+        0.15304813820383573
+      ],
+      "wet_brier": 0.29973940344769356,
+      "dry_brier": 0.059797264690392454,
+      "dry_mean_probability": 0.16225251754556638,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -0.00011008391449585923,
+        5.277738464573957e-05
+      ],
+      "days_improved": 3,
+      "leave_one_date_out_delta_range": [
+        -5.857156159273624e-05,
+        8.868728121500586e-06
+      ]
+    },
+    "projected_contrasts": {
+      "validation_brier": 0.016801093237232313,
+      "weights": [
+        0.5565490329146068,
+        -0.12946860710982064
+      ],
+      "brier": 0.12216224598496583,
+      "by_lead": [
+        0.09467269686472465,
+        0.11867476042844989,
+        0.15313928066172314
+      ],
+      "wet_brier": 0.3047264811030809,
+      "dry_brier": 0.05833064493324319,
+      "dry_mean_probability": 0.16007955956118375,
+      "dry_false_alarms_above_half": 82,
+      "detected_above_half": 232,
+      "paired_day_delta_95": [
+        -0.00017224198600972383,
+        0.0005192648744079941
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -4.1864469195327926e-05,
+        0.0002809198483074837
+      ]
+    },
+    "now_contrasts": {
+      "validation_brier": 0.016935578138172525,
+      "weights": [
+        0.11113254322776708,
+        -0.12760871919344055
+      ],
+      "brier": 0.12197248723386996,
+      "by_lead": [
+        0.09437620254325753,
+        0.11851171049053968,
+        0.15302954866781274
+      ],
+      "wet_brier": 0.3002551750040356,
+      "dry_brier": 0.059637882688727835,
+      "dry_mean_probability": 0.16205595774284717,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -4.81028375426978e-05,
+        1.5767745904864614e-05
+      ],
+      "days_improved": 4,
+      "leave_one_date_out_delta_range": [
+        -3.49249172539536e-05,
+        -2.667524734963544e-06
+      ]
+    },
+    "joint_contrasts": {
+      "validation_brier": 0.016790008947745707,
+      "weights": [
+        0.5545921957459377,
+        -0.1297887375624909,
+        0.10215016559361952,
+        -0.12524322684952433
+      ],
+      "brier": 0.12214643070341281,
+      "by_lead": [
+        0.09459454702994884,
+        0.11869714892248044,
+        0.1531475961578092
+      ],
+      "wet_brier": 0.3049972864737562,
+      "dry_brier": 0.058214615855081045,
+      "dry_mean_probability": 0.15992560404853295,
+      "dry_false_alarms_above_half": 82,
+      "detected_above_half": 232,
+      "paired_day_delta_95": [
+        -0.0001984636557581436,
+        0.0005305168135806117
+      ],
+      "days_improved": 4,
+      "leave_one_date_out_delta_range": [
+        -7.267203799732515e-05,
+        0.00027836960097521874
+      ],
+      "verdict": "NOT BETTER on v2-centered (rain_sum_m2_p2_v1) | candidate 0.122146430703 | incumbent 0.121990911872"
+    },
+    "no_decay": {
+      "validation_brier": 0.016466240849404297,
+      "weights": [
+        0.7658561214103734,
+        -0.23045978614330354,
+        0.31974537437583406,
+        -0.19283204110500277
+      ],
+      "brier": 0.12278534144740585,
+      "by_lead": [
+        0.09452796545880182,
+        0.11945860718264456,
+        0.15436945170077138
+      ],
+      "wet_brier": 0.3172198893571067,
+      "dry_brier": 0.054803414511856885,
+      "dry_mean_probability": 0.15502175022637965,
+      "dry_false_alarms_above_half": 70,
+      "detected_above_half": 223,
+      "paired_day_delta_95": [
+        -0.0002171844710857192,
+        0.0016182038382017666
+      ],
+      "days_improved": 4,
+      "leave_one_date_out_delta_range": [
+        0.00026935899201211154,
+        0.000987484218868839
+      ]
+    },
+    "raw_triplets": {
+      "validation_brier": 0.016746210594034732,
+      "weights": [
+        -0.5644663531533306,
+        0.2960018233517498,
+        -0.38718263641507156,
+        0.07511079324160541,
+        0.16696558418698068,
+        -0.02330389108146495
+      ],
+      "brier": 0.12233192281872814,
+      "by_lead": [
+        0.09445983976320246,
+        0.11863109792841771,
+        0.15390483076456443
+      ],
+      "wet_brier": 0.32563672179711634,
+      "dry_brier": 0.05124860898185786,
+      "dry_mean_probability": 0.1502984334012655,
+      "dry_false_alarms_above_half": 70,
+      "detected_above_half": 218,
+      "paired_day_delta_95": [
+        -0.0012298609022206928,
+        0.001973820935246076
+      ],
+      "days_improved": 6,
+      "leave_one_date_out_delta_range": [
+        -0.0006622335658376088,
+        0.0006870771152448362
+      ]
+    },
+    "only_15": {
+      "validation_brier": 0.016897826959128684,
+      "weights": [
+        0.3515767929598088,
+        -0.05785227024757236,
+        0.0755838550333373,
+        -0.12461074813606128
+      ],
+      "brier": 0.12200165740279319,
+      "by_lead": [
+        0.09449554806134211,
+        0.11848817573456605,
+        0.1530212484124717
+      ],
+      "wet_brier": 0.30142518736383206,
+      "dry_brier": 0.059268169782093164,
+      "dry_mean_probability": 0.16145089417785077,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 235,
+      "paired_day_delta_95": [
+        -0.00010573879634317986,
+        0.00015748756895975547
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -7.533265878388896e-05,
+        5.764133895003547e-05
+      ]
+    }
+  },
+  "post_hoc_interventions": {
+    "remove_rank": {
+      "brier": 0.12194110452762863,
+      "by_lead": [
+        0.0944582756528525,
+        0.11830464371621119,
+        0.15306039421382228
+      ],
+      "wet_brier": 0.29972010929210735,
+      "dry_brier": 0.059782607272365826,
+      "dry_mean_probability": 0.16224560627322948,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -0.00014727451177273286,
+        6.214552336041042e-05
+      ],
+      "days_improved": 4,
+      "leave_one_date_out_delta_range": [
+        -8.986523258724719e-05,
+        -1.6524943371850275e-06
+      ]
+    },
+    "remove_persistence": {
+      "brier": 0.12220602005532297,
+      "by_lead": [
+        0.0946205191743844,
+        0.11888770530333281,
+        0.1531098356882515
+      ],
+      "wet_brier": 0.30524552738896693,
+      "dry_brier": 0.058208245237785894,
+      "dry_mean_probability": 0.15991545279978184,
+      "dry_false_alarms_above_half": 81,
+      "detected_above_half": 232,
+      "paired_day_delta_95": [
+        -0.00015579919294624958,
+        0.0005175942410722926
+      ],
+      "days_improved": 3,
+      "leave_one_date_out_delta_range": [
+        2.8831993041093744e-05,
+        0.00029935720850540195
+      ]
+    },
+    "remove_projected": {
+      "brier": 0.12197323016110799,
+      "by_lead": [
+        0.09438022566696856,
+        0.11851008839305202,
+        0.15302937642330364
+      ],
+      "wet_brier": 0.30023093179735927,
+      "dry_brier": 0.059647361746187726,
+      "dry_mean_probability": 0.162069489385782,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -4.5449848940209856e-05,
+        1.5232362971354478e-05
+      ],
+      "days_improved": 4,
+      "leave_one_date_out_delta_range": [
+        -3.35930734855657e-05,
+        -3.2854939085348455e-06
+      ]
+    },
+    "remove_now": {
+      "brier": 0.12216118287893106,
+      "by_lead": [
+        0.09467175133729476,
+        0.11867278709362317,
+        0.1531390102058754
+      ],
+      "wet_brier": 0.3047076003985326,
+      "dry_brier": 0.058335811556921205,
+      "dry_mean_probability": 0.16008723660154964,
+      "dry_false_alarms_above_half": 82,
+      "detected_above_half": 232,
+      "paired_day_delta_95": [
+        -0.00017232128275526743,
+        0.0005172316753460183
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -4.236444331276927e-05,
+        0.0002798088873940407
+      ]
+    },
+    "positive_rank": {
+      "brier": 0.12192300031132619,
+      "by_lead": [
+        0.09448284981754088,
+        0.11825532970977197,
+        0.15303082140666568
+      ],
+      "wet_brier": 0.2990143595989445,
+      "dry_brier": 0.060004930825037835,
+      "dry_mean_probability": 0.16244083195801026,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -0.00021392856270509742,
+        0.00010453143966369315
+      ],
+      "days_improved": 4,
+      "leave_one_date_out_delta_range": [
+        -0.00012496450383115592,
+        6.5988666851485e-08
+      ]
+    },
+    "strong_rank": {
+      "brier": 0.12190479782038059,
+      "by_lead": [
+        0.0944470075360103,
+        0.11823436021657628,
+        0.1530330257085553
+      ],
+      "wet_brier": 0.299315655584663,
+      "dry_brier": 0.0598750191634222,
+      "dry_mean_probability": 0.16231087602400016,
+      "dry_false_alarms_above_half": 84,
+      "detected_above_half": 236,
+      "paired_day_delta_95": [
+        -0.0002597163058162942,
+        0.00011245730480983456
+      ],
+      "days_improved": 5,
+      "leave_one_date_out_delta_range": [
+        -0.0001798358949945731,
+        4.155947826853847e-06
+      ]
+    }
+  },
+  "train_calibration": {
+    "all": {
+      "rows": 3999,
+      "mean_probability": 0.07088973315583923,
+      "wet_frequency": 0.03600900225056264
+    },
+    "zero_coverage": {
+      "rows": 3327,
+      "mean_probability": 0.030413673152310257,
+      "wet_frequency": 0.0009017132551848512
+    },
+    "strong": {
+      "rows": 31,
+      "mean_probability": 0.846653797451912,
+      "wet_frequency": 0.967741935483871
+    },
+    "low_rank_contrast": {
+      "rows": 88,
+      "mean_probability": 0.5123761328028292,
+      "wet_frequency": 0.375
+    }
+  },
+  "eval_calibration": {
+    "all": {
+      "rows": 1683,
+      "mean_probability": 0.2594663791745489,
+      "wet_frequency": 0.2590612002376708
+    },
+    "zero_coverage": {
+      "rows": 323,
+      "mean_probability": 0.03970373266167446,
+      "wet_frequency": 0.02786377708978328
+    },
+    "strong": {
+      "rows": 58,
+      "mean_probability": 0.876726750905526,
+      "wet_frequency": 0.9482758620689655
+    },
+    "low_rank_contrast": {
+      "rows": 159,
+      "mean_probability": 0.6284507720007477,
+      "wet_frequency": 0.6729559748427673
+    }
+  }
+}

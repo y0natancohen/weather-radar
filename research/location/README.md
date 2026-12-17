@@ -2,7 +2,7 @@
 
 [Results](RESULTS.md) · [Plan](PLAN.md) · [Radar](RADAR.md) · [Weather](WEATHER.md) · [Truth](TRUTH.md) · [Trees](TREES.md) · [Research priorities](../../RESEARCH_TODO.md)
 
-This is an offline comparison. Keep the current serving configuration. The complete predictor takes one prepared issue and computes all 3,844 cells once. Readers can look up any supported GPS point without contacting a provider. The best retrospective combination also needs two expert forecasts. Its replay measures a hypothesis and cannot be selected as a production predictor.
+This is an offline comparison. Keep the current serving configuration. The complete predictor takes one prepared issue and computes all 3,844 cells once. Readers can look up any supported GPS point without contacting a provider. The best retrospective combination also needs two expert forecasts. The whole-grid replay omits binary alerts for this combination because its release calibration remains unverified.
 
 ## Reproduce
 
@@ -22,6 +22,7 @@ uv run --locked python "$s/reference.py" "$V2" "$out/reference.npz"
 uv run --locked --with scikit-learn==1.7.2 python "$s/trees.py" "$out"
 uv run --locked python "$s/gps_study.py" "$out"
 uv run --locked python "$s/location_predictor.py" "$V2" "$out"
+uv run --locked --with scikit-learn==1.7.2 python "$s/joint_replay.py" "$V2" "$out"
 for file in predictions joint; do
   uv run --locked python research/coast-benchmark/score.py --data "$(dirname "$V2")" --version v2-centered --candidate "$out/$file.csv"
 done
@@ -40,6 +41,6 @@ The initial point, neighborhood and source ablations also test a learned stack. 
 
 ## Validation
 
-Train on 1,333 earlier issues and verify on 561 later issues. All supervised fits use Coast labels. Four chronological validation blocks start on January 6, February 3, April 1 and December 20 of 2025 UTC. End training at least a day before the block after allowing for the latest +62 minute reading. Use identical splits across all leads. Fit F1 thresholds on pooled out-of-fold predictions with the repository's inclusive tie rule. The first 223 issues only initialize training. Exclude missing targets. The historical Phase 58 and Phase 59 refit fields enter comparison controls only.
+Train on 1,333 earlier issues and verify on 561 later issues. All supervised fits use Coast labels. Four chronological validation blocks start on January 6, February 3, April 1 and December 20 of 2025 UTC. End training at least a day before the block after allowing for the latest +62 minute reading. Use identical splits across all leads. Fit F1 thresholds on pooled out-of-fold predictions with the repository's inclusive tie rule. The first fold uses 223 training issues. The next 24 issues fall in its gap. Of 4,343 eligible out-of-fold windows, 136 are wet. Exclude missing targets. The historical Phase 58 and Phase 59 refit fields enter comparison controls only.
 
 The 135-entry screen includes 44 weighted point and source controls, four averages, 72 trajectory experts, three averages and twelve mixtures. Each array in `results.json` under `sweep` gives Brier at Now, +15, +30, +60 and the equal-lead future average. These are related comparisons on the same nine dates. The exploration used those results to choose architectures and weights. It provides no blind estimate of generalization. The date bootstrap resamples whole UTC dates with replacement 5,000 times. It does not correct selection bias. The decision diagnostic checks whether any cutoff on this same panel can reduce both error counts. It exports no such cutoff.

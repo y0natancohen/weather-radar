@@ -71,15 +71,20 @@ def airport(store, now, download):
     observations = json.loads(body) if body else []
     if not isinstance(observations, list) or not observations:
         raise ValueError("No airport observations")
-    for row in observations:
+
+    def receipt(row: dict) -> datetime:
         if not isinstance(row, dict) or not {"icaoId", "obsTime", "receiptTime", "rawOb"} <= row.keys():
             raise ValueError("Invalid METAR record")
         if type(row["obsTime"]) is not int or not isinstance(row["receiptTime"], str):
             raise ValueError("Invalid METAR timestamps")
-        datetime.fromisoformat(row["receiptTime"])
-    observations.sort(key=lambda r: r["receiptTime"])
+        timestamp = datetime.fromisoformat(row["receiptTime"])
+        if timestamp.tzinfo is None:
+            raise ValueError("Missing METAR receipt time zone")
+        return timestamp.astimezone(UTC)
+
     reports = {}
-    for r in observations:
+    revisions = [(receipt(row), row) for row in observations]
+    for received, r in sorted(revisions, key=lambda revision: revision[0]):
         stamp = r["obsTime"]
         if r["icaoId"] != "LLBG" or stamp > now + 60:
             raise ValueError("Unexpected airport observation")
@@ -91,12 +96,17 @@ def airport(store, now, download):
         wx = r.get("wxString")
         if wx is not None and not isinstance(wx, str):
             raise ValueError("Invalid METAR weather code")
-        reports[stamp] = Record("LLBG", stamp, dict(
+        record = Record("LLBG", stamp, dict(
             vsby=number(str(vis).rstrip("+")) if vis is not None else None,
             visibility_lower_bound=str(vis).endswith("+"), relh=rh, sknt=number(r.get("wspd")),
             rain=int("RA" in wx or "DZ" in wx) if wx else None,
             observed_cavok=observed_cavok(r["rawOb"]),
-            raw=r["rawOb"], provider_receipt=r["receiptTime"]))
+            raw=r["rawOb"], provider_receipt=received.isoformat().replace("+00:00", "Z")))
+        if stamp in reports:
+            prior = reports[stamp]
+            if prior.value["provider_receipt"] == record.value["provider_receipt"] and prior != record:
+                raise ValueError("Conflicting METAR reports at the same receipt time")
+        reports[stamp] = record
     return store.put("metar", reports.values())
 
 

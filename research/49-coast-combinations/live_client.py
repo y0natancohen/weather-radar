@@ -187,6 +187,10 @@ def fetch_inputs(issue, first, folder):
     return data, readings, projections, scans
 
 
+class MissingRadar(FileNotFoundError):
+    """A requested radar scan is unavailable in the receipt archive."""
+
+
 def cached_inputs(issue, first, store):
     cutoff = issue * 60
     rows = [r.value for r in store.rows("station", first * 60, cutoff - 1800, cutoff)]
@@ -202,7 +206,10 @@ def cached_inputs(issue, first, store):
     times = [(issue - offset) * 60 for offset in OFFSETS]
     if any(scan_stamp(t // 60) is None for t in times):
         raise ValueError("Ambiguous IMS scan timestamp")
-    tiles = store.radar_tiles(times, cutoff)
+    try:
+        tiles = store.radar_tiles(times, cutoff)
+    except FileNotFoundError as exc:
+        raise MissingRadar(str(exc)) from exc
     projections, scans = radar_fields(issue, [path for path, _ in tiles])
     features = observation_panel(issue, first, rows, readings)
     # The hash pins the eligible revisions even if the upstream station revises history.
@@ -309,15 +316,19 @@ def publish(path, endpoint, source_cache, auxiliary_cache=None):
     store = SourceStore(source_cache) if source_cache is not None else None
     forecast = None if store is None else store.get_issue("coast", issue * 60)
     if forecast is None:
+        stage = "phase49"
         try:
             with tempfile.TemporaryDirectory() as folder:
                 forecast = issue_forecast(issue, endpoint, Path(folder), store)
             if auxiliary_cache is not None:
+                stage = "phase51"
                 forecast = production_forecast(forecast, auxiliary_cache)
         except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+            reason = "missing_radar" if isinstance(exc, MissingRadar) else f"{stage}_{type(exc).__name__}"
             if store is not None:
-                reason = "missing_radar" if isinstance(exc, FileNotFoundError) else type(exc).__name__
                 store.record_skip("coast", issue * 60, reason)
+            else:
+                logger.error("Coast issue=%d failed reason=%s", issue * 60, reason)
             raise
         health = forecast["input_health"]
         unused = health.get("zero_weight", [])

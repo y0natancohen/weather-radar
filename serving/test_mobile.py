@@ -130,6 +130,8 @@ class MobileForecastTest(unittest.TestCase):
         status, pair = self.post()
         self.assertEqual(status, 200)
         self.assertEqual(pair["coast"]["reason"], "missing")
+        self.assertNotIn("model", pair["coast"])
+        self.assertEqual(pair["grid"]["model"], pair["model"])
         self.assertEqual(pair["grid"]["forecasts"][1]["rain_threshold"],
                          mobile.POLICY["grid"]["thresholds"]["15"])
         self.assertIsNone(self.post(version=1)[1]["coast"])
@@ -146,6 +148,7 @@ class MobileForecastTest(unittest.TestCase):
             self.assertEqual(legacy["forecasts"], pair["grid"]["forecasts"])
             self.assertEqual(legacy["coast"]["forecasts"], pair["coast"]["forecasts"])
             self.assertNotIn("input_health", json.dumps([legacy, pair]))
+            self.assertEqual(pair["grid"]["model"], MODEL)
             self.assertEqual(pair["coast"]["model"], MODEL)
             self.assertEqual(pair["coast"]["station"], "coast")
             for product in ("grid", "coast"):

@@ -185,17 +185,19 @@ test.each(["fresh", "delayed"])("only a fresh wet forecast sets a dark backgroun
     probabilities: [0.1, 0.9, 0, 0, 0]
   }));
   const response = Response.json({
-    version: 2, as_of: status === "fresh" ? issued : "2026-12-13T01:15:00Z",
+    version: 2, model: "fixture_champion", as_of: status === "fresh" ? issued : "2026-12-13T01:15:00Z",
     grid: {status, issued_at: issued, forecasts}
   });
   const {body, positions, getElementById} = openPage({response});
   positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
   await Bun.sleep(0);
   expect(getElementById("result").hidden).toBe(false);
+  expect(body.dataset.forecastModel).toBe("fixture_champion");
   expect(body.dataset.rainTheme).toBe(status === "fresh" ? "dark" : undefined);
   expect(body.style["--rain"]).toBe(status === "fresh" ? "90%" : undefined);
 
   getElementById("current").click();
+  expect(body.dataset.forecastModel).toBeUndefined();
   expect(body.dataset.rainTheme).toBeUndefined();
   expect(body.style["--rain"]).toBeUndefined();
 });

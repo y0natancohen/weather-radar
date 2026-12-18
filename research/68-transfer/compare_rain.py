@@ -94,6 +94,19 @@ def write(path, obj):
     path.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n")
 
 
+def site_inputs(root, name):
+    with np.load(root / name) as rows:
+        return dict(rows), json.loads((HERE / "selection.json").read_bytes())
+
+
+def save_report(description, function, name):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("directory", type=Path)
+    result = function(parser.parse_args().directory)
+    write(HERE / name, result)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)

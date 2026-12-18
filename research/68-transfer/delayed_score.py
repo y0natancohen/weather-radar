@@ -1,18 +1,14 @@
 """Transfer the regional models to the Phase 67 receipts without changing thresholds."""
 
-import argparse
 import json
-from pathlib import Path
 
 import numpy as np
-from compare_rain import HERE, HORIZONS, combine, t, write
+from compare_rain import HERE, HORIZONS, combine, save_report, site_inputs, t
 from site_score import predict
 
 
 def run(root):
-    with np.load(root / "delayed.npz") as rows:
-        site = dict(rows)
-    chosen = json.loads((HERE / "selection.json").read_bytes())
+    site, chosen = site_inputs(root, "delayed.npz")
     ref = json.loads((HERE.parent / "67-latency/results.json").read_bytes())
     t.require_target(ref)
     arms = combine(predict(root, site), chosen)
@@ -72,6 +68,4 @@ def run(root):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    write(HERE / "delayed.json", run(parser.parse_args().root))
+    save_report(__doc__, run, "delayed.json")

@@ -1,11 +1,18 @@
 """Paired storm replay. Keep receipt cases and the overlapping frozen benchmark separate."""
 
-import argparse
 import json
-from pathlib import Path
 
 import numpy as np
-from compare_rain import HERE, HORIZONS, brier, combine, inputs, selection, t, write
+from compare_rain import (
+    HERE,
+    HORIZONS,
+    brier,
+    combine,
+    inputs,
+    save_report,
+    selection,
+    t,
+)
 
 
 def statistics(d, j, mask, predictions, cutoffs):
@@ -84,7 +91,7 @@ def refit_alerts(d, p, j, h):
         key: float(t.best_threshold(t.alerts(y, w, p[key][mask, j])))
         for key in ("current", "mixture", "nn_dual")
     }
-    served = json.loads((HERE.parents[1] / "serving/thresholds.json").read_bytes())
+    served = json.loads((HERE.parent / "unified/thresholds-v2.json").read_bytes())
     if result["current"] != served["grid"]["thresholds"][str(h)]:
         raise ValueError("Incumbent cutoff mismatch")
     return {"n": len(y), "thresholds": result}
@@ -152,10 +159,7 @@ def report(directory):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path)
-    result = report(parser.parse_args().directory)
-    write(HERE / "results.json", result)
+    result = save_report(__doc__, report, "results.json")
     for split in ("pooled", "receipt", "historical", "fallback"):
         for h, row in result["leads"].items():
             scores = row[split]["scores"]

@@ -1,13 +1,11 @@
 """Check the frozen choices at the second station, without fitting on its labels."""
 
-import argparse
 import json
 import sys
-from pathlib import Path
 
 import numpy as np
 import transfer_rain
-from compare_rain import HERE, HORIZONS, combine, write
+from compare_rain import HERE, HORIZONS, combine, save_report, site_inputs
 from panel import design, load, t
 from scipy.special import softmax
 
@@ -48,9 +46,7 @@ def predict(root, site):
 
 
 def run(root):
-    with np.load(root / "site.npz") as rows:
-        site = dict(rows)
-    chosen = json.loads((HERE / "selection.json").read_bytes())
+    site, chosen = site_inputs(root, "site.npz")
     previous = json.loads((HERE.parent / "64-regional/secondary.json").read_bytes())
     arms = combine(predict(root, site), chosen)
     scores = {}
@@ -82,8 +78,5 @@ def run(root):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    result = run(parser.parse_args().root)
-    write(HERE / "secondary.json", result)
+    result = save_report(__doc__, run, "secondary.json")
     print(result["leads"])

@@ -8,7 +8,7 @@ Use **three sequential PRs**. Preserve the evidence first. Decide +15 and +30 in
 
 | PR and proposed branch | Scope | Merge outcome |
 |---|---|---|
-| A · `docs/rain-promotion-stack` | Research code, aggregate results, findings, roadmap and this plan, based on PR #52 | No model, threshold, reader, schedule, benchmark registry or workflow change. |
+| A · `docs/rain-promotion-stack` | Research code, aggregate results, findings, roadmap and this plan, based on PR #53 | No model, threshold, reader, schedule, benchmark registry or workflow change. |
 | B · `feat/regional-rain-transitions` | Export the two fixed candidates, verify them, run the decision pipeline and include the winning model, thresholds, readers and release checks together | One new champion if either lead wins and approval is granted. With no win, merge only the evidence and retain v4. |
 | C · `research/dual-flow-hour` | A distinct +60 decision with an explicit matched Coast comparison | Publish a winning, approved change with its readers and decisions in this PR. Otherwise record retention. |
 
@@ -62,8 +62,10 @@ for hidden, output in layers:
     members.append(joint[:, 1] + joint[:, 3])
 p15 = 0.25 * base15 + 0.75 * np.mean(members, axis=0)
 
+
 def probability(fit):
     return expit(x30 @ fit["coef"] + fit["intercept"])
+
 
 gate = probability(now_fit)
 p30 = (1 - gate) * probability(start_fit) + gate * probability(continue_fit)
@@ -113,7 +115,7 @@ The primary +60 mixture lost. The standalone neural occurrence model emerged fro
 | C5 · 3 | C4 | If both paths win, release together. If only regional wins, keep the incumbent input inside the matched blend and test exact station parity. If only the blend wins, confine the new projection to the station calculation and keep the regional grid unchanged. Re-evaluate any such composite before approval. If it cannot reproduce the winning and retained paths, keep the incumbent. |
 | C6 · 3 | C5 | Refit changed cutoffs on the corresponding eligible archives. Run the same reader, performance, migration and rollback checks as B. Publish one approved result or record retention. |
 
-For C3, use the existing `blend60` on each class. Derive wet probability as one minus dry mass. Preserve the approved zero-wet handling. Only combine inputs with the same issue. No client can request an expert.
+For C3, use the existing `blend(coast, regional, REGIONAL_WEIGHT_60)` on each class. Derive wet probability as one minus dry mass. Preserve the approved zero-wet handling. Only combine inputs with the same issue. No client can request an expert.
 
 Create `research/70-dual-hour/evaluate.py`, `research/70-dual-hour/decision70.py`, `research/70-dual-hour/test_decision70.py`, `research/70-dual-hour/results.json` and `research/70-dual-hour/README.md`. For winning paths also create `research/70-dual-hour/decision.json` and the relevant compact archives `research/70-dual-hour/lead60.npz` and `research/70-dual-hour/coast.json.gz`. Preserve the immediately preceding policy in `research/unified/thresholds-v5.json` if B promoted v5. If B retained v4, archive v4 instead. Apply B's manifest only to affected paths. For changed fusion, update `serving/predictor.py` and its tests, bind the new Coast policy to the new predictor, and keep old decision code pinned to its historical inputs. Increment the model, receipt and KV revisions from the actual parent. Never reuse a live key with a different distribution.
 

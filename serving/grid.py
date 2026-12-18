@@ -98,6 +98,30 @@ def check_revision(snapshot):
         raise ValueError("Grid already issued by another revision")
 
 
+def direct_frames(root, slot, deadline, unavailable, *, current):
+    schedule = live.frame_schedule(slot)
+    # A negative marker can expire while the other scans download. Retry only on a new tick.
+    for stamp, _ in schedule:
+        if stamp in unavailable:
+            raise live.RadarUnavailable(f"Scan {stamp.isoformat()} failed in this refresh")
+    frames = []
+    failures = []
+    for stamp, name in schedule:
+        try:
+            body = ims.direct_radar(root, int(stamp.timestamp()), name, deadline)
+        except (ims.DataUnavailable, ims.ScanDeferred) as exc:
+            unavailable.add(stamp)
+            if not current:
+                raise
+            # A correction can arrive on the final tick, after another scan stops responding.
+            failures.append(str(exc))
+            continue
+        frames.append(live.decode_frame(io.BytesIO(body), name))
+    if failures:
+        raise live.RadarUnavailable("; ".join(failures))
+    return frames
+
+
 def refresh(path, source_cache=None):
     """Return the issue time of the latest complete grid, preserving older data on failure."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -109,6 +133,7 @@ def refresh(path, source_cache=None):
         previous = json.loads(path.read_bytes()) if path.exists() else None
         prior_issue = previous["issue_time"] if previous is not None else None
         deadline = min(now.timestamp() + 50, latest.timestamp() + 300)
+        unavailable = set()
         for n in range(3):
             slot = latest - timedelta(minutes=5*n)
             issue = int(slot.timestamp())
@@ -125,10 +150,7 @@ def refresh(path, source_cache=None):
                     return issue
             try:
                 if store is None:
-                    frames = []
-                    for t, name in live.frame_schedule(slot):
-                        body = ims.direct_radar(path.parent / "sources", int(t.timestamp()), name, deadline)
-                        frames.append(live.decode_frame(io.BytesIO(body), name))
+                    frames = direct_frames(path.parent / "sources", slot, deadline, unavailable, current=n == 0)
                 else:
                     frames, manifest = live.cached_frames(store, slot)
             except (live.RadarUnavailable, ims.CollectionError) as exc:
@@ -157,6 +179,8 @@ def refresh(path, source_cache=None):
 
 
 def main():
+    logging.basicConfig()
+    ims.logger.setLevel(logging.INFO)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-cache", type=Path)

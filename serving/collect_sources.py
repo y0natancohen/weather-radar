@@ -57,6 +57,10 @@ class Deferred(CollectionError):
     """Work remains due on a later tick after a shared deadline or provider cooldown."""
 
 
+class ScanDeferred(Deferred):
+    """A negative cache entry applies to one scan, not to the provider."""
+
+
 class DataUnavailable(CollectionError):
     """A valid feed has not supplied the requested observation yet."""
 
@@ -174,13 +178,16 @@ def verified_radar(body, stamp):
     # Pillow stops verifying when it reads the IEND header, before the final CRC.
     if not body.endswith(bytes.fromhex("0000000049454e44ae426082")):
         raise DataUnavailable(f"Invalid IMS radar for {stamp}: incomplete PNG, bytes={len(body)}")
+    metadata = ""
     try:
         with Image.open(io.BytesIO(body), formats=["PNG"]) as image:
+            metadata = (f" size={image.width}x{image.height} mode={image.mode}"
+                        f" transparent_zero={image.info.get('transparency') == 0}")
             image.verify()
         image_fields(io.BytesIO(body))
     except (OSError, ValueError, IndexError, SyntaxError, Image.DecompressionBombError) as exc:
         raise DataUnavailable(
-            f"Invalid IMS radar for {stamp}: {type(exc).__name__}, bytes={len(body)}"
+            f"Invalid IMS radar for {stamp}: {type(exc).__name__}, bytes={len(body)}{metadata}"
         ) from exc
 
 
@@ -193,7 +200,7 @@ def cached_radar(tile, stamp, now):
         return None
     if not body:
         if len(digest) <= 19 and digest.isdigit() and now < int(digest) <= now + 60:
-            raise Deferred(f"Radar scan {stamp} retry due at {int(digest)}")
+            raise ScanDeferred(f"Radar scan {stamp} retry due at {int(digest)}")
         return None
     if hashlib.sha256(identity + body).hexdigest().encode() != digest:
         logger.warning("Reacquiring corrupt radar scan %d", stamp)
@@ -247,10 +254,16 @@ def radar_frame(root, stamp, path, get, clock, deadline):
         cached = cached_radar(tile, stamp, now)
         if cached is not None:
             return cached
+
+        def log_request(result):
+            logger.info("radar request scan=%d start=%.3f elapsed_ms=%.0f result=%s",
+                        stamp, now, (clock() - now) * 1000, result)
+
         try:
             body = ims_request(root, IMS + path, get, clock, deadline, 12)
             verified_radar(body, stamp)
         except (ProviderError, OSError, DataUnavailable) as exc:
+            log_request(f"http_{exc.status}" if isinstance(exc, ProviderError) else type(exc).__name__)
             retry = max(int(now) + 30, (int(now) // 60 + 1) * 60)
             tile.write_bytes(f"{stamp} {retry}\n".encode())
             if isinstance(exc, OSError):
@@ -260,6 +273,7 @@ def radar_frame(root, stamp, path, get, clock, deadline):
             if (exc.status == 404 or 500 <= exc.status < 600) and exc.retry_at is None:
                 raise DataUnavailable(f"IMS radar scan {stamp}: HTTP {exc.status}") from exc
             raise
+        log_request("valid")
         digest = hashlib.sha256(str(stamp).encode() + body).hexdigest()
         tile.write_bytes(f"{stamp} {digest}\n".encode() + body)
         return body

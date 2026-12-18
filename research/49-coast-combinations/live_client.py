@@ -398,6 +398,8 @@ def compare_issue(issue_at, endpoint, source_cache):
 
 
 if __name__ == "__main__":
+    logging.basicConfig()
+    ims.logger.setLevel(logging.INFO)
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--output", type=Path)

@@ -158,6 +158,14 @@ class SourceStore:
             db.execute("INSERT OR REPLACE INTO poll VALUES(?,?,?,?,?)",
                        (key, next_due, failures, last_success, error))
 
+    def extend_cooldown(self, key, until, error):
+        with closing(self.connect()) as db, db:
+            db.execute(
+                "INSERT INTO poll VALUES(?,?,1,NULL,?) ON CONFLICT(key) DO UPDATE SET "
+                "next_due=excluded.next_due,error=excluded.error WHERE excluded.next_due>poll.next_due",
+                (key, until, error),
+            )
+
     def record_skip(self, product, issue, reason):
         with closing(self.connect()) as db, db:
             db.execute("INSERT OR REPLACE INTO skipped VALUES(?,?,?)", (product, issue, reason))

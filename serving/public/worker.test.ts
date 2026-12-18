@@ -203,3 +203,38 @@ test("missing snapshots and storage failures return a structured outage", async 
     expect(result.coast.reason).toBe(reason);
   }
 });
+
+test("regional and matched Coast expiry use the original issue until a newer publication", async () => {
+  const start = Date.parse("2026-12-18T05:40:00Z") / 1000;
+  const {forecast, publish} = setup(snapshot(start));
+  const original = Date.now;
+  try {
+    for (const age of [360, 361, 899, 900, 1799, 1800, 3600]) {
+      Date.now = () => (start + age) * 1000;
+      for (const point of [city, station]) {
+        const response = await forecast(point);
+        const body = await response.json();
+        const expired = age >= (point === station ? 900 : 1800);
+        const valid = age > 360 ? "delayed" : "fresh";
+        expect(response.status).toBe(expired ? 503 : 200);
+        expect(body.grid.status).toBe(expired ? "unavailable" : valid);
+        expect(body.coast.status).toBe(age >= 900 ? "unavailable" : valid);
+        for (const view of [body.grid, body.coast]) {
+          expect(view.issued_at).toBe("2026-12-18T05:40:00.000Z");
+          if (view.status === "unavailable") expect(view).toMatchObject({reason: "expired", forecasts: []});
+        }
+      }
+    }
+    expect((await publish(snapshot(start + 3600))).status).toBe(204);
+    for (const point of [city, station]) {
+      const response = await forecast(point);
+      expect(response.status).toBe(200);
+      const body = await response.json();
+      for (const view of [body.grid, body.coast]) {
+        expect(view).toMatchObject({status: "fresh", issued_at: "2026-12-18T06:40:00.000Z"});
+      }
+    }
+  } finally {
+    Date.now = original;
+  }
+});

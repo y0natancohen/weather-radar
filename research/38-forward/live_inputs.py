@@ -10,14 +10,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
-from PIL import UnidentifiedImageError
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE.parent/"37-transitions"), str(HERE.parent/"05-sequence"), str(ROOT)]
 import compare
 from features import features
-from models import CENTER, HALF_SCORE, UnsupportedFrame, cv2, image_fields, pixel
+from models import CENTER, HALF_SCORE, cv2, image_fields, pixel
 from rain import fetch
 
 LOCK_PATH = HERE.parent/"37-transitions/lock.json"
@@ -63,7 +63,7 @@ def load_frame(stamp,path):
 def decode_frame(source, name):
     try:
         return image_fields(source)
-    except (UnidentifiedImageError, UnsupportedFrame, OSError) as exc:
+    except (ValueError, OSError, IndexError, SyntaxError, Image.DecompressionBombError) as exc:
         raise RadarUnavailable(f"Invalid IMS radar for {name}: {exc}") from exc
 
 
@@ -72,7 +72,7 @@ def cached_frames(store, slot):
     stamps = [int(stamp.timestamp()) for stamp, _ in schedule]
     try:
         tiles = store.radar_tiles(stamps, int(slot.timestamp()))
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, ValueError) as exc:
         raise RadarUnavailable(f"Missing cached IMS radar: {exc}") from exc
     frames = [decode_frame(path, path) for path, _ in tiles]
     manifest = [{"observed": stamp, "sha256": digest}

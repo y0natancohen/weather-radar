@@ -123,7 +123,10 @@ class Experiments(unittest.TestCase):
             self.assertEqual(actual["coast_cell"], [0, 0])
             for h, p, row in zip(study.LEADS, values, actual["leads"][1:], strict=True):
                 self.assertEqual(row["minutes"], h)
-                if h == 60:
+                if h == 30:
+                    weight = 0.43068643150024627
+                    p = (1 - weight) * p + weight * regional[issue][2]
+                elif h == 60:
                     weight = 0.2642137976492278
                     p = 1 - ((1 - weight) * (1 - p) + weight * (1 - regional[issue][-1]))
                 self.assertEqual(row["wet_probability"], [[p]])

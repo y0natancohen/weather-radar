@@ -15,7 +15,7 @@ class CoastDecisionTest(unittest.TestCase):
         previous["coast"]["thresholds"]["60"] = 0.3927509750748537
         self.assertEqual(previous, release.release())
         self.assertEqual(
-            previous, json.loads((root / "serving/thresholds.json").read_bytes())
+            previous, json.loads((root / "research/unified/thresholds-v3.json").read_bytes())
         )
 
     def test_rejects_conflicting_readings_and_incomplete_labels(self):

@@ -16,7 +16,7 @@ function snapshot(time = issue) {
   const shares = matrix([0, 0, 0.25, 0.75]);
   shares[4][0] = [1, 0, 0, 0];
   return {
-    model: "tel_aviv_unified_v3", issue_time: time, scan_time: time - 600,
+    model: "tel_aviv_unified_v4", issue_time: time, scan_time: time - 600,
     grid: bounds, coast_cell: [0, 4],
     leads: [0, 15, 30, 60].map(minutes => {
       const wet = matrix(0.2);
@@ -27,7 +27,7 @@ function snapshot(time = issue) {
 }
 
 function setup(initial: unknown = snapshot()) {
-  const data = new Map<string, unknown>([["champion-v3", initial]]);
+  const data = new Map<string, unknown>([["champion-v4", initial]]);
   const reads: string[] = [];
   const writes: string[] = [];
   const env = {PUBLISH_KEY: "test-only", ASSETS: {fetch: async () => new Response(null)}, FORECASTS: {
@@ -53,8 +53,8 @@ function setup(initial: unknown = snapshot()) {
 test("a single snapshot supplies both phone intensity and the matching station forecast", async () => {
   const {forecast, reads} = setup();
   const result = await (await forecast(station)).json();
-  expect(reads).toEqual(["champion-v3"]);
-  expect(result.model).toBe("tel_aviv_unified_v3");
+  expect(reads).toEqual(["champion-v4"]);
+  expect(result.model).toBe("tel_aviv_unified_v4");
   expect(result.grid.model).toBe(result.model);
   expect(result.coast.model).toBe(result.model);
   expect(result.grid.issued_at).toBe(result.coast.issued_at);
@@ -89,6 +89,22 @@ test("the station and city retain distinct wet intensity distributions at each l
     expect(coast.grid.forecasts[i].probabilities).toEqual([0.5, 0, 0, 0.5, 0]);
     expect(regional.grid.forecasts[i].probabilities).toEqual([0.8, 0, 0.2, 0, 0]);
   }
+});
+
+test("only the matched station uses the new +30 cutoff", async () => {
+  const data = snapshot();
+  const lead = data.leads[2];
+  lead.wet_probability[4][0] = 0.42;
+  lead.wet_probability[0][3] = 0.42;
+  const {forecast} = setup(data);
+  const coast = await (await forecast(station)).json();
+  const regional = await (await forecast(city)).json();
+  expect(coast.grid.forecasts[2].rain_threshold).toBe(0.45215309234592205);
+  expect(coast.grid.forecasts[2].rain_signal).toBe(false);
+  expect(coast.coast.forecasts[1].rain_signal).toBe(false);
+  expect(regional.grid.forecasts[2].rain_signal).toBe(true);
+  lead.wet_probability[4][0] = policies.coast.thresholds["30"];
+  expect((await (await forecast(station)).json()).grid.forecasts[2].rain_signal).toBe(true);
 });
 
 test("an exact threshold tie is wet for both station and regional predictions", async () => {
@@ -149,7 +165,7 @@ test("only the publisher can write the configured champion and observations requ
   revised.leads[0].wet_probability[0][0] = 0.7;
   expect((await publish(revised)).status).toBe(409);
   expect((await publish(snapshot(issue - 300))).status).toBe(409);
-  expect(writes).toEqual(["champion-v3"]);
+  expect(writes).toEqual(["champion-v4"]);
 });
 
 test("invalid snapshots cannot replace or impersonate the active champion", async () => {

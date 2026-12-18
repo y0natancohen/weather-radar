@@ -24,15 +24,20 @@ def read_config(name):
 CONFIG = read_config("champion.json")
 POLICY = read_config("thresholds.json")
 LEADS = [0, 15, 30, 60]
+REGIONAL_WEIGHT_30 = 0.43068643150024627
 REGIONAL_WEIGHT_60 = 0.2642137976492278
 
 
-def blend60(coast, regional):
-    return (1 - REGIONAL_WEIGHT_60) * coast + REGIONAL_WEIGHT_60 * regional
+def blend(coast, regional, weight):
+    return (1 - weight) * coast + weight * regional
+
+
+def wet30(coast, regional):
+    return blend(coast, regional, REGIONAL_WEIGHT_30)
 
 
 def wet60(coast, regional):
-    return 1 - blend60(1 - coast, 1 - regional)
+    return 1 - blend(1 - coast, 1 - regional, REGIONAL_WEIGHT_60)
 
 
 class ChampionPredictor(ABC):
@@ -196,16 +201,17 @@ class StationGridPredictor(ChampionPredictor):
             # Coast predicts occurrence only. Its approved intensity mix predates the regional refit.
             station = self.station_shares[row["minutes"]]
             shares = row["wet_shares"]
-            if row["minutes"] == 60:
+            if row["minutes"] in (30, 60):
+                weight = REGIONAL_WEIGHT_30 if row["minutes"] == 30 else REGIONAL_WEIGHT_60
                 regional = row["wet_probability"][y][x]
                 local = shares if distribution(shares) else shares[y][x]
                 # Mix class masses before conditioning on rain. The two experts differ in wet probability.
                 if station != local:
-                    masses = [blend60(wet * a, regional * b) for a, b in zip(station, local)]
+                    masses = [blend(wet * a, regional * b, weight) for a, b in zip(station, local)]
                     total = sum(masses)
                     if total:
                         station = [mass / total for mass in masses]
-                wet = wet60(wet, regional)
+                wet = wet30(wet, regional) if row["minutes"] == 30 else wet60(wet, regional)
             row["wet_probability"][y][x] = wet
             if shares != station:
                 if distribution(shares):
@@ -232,7 +238,7 @@ def load_predictor(config=CONFIG):
             or not all(probability(t) for t in policy["thresholds"].values())
         ):
             raise ValueError("Threshold policy does not match configured expert")
-    if config["predictor"] == "station_grid_v3":
+    if config["predictor"] == "station_grid_v4":
         if POLICY["coast"]["predictor"] != config["predictor"]:
             raise ValueError("Coast thresholds do not match predictor")
         return StationGridPredictor(config)

@@ -26,5 +26,5 @@ Set V2 to the verified v2-centered directory. The first command reruns the regio
 
 ```sh
 uv run --locked python research/65-coast60/decision65.py --freeze "$V2"
-uv run --locked python research/65-coast60/decision65.py | cmp - serving/thresholds.json
+uv run --locked python research/65-coast60/decision65.py | cmp - research/unified/thresholds-v3.json
 ```

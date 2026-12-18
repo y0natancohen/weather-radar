@@ -69,7 +69,12 @@ def latest(data):
     times = data["new_issue"]
     validate(data["new_features60"], times, len(times))
     check_predictions(data["new_features60"], data["new_neural60"], 1e-12)
-    if not len(times) or times[0] <= 1797495900 or times[-1] > data["new_until"]:
+    # Some original forecast issues gained complete labels only after the first export.
+    if (
+        not len(times)
+        or times[0] <= data["issue"].max()
+        or times[-1] > data["new_until"]
+    ):
         raise ValueError("Expected later issues only")
     station = data["new_coast"]
     current = data["new_current"]

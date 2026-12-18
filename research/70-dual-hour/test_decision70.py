@@ -134,18 +134,30 @@ class HourDecisionTest(unittest.TestCase):
 
     def test_extension_requires_unique_issues_and_complete_windows(self):
         with np.load(hour.HERE / "lead60.npz") as data:
-            fresh = {k: data[k] for k in data.files if k.startswith("new_")}
-        summary = hour.latest(fresh)["summary"]
+            fresh = dict(data)
+        latest = hour.latest(fresh)
+        summary = latest["summary"]
         self.assertEqual(summary, self.result["latest"])
-        fresh["new_coast"][0] = np.nan
         self.assertEqual(
-            hour.latest(fresh)["summary"]["matched"], summary["matched"] - 1
+            (summary["n"], summary["complete"], summary["matched"]), (93, 91, 87)
         )
-        # The last target cannot be completed from any other lead.
-        fresh["new_readings"][-1, 2, 4] = np.nan
-        self.assertEqual(
-            hour.latest(fresh)["summary"]["complete"], summary["complete"] - 1
-        )
+        np.testing.assert_array_equal(np.flatnonzero(latest["valid"]), np.arange(91))
+        np.testing.assert_array_equal(np.flatnonzero(latest["match"]), np.arange(4, 91))
+        self.assertEqual(self.result["grid"]["test_n"], 3465 + 91)
+        first = np.flatnonzero(latest["match"])[0]
+        fresh["new_coast"][first] = np.nan
+        changed = hour.latest(fresh)["summary"]
+        self.assertEqual(changed["matched"], summary["matched"] - 1)
+        self.assertEqual(changed["complete"], summary["complete"])
+        # The last complete target cannot be filled from another lead.
+        last = np.flatnonzero(latest["valid"])[-1]
+        fresh["new_readings"][last, 2, 4] = np.nan
+        incomplete = hour.latest(fresh)["summary"]
+        self.assertEqual(incomplete["complete"], summary["complete"] - 1)
+        self.assertEqual(incomplete["matched"], changed["matched"] - 1)
+        fresh["new_issue"][0] = fresh["issue"].max()
+        with self.assertRaisesRegex(ValueError, "later issues"):
+            hour.latest(fresh)
         fresh["new_issue"][0] = fresh["new_issue"][1]
         with self.assertRaisesRegex(ValueError, "ordered"):
             hour.latest(fresh)

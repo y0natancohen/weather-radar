@@ -153,6 +153,6 @@ Check each release in a signed-out browser and a paired browser. Compare a newly
 
 ### Spatial forecast release
 
-Use the [matched Coast evidence](../research/coast-transfer/DECISION.md) and [regional decision](../research/64-regional/README.md). Check the table with `uv run --locked python research/64-regional/decision.py | cmp - serving/thresholds.json`. Keep the Coast client, spatial module, Phase 57 and 58 fit files, Phase 51 inputs, regional Phase 59 and 64 fits and all readers in the same immutable release. Keep the source collector, five-minute cutoff, lock and retry schedules unchanged.
+Use the [matched Coast evidence](../research/coast-transfer/DECISION.md) and [regional decision](../research/69-regional-release/README.md). Check the table with `uv run --locked python research/69-regional-release/decision69.py | cmp - serving/thresholds.json`. Keep the Coast client, spatial module, Phase 57 and 58 fit files, Phase 51 inputs, regional Phase 59, 64 and 69 fits and all readers in the same immutable release. Keep the source collector, five-minute cutoff, lock and retry schedules unchanged.
 
 Follow the [single champion rollout and rollback procedure](UNIFIED.md#delivery-and-acceptance). Readers reject snapshots from a different release. Keep the source cache and historical forecasts intact.

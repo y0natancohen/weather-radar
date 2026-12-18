@@ -8,7 +8,7 @@
 ## Regional release · [Implementation and production plan](research/68-transfer/PROMOTION.md)
 
 - [x] Compare transition models, neural networks, standalone echo tracking, delayed scans and auxiliary weather. [Findings and limitations](research/68-transfer/FINDINGS.md)
-- [ ] Export the fixed +15 and +30 candidates and run the regional decision on identical eligible issues. Keep matched Coast and regional +60 unchanged.
+- [x] Export the fixed +15 and +30 candidates and run the regional decision on identical eligible issues. Keep matched Coast and regional +60 unchanged.
 - [ ] Publish the approved winning subset with matching thresholds and readers. Record retention for any losing lead.
 - [ ] Evaluate the separate +60 neural hypothesis against both the grid and the current matched Coast blend. Keep tracker and scan-age decisions separate.
 

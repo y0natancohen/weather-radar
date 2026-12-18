@@ -48,7 +48,7 @@ class GridTest(unittest.TestCase):
                              + grid.np.sqrt(local[1][..., None])*previous)
         probabilities = scores / scores.sum(axis=-1, keepdims=True)
         wet = grid.np.asarray(now["wet_probability"])
-        self.assertEqual(result["model"], "regional_phase64_horizons")
+        self.assertEqual(result["model"], "regional_transitions_v1")
         from scipy.ndimage import gaussian_filter
         expected = gaussian_filter(1-probabilities[..., 0], 1, mode="mirror", radius=12)
         grid.np.testing.assert_allclose(wet, expected, atol=1e-12, rtol=0)
@@ -58,14 +58,19 @@ class GridTest(unittest.TestCase):
         from scipy.special import softmax
         features = grid.regional.design(self.frames, grid.live.features(self.frames, (2, 5, 8, 14)))
         fit = json.loads((grid.ROOT/"serving/regional.json").read_bytes())
+        future, base = grid.regional.predict_with_base(self.frames, grid.live.features(self.frames, (2,5,8,14)))
+        x, y = predictor.station_cell(result["grid"])
+        self.assertEqual(result["station_radar_30"], base[30][0][y,x])
         for h, lead in [(15, lead15), (30, lead30), (60, lead60)]:
             expected = softmax(features[h] @ fit["coefficients"][str(h)], axis=-1)
             q = grid.np.array(lead["wet_probability"])
             shares = grid.np.array(lead["wet_shares"])
             self.assertEqual(q.shape, (62, 62))
             self.assertEqual(shares.shape, (62, 62, 4))
-            grid.np.testing.assert_allclose(1-q, expected[..., 0], atol=1e-14)
-            grid.np.testing.assert_allclose(q[..., None]*shares, expected[..., 1:], atol=1e-14)
+            grid.np.testing.assert_array_equal(q, future[h][0])
+            grid.np.testing.assert_allclose(1-base[h][0], expected[..., 0], atol=1e-14)
+            grid.np.testing.assert_allclose(base[h][0][..., None]*shares, expected[..., 1:], atol=1e-14)
+            grid.np.testing.assert_allclose(q[..., None]*shares, q[..., None]*base[h][1], atol=1e-14)
             self.assertEqual(lead["minutes"], h)
             self.assertEqual(lead["target_time"], int(self.slot.timestamp())+h*60)
             self.assertEqual(lead["experimental"], h != 15)
@@ -161,7 +166,7 @@ class GridTest(unittest.TestCase):
                 self.assertEqual(result["published_at"], issue + 7)
                 self.assertEqual(result["inputs"]["as_of"], issue)
                 self.assertEqual(len(result["inputs"]["radar"]), 4)
-                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-v4")
+                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-v5")
                 self.assertEqual(store.get_issue("grid", issue), result)
                 with source_health.readonly(store.dbpath) as db:
                     health = source_health.window_report(db, issue, issue+8)["products"]["grid"]

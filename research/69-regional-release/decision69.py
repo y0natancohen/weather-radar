@@ -116,6 +116,7 @@ def evaluate(h, data):
     require_win(summary["pooled"])
     rows = pairs(wet, w, candidate)
     cutoff = best_threshold(rows)
+    np.testing.assert_array_equal(actual >= cutoff, candidate >= cutoff)
     return {
         "panels": summary,
         "n": n,

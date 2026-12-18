@@ -122,7 +122,7 @@ class LiveClientTest(unittest.TestCase):
     def assert_reader_contract(self, snapshot, *, calibrated):
         issue = snapshot["issue_time"]
         grid = dict(version=1, issue_time=issue, scan_time=issue-600, published_at=issue+5,
-                    model="regional_transitions_v1", station_radar_30=.2, grid=dict(mobile.OVERLAY, x0=461, y0=463, width=1, height=1),
+                    model="regional_transitions_v2", station_radar_30=.2, grid=dict(mobile.OVERLAY, x0=461, y0=463, width=1, height=1),
                     leads=[dict(minutes=h, target_time=issue+60*h, experimental=h!=15,
                                 wet_probability=[[.2]], wet_shares=[.1,.2,.3,.4])
                            for h in (0,15,30,60)])

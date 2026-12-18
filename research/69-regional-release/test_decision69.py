@@ -9,7 +9,7 @@ class RegionalDecisionTest(unittest.TestCase):
     def test_exact_release_and_prior_policy(self):
         previous = d.read(d.HERE.parent / "unified/thresholds-v4.json")
         policy = d.release()
-        self.assertEqual(policy, d.read(d.ROOT / "serving/thresholds.json"))
+        self.assertEqual(policy, d.read(d.HERE.parent / "unified/thresholds-v5.json"))
         self.assertEqual(policy["coast"]["thresholds"], previous["coast"]["thresholds"])
         self.assertEqual(policy["coast"]["predictor"], "station_grid_v5")
         self.assertEqual(policy["grid"]["model"], "regional_transitions_v1")

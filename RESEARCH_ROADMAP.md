@@ -4,6 +4,8 @@ The December 18 v4 baseline uses smoothed Phase 59 for Now and Phase 64 for regi
 
 [Phase 66](research/66-coast-transfer/README.md) traced the largest total +60 gain to dry windows. At +30 the fitted radar blend gained 5.23% on receipts, with weaker performance during continuing rain. Use the approved 43.07% regional weight at +30. Compare future work against this blend and examine onset and continuing rain separately. The +50 estimate uses interpolation and lacks an official benchmark lead.
 
+**[Phase 70](research/70-dual-hour/README.md) selected neural +60 and 28.90% regional weight for v6.** Check the deployed revision before comparing scores. Use the exact matched +30 radar input from v4. Investigate continuing rain and missed alerts on receipt-time data, with scan age and tracker changes evaluated separately.
+
 **[Phase 69](research/69-regional-release/README.md) selected both short leads for v5.** Reproduce the v4 matched forecast and compare the neural hour against both v5 paths. Check receipt regressions and the +30 recall loss.
 
 **Original regional plan.** Read the [findings across tracking, rain and radar delays](research/68-transfer/FINDINGS.md) and [three-PR promotion plan](research/68-transfer/PROMOTION.md). Decide +15 neural blend and +30 conditional probabilities independently on paired weighted Brier. Release any winning short leads together. Preserve the Phase 64 input to the matched +30 blend. Evaluate +60 separately against both v4 paths. The [65-transitions study](research/65-transitions/PROTOCOL.md) and [65-coast60 release](research/65-coast60/README.md) have distinct inputs and decisions.

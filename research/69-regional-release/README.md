@@ -25,10 +25,10 @@ Run the decision with the checked-in evidence. If rebuilding the evidence in a c
 set -eo pipefail
 R=research/69-regional-release
 uv run --locked python -m unittest discover -s "$R"
-uv run --locked python "$R/decision69.py" | cmp - serving/thresholds.json
+uv run --locked python "$R/decision69.py" | cmp - research/unified/thresholds-v5.json
 ```
 
-Rebuild at the short-lead revision with one thread per math library.
+For the following rebuild at the short-lead revision, compare against serving/thresholds.json there. Run with one thread per math library.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1

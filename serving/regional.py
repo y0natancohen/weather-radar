@@ -72,7 +72,7 @@ def tracker_features(coverage, rank, lead, *, neural=False):
     patches = sliding_window_view(padded, (25, 25), axis=(0, 1))
     local = np.einsum("ij,xyfij->xyf", weights, patches)
     values = np.sqrt(np.concatenate([point[10:-10, 10:-10], local], axis=-1))
-    if lead == 60 or neural:
+    if neural:
         # Match the fitted neural coverage transformation, including the
         # float32 point square root and contiguous single-channel reduction.
         values[..., 0] = np.sqrt(coverage[10:-10, 10:-10])
@@ -85,13 +85,13 @@ def _projections(frames, *, early):
     tr = learned.tr
     flow = tr.flows(frames, ["lk", "rank"])
     combined, strength = tr.forecast(
-        frames, flow["lk"], [5, 8] if early else [8], "combined"
+        frames, flow["lk"], [5, 8, 14] if early else [8], "combined"
     )
     pure, rank = tr.forecast(frames, flow["rank"], [5, 14] if early else [14])
     scores, _ = learned.infer(learned.features(frames), model()["dual"])
-    middle = tracker_features(combined[-1], strength[-1], 30)
-    late = tracker_features(scores[2], rank[-1], 60)
-    short = None
+    middle = tracker_features(combined[int(early)], strength[int(early)], 30)
+    late = tracker_features(scores[2], rank[-1], 60, neural=True)
+    short = hour = None
     if early:
         short = np.concatenate(
             [
@@ -101,11 +101,19 @@ def _projections(frames, *, early):
             ],
             axis=-1,
         )
-    return middle, late, short
+        hour = np.concatenate(
+            [
+                tracker_features(pure[1], rank[1], 60),
+                tracker_features(combined[2], strength[2], 60),
+                late[..., ::2],
+            ],
+            axis=-1,
+        )
+    return middle, late, short, hour
 
 
 def projections(frames):
-    middle, late, _ = _projections(frames, early=False)
+    middle, late, _, _ = _projections(frames, early=False)
     return middle, late
 
 
@@ -182,19 +190,21 @@ def predict(frames, fields):
 def transition_design(frames, fields):
     projected, local = _echoes(frames, fields)
     areas = _motion_areas(fields, projected, [15, 60])
-    combined, dual, short = _projections(frames, early=True)
+    combined, dual, short, hour = _projections(frames, early=True)
     rows = _base_design(projected, local, areas[60], combined, dual)
     # The neural fit consumes raw echo strengths and local ranks, before
     # the square-root transform used by the five-class regional predictor.
     now, target = projected[:2, :, 2:-2, 2:-2].transpose(0, 2, 3, 1)
     lead = np.broadcast_to([1.0, 0.0, 0.0], now.shape)
     early = np.concatenate([lead, now, local, target, areas[15], short], axis=-1)
-    return rows, early
+    last = projected[3, :, 2:-2, 2:-2].transpose(1, 2, 0)
+    late = np.concatenate([lead[..., ::-1], now, local, last, areas[60], hour], axis=-1)
+    return rows, early, late
 
 
 def predict_with_base(frames, fields):
     """Keep the matched Coast blend on the original Phase 64 probability."""
-    rows, early = transition_design(frames, fields)
+    rows, early, late = transition_design(frames, fields)
     base = _probabilities(rows)
     shape = base[15][0].shape
     p15 = transitions.neural_probability(early.reshape(-1, 24)).reshape(shape)
@@ -202,6 +212,9 @@ def predict_with_base(frames, fields):
     result = {
         15: (transitions.blend15(base[15][0], p15), base[15][1]),
         30: (p30, base[30][1]),
-        60: base[60],
+        60: (
+            transitions.neural_probability(late.reshape(-1, 24)).reshape(shape),
+            base[60][1],
+        ),
     }
     return result, base

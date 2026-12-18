@@ -48,7 +48,7 @@ class GridTest(unittest.TestCase):
                              + grid.np.sqrt(local[1][..., None])*previous)
         probabilities = scores / scores.sum(axis=-1, keepdims=True)
         wet = grid.np.asarray(now["wet_probability"])
-        self.assertEqual(result["model"], "regional_transitions_v1")
+        self.assertEqual(result["model"], "regional_transitions_v2")
         from scipy.ndimage import gaussian_filter
         expected = gaussian_filter(1-probabilities[..., 0], 1, mode="mirror", radius=12)
         grid.np.testing.assert_allclose(wet, expected, atol=1e-12, rtol=0)
@@ -166,7 +166,7 @@ class GridTest(unittest.TestCase):
                 self.assertEqual(result["published_at"], issue + 7)
                 self.assertEqual(result["inputs"]["as_of"], issue)
                 self.assertEqual(len(result["inputs"]["radar"]), 4)
-                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-v5")
+                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-v6")
                 self.assertEqual(store.get_issue("grid", issue), result)
                 with source_health.readonly(store.dbpath) as db:
                     health = source_health.window_report(db, issue, issue+8)["products"]["grid"]

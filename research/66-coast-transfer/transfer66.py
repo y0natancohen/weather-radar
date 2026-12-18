@@ -21,9 +21,9 @@ from decision65 import (
     load_archive,
     read_values,
     release,
+    wet60,
 )
 from decisions import best_threshold, counts
-from predictor import wet60
 from rain_target import observed
 
 

@@ -1,0 +1,7 @@
+{
+  "model": "tel_aviv_unified_v5",
+  "predictor": "station_grid_v5",
+  "grid": "regional_transitions_v1",
+  "coast": "coast_motion_25_v1",
+  "station": [461, 463]
+}

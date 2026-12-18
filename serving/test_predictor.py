@@ -9,7 +9,7 @@ from geometry import OVERLAY, radar_cell
 from predictor import CONFIG, ChampionPredictor, distribution, load_predictor, validate_snapshot
 
 
-WEIGHTS = {30: 0.43068643150024627, 60: 0.2642137976492278}
+WEIGHTS = {30: 0.43068643150024627, 60: 0.2889506833020463}
 
 
 def inputs(issue=1800):
@@ -54,6 +54,7 @@ class PredictionTest(unittest.TestCase):
             {"predictor": "station_grid_v2"},
             {"predictor": "station_grid_v3"},
             {"predictor": "station_grid_v4"},
+            {"predictor": "station_grid_v5"},
             {"grid": "different"},
             {"station": [464, 459]},
             {"model": ["a", "b"]},
@@ -63,11 +64,11 @@ class PredictionTest(unittest.TestCase):
                 load_predictor(dict(CONFIG, **changes))
 
     def test_rejects_mismatched_policy_and_obsolete_pair(self):
-        with patch.dict(POLICY["coast"], predictor="station_grid_v4"):
+        with patch.dict(POLICY["coast"], predictor="station_grid_v5"):
             with self.assertRaisesRegex(ValueError, "Coast thresholds do not match predictor"):
                 load_predictor()
             with self.assertRaisesRegex(ValueError, "Unknown champion implementation"):
-                load_predictor(dict(CONFIG, predictor="station_grid_v4"))
+                load_predictor(dict(CONFIG, predictor="station_grid_v5"))
         for invalid in ({}, dict(POLICY["grid"]["thresholds"], **{"15": float("nan")})):
             with patch.dict(POLICY["grid"], thresholds=invalid):
                 with self.assertRaisesRegex(ValueError, "Threshold policy"):

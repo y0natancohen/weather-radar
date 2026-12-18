@@ -71,6 +71,17 @@ class RadarRecoveryTest(unittest.TestCase):
             self.assertEqual(len(calls), 6)
             self.assertEqual(self.store.rows("radar", 0, self.issue, self.now), [])
 
+    def test_truncated_or_damaged_final_png_checksum_cannot_block_correction(self):
+        for broken in [self.dry[:-n] for n in range(1, 5)] + [self.dry[:-1] + b"X"]:
+            with self.assertRaisesRegex(ims.DataUnavailable, "incomplete PNG"):
+                ims.verified_radar(broken, self.stamp)
+        get = Mock(side_effect=[(self.dry[:-4], {}), (self.dry, {})])
+        with self.assertRaises(ims.DataUnavailable):
+            self.fetch(get)
+        self.now += 60
+        self.assertEqual(self.fetch(get), self.dry)
+        self.assertEqual(get.call_count, 2)
+
     def test_shared_attempt_after_timeout_corruption_and_rate_limit(self):
         get = Mock(side_effect=[TimeoutError(), (b"corrupt", {}), ims.ProviderError(429, self.now + 300),
                                 (self.dry, {})])

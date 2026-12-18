@@ -8,7 +8,6 @@ import hashlib
 import json
 import logging
 import os
-import subprocess
 import sys
 import tempfile
 import time
@@ -41,22 +40,18 @@ ENDPOINT = "http://127.0.0.1:8766/predict/coast"
 SURFACE = ("RH", "WS", "WD", "BP", "TD")
 
 
-def download(url):
-    return subprocess.check_output(
-        [
-            "curl",
-            "-fsSL",
-            "--retry",
-            "2",
-            "--retry-max-time",
-            "40",
-            "--connect-timeout",
-            "7",
-            "--max-time",
-            "20",
-            url,
-        ]
-    )
+def station_download(root, url, deadline):
+    for delay in (1, 2, None):
+        try:
+            return ims.ims_request(root, url, ims.download, time.time, deadline, 20)
+        except (ims.ProviderError, ConnectionError) as exc:
+            if isinstance(exc, ims.ProviderError) and (
+                exc.retry_at is not None or exc.status not in (408, 500, 502, 503, 504)
+            ):
+                raise
+            if delay is None or time.time() + delay >= deadline:
+                raise
+            time.sleep(delay)
 
 
 def check_acquisition(*jobs: Future) -> None:
@@ -67,7 +62,7 @@ def check_acquisition(*jobs: Future) -> None:
         raise BaseExceptionGroup("Concurrent Coast input failures", failures)
 
 
-def station_rows(start, end):
+def station_rows(start, end, download):
     lo = datetime.fromtimestamp(start * 60, WINTER).replace(minute=0)
     hi = datetime.fromtimestamp(end * 60, WINTER).replace(minute=0) + timedelta(hours=1)
 
@@ -179,8 +174,17 @@ def radar_fields(issue, paths):
 
 
 def fetch_inputs(issue, first, folder, radar_root):
+    root = radar_root or folder
+    ims.check_ims_cooldown(root, time.time())
+    deadline = time.time() + 40
+    if radar_root is not None:
+        deadline = min(deadline, issue * 60 + 300)
+
+    def download(url):
+        return station_download(root, url, deadline)
+
     with ThreadPoolExecutor(3) as pool:
-        stations = pool.submit(station_rows, first, issue - 30)
+        stations = pool.submit(station_rows, first, issue - 30, download)
         coast = pool.submit(minute_gauge, first - 4, issue - 20, downloader=download)
         radar = pool.submit(radar_inputs, issue, folder, radar_root)
         check_acquisition(stations, coast, radar)
@@ -329,7 +333,7 @@ def publish(path, endpoint, source_cache, auxiliary_cache=None):
                 if forecast["model"] != MODEL:
                     stage = "motion"
                     forecast = motion_forecast(forecast, auxiliary_cache)
-        except (ims.CollectionError, OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        except (ims.CollectionError, OSError, ValueError, KeyError, TypeError) as exc:
             reason = "missing_radar" if isinstance(exc, MissingRadar) else f"{stage}_{type(exc).__name__}"
             if store is not None:
                 store.record_skip("coast", issue * 60, reason)

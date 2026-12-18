@@ -171,6 +171,9 @@ def store_records(store, source, records):
 def verified_radar(body, stamp):
     from PIL import Image
     from research.models import image_fields
+    # Pillow stops verifying when it reads the IEND header, before the final CRC.
+    if not body.endswith(bytes.fromhex("0000000049454e44ae426082")):
+        raise DataUnavailable(f"Invalid IMS radar for {stamp}: incomplete PNG, bytes={len(body)}")
     try:
         with Image.open(io.BytesIO(body), formats=["PNG"]) as image:
             image.verify()
@@ -203,6 +206,34 @@ def cached_radar(tile, stamp, now):
     return body
 
 
+def check_ims_cooldown(root, now):
+    for folder in (root, root / "radar-fetch"):
+        if (folder / "sources.sqlite3").is_file():
+            provider = SourceStore(folder).poll("provider:ims.gov.il")
+            if provider and provider["next_due"] > now:
+                raise Deferred("IMS provider cooldown")
+
+
+def ims_request(root, url, get, clock, deadline, timeout):
+    check_ims_cooldown(root, clock())
+    remaining = int(deadline - clock())
+    if remaining < 1:
+        raise Deferred("IMS acquisition deadline exceeded")
+    try:
+        return get(url, timeout=min(timeout, remaining))[0]
+    except ProviderError as exc:
+        if exc.status in (401, 403, 429) or exc.retry_at is not None:
+            delay = 3600 if exc.status in (401, 403) else 60
+            # Never create the auxiliary archive here. Phase 51 checks for its absence.
+            cache = root / "radar-fetch"
+            cache.mkdir(parents=True, exist_ok=True)
+            with (cache / "provider.lock").open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                store = SourceStore(root if (root / "sources.sqlite3").is_file() else cache)
+                store.extend_cooldown("provider:ims.gov.il", max(exc.retry_at or 0, int(clock()) + delay), str(exc))
+        raise
+
+
 def radar_frame(root, stamp, path, get, clock, deadline):
     # All three cron jobs share the download, but only the collector can issue a receipt.
     cache = root / "radar-fetch"
@@ -216,34 +247,19 @@ def radar_frame(root, stamp, path, get, clock, deadline):
         cached = cached_radar(tile, stamp, now)
         if cached is not None:
             return cached
-        host = "provider:ims.gov.il"
-        for folder in (root, cache):
-            if (folder / "sources.sqlite3").is_file():
-                provider = SourceStore(folder).poll(host)
-                if provider and provider["next_due"] > now:
-                    raise Deferred("IMS provider cooldown")
-        remaining = int(deadline - clock())
-        if remaining < 1:
-            raise Deferred("Radar acquisition deadline exceeded")
-        # Reserve the attempt before I/O so a failed process cannot trigger a stampede.
-        retry = max(int(now) + 30, (int(now) // 60 + 1) * 60)
-        tile.write_bytes(f"{stamp} {retry}\n".encode())
         try:
-            body, _ = get(IMS + path, timeout=min(12, remaining))
-        except ProviderError as exc:
-            if exc.status in (401, 403, 429) or exc.retry_at is not None:
-                delay = 3600 if exc.status in (401, 403) else 60
-                # Never create the auxiliary archive here. Phase 51 checks for its absence.
-                with (cache / "provider.lock").open("a") as provider_lock:
-                    fcntl.flock(provider_lock, fcntl.LOCK_EX)
-                    store = SourceStore(root if (root / "sources.sqlite3").is_file() else cache)
-                    store.extend_cooldown(host, max(exc.retry_at or 0, int(clock()) + delay), str(exc))
+            body = ims_request(root, IMS + path, get, clock, deadline, 12)
+            verified_radar(body, stamp)
+        except (ProviderError, OSError, DataUnavailable) as exc:
+            retry = max(int(now) + 30, (int(now) // 60 + 1) * 60)
+            tile.write_bytes(f"{stamp} {retry}\n".encode())
+            if isinstance(exc, OSError):
+                raise DataUnavailable(f"IMS radar transport failure for {stamp}: {type(exc).__name__}") from exc
+            if isinstance(exc, DataUnavailable):
+                raise
             if (exc.status == 404 or 500 <= exc.status < 600) and exc.retry_at is None:
                 raise DataUnavailable(f"IMS radar scan {stamp}: HTTP {exc.status}") from exc
             raise
-        except OSError as exc:
-            raise DataUnavailable(f"IMS radar transport failure for {stamp}: {type(exc).__name__}") from exc
-        verified_radar(body, stamp)
         digest = hashlib.sha256(str(stamp).encode() + body).hexdigest()
         tile.write_bytes(f"{stamp} {digest}\n".encode() + body)
         return body
@@ -385,9 +401,12 @@ def run_tick(root, sources, *, get=download, clock=time.time):
             def request(url, timeout=15, *, transport=None, host=host):
                 nonlocal requests, bytes_received
                 current = int(clock())
-                gate = store.poll(host)
-                if gate and gate["next_due"] > current:
-                    raise Deferred("Provider cooldown")
+                if host == "provider:ims.gov.il":
+                    check_ims_cooldown(store.root, current)
+                else:
+                    gate = store.poll(host)
+                    if gate and gate["next_due"] > current:
+                        raise Deferred("Provider cooldown")
                 remaining = started + 55 - current
                 if remaining <= 0:
                     raise Deferred("Acquisition deadline exceeded")

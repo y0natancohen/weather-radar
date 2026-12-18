@@ -5,12 +5,25 @@
 - [x] [Explain the +60 gain and test transfer](research/66-coast-transfer/README.md) on the promoted v3 forecast. Compare the existing +15 and +30 leads and an exploratory +50 interpolation.
 - [x] Compare 43.07% versus 21.53% radar at +30. Select 43.07% and refit the matched rain cutoff on 626 complete outcomes. Keep the approved +60 forecast fixed.
 
-## Regional release · [Implementation and production plan](research/68-transfer/PROMOTION.md)
+## Regional release · [Completion and promotion plan](research/70-dual-hour/COMPLETION.md)
 
 - [x] Compare transition models, neural networks, standalone echo tracking, delayed scans and auxiliary weather. [Findings and limitations](research/68-transfer/FINDINGS.md)
 - [x] Export the fixed +15 and +30 candidates and run the regional decision on identical eligible issues. Keep matched Coast and regional +60 unchanged.
-- [ ] Publish the approved winning subset with matching thresholds and readers. Record retention for any losing lead.
 - [x] Evaluate the separate +60 neural hypothesis against both the grid and the current matched Coast blend. Keep tracker and scan-age decisions separate.
+- [x] Recover the newly complete 2 / 2 / 5 regional targets and one matched Coast forecast. Check the [short-lead](research/69-regional-release/README.md) and [hour](research/70-dual-hour/README.md) results.
+- [x] Verify #57 radar recovery at `6f1ac6a` with a scheduled 08:05 UTC issue on December 18.
+- [x] Merge #54 as `6e45020` and verify main CI.
+- [x] Verify the recovered 08:45 and scheduled 08:50 UTC issues for #54 with v4 unchanged.
+- [x] Verify #55 at `e9b3761` and its scheduled 09:30 UTC issue. Keep v4 as the prior release for that decision.
+- [x] Verify #56 at `28bb5e9` and its scheduled 09:50 UTC issue. Keep v5 as the current rollback target.
+- [x] Record the [deployment and cleanup procedure](research/70-dual-hour/COMPLETION.md#documentation-and-cleanup). Keep rollback material and private reproduction inputs outside Git.
+
+## Next experiments · [Protocol and success criteria](research/70-dual-hour/COMPLETION.md#research-queue-for-the-next-agent)
+
+- [ ] Check corrected revisions against the production source store at each issue time.
+- [ ] Test +30 onset recovery and +60 continuing rain separately on paired storms.
+- [ ] Compare coverage and accuracy after #57 at identical targets, then check off-site wet and dry labels.
+- [ ] Register one independent mean FSS challenge only on an unopened window with adequate storm support.
 
 ## GPS research · Train one predictor on the inputs available at issue time
 

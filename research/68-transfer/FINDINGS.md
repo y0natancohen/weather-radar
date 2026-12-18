@@ -1,5 +1,7 @@
 # Rain forecasting findings and decision history
 
+**Historical study.** The original 3,465 tests per lead predate the completed receipt windows and radar recovery in #57. The [release handoff](../70-dual-hour/COMPLETION.md#what-the-evidence-says) records the 3,555 / 3,555 / 3,556 paired comparisons, recovered wet case, receipt regressions and cutoff parity fix. Use the [release checklist](../70-dual-hour/COMPLETION.md#release-checklist) for current operations.
+
 Updated 18 December 2026. Start with the [release plan](PROMOTION.md) for execution, [paired scores](README.md) for measurements and [decision ledger](../../experiments_log/DECISIONS.md) for earlier experiments.
 
 ## Which baseline applies?

@@ -60,14 +60,16 @@ Run `uv run --locked python research/64-regional/decision.py | cmp - research/un
 
 ## Historical release
 
-Run the following after archiving the selected Coast and grid reports and their inputs under the capture directory. Use a new directory for a new decision. Compare the generated file in CI. The grid archive supplies the unchanged future leads. Phase 59 replaces the old Now forecast, so its threshold uses predictions on the historical out-of-training split with the original sampling weights and the separate recent archive with unit weights. Keep the model IDs in the publisher, reader and decision table synchronized.
+Use this comparison to reproduce the archived v1 motion and smoothed Now policy. Keep the current policy intact. The grid archive supplies the unchanged future leads. Phase 59 replaces the old Now forecast, so its threshold uses predictions on the historical out-of-training split with the original sampling weights and the separate recent archive with unit weights. Keep the model IDs in the publisher, reader and decision table synchronized.
 
 ```sh
-uv run --locked python "$r/release_thresholds.py" "$f" > thresholds.tmp
-mv thresholds.tmp serving/thresholds.json
+r=research/coast-benchmark
+uv run --locked python "$r/release_thresholds.py" "$r/decisions-20261217" --spatial | cmp - research/unified/thresholds-v1.json
 ```
 
-The December 17 release uses 17.34% for regional Now and 8.75%, 3.68%, 1.55% at +15, +30 and +60. Coast uses 44.57%, 34.65% and 30.92%. Use the full precision values in the generated file. The signal is a separate classification. It never raises the displayed probability.
+The earlier December 17 release before v1 used 17.34% for regional Now and 8.75%, 3.68%, 1.55% at +15, +30 and +60. Coast used 44.57%, 34.65% and 30.92%. See `git show ee84c44:serving/thresholds.json` for the full precision values before v1. The signal is a separate classification. It never raises the displayed probability.
+
+## Short leads and neural hour
 
 Run `uv run --locked python research/69-regional-release/decision69.py | cmp - research/unified/thresholds-v5.json`. [Phase 69](../69-regional-release/README.md) changes only the grid at +15 and +30. Keep the matched v4 policy.
 

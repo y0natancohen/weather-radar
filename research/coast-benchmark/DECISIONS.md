@@ -48,7 +48,7 @@ False positives and misses count five-minute windows at the fitted threshold. Th
 
 ## Matched Coast +30 release
 
-Run `uv run --locked python research/66-coast-transfer/decision66.py | cmp - serving/thresholds.json`. [Phase 66](../66-coast-transfer/README.md) rescores v3, retaining its +60 blend and replacing only matched +30. Compare future submissions against v4 on the same keys.
+Run `uv run --locked python research/66-coast-transfer/decision66.py | cmp - research/unified/thresholds-v4.json`. [Phase 66](../66-coast-transfer/README.md) rescores v3, retaining its +60 blend and replacing only matched +30. Compare future submissions against v4 on the same keys.
 
 ## Historical matched Coast +60 release
 
@@ -68,3 +68,5 @@ mv thresholds.tmp serving/thresholds.json
 ```
 
 The December 17 release uses 17.34% for regional Now and 8.75%, 3.68%, 1.55% at +15, +30 and +60. Coast uses 44.57%, 34.65% and 30.92%. Use the full precision values in the generated file. The signal is a separate classification. It never raises the displayed probability.
+
+Run `uv run --locked python research/69-regional-release/decision69.py | cmp - serving/thresholds.json`. [Phase 69](../69-regional-release/README.md) changes only the grid at +15 and +30. Keep the matched v4 policy.

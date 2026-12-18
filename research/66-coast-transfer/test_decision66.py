@@ -16,7 +16,7 @@ class DecisionTest(unittest.TestCase):
         self.assertEqual(
             expected,
             json.loads(
-                (decision.HERE.parents[1] / "serving/thresholds.json").read_bytes()
+                (decision.HERE.parent / "unified/thresholds-v4.json").read_bytes()
             ),
         )
 

@@ -1,0 +1,308 @@
+{
+  "base": "fd719fd748ba8f12f821ee542d996ca38b0caa163cc00c79820648329d208c8a",
+  "fit": "d14039dda7ac1ff46abbb4073db1cd2634c6d51c6100812defad99ec39cea78d",
+  "incumbent": "954eb9c781c57ead86167494c610aebe4deefae8b72aa982982595c08f1b7618",
+  "leads": {
+    "15": {
+      "n": 6276,
+      "panels": {
+        "extension": {
+          "candidate": {
+            "alerts": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tn": 89,
+              "tp": 1
+            },
+            "brier": 0.0020634775859424783,
+            "unweighted": 0.0020634775859424783,
+            "validation_threshold": 0.39608050878509715
+          },
+          "current": {
+            "alerts": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tn": 89,
+              "tp": 1
+            },
+            "brier": 0.001309187070453339,
+            "unweighted": 0.001309187070453339,
+            "validation_threshold": 0.3033954505263886
+          },
+          "n": 90,
+          "weighted": 90,
+          "wet": 1
+        },
+        "original": {
+          "candidate": {
+            "alerts": {
+              "f1": 0.7373493975903614,
+              "fn": 100,
+              "fp": 118,
+              "precision": 0.7216981132075472,
+              "recall": 0.7536945812807881,
+              "tn": 5754,
+              "tp": 306
+            },
+            "brier": 0.025048379835000748,
+            "unweighted": 0.03850071064213012,
+            "validation_threshold": 0.39608050878509715
+          },
+          "current": {
+            "alerts": {
+              "f1": 0.7463414634146341,
+              "fn": 100,
+              "fp": 108,
+              "precision": 0.7391304347826086,
+              "recall": 0.7536945812807881,
+              "tn": 5764,
+              "tp": 306
+            },
+            "brier": 0.026186544801406805,
+            "unweighted": 0.04105841674939796,
+            "validation_threshold": 0.3033954505263886
+          },
+          "n": 3465,
+          "weighted": 6278,
+          "wet": 348
+        },
+        "pooled": {
+          "candidate": {
+            "alerts": {
+              "f1": 0.7379807692307693,
+              "fn": 100,
+              "fp": 118,
+              "precision": 0.7223529411764706,
+              "recall": 0.7542997542997543,
+              "tn": 5843,
+              "tp": 307
+            },
+            "brier": 0.0247235303999481,
+            "unweighted": 0.03757824904577094,
+            "validation_threshold": 0.39608050878509715
+          },
+          "current": {
+            "alerts": {
+              "f1": 0.7469586374695864,
+              "fn": 100,
+              "fp": 108,
+              "precision": 0.7397590361445783,
+              "recall": 0.7542997542997543,
+              "tn": 5853,
+              "tp": 307
+            },
+            "brier": 0.025834948979204256,
+            "unweighted": 0.04005210713727278,
+            "validation_threshold": 0.3033954505263886
+          },
+          "n": 3555,
+          "weighted": 6368,
+          "wet": 349
+        },
+        "receipts": {
+          "candidate": {
+            "alerts": {
+              "f1": 0.6614173228346457,
+              "fn": 19,
+              "fp": 24,
+              "precision": 0.6363636363636364,
+              "recall": 0.6885245901639344,
+              "tn": 804,
+              "tp": 42
+            },
+            "brier": 0.030130887240142408,
+            "unweighted": 0.030130887240142408,
+            "validation_threshold": 0.39608050878509715
+          },
+          "current": {
+            "alerts": {
+              "f1": 0.706766917293233,
+              "fn": 14,
+              "fp": 25,
+              "precision": 0.6527777777777778,
+              "recall": 0.7704918032786885,
+              "tn": 803,
+              "tp": 47
+            },
+            "brier": 0.029526133074047087,
+            "unweighted": 0.029526133074047087,
+            "validation_threshold": 0.3033954505263886
+          },
+          "n": 889,
+          "weighted": 889,
+          "wet": 61
+        }
+      },
+      "prior": "833a690640e928c4ef07d4f6660c477c7ad0cca729388439431b14f94ca132ad",
+      "refit": {
+        "f1": 0.7408470926058865,
+        "fn": 116,
+        "fp": 245,
+        "precision": 0.6780551905387647,
+        "recall": 0.8164556962025317,
+        "tn": 17811,
+        "tp": 516
+      },
+      "sha256": "ce9d72d5a9830c15cf495fd9c9c180331ed0589716be1c7911b2ba2acd162417",
+      "threshold": 0.3010741730082093
+    },
+    "30": {
+      "n": 6276,
+      "panels": {
+        "extension": {
+          "candidate": {
+            "alerts": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "recall": null,
+              "tn": 90,
+              "tp": 0
+            },
+            "brier": 4.48376258983786e-05,
+            "unweighted": 4.48376258983786e-05,
+            "validation_threshold": 0.1859353663084365
+          },
+          "current": {
+            "alerts": {
+              "f1": null,
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "recall": null,
+              "tn": 90,
+              "tp": 0
+            },
+            "brier": 2.8539492305304544e-05,
+            "unweighted": 2.8539492305304544e-05,
+            "validation_threshold": 0.11349223387209928
+          },
+          "n": 90,
+          "weighted": 90,
+          "wet": 0
+        },
+        "original": {
+          "candidate": {
+            "alerts": {
+              "f1": 0.550755939524838,
+              "fn": 110,
+              "fp": 306,
+              "precision": 0.45454545454545453,
+              "recall": 0.6986301369863014,
+              "tn": 5607,
+              "tp": 255
+            },
+            "brier": 0.03224288501570678,
+            "unweighted": 0.047554863205080504,
+            "validation_threshold": 0.1859353663084365
+          },
+          "current": {
+            "alerts": {
+              "f1": 0.5582655826558266,
+              "fn": 56,
+              "fp": 433,
+              "precision": 0.4164420485175202,
+              "recall": 0.8465753424657534,
+              "tn": 5480,
+              "tp": 309
+            },
+            "brier": 0.03312747197990794,
+            "unweighted": 0.046908508223993006,
+            "validation_threshold": 0.11349223387209928
+          },
+          "n": 3465,
+          "weighted": 6278,
+          "wet": 336
+        },
+        "pooled": {
+          "candidate": {
+            "alerts": {
+              "f1": 0.550755939524838,
+              "fn": 110,
+              "fp": 306,
+              "precision": 0.45454545454545453,
+              "recall": 0.6986301369863014,
+              "tn": 5697,
+              "tp": 255
+            },
+            "brier": 0.03178782467257193,
+            "unweighted": 0.0463520777473797,
+            "validation_threshold": 0.1859353663084365
+          },
+          "current": {
+            "alerts": {
+              "f1": 0.5582655826558266,
+              "fn": 56,
+              "fp": 433,
+              "precision": 0.4164420485175202,
+              "recall": 0.8465753424657534,
+              "tn": 5570,
+              "tp": 309
+            },
+            "brier": 0.03265967927829295,
+            "unweighted": 0.045721673572557874,
+            "validation_threshold": 0.11349223387209928
+          },
+          "n": 3555,
+          "weighted": 6368,
+          "wet": 336
+        },
+        "receipts": {
+          "candidate": {
+            "alerts": {
+              "f1": 0.6097560975609756,
+              "fn": 12,
+              "fp": 52,
+              "precision": 0.49019607843137253,
+              "recall": 0.8064516129032258,
+              "tn": 775,
+              "tp": 50
+            },
+            "brier": 0.03742744957870742,
+            "unweighted": 0.03742744957870742,
+            "validation_threshold": 0.1859353663084365
+          },
+          "current": {
+            "alerts": {
+              "f1": 0.5934065934065934,
+              "fn": 8,
+              "fp": 66,
+              "precision": 0.45,
+              "recall": 0.8709677419354839,
+              "tn": 761,
+              "tp": 54
+            },
+            "brier": 0.0363542309307331,
+            "unweighted": 0.0363542309307331,
+            "validation_threshold": 0.11349223387209928
+          },
+          "n": 889,
+          "weighted": 889,
+          "wet": 62
+        }
+      },
+      "prior": "7c5a111e40433d99488879d28a2bd9faf46aff5840dbe769190669715a970d2f",
+      "refit": {
+        "f1": 0.5937122128174124,
+        "fn": 168,
+        "fp": 504,
+        "precision": 0.4934673366834171,
+        "recall": 0.7450682852807283,
+        "tn": 17525,
+        "tp": 491
+      },
+      "sha256": "2876e5e44d18aec5a802fde51a154816b2ebecbed14e7262b10cca3eea494d61",
+      "threshold": 0.15644919597714851
+    }
+  },
+  "model": "regional_transitions_v1",
+  "selection": "2f6ccf232a54229434cbd166c74e1080edd41a0da1ab61ef8a6de91fa66b3ac8",
+  "target_id": "rain_sum_m2_p2_v1"
+}

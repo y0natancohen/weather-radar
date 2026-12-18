@@ -1,5 +1,8 @@
 import unittest
 from copy import deepcopy
+from unittest.mock import patch
+
+from predictor import POLICY, station_input
 
 from calibration import horizon_models
 from geometry import OVERLAY, radar_cell
@@ -12,6 +15,7 @@ WEIGHTS = {30: 0.43068643150024627, 60: 0.2642137976492278}
 def inputs(issue=1800):
     grid = {
         "version": 1,
+        "station_radar_30": 0.4,
         "issue_time": issue,
         "scan_time": issue - 600,
         "published_at": issue + 10,
@@ -49,6 +53,7 @@ class PredictionTest(unittest.TestCase):
             {"predictor": "station_grid_v1"},
             {"predictor": "station_grid_v2"},
             {"predictor": "station_grid_v3"},
+            {"predictor": "station_grid_v4"},
             {"grid": "different"},
             {"station": [464, 459]},
             {"model": ["a", "b"]},
@@ -56,6 +61,26 @@ class PredictionTest(unittest.TestCase):
         ):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 load_predictor(dict(CONFIG, **changes))
+
+    def test_rejects_mismatched_policy_and_obsolete_pair(self):
+        with patch.dict(POLICY["coast"], predictor="station_grid_v4"):
+            with self.assertRaisesRegex(ValueError, "Coast thresholds do not match predictor"):
+                load_predictor()
+            with self.assertRaisesRegex(ValueError, "Unknown champion implementation"):
+                load_predictor(dict(CONFIG, predictor="station_grid_v4"))
+        for invalid in ({}, dict(POLICY["grid"]["thresholds"], **{"15": float("nan")})):
+            with patch.dict(POLICY["grid"], thresholds=invalid):
+                with self.assertRaisesRegex(ValueError, "Threshold policy"):
+                    load_predictor()
+
+    def test_fallback_future_publication(self):
+        _, coast = inputs()
+        coast["model"] = "coast_learned_eight_group_blend"
+        for row in coast["leads"]:
+            row["model"] = coast["model"]
+        coast["phase51"] = {"fallback_reason": "auxiliary_cache_missing"}
+        with self.assertRaisesRegex(ValueError, "Coast fallback published in the future"):
+            station_input(coast, 1819)
 
     def test_factory_binds_selected_revision(self):
         predictor = load_predictor(dict(CONFIG, model="new_revision"))
@@ -97,9 +122,33 @@ class PredictionTest(unittest.TestCase):
                 (1 - w) * coast * share + w * 0.4 * regional[i],
             )
 
+    def test_private_radar_only_used_at_matched_station(self):
+        grid, coast = inputs()
+        grid["station_radar_30"] = .8
+        predictor = load_predictor()
+        for station in (None, inputs(1500)[1], coast):
+            out = predictor.predict(grid, station, 1840)
+            row = out["leads"][2]
+            self.assertNotIn("station_radar_30", out)
+            self.assertEqual(row["wet_probability"][0], [.1, .2])
+            if station is coast:
+                w = WEIGHTS[30]
+                self.assertAlmostEqual(row["wet_probability"][1][1], (1-w)*.7 + w*.8)
+                for k, s in enumerate(horizon_models()[30][1]):
+                    self.assertAlmostEqual(row["wet_probability"][1][1]*row["wet_shares"][1][1][k],
+                                           (1-w)*.7*s + w*.8*grid["leads"][2]["wet_shares"][k])
+            else:
+                self.assertEqual(row, grid["leads"][2])
+            with self.assertRaisesRegex(ValueError, "Private station"):
+                validate_snapshot(dict(out, station_radar_30=.8))
+        for value in (None, True, -1, float("nan"), 1.1):
+            with self.assertRaisesRegex(ValueError, "private station"):
+                predictor.predict(dict(grid, station_radar_30=value), coast, 1840)
+
     def test_either_expert_can_be_dry(self):
         for station, grid_wet in [(0, 0), (0, 1), (1, 0), (1, 1)]:
             grid, coast = inputs()
+            grid["station_radar_30"] = grid_wet
             for lead, expert in zip(grid["leads"][2:], coast["leads"][1:]):
                 lead["wet_probability"][1][1] = grid_wet
                 expert["wet_probability"] = station
@@ -168,7 +217,7 @@ class PredictionTest(unittest.TestCase):
 
     def test_invalid_snapshot_and_deadline(self):
         grid, coast = inputs()
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "outside publication window"):
             load_predictor().predict(grid, coast, 2100)
         snapshot = load_predictor().predict(grid, coast, 1830)
         for patch in (

@@ -10,7 +10,7 @@ import transfer66 as study
 from decision65 import HERE as PRIOR
 from decision65 import promote_submission
 from decisions import counts, evaluate
-from predictor import CONFIG, REGIONAL_WEIGHT_30, wet30, wet60
+from predictor import REGIONAL_WEIGHT_30, wet30, wet60
 from rain_target import observed
 from score import LEADS, Scorer, brier, checksum, read_values
 
@@ -108,7 +108,8 @@ def benchmark(directory, regional, replay):
 def release(directory=None):
     thresholds = study.release()
     study_fit = json.loads((HERE / "results.json").read_bytes())["30"]["fitted"]
-    if CONFIG["model"] != MODEL or study_fit["weights"] != [REGIONAL_WEIGHT_30] * 2:
+    config = json.loads((HERE.parent / "unified/champion-v4.json").read_bytes())
+    if config["model"] != MODEL or study_fit["weights"] != [REGIONAL_WEIGHT_30] * 2:
         raise ValueError("Expected the approved +30 blend")
     replay, rows = archive()
     diagnostic = later(rows, thresholds["coast"]["thresholds"]["30"])

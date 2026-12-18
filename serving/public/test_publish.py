@@ -30,6 +30,7 @@ class PublisherTests(unittest.TestCase):
             set(result), {"model", "issue_time", "scan_time", "coast_cell", "grid", "leads"}
         )
         self.assertNotIn("sensitive", json.dumps(result))
+        self.assertNotIn("station_radar_30", json.loads((self.root / "champion.json").read_text()))
         self.assertEqual(result["leads"][1]["wet_probability"][1][1], 0.9)
         self.assertEqual(result["coast_cell"], [1, 1])
 

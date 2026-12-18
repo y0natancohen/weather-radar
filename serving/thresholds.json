@@ -1,7 +1,7 @@
 {
   "coast": {
     "model": "coast_motion_25_v1",
-    "predictor": "station_grid_v4",
+    "predictor": "station_grid_v5",
     "thresholds": {
       "15": 0.5748598579926606,
       "30": 0.45215309234592205,
@@ -9,11 +9,11 @@
     }
   },
   "grid": {
-    "model": "regional_phase64_horizons",
+    "model": "regional_transitions_v1",
     "thresholds": {
       "0": 0.11306379352728507,
-      "15": 0.29837939337895925,
-      "30": 0.1228283207542542,
+      "15": 0.3010741730082093,
+      "30": 0.15644919597714851,
       "60": 0.15601936649781445
     }
   }

@@ -4,9 +4,9 @@ The phone needs one forecast for the requested point. The former API read two in
 
 ## Regional release
 
-The `tel_aviv_unified_v4` champion uses `station_grid_v4` and the [regional Phase 64 fit](../research/64-regional/README.md). At the matched pixel keep Coast occurrence and its prior intensity mix at +15. Mix all five class probabilities using 43.07% regional weight at [+30](../research/66-coast-transfer/README.md) and 26.42% at [+60](../research/65-coast60/README.md) before deriving the conditional shares. Other pixels and any unmatched issue use the regional fit. Keep Phase 59 for Now everywhere.
+The `tel_aviv_unified_v5` champion uses `station_grid_v5` and the [Phase 69 grid](../research/69-regional-release/README.md). Use a neural blend at +15 and conditional occurrence at +30. Keep Phase 59 Now and Phase 64 +60. For matched Coast use motion at +15 and blend five class masses with 43.07% Phase 64 radar at +30 and 26.42% at +60. Only the private grid carries the Phase 64 +30 station probability.
 
-The Worker reads and writes `champion-v4`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-v4`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
+The Worker reads and writes `champion-v5`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-v5`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
 
 ## Implementation plan
 

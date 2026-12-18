@@ -135,6 +135,8 @@ def check_grid(data, model):
 def validate_snapshot(snapshot, config=CONFIG):
     try:
         check_grid(snapshot, config["model"])
+        if "station_radar_30" in snapshot:
+            raise ValueError("Private station input in champion")
         cell = snapshot["coast_cell"]
         if cell is not None and (
             cell != station_cell(snapshot["grid"]) or any(type(i) is not int for i in cell)
@@ -183,16 +185,19 @@ class StationGridPredictor(ChampionPredictor):
         if grid["published_at"] > now or now >= grid["issue_time"] + 300:
             raise ValueError("Grid outside publication window")
         result = dict(grid, model=self.config["model"], published_at=now, coast_cell=None)
+        station30 = result.pop("station_radar_30", None)
+        if not probability(station30):
+            raise ValueError("Invalid private station radar probability")
         if coast is not None:
             issue = check_clock(coast)
             if coast["published_at"] > now:
                 raise ValueError("Coast input published in the future")
             if issue == grid["issue_time"]:
-                self.apply_station(result, coast)
+                self.apply_station(result, coast, station30)
         validate_snapshot(result, self.config)
         return result
 
-    def apply_station(self, result, coast):
+    def apply_station(self, result, coast, station30):
         check_station(coast, self.config["coast"])
         x, y = result["coast_cell"] = station_cell(result["grid"])
         result["leads"] = copy.deepcopy(result["leads"])
@@ -203,7 +208,7 @@ class StationGridPredictor(ChampionPredictor):
             shares = row["wet_shares"]
             if row["minutes"] in (30, 60):
                 weight = REGIONAL_WEIGHT_30 if row["minutes"] == 30 else REGIONAL_WEIGHT_60
-                regional = row["wet_probability"][y][x]
+                regional = station30 if row["minutes"] == 30 else row["wet_probability"][y][x]
                 local = shares if distribution(shares) else shares[y][x]
                 # Mix class masses before conditioning on rain. The two experts differ in wet probability.
                 if station != local:
@@ -238,7 +243,7 @@ def load_predictor(config=CONFIG):
             or not all(probability(t) for t in policy["thresholds"].values())
         ):
             raise ValueError("Threshold policy does not match configured expert")
-    if config["predictor"] == "station_grid_v4":
+    if config["predictor"] == "station_grid_v5":
         if POLICY["coast"]["predictor"] != config["predictor"]:
             raise ValueError("Coast thresholds do not match predictor")
         return StationGridPredictor(config)

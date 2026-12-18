@@ -36,6 +36,11 @@ jobs:
           uv run --locked python -m unittest discover -s research/64-regional
           uv run --locked python -m unittest discover -s research/65-coast60
           uv run --locked python -m unittest discover -s research/66-coast-transfer
+          uv run --locked --with scikit-learn==1.7.2 python -m unittest discover -s research/65-transitions
+          uv run --locked python -m unittest discover -s research/66-evolution
+          uv run --locked python -m unittest discover -s research/67-latency
+          uv run --locked python -m unittest discover -s research/68-transfer
+          uv run --locked python -m unittest discover -s research/69-regional-release
           uv run --locked python -m unittest discover -s research/coast-transfer
           uv run --locked python -m unittest discover -s research/unified
           uv run --locked python -m unittest discover -s research/location
@@ -57,7 +62,8 @@ jobs:
           uv run --locked python research/59-local/train.py
           uv run --locked python research/64-regional/decision.py | cmp - research/unified/thresholds-v2.json
           uv run --locked python research/65-coast60/decision65.py | cmp - research/unified/thresholds-v3.json
-          uv run --locked python research/66-coast-transfer/decision66.py | cmp - serving/thresholds.json
+          uv run --locked python research/66-coast-transfer/decision66.py | cmp - research/unified/thresholds-v4.json
+          uv run --locked python research/69-regional-release/decision69.py | cmp - serving/thresholds.json
           uv run --locked python research/57-now/fit.py
           uv run --locked python research/58-future/replay.py --check
           git diff --exit-code -- research/57-now/model.json

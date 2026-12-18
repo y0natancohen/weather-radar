@@ -94,6 +94,7 @@ class Experiments(unittest.TestCase):
                 **base,
                 "version": 1,
                 "model": CONFIG["grid"],
+                "station_radar_30": regional[issue][2],
                 "scan_time": issue - 600,
                 "grid": {**OVERLAY, "x0": x, "y0": y, "width": 1, "height": 1},
                 "leads": [

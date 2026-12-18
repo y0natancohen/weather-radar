@@ -247,3 +247,82 @@ class RegionalTest(unittest.TestCase):
                 model.return_value = {"coefficients": coeff}
                 with self.assertRaisesRegex(ValueError, reason):
                     regional.predict(self.frames, self.fields)
+
+    def test_transition_design_matches_direct_radar_samples_and_reflection(self):
+        rows, inputs = regional.transition_design(self.frames, self.fields)
+        for h, old in regional.design(self.frames, self.fields).items():
+            np.testing.assert_array_equal(rows[h], old)
+        self.assertEqual(inputs.shape, (62, 62, 24))
+        tr = regional.learned.tr
+        flow = tr.flows(self.frames, ["rank", "lk"])
+        rank = tr.forecast(self.frames, flow["rank"], [5])
+        lk = tr.forecast(self.frames, flow["lk"], [5], "combined")
+        dual, _ = regional.learned.infer(
+            regional.learned.features(self.frames), regional.model()["dual"]
+        )
+
+        def reflect(n, center):
+            v = np.abs(center + np.arange(-12, 13))
+            return np.minimum(v, 2 * n - 2 - v)
+
+        coast = np.subtract(grid.live.pixel(*grid.live.COAST), grid.live.CENTER) + 31
+        for x, y in (coast, (0, 0), (61, 0), (0, 61), (61, 61), (31, 0), (30, 31)):
+            u, v = x + 2, y + 2
+            projected = np.stack(
+                [self.fields[k] for k in ("combined", "rank", "persistence")], axis=1
+            )
+            velocity = np.stack(
+                [self.fields[k][1:, v, u] for k in ("vx", "vy")], axis=-1
+            )
+            weights = regional.motion_kernel(velocity[None])[0, 0]
+            raw = projected[1][:, reflect(66, v)[:, None], reflect(66, u)]
+            area = (weights * raw).sum(axis=(1, 2))
+            a, b = regional.GRID[v], regional.GRID[u]
+            local = [
+                r[a - 1 : a + 2, b - 1 : b + 2].mean(dtype=float)
+                for _, r in self.frames[-1:-3:-1]
+            ]
+            checks = []
+            for pair in (rank, lk, (dual,)):
+                images = np.stack([img[0] for img in pair])
+                patch = images[:, reflect(82, y + 10)[:, None], reflect(82, x + 10)]
+                pt = patch[:, 12, 12]
+                point = np.sqrt(pt) if len(pair) == 1 else np.sqrt(pt.astype(float))
+                checks.extend(point)
+                checks.extend(
+                    np.sqrt((patch * regional.NEIGHBORHOOD[0]).sum(axis=(1, 2)))
+                )
+            expected = np.r_[
+                1,
+                0,
+                0,
+                projected[0, :, v, u],
+                local,
+                projected[1, :, v, u],
+                area,
+                checks,
+            ]
+            np.testing.assert_allclose(inputs[y, x], expected, atol=1e-12, rtol=0)
+
+    def test_transition_retains_shares_hour_and_quiet_prior(self):
+        quiet = [(np.zeros_like(m), np.zeros_like(r)) for m, r in self.frames]
+        for frames, fields in ((self.frames, self.fields), (quiet, None)):
+            rows, early = regional.transition_design(frames, fields)
+            if fields is None:
+                np.testing.assert_array_equal(early[..., 1:-2], 0)
+                self.assertTrue((early[..., -2:] > 0).all())
+            forecasts, base = regional.predict_with_base(frames, fields)
+            for h, (wet, shares) in regional.predict(frames, fields).items():
+                np.testing.assert_array_equal(base[h][0], wet)
+                np.testing.assert_array_equal(base[h][1], shares)
+                np.testing.assert_array_equal(forecasts[h][1], shares)
+                self.assertTrue(np.all((forecasts[h][0] >= 0) & (forecasts[h][0] <= 1)))
+            np.testing.assert_array_equal(forecasts[60][0], base[60][0])
+            p = regional.transitions.neural_probability(early.reshape(-1, 24))
+            np.testing.assert_allclose(
+                forecasts[15][0], 0.25 * base[15][0] + 0.75 * p.reshape(62, 62)
+            )
+            p = regional.transitions.conditional(rows[30][..., 1:].reshape(-1, 12))
+            np.testing.assert_allclose(forecasts[30][0], p.reshape(62, 62))
+        with self.assertRaisesRegex(ValueError, "Missing projections"):
+            regional.predict_with_base(self.frames, None)

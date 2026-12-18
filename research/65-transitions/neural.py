@@ -72,11 +72,11 @@ def features(x, tracks, method, patch=None):
     return values
 
 
-def forward(params, x, classes):
+def forward(params, x, classes, *, multiply=np.matmul):
     width = x.shape[1] * WIDTH
-    hidden = np.tanh(x @ params[:width].reshape(-1, WIDTH))
+    hidden = np.tanh(multiply(x, params[:width].reshape(-1, WIDTH)))
     combined = np.column_stack([x, hidden])
-    scores = combined @ params[width:].reshape(-1, classes)
+    scores = multiply(combined, params[width:].reshape(-1, classes))
     return scores, hidden, combined
 
 

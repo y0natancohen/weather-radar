@@ -7,6 +7,7 @@ const app = readFileSync(new URL("./app.js", import.meta.url), "utf8");
 
 function openPage({owner = false, response} = {}) {
   const timers = new Map();
+  let refresh;
   const nodes = new Map();
   const positions = [];
   const forecasts = [];
@@ -48,12 +49,12 @@ function openPage({owner = false, response} = {}) {
     fetch: (path, {body}) => {
       paths.push(path);
       forecasts.push(JSON.parse(body));
-      return response ? Promise.resolve(response) : new Promise(() => {});
+      return response ? Promise.resolve(Array.isArray(response) ? response.shift() : response) : new Promise(() => {});
     },
-    setInterval() {},
+    setInterval(callback) { refresh = callback; },
     setTimeout(callback, delay) { timers.set(callback, delay); return callback; },
     clearTimeout(callback) { timers.delete(callback); },
-    AbortController
+    AbortController, Date
   });
   function advance(ms) {
     for (const [callback, delay] of timers) {
@@ -63,7 +64,7 @@ function openPage({owner = false, response} = {}) {
       }
     }
   }
-  return {body, getElementById, positions, forecasts, paths, advance};
+  return {body, getElementById, positions, forecasts, paths, advance, refresh};
 }
 
 test("a pending location prompt offers a retry and ignores its late result", async () => {
@@ -193,6 +194,8 @@ test.each(["fresh", "delayed"])("only a fresh wet forecast sets a dark backgroun
   await Bun.sleep(0);
   expect(getElementById("result").hidden).toBe(false);
   expect(body.dataset.forecastModel).toBe("fixture_champion");
+  expect(getElementById("notice").hidden).toBe(status === "fresh");
+  if (status === "delayed") expect(getElementById("notice").textContent).toContain("delayed");
   expect(body.dataset.rainTheme).toBe(status === "fresh" ? "dark" : undefined);
   expect(body.style["--rain"]).toBe(status === "fresh" ? "90%" : undefined);
 
@@ -232,4 +235,38 @@ test.each(["fresh", "delayed"])("only timely decisions signal rain (%s)", async 
   const labels = getElementById("chart").children.map(row => row.children[0].children[1].textContent);
   expect(labels[0]).toBe(status === "fresh" ? "Rain signal · 20% chance" : "20% rain");
   expect(labels[2]).toBe("20% rain");
+});
+
+test("an expired forecast clears and recovers on the next automatic check", async () => {
+  const issued = "2026-12-18T06:45:00Z";
+  const forecasts = [0, 15, 30, 60].map(lead_minutes => ({
+    lead_minutes, target_at: new Date(Date.parse(issued) + lead_minutes * 60000).toISOString(),
+    probabilities: [1, 0, 0, 0, 0]
+  }));
+  const original = Date.now;
+  let now = Date.parse(issued);
+  Date.now = () => now;
+  try {
+    const {positions, getElementById, refresh} = openPage({response: [
+      Response.json({version: 2, as_of: issued, grid: {
+        status: "unavailable", reason: "expired", issued_at: "2026-12-18T05:40:00Z", forecasts: []
+      }}, {status: 503}),
+      Response.json({version: 2, as_of: issued, grid: {status: "fresh", issued_at: issued, forecasts}})
+    ]});
+    positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
+    await Bun.sleep(0);
+    expect(getElementById("result").hidden).toBe(true);
+    expect(getElementById("notice").textContent).toMatch(/temporarily unavailable.*07:40.*expired.*retry automatically/);
+    expect(getElementById("retry").hidden).toBe(false);
+    now += 60000;
+    refresh();
+    positions[1].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
+    await Bun.sleep(0);
+    expect(getElementById("result").hidden).toBe(false);
+    expect(getElementById("notice").hidden).toBe(true);
+    expect(getElementById("retry").hidden).toBe(true);
+    expect(getElementById("issue").textContent).toBe("08:45");
+  } finally {
+    Date.now = original;
+  }
 });

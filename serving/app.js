@@ -133,15 +133,19 @@ function render(data) {
   const {grid} = data;
   if (data.version !== 2 || !grid) throw new Error("The forecast response was incomplete. Try again.");
   if (grid.status === "unavailable") {
-    throw new Error(grid.reason === "outside_coverage"
-      ? "This location is outside radar coverage."
-      : "The radar forecast is unavailable. Try again shortly.");
+    if (grid.reason === "outside_coverage") throw new Error("This location is outside radar coverage.");
+    const last = grid.reason === "expired" && grid.issued_at
+      ? ` The forecast issued at ${localTime(grid.issued_at, new Date(data.as_of))} has expired.` : "";
+    throw new Error(`The radar forecast is temporarily unavailable.${last} This page will retry automatically.`);
   }
   renderGrid(grid, new Date(data.as_of));
   if (data.model) document.body.dataset.forecastModel = data.model;
   else delete document.body.dataset.forecastModel;
   byId("result").hidden = false;
-  byId("notice").hidden = true;
+  byId("notice").hidden = grid.status !== "delayed";
+  if (grid.status === "delayed") {
+    byId("notice").textContent = "The next forecast is delayed. Showing the last forecast until it expires. This page checks for updates automatically.";
+  }
 }
 
 function hideForecast() {

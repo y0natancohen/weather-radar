@@ -14,7 +14,7 @@ import mobile
 
 COAST = (32.058, 34.7588)
 NEIGHBOR = (32.058, 34.755)
-MODEL = "tel_aviv_unified_v5"
+MODEL = "tel_aviv_unified_v6"
 
 
 def snapshot(issue):

@@ -25,7 +25,7 @@ CONFIG = read_config("champion.json")
 POLICY = read_config("thresholds.json")
 LEADS = [0, 15, 30, 60]
 REGIONAL_WEIGHT_30 = 0.43068643150024627
-REGIONAL_WEIGHT_60 = 0.2642137976492278
+REGIONAL_WEIGHT_60 = 0.28895068330204615
 
 
 def blend(coast, regional, weight):
@@ -243,7 +243,7 @@ def load_predictor(config=CONFIG):
             or not all(probability(t) for t in policy["thresholds"].values())
         ):
             raise ValueError("Threshold policy does not match configured expert")
-    if config["predictor"] == "station_grid_v5":
+    if config["predictor"] == "station_grid_v6":
         if POLICY["coast"]["predictor"] != config["predictor"]:
             raise ValueError("Coast thresholds do not match predictor")
         return StationGridPredictor(config)

@@ -16,7 +16,7 @@ function snapshot(time = issue) {
   const shares = matrix([0, 0, 0.25, 0.75]);
   shares[4][0] = [1, 0, 0, 0];
   return {
-    model: "tel_aviv_unified_v5", issue_time: time, scan_time: time - 600,
+    model: "tel_aviv_unified_v6", issue_time: time, scan_time: time - 600,
     grid: bounds, coast_cell: [0, 4],
     leads: [0, 15, 30, 60].map(minutes => {
       const wet = matrix(0.2);
@@ -27,7 +27,7 @@ function snapshot(time = issue) {
 }
 
 function setup(initial: unknown = snapshot()) {
-  const data = new Map<string, unknown>([["champion-v5", initial]]);
+  const data = new Map<string, unknown>([["champion-v6", initial]]);
   const reads: string[] = [];
   const writes: string[] = [];
   const env = {PUBLISH_KEY: "test-only", ASSETS: {fetch: async () => new Response(null)}, FORECASTS: {
@@ -53,8 +53,8 @@ function setup(initial: unknown = snapshot()) {
 test("a single snapshot supplies both phone intensity and the matching station forecast", async () => {
   const {forecast, reads} = setup();
   const result = await (await forecast(station)).json();
-  expect(reads).toEqual(["champion-v5"]);
-  expect(result.model).toBe("tel_aviv_unified_v5");
+  expect(reads).toEqual(["champion-v6"]);
+  expect(result.model).toBe("tel_aviv_unified_v6");
   expect(result.grid.model).toBe(result.model);
   expect(result.coast.model).toBe(result.model);
   expect(result.grid.issued_at).toBe(result.coast.issued_at);
@@ -165,7 +165,7 @@ test("only the publisher can write the configured champion and observations requ
   revised.leads[0].wet_probability[0][0] = 0.7;
   expect((await publish(revised)).status).toBe(409);
   expect((await publish(snapshot(issue - 300))).status).toBe(409);
-  expect(writes).toEqual(["champion-v5"]);
+  expect(writes).toEqual(["champion-v6"]);
 });
 
 test("invalid snapshots cannot replace or impersonate the active champion", async () => {

@@ -8,9 +8,9 @@ from pathlib import Path
 import numpy as np
 import transfer66 as study
 from decision65 import HERE as PRIOR
-from decision65 import promote_submission
+from decision65 import promote_submission, wet60
 from decisions import counts, evaluate
-from predictor import REGIONAL_WEIGHT_30, wet30, wet60
+from predictor import REGIONAL_WEIGHT_30, wet30
 from rain_target import observed
 from score import LEADS, Scorer, brier, checksum, read_values
 

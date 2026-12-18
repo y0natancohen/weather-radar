@@ -25,7 +25,7 @@ from geometry import OVERLAY
 from source_store import SourceStore
 
 
-MODEL = "regional_transitions_v1"
+MODEL = "regional_transitions_v2"
 LIVE_HORIZONS = (0,) + HORIZONS
 
 
@@ -148,7 +148,7 @@ def refresh(path, source_cache=None):
                 raise TimeoutError("The +15 minute target has already passed")
             if store is not None:
                 snapshot["inputs"] = {"as_of": issue, "radar": manifest,
-                                      "feature_version": "regional-grid-v5"}
+                                      "feature_version": "regional-grid-v6"}
                 snapshot = store.save_issue("grid", issue, snapshot)
                 check_revision(snapshot)
             write_snapshot(path, snapshot)

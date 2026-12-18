@@ -17,12 +17,17 @@ MOTION = HERE.parent / "coast-transfer/decision"
 sys.path.insert(0, str(REGIONAL))
 from decision import policy
 from decisions import evaluate
-from predictor import REGIONAL_WEIGHT_60, wet60
+from predictor import blend
 from promote import load_archive, prepare
 from rain_target import observed
 from score import LEADS, Scorer, brier, checksum, read_values
 
 MODEL = "tel_aviv_unified_v3"
+REGIONAL_WEIGHT_60 = 0.2642137976492278
+
+
+def wet60(coast, regional):
+    return 1 - blend(1 - coast, 1 - regional, REGIONAL_WEIGHT_60)
 
 
 def matches(coast, data):

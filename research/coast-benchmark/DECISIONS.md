@@ -69,4 +69,6 @@ mv thresholds.tmp serving/thresholds.json
 
 The December 17 release uses 17.34% for regional Now and 8.75%, 3.68%, 1.55% at +15, +30 and +60. Coast uses 44.57%, 34.65% and 30.92%. Use the full precision values in the generated file. The signal is a separate classification. It never raises the displayed probability.
 
-Run `uv run --locked python research/69-regional-release/decision69.py | cmp - serving/thresholds.json`. [Phase 69](../69-regional-release/README.md) changes only the grid at +15 and +30. Keep the matched v4 policy.
+Run `uv run --locked python research/69-regional-release/decision69.py | cmp - research/unified/thresholds-v5.json`. [Phase 69](../69-regional-release/README.md) changes only the grid at +15 and +30. Keep the matched v4 policy.
+
+Run `uv run --locked python research/70-dual-hour/decision70.py | cmp - serving/thresholds.json`. [Phase 70](../70-dual-hour/README.md) changes +60 on the grid and at matched Coast. Require both frozen and later comparisons against the serving blend in addition to the packaged benchmark.

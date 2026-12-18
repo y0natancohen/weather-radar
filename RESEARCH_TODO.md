@@ -5,7 +5,14 @@
 - [x] [Explain the +60 gain and test transfer](research/66-coast-transfer/README.md) on the promoted v3 forecast. Compare the existing +15 and +30 leads and an exploratory +50 interpolation.
 - [x] Compare 43.07% versus 21.53% radar at +30. Select 43.07% and refit the matched rain cutoff on 626 complete outcomes. Keep the approved +60 forecast fixed.
 
-## Train one GPS predictor on the inputs available at issue time
+## Regional release · [Implementation and production plan](research/68-transfer/PROMOTION.md)
+
+- [x] Compare transition models, neural networks, standalone echo tracking, delayed scans and auxiliary weather. [Findings and limitations](research/68-transfer/FINDINGS.md)
+- [ ] Export the fixed +15 and +30 candidates and run the regional decision on identical eligible issues. Keep matched Coast and regional +60 unchanged.
+- [ ] Publish the approved winning subset with matching thresholds and readers. Record retention for any losing lead.
+- [ ] Evaluate the separate +60 neural hypothesis against both the grid and the current matched Coast blend. Keep tracker and scan-age decisions separate.
+
+## GPS research · Train one predictor on the inputs available at issue time
 
 The [December 17 calibration](research/location/CALIBRATION.md) found the largest loss at +60. On the extended holdout the current Coast forecast scored .108556 at +60, the joint model .121322 and the standalone model .129457. Lower Brier is better. The joint model still needs the Coast forecast. The standalone model is the candidate for retiring both existing predictors.
 

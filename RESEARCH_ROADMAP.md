@@ -4,13 +4,15 @@ The December 18 v4 baseline uses smoothed Phase 59 for Now and Phase 64 for regi
 
 [Phase 66](research/66-coast-transfer/README.md) traced the largest total +60 gain to dry windows. At +30 the fitted radar blend gained 5.23% on receipts, with weaker performance during continuing rain. Use the approved 43.07% regional weight at +30. Compare future work against this blend and examine onset and continuing rain separately. The +50 estimate uses interpolation and lacks an official benchmark lead.
 
+**Next regional release.** Read the [findings across tracking, rain and radar delays](research/68-transfer/FINDINGS.md) and [three-PR promotion plan](research/68-transfer/PROMOTION.md). Decide +15 neural blend and +30 conditional probabilities independently on paired weighted Brier. Release any winning short leads together. Preserve the Phase 64 input to the matched +30 blend. Evaluate +60 separately against both v4 paths. The [65-transitions study](research/65-transitions/PROTOCOL.md) and [65-coast60 release](research/65-coast60/README.md) have distinct inputs and decisions.
+
 See the dedicated [research TODO](RESEARCH_TODO.md) and [location experiment plan](research/location/PLAN.md).
 
 The [location-aware study](research/location/RESULTS.md) improved retrospective Coast Brier but missed more wet windows at the training cutoffs. The remaining gaps include missed Now and +15 rain and limited wet and dry verification beyond Coast. [Future experiments](research/unified/RESULTS.md) · [Now](research/unified/NOW.md) · [Bet Dagan](research/unified/SPATIAL.md)
 
 The [receipt-time calibration](research/location/CALIBRATION.md) favored the current Coast reference over the standalone and joint models on later storms. Next, [train the standalone GPS predictor](RESEARCH_TODO.md) with measured source delays and outages. Use the matched Phase 65 +60 baseline in future comparisons. Investigate onset misses separately from continuing rain.
 
-**Regional rain.** [Phase 64](research/64-regional/README.md) selected a refit at +15, combined tracking at +30 and dual-flow neural coverage at +60. Use this regional baseline for unmatched cells and as the regional component of matched Coast +30 and +60. Pooled Brier and F1 improved, but precision fell at each lead and receipt-only F1 fell at +15 and +60. Next compare wet-to-wet continuity, clearing and false alarms across sites with complete dry readings.
+**Regional rain.** [Phase 64](research/64-regional/README.md) selected a refit at +15, combined tracking at +30 and dual-flow neural coverage at +60. Use this regional baseline for unmatched cells and as the regional component of matched Coast +30 and +60. Pooled Brier and F1 improved, but precision fell at each lead and receipt-only F1 fell at +15 and +60. Next compare wet-to-wet continuity, clearing and false alarms across sites with complete dry readings. [Phase 68](research/68-transfer/README.md) measured continuity, clearing and false alarms at Coast. Bet Dagan lacked eligible dry targets.
 
 **Learned tracking.** [Phase 63](research/63-learned-radar/README.md) found a dual-flow network improved December mean FSS and lost to rank LK in March. Compare the two on unseen storms. Measure predicted echo area separately from location. Keep the independent tracker champion.
 

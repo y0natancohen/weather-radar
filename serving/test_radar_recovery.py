@@ -149,3 +149,122 @@ class RadarRecoveryTest(unittest.TestCase):
             clock.now.return_value = self.slot
             self.assertEqual(grid.refresh(self.path, self.root), self.issue - 300)
             self.assertIsNone(self.store.get_issue("grid", self.issue))
+
+    def test_last_tick_correction_can_use_later_scans_from_a_partial_quartet(self):
+        oldest = self.schedule[0][1]
+        calls = []
+
+        def get(url, timeout):
+            calls.append(url)
+            if url.endswith(oldest) and self.now < self.issue + 240:
+                raise ims.ProviderError(404)
+            if url.endswith(self.url) and self.now >= self.issue + 240:
+                raise TimeoutError()
+            return self.dry, {}
+
+        previous = {"issue_time": self.issue - 300, "model": grid.MODEL}
+        grid.write_snapshot(self.path, previous)
+        with (patch.object(grid, "datetime") as clock, patch.object(ims, "download", get),
+              patch.object(grid.time, "time", side_effect=lambda: self.now)):
+            self.now = self.issue + 185
+            clock.now.return_value = datetime.fromtimestamp(self.now, UTC)
+            self.assertEqual(grid.refresh(self.path), self.issue - 300)
+            self.assertEqual(json.loads(self.path.read_bytes()), previous)
+            self.now += 60
+            clock.now.return_value = datetime.fromtimestamp(self.now, UTC)
+            self.assertEqual(grid.refresh(self.path), self.issue)
+            self.assertEqual(calls, [ims.IMS + p for _, p in self.schedule] + [ims.IMS + oldest])
+            frames = [grid.live.decode_frame(io.BytesIO(self.dry), p) for _, p in self.schedule]
+            expected = grid.build_grid(self.slot, frames)
+            expected["published_at"] = self.now
+            self.assertEqual(self.path.read_bytes(), json.dumps(expected, separators=(",", ":")).encode())
+            self.assertEqual(self.store.rows("radar", 0, self.issue, self.now), [])
+
+    def test_retry_marker_does_not_block_other_current_scans(self):
+        oldest, path = self.schedule[0]
+        with self.assertRaises(ims.DataUnavailable):
+            ims.radar_frame(self.root, oldest, path, Mock(return_value=(self.gray, {})),
+                            lambda: self.now, self.now + 50)
+        grid.write_snapshot(self.path, {"issue_time": self.issue - 300, "model": grid.MODEL})
+        with (patch.object(grid, "datetime") as clock, patch.object(grid.time, "time", return_value=self.now),
+              patch.object(ims, "download", return_value=(self.dry, {})) as get):
+            clock.now.return_value = self.slot
+            self.assertEqual(grid.refresh(self.path), self.issue - 300)
+            self.assertEqual([call.args[0] for call in get.call_args_list],
+                             [ims.IMS + p for _, p in self.schedule[1:]])
+            self.assertEqual(grid.refresh(self.path), self.issue - 300)
+            self.assertEqual(get.call_count, 3)
+
+    def test_attempt_log_distinguishes_rejection_suppression_and_repair(self):
+        get = Mock(side_effect=[(self.gray, {}), (self.dry, {})])
+        with self.assertLogs(ims.logger, "INFO") as logs:
+            with self.assertRaisesRegex(ims.DataUnavailable, "size=940x940 mode=L transparent_zero=True"):
+                self.fetch(get)
+            self.now = self.issue + 59
+            with self.assertRaises(ims.Deferred):
+                self.fetch(get)
+            self.now += 1
+            self.assertEqual(self.fetch(get), self.dry)
+            self.assertEqual(self.fetch(get), self.dry)
+        attempts = [line for line in logs.output if "radar request" in line]
+        self.assertEqual(len(attempts), 2)
+        self.assertIn("result=DataUnavailable", attempts[0])
+        self.assertIn("result=valid", attempts[1])
+        self.assertIn(f"scan={self.stamp}", attempts[1])
+        self.assertNotIn(self.url, str(logs.output))
+        self.assertEqual(get.call_count, 2)
+
+    def test_partial_fetch_stops_at_provider_and_time_limits(self):
+        deadline = self.now + 4
+        with (patch.object(grid.time, "time", side_effect=lambda: self.now),
+              patch.object(ims, "download", side_effect=[TimeoutError(), ims.ProviderError(429, self.now + 120)]) as get):
+            with self.assertRaises(ims.ProviderError):
+                grid.direct_frames(self.root, self.slot, deadline, current=True)
+            self.assertEqual([call.kwargs["timeout"] for call in get.call_args_list], [4, 4])
+            self.now += 60
+            with self.assertRaisesRegex(ims.Deferred, "provider cooldown"):
+                grid.direct_frames(self.root, self.slot, self.now + 50, current=True)
+            self.assertEqual(get.call_count, 2)
+            self.now += 60
+            with self.assertRaisesRegex(ims.Deferred, "deadline"):
+                grid.direct_frames(self.root, self.slot, self.now, current=True)
+            self.assertEqual(get.call_count, 2)
+
+    def test_older_candidate_stops_at_first_miss(self):
+        with (patch.object(grid.time, "time", return_value=self.now),
+              patch.object(ims, "download", side_effect=TimeoutError()) as get):
+            with self.assertRaises(ims.DataUnavailable):
+                grid.direct_frames(self.root, self.slot, self.now + 50, current=False)
+            get.assert_called_once()
+
+    def test_hourly_rollover_cannot_reuse_unrelated_scan(self):
+        get = Mock(side_effect=[(self.dry, {}), ims.ProviderError(404), (self.dry, {})])
+        self.assertEqual(self.fetch(get), self.dry)
+        for hours in (1, 2):
+            slot = self.slot + timedelta(hours=hours)
+            stamp, path = grid.live.frame_schedule(slot)[-1]
+            self.now = int(slot.timestamp())
+            if hours == 1:
+                with self.assertRaises(ims.DataUnavailable):
+                    ims.radar_frame(self.root, int(stamp.timestamp()), path, get, lambda: self.now, self.now + 50)
+            else:
+                self.assertEqual(ims.radar_frame(self.root, int(stamp.timestamp()), path, get,
+                                                 lambda: self.now, self.now + 50), self.dry)
+        self.assertEqual(get.call_count, 3)
+
+    def test_reject_bad_data_checksum_even_when_pixels_decode(self):
+        damaged = bytearray(self.dry)
+        data = damaged.index(b"IDAT")
+        size = int.from_bytes(damaged[data - 4:data], "big")
+        damaged[data + 4 + size] ^= 1
+        grid.live.decode_frame(io.BytesIO(damaged), self.url)
+        with self.assertRaises(ims.DataUnavailable):
+            ims.verified_radar(bytes(damaged), self.stamp)
+
+    def test_rate_limit_without_retry_after_also_defers_station_requests(self):
+        get = Mock(side_effect=ims.ProviderError(429))
+        with self.assertRaises(ims.ProviderError):
+            self.fetch(get)
+        with self.assertRaisesRegex(ims.Deferred, "provider cooldown"):
+            ims.ims_request(self.root, ims.IMS, get, lambda: self.now + 59, self.now + 80, 20)
+        get.assert_called_once()

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "serving"))
 import champion
 import mobile
-from predictor import CHAMPION, wet60
+from predictor import CHAMPION, wet30, wet60
 from serving.public import publish
 
 
@@ -139,7 +139,9 @@ class LiveClientTest(unittest.TestCase):
         for raw, row, projected in zip(snapshot["leads"], private["coast"]["forecasts"],
                                        public["leads"][1:], strict=True):
             p = raw["wet_probability"]
-            if raw["lead_minutes"] == 60:
+            if raw["lead_minutes"] == 30:
+                p = wet30(p, .2)
+            elif raw["lead_minutes"] == 60:
                 p = wet60(p, .2)
             self.assertEqual(projected["wet_probability"], [[p]])
             self.assertEqual(row["wet_probability"], p)

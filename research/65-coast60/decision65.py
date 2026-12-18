@@ -89,6 +89,16 @@ def benchmark(directory, archive, regional):
         prediction[t, 60] = wet60(motion[t, 60], p)
     if brier(scorer.truth, prediction) >= baseline:
         raise ValueError("No improvement over the deployed Coast forecast")
+    report = promote_submission(directory, archive, prediction)
+    return {
+        "motion_brier": baseline,
+        "blend_brier": report["candidate_brier"],
+        "submission": report["candidate_sha256"],
+        "decision": report["decisions"]["leads"]["60"],
+    }
+
+
+def promote_submission(directory, archive, prediction):
     with TemporaryDirectory() as work:
         csv_path = Path(work) / "predictions.csv"
         with csv_path.open("w", newline="") as stream:
@@ -103,12 +113,7 @@ def benchmark(directory, archive, regional):
         report = prepare(directory, path, csv_path)
     if report["status"] != "pending_approval":
         raise ValueError("Benchmark rejected the blend")
-    return {
-        "motion_brier": baseline,
-        "blend_brier": report["candidate_brier"],
-        "submission": report["candidate_sha256"],
-        "decision": report["decisions"]["leads"]["60"],
-    }
+    return report
 
 
 def release(directory=None):

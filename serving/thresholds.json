@@ -1,10 +1,10 @@
 {
   "coast": {
     "model": "coast_motion_25_v1",
-    "predictor": "station_grid_v3",
+    "predictor": "station_grid_v4",
     "thresholds": {
       "15": 0.5748598579926606,
-      "30": 0.3753592459832079,
+      "30": 0.45215309234592205,
       "60": 0.3927509750748537
     }
   },

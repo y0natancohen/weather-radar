@@ -1,5 +1,7 @@
 # From regional rain experiments to production
 
+**Historical study.** The original 3,465 tests per lead predate the completed receipt windows and radar recovery in #57. The [release handoff](../70-dual-hour/COMPLETION.md#what-the-evidence-says) records the 3,555 / 3,555 / 3,556 paired comparisons, recovered wet case, receipt regressions and cutoff parity fix. Use the [release checklist](../70-dual-hour/COMPLETION.md#release-checklist) for current operations.
+
 Plan dated 18 December 2026. Base `1c6a021` (PR #53). [Evidence and limitations](FINDINGS.md) · [Experiment protocol](../65-transitions/PROTOCOL.md) · [Release rules](../../AGENTS.md) · [Operations](../../deploy/README.md)
 
 ## Recommendation

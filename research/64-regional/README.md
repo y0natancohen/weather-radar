@@ -26,7 +26,7 @@ The [serving code](../../serving/regional.py) produces a wet probability and fou
 
 Those alerts use cutoffs fitted on validation alone. Recall rose and precision fell at all three leads. On receipt-time cases alone, Brier improved at each lead but F1 changed from .7634 to .7023 at +15, .5926 to .5934 at +30 and .4426 to .4372 at +60.
 
-For [release decisions](decision.json) we then maximized weighted F1 on all 6,186 eligible out-of-training predictions per lead, including the 2,721 validation issues. The fitted cutoffs are 29.84%, 12.28% and 15.60%. Use the full-precision inclusive comparisons in [thresholds.json](../../serving/thresholds.json). The refit counts measure fit on those same rows. The cutoff never changes the displayed probability.
+For [release decisions](decision.json) we then maximized weighted F1 on all 6,186 eligible out-of-training predictions per lead, including the 2,721 validation issues. The fitted cutoffs are 29.84%, 12.28% and 15.60%. Use the full-precision inclusive comparisons in [thresholds-v2.json](../unified/thresholds-v2.json). The refit counts measure fit on those same rows. The cutoff never changes the displayed probability.
 
 ## Spatial and station checks
 
@@ -41,7 +41,7 @@ CI needs only the committed model and compact archives. Each archive stores issu
 ```sh
 s=research/64-regional
 uv run --locked python -m unittest discover -s "$s"
-uv run --locked python "$s/decision.py" | cmp - serving/thresholds.json
+uv run --locked python "$s/decision.py" | cmp - research/unified/thresholds-v2.json
 ```
 
 For the full replay first run the [Phase 63 transfer steps](../63-learned-radar/RAIN.md#reproduce). Keep BASE, DATA, EVIDENCE and out from those steps. Set GAUGES to the two verified station files' directory from the [spatial replay](../unified/SPATIAL.md).

@@ -52,12 +52,12 @@ On all 626 complete windows, +30 Brier fell from .053167 to .050341. The half-we
 
 ## Reproduce
 
-Use the production v3 tree at `ee2acb4` as the baseline. Set V2 to the verified v2-centered directory.
+The historical baseline was v3 at `ee2acb4`. In the current tree, the first two commands regenerate evidence and require a clean, isolated checkout. The last two use only committed data. Set V2 to the verified v2-centered directory.
 
 ```sh
 uv run --locked python research/66-coast-transfer/transfer66.py "$V2"
 uv run --locked python research/66-coast-transfer/decision66.py --freeze "$V2"
-uv run --locked python research/66-coast-transfer/decision66.py | cmp - serving/thresholds.json
+uv run --locked python research/66-coast-transfer/decision66.py | cmp - research/unified/thresholds-v4.json
 uv run --locked python -m unittest discover -s research/66-coast-transfer
 ```
 

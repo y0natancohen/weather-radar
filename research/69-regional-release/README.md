@@ -1,6 +1,6 @@
 # Phase 69 · Short-lead regional release
 
-Select both regional occurrence changes by weighted Brier. The [decision](decision.json) reconstructs each comparison against v4. This selects the implementation for review. Activation requires approval and the [release checks](../68-transfer/PROMOTION.md).
+Select both regional occurrence changes by weighted Brier. The [decision](decision.json) reconstructs each comparison against v4. The [v5 release](../70-dual-hour/COMPLETION.md) passed the release checks. V6 retains these short leads.
 
 | Regional lead | Brier | Precision | Recall | F1 | False alarms | Misses |
 |---|---|---|---|---|---|---|

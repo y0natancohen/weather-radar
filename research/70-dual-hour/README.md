@@ -1,8 +1,10 @@
 # Phase 70 · Neural rain at +60
 
-**Recommend the neural occurrence model on the grid and 28.895068330204615% regional weight in the matched Coast blend.** The [decision](decision.json) changes only +60. Keep the existing conditional intensity shares in the grid. At the matched station, combine all five probability masses with the same weight before computing conditional shares. Keep v4's matched +15 and +30 probabilities, including the Phase 64 input to +30.
+**V6 uses the neural occurrence model on the grid and 28.895068330204615% regional weight in the matched Coast blend.** The [decision](decision.json) changes only +60. Keep the existing conditional intensity shares in the grid. At the matched station, combine all five probability masses with the same weight before computing conditional shares. Keep v4's matched +15 and +30 probabilities, including the Phase 64 input to +30.
 
 The [regional study](../68-transfer/README.md) identified this challenger after inspection. The regional weights and the matched blend use different training data. The neural fit uses pre-2026 issues and transports echoes 70 minutes from the latest available scan. The frozen v2-centered benchmark sets the new blend weight. All results are retrospective. No forecast uses a future scan or a gauge reading from its verification window.
+
+[Release evidence and follow-up studies](COMPLETION.md)
 
 ## Regional decision
 

@@ -2,13 +2,21 @@
 
 [Next-session roadmap and current evaluation requirements](../RESEARCH_ROADMAP.md)
 
-## Five-minute decision baseline
+## Which baseline to use
+
+The December 18 release runs v6. Compare new forecasts against v6 on the grid and at matched Coast. Retain v5 for rollback.
+
+Read the [release handoff](../research/70-dual-hour/COMPLETION.md) and check the running revision before scoring a challenger. The packaged Phase 51 reference scores .121991. The v4 and v5 matched forecasts score .118557 and the promoted v6 forecast .118457 on the same frozen v2-centered issues. These scores average the three future leads. The [regional](../research/69-regional-release/README.md) and [matched](../research/70-dual-hour/README.md) decisions have different comparison populations.
+
+Use the deployment controller, versioned reader and matching receipt to identify production. A selected candidate in a research checkout does not establish the live revision. Preserve the [independent tracker registry](../research/62-radar-tracking/tracker_champion.json).
+
+## Historical packaged benchmark
 
 The [v2-centered benchmark](../research/coast-benchmark/README.md) scores Phase 51 at 0.121991 Brier. Six frozen and seven refitted challengers lost on the same 1,683 rows. Older decisions remain historical records.
 
-## Selected Tel Aviv Coast model
+## Historical Phase 51 Coast model
 
-The selected release applies the full-strength Phase 51 correction at +15, +30 and +60 minutes on active leads. The fit uses observations available at issue time. Its historical equal-lead Brier score was 0.055619 across 12,156 matched forecasts, compared with 0.056927 for Phase 49. The first 480 provisional outcomes were dry and favored the baseline. [Model evaluation](../research/51-coast-aux-replay/README.md)
+That release applied the full-strength Phase 51 correction at +15, +30 and +60 minutes on active leads. The fit uses observations available at issue time. Its historical equal-lead Brier score was 0.055619 across 12,156 matched forecasts, compared with 0.056927 for Phase 49. The first 480 provisional outcomes were dry and favored the baseline. [Model evaluation](../research/51-coast-aux-replay/README.md)
 
 ## Phase 49 baseline
 

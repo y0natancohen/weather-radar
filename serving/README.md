@@ -1,6 +1,6 @@
 # Phone champion
 
-The [release plan](UNIFIED.md) defines one predictor, one immutable snapshot and one public key. The [configuration](champion.json) selects the implementation. The phone consumes five probabilities and a calibrated rain decision per lead. Only the station pixel can use the same-issue Coast probability.
+See the [v6 release record](../research/70-dual-hour/COMPLETION.md) for the v5 rollback target and verification evidence. The [serving contract](UNIFIED.md) defines one predictor, one immutable snapshot and one public key. The [configuration](champion.json) selects the implementation. The phone consumes five probabilities and a calibrated rain decision per lead. Only the station pixel can use the same-issue Coast probability.
 
 ## Internal loopback experts
 

@@ -16,6 +16,8 @@ Record coverage by scan age. For a secondary check, break down the +60 Brier con
 
 ## Data and reproduction
 
+For the historical delayed-scan replay, use the v5 checkout at `e9b3761069fb151f0772e01d15ffe8b35ead5dbb`. Phase 67 calls the shared tracker helper for the hour. The v6 helper changed the default precision on that path. Replaying 13 sampled grids changed delayed probabilities by up to about 4.2 × 10⁻¹¹. The live v6 path explicitly selects the neural calculation. This study does not change the ten-minute input lag.
+
 The private inputs are the Phase 62 December radar ledger `LEDGER` and the [location replay](../location/CALIBRATION.md) directory `CAL` containing `extended.npz` and `native.json.gz`. The scripts check their hashes and [the fixed issue schedule](../coast-transfer/decision/coast.json.gz). Use a private, ignored output directory `OUT`. No network or station access is needed with the archived inputs.
 
 ```sh

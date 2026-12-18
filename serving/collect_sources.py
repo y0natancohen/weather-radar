@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import io
 import json
@@ -18,15 +19,13 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from threading import Lock
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
-
-from source_store import Record, SourceStore
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO / "research/38-forward"), str(REPO)]
 import live_gauge
+from serving.source_store import Record, SourceStore
 
 logger = logging.getLogger(__name__)
 
@@ -169,13 +168,108 @@ def store_records(store, source, records):
     return store.put(source, records)
 
 
-def validate_frame(body):
-    # Use the production decoder, including its checks for an opaque grey radar overlay.
+def verified_radar(body, stamp):
+    from PIL import Image
     from research.models import image_fields
-    image_fields(io.BytesIO(body))
+    # Pillow stops verifying when it reads the IEND header, before the final CRC.
+    if not body.endswith(bytes.fromhex("0000000049454e44ae426082")):
+        raise DataUnavailable(f"Invalid IMS radar for {stamp}: incomplete PNG, bytes={len(body)}")
+    try:
+        with Image.open(io.BytesIO(body), formats=["PNG"]) as image:
+            image.verify()
+        image_fields(io.BytesIO(body))
+    except (OSError, ValueError, IndexError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise DataUnavailable(
+            f"Invalid IMS radar for {stamp}: {type(exc).__name__}, bytes={len(body)}"
+        ) from exc
 
 
-def collect_radar(store, now, get):
+def cached_radar(tile, stamp, now):
+    if not tile.exists():
+        return None
+    header, _, body = tile.read_bytes().partition(b"\n")
+    identity, _, digest = header.partition(b" ")
+    if identity != str(stamp).encode():
+        return None
+    if not body:
+        if len(digest) <= 19 and digest.isdigit() and now < int(digest) <= now + 60:
+            raise Deferred(f"Radar scan {stamp} retry due at {int(digest)}")
+        return None
+    if hashlib.sha256(identity + body).hexdigest().encode() != digest:
+        logger.warning("Reacquiring corrupt radar scan %d", stamp)
+        return None
+    try:
+        verified_radar(body, stamp)
+    except DataUnavailable as exc:
+        logger.warning("Reacquiring rejected scan: %s", exc)
+        return None
+    return body
+
+
+def check_ims_cooldown(root, now):
+    for folder in (root, root / "radar-fetch"):
+        if (folder / "sources.sqlite3").is_file():
+            provider = SourceStore(folder).poll("provider:ims.gov.il")
+            if provider and provider["next_due"] > now:
+                raise Deferred("IMS provider cooldown")
+
+
+def ims_request(root, url, get, clock, deadline, timeout):
+    check_ims_cooldown(root, clock())
+    remaining = int(deadline - clock())
+    if remaining < 1:
+        raise Deferred("IMS acquisition deadline exceeded")
+    try:
+        return get(url, timeout=min(timeout, remaining))[0]
+    except ProviderError as exc:
+        if exc.status in (401, 403, 429) or exc.retry_at is not None:
+            delay = 3600 if exc.status in (401, 403) else 60
+            # Never create the auxiliary archive here. Phase 51 checks for its absence.
+            cache = root / "radar-fetch"
+            cache.mkdir(parents=True, exist_ok=True)
+            with (cache / "provider.lock").open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                store = SourceStore(root if (root / "sources.sqlite3").is_file() else cache)
+                store.extend_cooldown("provider:ims.gov.il", max(exc.retry_at or 0, int(clock()) + delay), str(exc))
+        raise
+
+
+def radar_frame(root, stamp, path, get, clock, deadline):
+    # All three cron jobs share the download, but only the collector can issue a receipt.
+    cache = root / "radar-fetch"
+    cache.mkdir(parents=True, exist_ok=True)
+    # One hour of slots covers the oldest candidate (35 minutes) without unbounded files.
+    slot = str(stamp // 300 % 12)
+    tile = cache / (slot + ".bin")
+    with (cache / (slot + ".lock")).open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        now = clock()
+        cached = cached_radar(tile, stamp, now)
+        if cached is not None:
+            return cached
+        try:
+            body = ims_request(root, IMS + path, get, clock, deadline, 12)
+            verified_radar(body, stamp)
+        except (ProviderError, OSError, DataUnavailable) as exc:
+            retry = max(int(now) + 30, (int(now) // 60 + 1) * 60)
+            tile.write_bytes(f"{stamp} {retry}\n".encode())
+            if isinstance(exc, OSError):
+                raise DataUnavailable(f"IMS radar transport failure for {stamp}: {type(exc).__name__}") from exc
+            if isinstance(exc, DataUnavailable):
+                raise
+            if (exc.status == 404 or 500 <= exc.status < 600) and exc.retry_at is None:
+                raise DataUnavailable(f"IMS radar scan {stamp}: HTTP {exc.status}") from exc
+            raise
+        digest = hashlib.sha256(str(stamp).encode() + body).hexdigest()
+        tile.write_bytes(f"{stamp} {digest}\n".encode() + body)
+        return body
+
+
+def direct_radar(root, stamp, path, deadline):
+    return radar_frame(root, stamp, path, download, time.time, deadline)
+
+
+def collect_radar(store, now, get, *, clock=time.time):
     slot = now // 300 * 300
     start, end = slot - 1500, slot - 300
     cached = set()
@@ -186,9 +280,10 @@ def collect_radar(store, now, get):
         digest = record.value
         if digest not in validated:
             try:
-                with store.tile_path(digest).open("rb") as stream:
-                    validated[digest] = hashlib.file_digest(stream, "sha256").hexdigest() == digest
-            except FileNotFoundError:
+                body = store.tile_path(digest).read_bytes()
+                verified_radar(body, record.observed)
+                validated[digest] = hashlib.sha256(body).hexdigest() == digest
+            except (FileNotFoundError, DataUnavailable):
                 validated[digest] = False
             if not validated[digest]:
                 logger.warning("Reacquiring missing or corrupt IMS radar tile %s", digest)
@@ -200,10 +295,16 @@ def collect_radar(store, now, get):
     body, _ = get(IMS + "/he/radar_satellite")
     frames = json.loads(body)["data"]["types"]["IMSRadar"]
     available = {}
+    invalid = False
     for row in frames:
-        moment = datetime.fromisoformat(row["forecast_time"])
-        if moment.tzinfo is not None:
-            raise ValueError("Unexpected IMS radar clock")
+        try:
+            moment = datetime.fromisoformat(row["forecast_time"])
+            if moment.tzinfo is not None or moment.microsecond:
+                raise ValueError("Unexpected IMS radar clock")
+        except (TypeError, ValueError, KeyError) as exc:
+            logger.warning("Rejected radar timestamp: %s", type(exc).__name__)
+            invalid = True
+            continue
         local = moment.replace(tzinfo=ISRAEL)
         if local.replace(fold=0).utcoffset() != local.replace(fold=1).utcoffset():
             continue
@@ -211,24 +312,17 @@ def collect_radar(store, now, get):
         if stamp not in wanted:
             continue
         expected = RADAR_PREFIX + local.strftime("%Y%m%d%H%M") + "_0.png"
-        if row["type"] != "IMSRadar4GIS" or row["file_name"] != expected:
-            raise ValueError("Unexpected radar product or scan identifier")
+        if row.get("type") != "IMSRadar4GIS" or row.get("file_name") != expected:
+            logger.warning("Rejected radar identifier for %d", stamp)
+            invalid = True
+            continue
         available[stamp] = expected
-    invalid = []
     for stamp, path in sorted(available.items(), reverse=True):
         try:
-            body, _ = get(IMS + path)
-        except ProviderError as exc:
-            if exc.status != 404:
-                raise
-            invalid.append(stamp)
-            logger.warning("Published IMS frame %d is not downloadable yet", stamp)
-            continue
-        try:
-            validate_frame(body)
-        except (OSError, ValueError) as exc:
-            invalid.append(stamp)
-            logger.error("Unsupported radar frame %d: %s", stamp, type(exc).__name__)
+            body = radar_frame(store.root, stamp, path, get, clock, now + 55)
+        except (DataUnavailable, Deferred) as exc:
+            invalid = True
+            logger.warning("%s", exc)
             continue
         store.tile("radar", "ims", stamp, body)
     if invalid or not available:
@@ -236,9 +330,9 @@ def collect_radar(store, now, get):
     return len(available)
 
 
-def collect_core(name, store, now, get, previous):
+def collect_core(name, store, now, get, previous, clock):
     if name == "radar":
-        return collect_radar(store, now, get)
+        return collect_radar(store, now, get, clock=clock)
     if name == "municipal":
         body, _ = get(IMS + "/en/hourly_observations_full/", timeout=30)
         return store_records(store, name, municipal_records(body, now))
@@ -277,7 +371,6 @@ def run_tick(root, sources, *, get=download, clock=time.time):
         raise ValueError(f"Unknown sources: {sorted(unknown)}")
     started = int(clock())
     control = SourceStore(root)
-    cooldown_lock = Lock()
 
     def lane(names):
         store = SourceStore(root)
@@ -308,9 +401,12 @@ def run_tick(root, sources, *, get=download, clock=time.time):
             def request(url, timeout=15, *, transport=None, host=host):
                 nonlocal requests, bytes_received
                 current = int(clock())
-                gate = store.poll(host)
-                if gate and gate["next_due"] > current:
-                    raise Deferred("Provider cooldown")
+                if host == "provider:ims.gov.il":
+                    check_ims_cooldown(store.root, current)
+                else:
+                    gate = store.poll(host)
+                    if gate and gate["next_due"] > current:
+                        raise Deferred("Provider cooldown")
                 remaining = started + 55 - current
                 if remaining <= 0:
                     raise Deferred("Acquisition deadline exceeded")
@@ -325,7 +421,7 @@ def run_tick(root, sources, *, get=download, clock=time.time):
 
             try:
                 if name in INTERVALS:
-                    count = collect_core(name, store, now, request, state)
+                    count = collect_core(name, store, now, request, state, clock)
                 else:
                     count = optional.collect(name, store, now, request)
             except (CollectionError, KeyError, ValueError, OSError) as exc:
@@ -342,9 +438,7 @@ def run_tick(root, sources, *, get=download, clock=time.time):
                         delay = 3600
                     if exc.status == 429 or exc.retry_at is not None:
                         until = max(exc.retry_at or 0, failed + delay)
-                        with cooldown_lock:
-                            current = store.poll(host)
-                            store.set_poll(host, max(until, current["next_due"] if current else 0), 1, None, str(exc))
+                        store.extend_cooldown(host, until, str(exc))
                         delay = until - failed
                 if isinstance(exc, (KeyError, ValueError)):
                     delay = 900
@@ -356,8 +450,11 @@ def run_tick(root, sources, *, get=download, clock=time.time):
                     # Provider payloads, paths and URLs can contain credentials.
                     message = type(exc).__name__
                 jitter = random.randint(0, 15) if delay > 60 else 0
-                store.set_poll(name, failed + delay + jitter, failures, previous, message)
-                logger.error("%s: %s; next retry in %ds", name, message, delay + jitter)
+                due = failed + delay + jitter
+                if name == "radar" and isinstance(exc, DataUnavailable):
+                    due = (failed // 60 + 1) * 60
+                store.set_poll(name, due, failures, previous, message)
+                logger.error("%s: %s; requests=%d next retry in %ds", name, message, requests, due - failed)
                 errors += 1
             else:
                 success = int(clock())

@@ -124,7 +124,7 @@ class GridTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/"grid.json"
             grid.write_snapshot(path, {"issue_time":1})
-            with patch.object(grid.live,"load_frame",side_effect=grid.live.RadarUnavailable("missing")):
+            with patch.object(grid.ims, "download", side_effect=TimeoutError()):
                 with self.assertRaises(grid.live.RadarUnavailable):
                     grid.refresh(path)
             self.assertEqual(json.loads(path.read_bytes()), {"issue_time":1})

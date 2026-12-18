@@ -10,7 +10,7 @@ from contextlib import closing
 from datetime import UTC, datetime
 from http.server import HTTPServer
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import live_client
 import numpy as np
@@ -63,10 +63,60 @@ class LiveClientTest(unittest.TestCase):
         packet = next(packets(Network(late, first), np.array([53]), 15))
         self.assertEqual(packet["subsets"]["kfar_peers"], {})
 
+    def test_coast_retries_only_the_invalid_scan(self):
+        issue = int(datetime(2024, 2, 5, 16, 50, tzinfo=UTC).timestamp()) // 60
+        now = issue * 60 + 5
+        last = live_client.scan_stamp(issue - 10)
+        calls = []
+
+        def get(url, timeout):
+            stamp = url.split("_")[-2]
+            calls.append(stamp)
+            if stamp == last and now < issue * 60 + 60:
+                return b"corrupt", {}
+            return (ROOT / "research/32-maximum/backfill-cache" / (stamp + ".png")).read_bytes(), {}
+
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(live_client.ims, "download", get),
+              patch.object(live_client.time, "time", side_effect=lambda: now)):
+            root = Path(tmp)
+            with self.assertRaises(live_client.ims.DataUnavailable):
+                live_client.radar_inputs(issue, root, root / "sources")
+            self.assertEqual(len(calls), 4)
+            now += 60
+            projected, scans = live_client.radar_inputs(issue, root, root / "sources")
+            self.assertEqual(projected.shape, (3, 3))
+            self.assertEqual(set(scans), {issue - 20, issue - 10})
+            self.assertEqual(len(calls), 5)
+            self.assertEqual(calls[-1], last)
+            self.assertFalse((root / "sources/sources.sqlite3").exists())
+
+    def test_coast_respects_provider_cooldown_before_fanout_and_between_attempts(self):
+        issue = 29940000
+        now = issue * 60
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(live_client.ims, "download") as get,
+              patch.object(live_client.time, "time", return_value=now)):
+            root = Path(tmp)
+            def throttle():
+                SourceStore(root / "radar-fetch").extend_cooldown("provider:ims.gov.il", now + 90, "429")
+            get.side_effect = ConnectionError()
+            with patch.object(live_client.time, "sleep", side_effect=lambda _: throttle()):
+                with self.assertRaises(live_client.ims.Deferred):
+                    live_client.station_download(root, "unused", now + 40)
+            get.assert_called_once()
+            get.reset_mock()
+            with self.assertRaises(live_client.ims.Deferred):
+                live_client.fetch_inputs(issue, issue - 260, root, root)
+            root = root / "other"
+            store = SourceStore(root)
+            store.extend_cooldown("provider:ims.gov.il", now + 120, "429")
+            with self.assertRaises(live_client.ims.Deferred):
+                live_client.fetch_inputs(issue, issue - 260, root, root)
+            get.assert_not_called()
+
     def test_simultaneous_station_errors_reach_publisher(self):
-        with patch.object(live_client, "download", side_effect=[TimeoutError(), ConnectionError()]):
-            with self.assertRaises(ExceptionGroup) as caught:
-                live_client.station_rows(29940000, 29940260)
+        download = Mock(side_effect=[TimeoutError(), ConnectionError()])
+        with self.assertRaises(ExceptionGroup) as caught:
+            live_client.station_rows(29940000, 29940260, download)
         self.assertCountEqual([type(e) for e in caught.exception.exceptions],
                               [TimeoutError, ConnectionError])
 
@@ -206,7 +256,10 @@ class LiveClientTest(unittest.TestCase):
             try:
                 endpoint = f"http://127.0.0.1:{server.server_port}/predict/coast"
                 # IMS has no test endpoint. Both paths receive the same archived radar and station fixture.
-                with patch.object(live_client, "download", side_effect=ims_packet):
+                with (
+                    patch.object(live_client.ims, "download", side_effect=lambda url, timeout: (ims_packet(url), {})),
+                    patch.object(live_client.ims.time, "time", return_value=issue_at + 5),
+                ):
                     direct = live_client.issue_forecast(issue, endpoint, Path(folder))
                     with patch.object(live_client, "time") as clock:
                         clock.time.return_value = issue_at + 5

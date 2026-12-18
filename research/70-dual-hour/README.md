@@ -16,7 +16,7 @@ Compare wet probabilities at the Coast gauge on exactly the same eligible issues
 
 The 91 added targets all verified dry. The neural model did **worse** on these additions. Restricting the extension to issues after the last raw forecast in the earlier export would have omitted five completed labels and shown .000092 → .000048 on 86 targets. On one of the five recovered targets the two forecasts assigned 10.3% and 20.8% to rain. Only the latter crossed the new grid cutoff.
 
-At the original validation cutoffs, weighted F1 rose from .4020 to .4304. Precision improved .3002 → .3785 while recall fell .6079 → .4988. Refit the inclusive alert cutoff on 6,277 eligible out-of-training issues, including validation. The resulting grid threshold is .16328606096086296. In the [December replay](../68-transfer/delayed.json), Brier improved .106453 → .096581 on 268 on-time pairs and worsened .136548 → .137327 on 252 late pairs. Omitting one day reversed the on-time gain. [Calibration and uncertainty](../69-regional-release/diagnostics.json) cover the expanded sample. The three-lead regional mean improved .034607 → .034304 from v5. Keep the existing ten-minute scan lag contract.
+At the original validation cutoffs, weighted F1 rose from .4020 to .4304. Precision improved .3002 → .3785 while recall fell .6079 → .4988. Refit the inclusive alert cutoff on 6,277 eligible out-of-training issues, including validation. The resulting grid threshold is .16328606096086296. In the [December replay](../68-transfer/delayed.json), Brier improved .106453 → .096581 on 268 on-time pairs and worsened .136548 → .137327 on 252 late pairs. Omitting one day reversed the on-time gain. [Calibration and uncertainty](../69-regional-release/diagnostics.json) cover the expanded sample. The three-lead regional mean improved .034601 → .034298 from v5. Keep the existing ten-minute scan lag contract.
 
 ## Matched Coast decision
 
@@ -34,7 +34,7 @@ The earlier-only F1 cutoff uses issues whose last label precedes the six-hour dr
 
 ## Coverage and evidence
 
-Start after the last labeled Phase 64 +60 issue (Unix second 1797490500). This includes forecasts whose verification windows closed after the original export. Of 93 issues with four timely scans, 91 had all five centered minute readings at +60. Exclude the two incomplete targets from both models. Four complete targets lacked matching station predictions, leaving 87 additions to the original 569 matched pairs.
+Start after the last labeled Phase 64 +60 issue (Unix second 1797490500). This includes forecasts whose verification windows closed after the original export. Of 97 issues with four timely scans, 91 had all five centered minute readings at +60. Exclude the six incomplete targets from both models. Four complete targets lacked matching station predictions, leaving 87 additions to the original 569 matched pairs.
 
 The 87 additions overlap 28 of the 67 issues in the [v4 +30 supplement](../66-coast-transfer/README.md). The remaining 39 lack timely radar for this replay. Count each issue once and keep the matched +30 cutoff from the parent policy.
 

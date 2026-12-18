@@ -56,7 +56,11 @@ class RegionalDecisionTest(unittest.TestCase):
         for h in (15, 30):
             with np.load(d.HERE / f"lead{h}.npz") as panel:
                 extension = panel["split"] == "extension"
-                self.assertEqual(int(extension.sum()), 88)
+                self.assertEqual(int(extension.sum()), 90)
+                np.testing.assert_array_equal(
+                    panel["issue"][extension][-2:], [1797577200, 1797578400]
+                )
+                np.testing.assert_array_equal(panel["readings"][extension][-2:], np.zeros((2, 5)))
                 np.testing.assert_array_equal(
                     panel["issue"][extension][:2], [1797495000, 1797495900]
                 )

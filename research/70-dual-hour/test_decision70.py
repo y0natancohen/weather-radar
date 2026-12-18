@@ -139,7 +139,7 @@ class HourDecisionTest(unittest.TestCase):
         summary = latest["summary"]
         self.assertEqual(summary, self.result["latest"])
         self.assertEqual(
-            (summary["n"], summary["complete"], summary["matched"]), (93, 91, 87)
+            (summary["n"], summary["complete"], summary["matched"]), (97, 91, 87)
         )
         np.testing.assert_array_equal(np.flatnonzero(latest["valid"]), np.arange(91))
         np.testing.assert_array_equal(np.flatnonzero(latest["match"]), np.arange(4, 91))

@@ -3,7 +3,7 @@
   "benchmark": "cb999521c1c7e7e1e292aaa7de3348f030a8dc7ee65a8395f851e9ca730f54e1",
   "model": "tel_aviv_unified_v6",
   "fit": "d14039dda7ac1ff46abbb4073db1cd2634c6d51c6100812defad99ec39cea78d",
-  "features": "f6918a7baeb2e3924777e6fcdc3bcd2e5e39af1399c3d15fdcb12f4fde1da7ce",
+  "features": "d6229247e17ed50f4e73eb3678db972d9878042fcf40266d25f47cbf7109f2f8",
   "grid": {
     "earlier_cutoff_alerts": {
       "current": {
@@ -51,15 +51,15 @@
     }
   },
   "latest": {
-    "n": 93,
+    "n": 97,
     "complete": 91,
     "matched": 87,
     "wet": 0,
     "matched_wet": 0,
     "supplement_issues": 67,
     "supplement_matched": 28,
-    "source": "f7a32642b764777832ba762555dea2b1e86809aaae556c719e121ae1a8486c7d",
-    "until": 1797578878
+    "source": "3403a967a7fbcc3f26bc598886e9dd8310c5802463720ee8061c337f132a2454",
+    "until": 1797581801
   },
   "arms": {
     "v4": {

@@ -98,13 +98,19 @@ def check_revision(snapshot):
         raise ValueError("Grid already issued by another revision")
 
 
-def direct_frames(root, slot, deadline, *, current):
+def direct_frames(root, slot, deadline, unavailable, *, current):
+    schedule = live.frame_schedule(slot)
+    # A negative marker can expire while the other scans download. Retry only on a new tick.
+    for stamp, _ in schedule:
+        if stamp in unavailable:
+            raise live.RadarUnavailable(f"Scan {stamp.isoformat()} failed in this refresh")
     frames = []
     failures = []
-    for stamp, name in live.frame_schedule(slot):
+    for stamp, name in schedule:
         try:
             body = ims.direct_radar(root, int(stamp.timestamp()), name, deadline)
         except (ims.DataUnavailable, ims.ScanDeferred) as exc:
+            unavailable.add(stamp)
             if not current:
                 raise
             # A correction can arrive on the final tick, after another scan stops responding.
@@ -127,6 +133,7 @@ def refresh(path, source_cache=None):
         previous = json.loads(path.read_bytes()) if path.exists() else None
         prior_issue = previous["issue_time"] if previous is not None else None
         deadline = min(now.timestamp() + 50, latest.timestamp() + 300)
+        unavailable = set()
         for n in range(3):
             slot = latest - timedelta(minutes=5*n)
             issue = int(slot.timestamp())
@@ -143,7 +150,7 @@ def refresh(path, source_cache=None):
                     return issue
             try:
                 if store is None:
-                    frames = direct_frames(path.parent / "sources", slot, deadline, current=n == 0)
+                    frames = direct_frames(path.parent / "sources", slot, deadline, unavailable, current=n == 0)
                 else:
                     frames, manifest = live.cached_frames(store, slot)
             except (live.RadarUnavailable, ims.CollectionError) as exc:

@@ -219,22 +219,22 @@ class RadarRecoveryTest(unittest.TestCase):
         with (patch.object(grid.time, "time", side_effect=lambda: self.now),
               patch.object(ims, "download", side_effect=[TimeoutError(), ims.ProviderError(429, self.now + 120)]) as get):
             with self.assertRaises(ims.ProviderError):
-                grid.direct_frames(self.root, self.slot, deadline, current=True)
+                grid.direct_frames(self.root, self.slot, deadline, set(), current=True)
             self.assertEqual([call.kwargs["timeout"] for call in get.call_args_list], [4, 4])
             self.now += 60
             with self.assertRaisesRegex(ims.Deferred, "provider cooldown"):
-                grid.direct_frames(self.root, self.slot, self.now + 50, current=True)
+                grid.direct_frames(self.root, self.slot, self.now + 50, set(), current=True)
             self.assertEqual(get.call_count, 2)
             self.now += 60
             with self.assertRaisesRegex(ims.Deferred, "deadline"):
-                grid.direct_frames(self.root, self.slot, self.now, current=True)
+                grid.direct_frames(self.root, self.slot, self.now, set(), current=True)
             self.assertEqual(get.call_count, 2)
 
     def test_older_candidate_stops_at_first_miss(self):
         with (patch.object(grid.time, "time", return_value=self.now),
               patch.object(ims, "download", side_effect=TimeoutError()) as get):
             with self.assertRaises(ims.DataUnavailable):
-                grid.direct_frames(self.root, self.slot, self.now + 50, current=False)
+                grid.direct_frames(self.root, self.slot, self.now + 50, set(), current=False)
             get.assert_called_once()
 
     def test_hourly_rollover_cannot_reuse_unrelated_scan(self):
@@ -268,3 +268,43 @@ class RadarRecoveryTest(unittest.TestCase):
         with self.assertRaisesRegex(ims.Deferred, "provider cooldown"):
             ims.ims_request(self.root, ims.IMS, get, lambda: self.now + 59, self.now + 80, 20)
         get.assert_called_once()
+
+    def test_only_current_quartet_continues_after_a_failed_lookup(self):
+        def lookup(root, stamp, path, deadline):
+            if stamp in (self.stamp, self.issue - 1800):
+                raise ims.DataUnavailable("missing")
+            return self.dry
+
+        with (patch.object(grid, "datetime") as clock, self.assertLogs(level="WARNING"),
+              patch.object(ims, "direct_radar", side_effect=lookup) as fetch):
+            clock.now.return_value = self.slot
+            with self.assertRaises(grid.live.RadarUnavailable):
+                grid.refresh(self.path)
+        expected = [t for t, _ in self.schedule] + [self.issue - 1800]
+        self.assertEqual([call.args[1] for call in fetch.call_args_list], expected)
+        self.assertFalse(self.path.exists())
+
+    def test_slow_quartet_cannot_retry_an_expired_marker_in_the_same_refresh(self):
+        self.now = self.issue + 30
+        calls = []
+
+        def get(url, timeout):
+            calls.append(url)
+            if url.endswith(self.schedule[0][1]):
+                raise ims.ProviderError(404)
+            if url in [ims.IMS + name for _, name in self.schedule]:
+                self.now += 11
+            return self.dry, {}
+
+        with (patch.object(grid, "datetime") as clock, self.assertLogs(level="WARNING"),
+              patch.object(ims, "download", get), patch.object(grid.time, "time", side_effect=lambda: self.now)):
+            clock.now.return_value = datetime.fromtimestamp(self.now, UTC)
+            with self.assertRaises(grid.live.RadarUnavailable):
+                grid.refresh(self.path)
+            self.assertEqual(self.now, self.issue + 63)
+            self.assertEqual(calls, [ims.IMS + name for _, name in self.schedule])
+            self.now = self.issue + 90
+            clock.now.return_value = datetime.fromtimestamp(self.now, UTC)
+            with patch.object(ims, "download", return_value=(self.dry, {})) as corrected:
+                self.assertEqual(grid.refresh(self.path), self.issue)
+                corrected.assert_called_once()

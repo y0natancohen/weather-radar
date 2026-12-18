@@ -26,6 +26,7 @@ from panel import blank, minute
 from radar_panel import extract, initialize
 from sources import IDS, SITES
 
+from serving import collect_sources as ims
 from serving.source_store import SourceStore
 
 RESEARCH = Path(__file__).resolve().parents[1]
@@ -139,7 +140,11 @@ def observation_panel(issue, first, rows, readings):
     return data
 
 
-def radar_inputs(issue, folder):
+def radar_inputs(issue, folder, radar_root):
+    deadline = time.time() + 50
+    if radar_root is not None:
+        deadline = min(deadline, issue * 60 + 300)
+
     def scan(age):
         t = issue - age
         stamp = scan_stamp(t)
@@ -147,12 +152,8 @@ def radar_inputs(issue, folder):
             raise ValueError("Ambiguous IMS scan timestamp")
         name = "IMSRadar4GIS_" + stamp + "_0.png"
         path = folder / name
-        path.write_bytes(
-            download(
-                "https://ims.gov.il/sites/default/files/ims_data/map_images/IMSRadar4GIS/"
-                + name
-            )
-        )
+        url = ims.RADAR_PREFIX + stamp + "_0.png"
+        path.write_bytes(ims.direct_radar(radar_root or folder, t * 60, url, deadline))
         return path
 
     with ThreadPoolExecutor(4) as pool:
@@ -177,11 +178,11 @@ def radar_fields(issue, paths):
     return projected, radar
 
 
-def fetch_inputs(issue, first, folder):
+def fetch_inputs(issue, first, folder, radar_root):
     with ThreadPoolExecutor(3) as pool:
         stations = pool.submit(station_rows, first, issue - 30)
         coast = pool.submit(minute_gauge, first - 4, issue - 20, downloader=download)
-        radar = pool.submit(radar_inputs, issue, folder)
+        radar = pool.submit(radar_inputs, issue, folder, radar_root)
         check_acquisition(stations, coast, radar)
         readings, _ = coast.result()
         data = observation_panel(issue, first, stations.result(), readings)
@@ -229,10 +230,10 @@ def cached_inputs(issue, first, store):
     return (features, readings, projections, scans), manifest
 
 
-def issue_forecast(issue, endpoint, folder, store=None):
+def issue_forecast(issue, endpoint, folder, store=None, *, radar_root=None):
     first = issue - issue % 10 - 260
     if store is None:
-        inputs = fetch_inputs(issue, first, folder)
+        inputs = fetch_inputs(issue, first, folder, radar_root)
         manifest = {}
     else:
         inputs, manifest = cached_inputs(issue, first, store)
@@ -321,14 +322,14 @@ def publish(path, endpoint, source_cache, auxiliary_cache=None):
         stage = "phase49"
         try:
             with tempfile.TemporaryDirectory() as folder:
-                forecast = issue_forecast(issue, endpoint, Path(folder), store)
+                forecast = issue_forecast(issue, endpoint, Path(folder), store, radar_root=path.parent / "sources")
             if auxiliary_cache is not None:
                 stage = "phase51"
                 forecast = production_forecast(forecast, auxiliary_cache)
                 if forecast["model"] != MODEL:
                     stage = "motion"
                     forecast = motion_forecast(forecast, auxiliary_cache)
-        except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        except (ims.CollectionError, OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
             reason = "missing_radar" if isinstance(exc, MissingRadar) else f"{stage}_{type(exc).__name__}"
             if store is not None:
                 store.record_skip("coast", issue * 60, reason)

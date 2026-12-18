@@ -105,6 +105,14 @@ Build the local query database once from the prepared archive. Run the build aga
 python3 serving/history.py --build ~/.local/share/weather-radar-mobile/data/history.sqlite3
 ```
 
+### Late and invalid radar scans
+
+The grid and Coast jobs request the four exact IMS scans 25, 20, 15 and 10 minutes before issue. They share downloads with the collector in twelve rotating slots under `sources/radar-fetch`. A per-slot lock prevents duplicate requests. Each successful read checks the timestamp, checksum, PNG integrity and radar decoder. A valid dry scan has an indexed palette and transparent background. An all-transparent grayscale image gives no verified rain measurement.
+
+After a timeout or rejection, the next minute job can retry that timestamp after at least 30 seconds. Each download has at most 12 seconds within the remaining acquisition budget. Provider cooldowns take priority. Look for the scan epoch, error class and byte count in the radar logs. Check the collector request count and next retry before investigating a missed scan. Only the collector records receipt times, after matching the IMS listing. A later correction cannot qualify for an earlier receipt cutoff.
+
+The public compiler accepts only the current five-minute issue. An older complete grid can still serve private capture. When updates stop, the page shows the issue time, marks delays after six minutes and retries while visible. The matched Coast cell expires at 15 minutes and other cells at 30 minutes. If both views expire, the API returns 503 until a newer eligible issue arrives.
+
 The scheduled Coast client uses direct radar and gauge acquisition for the Phase 49 baseline. The production publisher applies the full-strength Phase 51 fit to active leads using auxiliary observations available at issue time. Quiet leads retain the baseline at that stage. The motion policy then uses the latest eligible four-scan sequence from the existing receipt cache, ending 10, 15, 20 or 25 minutes before issue. It projects the radar to each original target. At +15, use a quarter of the motion-weighted radar probability and three quarters of Phase 51. At +30 and +60, add the neighborhood probability difference to Phase 51 log odds. If no complete sequence arrived by issue, preserve the Phase 51 probabilities and record the reason. This case is included in the motion thresholds. Missing tile files, corrupt data or an invalid fit fail the job. The last complete snapshot stays in place. [Client schedule](coast-client.cron) · [Phase 51 fit and evaluation](../research/51-coast-aux-replay/README.md)
 
 ### Check forecast inputs

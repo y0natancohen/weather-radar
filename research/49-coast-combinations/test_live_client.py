@@ -63,6 +63,33 @@ class LiveClientTest(unittest.TestCase):
         packet = next(packets(Network(late, first), np.array([53]), 15))
         self.assertEqual(packet["subsets"]["kfar_peers"], {})
 
+    def test_coast_retries_only_the_invalid_scan(self):
+        issue = int(datetime(2024, 2, 5, 16, 50, tzinfo=UTC).timestamp()) // 60
+        now = issue * 60 + 5
+        last = live_client.scan_stamp(issue - 10)
+        calls = []
+
+        def get(url, timeout):
+            stamp = url.split("_")[-2]
+            calls.append(stamp)
+            if stamp == last and now < issue * 60 + 60:
+                return b"corrupt", {}
+            return (ROOT / "research/32-maximum/backfill-cache" / (stamp + ".png")).read_bytes(), {}
+
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(live_client.ims, "download", get),
+              patch.object(live_client.time, "time", side_effect=lambda: now)):
+            root = Path(tmp)
+            with self.assertRaises(live_client.ims.DataUnavailable):
+                live_client.radar_inputs(issue, root, root / "sources")
+            self.assertEqual(len(calls), 4)
+            now += 60
+            projected, scans = live_client.radar_inputs(issue, root, root / "sources")
+            self.assertEqual(projected.shape, (3, 3))
+            self.assertEqual(set(scans), {issue - 20, issue - 10})
+            self.assertEqual(len(calls), 5)
+            self.assertEqual(calls[-1], last)
+            self.assertFalse((root / "sources/sources.sqlite3").exists())
+
     def test_simultaneous_station_errors_reach_publisher(self):
         with patch.object(live_client, "download", side_effect=[TimeoutError(), ConnectionError()]):
             with self.assertRaises(ExceptionGroup) as caught:
@@ -206,7 +233,11 @@ class LiveClientTest(unittest.TestCase):
             try:
                 endpoint = f"http://127.0.0.1:{server.server_port}/predict/coast"
                 # IMS has no test endpoint. Both paths receive the same archived radar and station fixture.
-                with patch.object(live_client, "download", side_effect=ims_packet):
+                with (
+                    patch.object(live_client, "download", side_effect=ims_packet),
+                    patch.object(live_client.ims, "download", side_effect=lambda url, timeout: (ims_packet(url), {})),
+                    patch.object(live_client.ims.time, "time", return_value=issue_at + 5),
+                ):
                     direct = live_client.issue_forecast(issue, endpoint, Path(folder))
                     with patch.object(live_client, "time") as clock:
                         clock.time.return_value = issue_at + 5

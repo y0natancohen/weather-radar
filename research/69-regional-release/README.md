@@ -7,7 +7,7 @@ Select both regional occurrence changes by weighted Brier. The [decision](decisi
 | +15 | .025833 → .024710 | .7391 → .7217 | .7537 → .7537 | .7463 → .7373 | 108 → 118 | 100 → 100 |
 | +30 | .032680 → .031807 | .4164 → .4545 | .8466 → .6986 | .5583 → .5508 | 433 → 306 | 56 → 110 |
 
-These are paired weighted counts and validation-only alert cutoffs. On 3,551 issues per lead the equal-lead mean including unchanged +60 fell from .035280 to .034615. Historical sampling weights and unit-weight receipts sum to 6,364 per lead. The final inclusive F1 cutoffs use **all 6,272 eligible out-of-training issues** per changed lead including validation and gap rows. Use .30107417300820927 at +15 and .15644919597714851 at +30. The refit counts in the receipt reuse outcomes and cannot estimate future alert performance.
+These are paired weighted counts and validation-only alert cutoffs. On 3,551 issues per lead the equal-lead mean including unchanged +60 fell from .035280 to .034615. Historical sampling weights and unit-weight receipts sum to 6,364 per lead. The final inclusive F1 cutoffs use **all 6,272 eligible out-of-training issues** per changed lead including validation and gap rows. Use .3010741730082093 at +15 and .15644919597714851 at +30. The refit counts in the receipt reuse outcomes and cannot estimate future alert performance.
 
 ## Limits
 
@@ -15,7 +15,7 @@ These are paired weighted counts and validation-only alert cutoffs. On 3,551 iss
 - On 885 receipt issues Brier worsened at both leads (.029530 → .030058 and .036518 → .037594). Unweighted pooled Brier worsened at +30 (.045773 → .046404). On the 561 frozen [fallback rows](results.json), +15 improved .108506 → .094678 while +30 worsened .120181 → .120923. These overlapping samples cannot be added to the pooled sample.
 - [Diagnostics](diagnostics.json) show lower five-class ranked probability score and lower ten-bin calibration error at both leads. The +30 mean dry bias grew. All paired 95% intervals include zero over 5,000 storm/day draws. Keep the 86 dry additions in the last historical cluster for this sensitivity check. The +60 neural comparison here is exploratory.
 - No new provider requests. Apply 75% three-seed neural and 25% Phase 64 at +15. At +30, mix onset and continuation probabilities using the radar gate. Preserve the four conditional intensity shares. Keep Phase 59 Now and Phase 64 +60. The private grid carries the original +30 probability for one pixel. Use it only for a matched Coast blend and remove it before publication. All matched probabilities and cutoffs stay on v4.
-- Replaying 561 full grids preserved the shares and the +60 probabilities. The historical reconstruction stores local ranks at reduced precision. With the same nine-cell means, point and grid calculations agreed within 1e-8. No comparison crossed a release cutoff.
+- Replaying 561 full grids preserved the shares and the +60 probabilities. The historical reconstruction stores local ranks at reduced precision. With the same nine-cell means, point and grid calculations agreed within 1e-8. No comparison crossed a release cutoff. Point and grid inference reduce contiguous feature vectors in the same order. Decision replay rejects even a one-bit difference that changes an alert on the eligible panel.
 
 ## Replay
 

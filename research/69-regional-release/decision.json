@@ -17,9 +17,9 @@
               "tn": 86,
               "tp": 0
             },
-            "brier": 1.2497737182142855e-05,
-            "unweighted": 1.2497737182142855e-05,
-            "validation_threshold": 0.39608050878509726
+            "brier": 1.2497737182142867e-05,
+            "unweighted": 1.2497737182142867e-05,
+            "validation_threshold": 0.39608050878509715
           },
           "current": {
             "alerts": {
@@ -50,9 +50,9 @@
               "tn": 5754,
               "tp": 306
             },
-            "brier": 0.025048379835000745,
+            "brier": 0.025048379835000748,
             "unweighted": 0.03850071064213012,
-            "validation_threshold": 0.39608050878509726
+            "validation_threshold": 0.39608050878509715
           },
           "current": {
             "alerts": {
@@ -83,9 +83,9 @@
               "tn": 5840,
               "tp": 306
             },
-            "brier": 0.024710057103949138,
+            "brier": 0.02471005710394914,
             "unweighted": 0.037568582703570406,
-            "validation_threshold": 0.39608050878509726
+            "validation_threshold": 0.39608050878509715
           },
           "current": {
             "alerts": {
@@ -118,7 +118,7 @@
             },
             "brier": 0.030058441332372253,
             "unweighted": 0.030058441332372253,
-            "validation_threshold": 0.39608050878509726
+            "validation_threshold": 0.39608050878509715
           },
           "current": {
             "alerts": {
@@ -149,8 +149,8 @@
         "tn": 17808,
         "tp": 515
       },
-      "sha256": "275a145b743f2a1186728c63b1d98f0e83d18c44d8d7f8f7fa4ddbe7d19dded4",
-      "threshold": 0.30107417300820927
+      "sha256": "dacbd7087f8e0b9306045ac458d1056e3e0403bf88d8e0fab9c2f76c1500aefc",
+      "threshold": 0.3010741730082093
     },
     "30": {
       "n": 6272,

@@ -78,7 +78,9 @@ def neural_features(x, tracks):
 def feature_product(rows, coefficients):
     # BLAS selects different reductions for a point and a grid. A last-bit
     # difference can flip the inclusive alert decision at the fitted cutoff.
-    return np.einsum("ij,jk->ik", rows, coefficients)
+    # A contiguous last axis gives NumPy the same pairwise reduction on
+    # ARM and x86 without architecture-specific fused dot products.
+    return np.sum(rows[:, None, :] * np.ascontiguousarray(coefficients.T), axis=-1)
 
 
 def neural_probability(features, *, fit=None):
@@ -115,8 +117,7 @@ def conditional(features, *, fit=None):
     if fit is None:
         fit = model()
     logits = (
-        np.sum(features[:, None, :] * np.asarray(fit["coefficients"]), axis=-1)
-        + fit["intercepts"]
+        feature_product(features, np.asarray(fit["coefficients"]).T) + fit["intercepts"]
     )
     if not np.isfinite(logits).all():
         raise ValueError("Invalid conditional logits")

@@ -17,11 +17,11 @@ class RegionalDecisionTest(unittest.TestCase):
             self.assertEqual(
                 policy["grid"]["thresholds"][h], previous["grid"]["thresholds"][h]
             )
-        self.assertEqual(policy["grid"]["thresholds"]["15"], 0.30107417300820927)
+        self.assertEqual(policy["grid"]["thresholds"]["15"], 0.3010741730082093)
         self.assertEqual(policy["grid"]["thresholds"]["30"], 0.15644919597714851)
 
     def test_point_and_grid_agree_at_inclusive_cutoff(self):
-        for h, cutoff in ((15, 0.30107417300820927), (30, 0.15644919597714851)):
+        for h, cutoff in ((15, 0.3010741730082093), (30, 0.15644919597714851)):
             with np.load(d.HERE / f"lead{h}.npz") as data:
                 index = np.flatnonzero(data["candidate"] == cutoff)[0]
                 row = data["features"][index]

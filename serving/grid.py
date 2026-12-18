@@ -2,6 +2,7 @@
 import argparse
 from datetime import UTC, datetime, timedelta
 import fcntl
+import io
 import json
 import logging
 import os
@@ -16,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/38-forward"))
 import live_inputs as live
 from models import GRID
+from serving import collect_sources as ims
 import nowcast
 import regional
 from calibration import HORIZONS
@@ -103,6 +105,7 @@ def refresh(path, source_cache=None):
         latest = now.replace(minute=now.minute//5*5, second=0, microsecond=0)
         previous = json.loads(path.read_bytes()) if path.exists() else None
         prior_issue = previous["issue_time"] if previous is not None else None
+        deadline = min(now.timestamp() + 50, latest.timestamp() + 300)
         for n in range(3):
             slot = latest - timedelta(minutes=5*n)
             issue = int(slot.timestamp())
@@ -119,10 +122,13 @@ def refresh(path, source_cache=None):
                     return issue
             try:
                 if store is None:
-                    frames = [live.load_frame(t, p)[0] for t, p in live.frame_schedule(slot)]
+                    frames = []
+                    for t, name in live.frame_schedule(slot):
+                        body = ims.direct_radar(path.parent / "sources", int(t.timestamp()), name, deadline)
+                        frames.append(live.decode_frame(io.BytesIO(body), name))
                 else:
                     frames, manifest = live.cached_frames(store, slot)
-            except live.RadarUnavailable as exc:
+            except (live.RadarUnavailable, ims.CollectionError) as exc:
                 if store is not None:
                     store.record_skip("grid", issue, "missing_or_invalid_radar")
                 logging.warning("IMS radar unavailable for %s: %s", slot.isoformat(), exc)

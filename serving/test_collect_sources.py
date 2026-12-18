@@ -274,7 +274,7 @@ class CollectorTest(unittest.TestCase):
         stream = io.BytesIO()
         image.save(stream, format="PNG", transparency=0)
         calls = []
-        def get(url):
+        def get(url, timeout=15):
             calls.append(url)
             if url.endswith("radar_satellite"):
                 return json.dumps({"data": {"types": {"IMSRadar": frames}}}).encode(), {}

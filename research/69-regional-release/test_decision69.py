@@ -20,6 +20,22 @@ class RegionalDecisionTest(unittest.TestCase):
         self.assertEqual(policy["grid"]["thresholds"]["15"], 0.30107417300820927)
         self.assertEqual(policy["grid"]["thresholds"]["30"], 0.15644919597714851)
 
+    def test_point_and_grid_agree_at_inclusive_cutoff(self):
+        for h, cutoff in ((15, 0.30107417300820927), (30, 0.15644919597714851)):
+            with np.load(d.HERE / f"lead{h}.npz") as data:
+                index = np.flatnonzero(data["candidate"] == cutoff)[0]
+                row = data["features"][index]
+                base = data["current"][index]
+            for size in (1, 2, 62 * 62):
+                x = np.tile(row, (size, 1))
+                actual = (
+                    d.transitions.blend15(base, d.transitions.neural_probability(x))
+                    if h == 15
+                    else d.transitions.conditional(x)
+                )
+                self.assertTrue((actual >= cutoff).all())
+                np.testing.assert_allclose(actual, cutoff, rtol=0, atol=1e-14)
+
     def test_invalid_receipt_rejected(self):
         with np.load(d.HERE / "lead15.npz") as data:
             original = dict(data)

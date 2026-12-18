@@ -138,17 +138,7 @@ bun test serving/public/*.test.ts serving/location.test.js
 git diff --check origin/main...HEAD
 ```
 
-For B, implement the following local interface. Use the [experiment reproduction](README.md#reproduce) to prepare D, BASE, DATA, EVIDENCE and GAUGES. After a promotion decision, CI replays the checked-in compact data without fitting networks or accessing private archives.
-
-```sh
-release=research/69-regional-release
-uv run --locked --with scikit-learn==1.7.2 python "$release/export.py" "$D"
-uv run --locked python "$release/evaluate.py" --panel "$D" --radar "$BASE" --data "$DATA/v2-centered" --evidence "$EVIDENCE" --gauges "$GAUGES"
-uv run --locked python -m unittest discover -s "$release"
-uv run --locked python research/66-coast-transfer/decision66.py | cmp - research/unified/thresholds-v4.json
-uv run --locked python "$release/decision69.py" | cmp - serving/thresholds.json
-uv run --locked python serving/public/asset_routing_test.py
-```
+For B, use the [Phase 69 replay commands](../69-regional-release/README.md#replay). CI replays the checked-in compact data without fitting networks or accessing private archives. Check the archived v4 policy separately and run the public asset routing test.
 
 For C, implement this interface for the [Coast decision](../coast-benchmark/DECISIONS.md#prepare-f1-thresholds-for-a-champion). Set DATA to the same benchmark parent used in B. The evaluator must emit both the exact submission and an archive bound to its digest. Use a fresh output directory when evidence changes.
 

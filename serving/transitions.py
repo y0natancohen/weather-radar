@@ -75,6 +75,12 @@ def neural_features(x, tracks):
     return network.features(x, tracks, "nn_dual")
 
 
+def feature_product(rows, coefficients):
+    # BLAS selects different reductions for a point and a grid. A last-bit
+    # difference can flip the inclusive alert decision at the fitted cutoff.
+    return np.einsum("ij,jk->ik", rows, coefficients)
+
+
 def neural_probability(features, *, fit=None):
     if (
         features.ndim != 2
@@ -87,7 +93,9 @@ def neural_probability(features, *, fit=None):
     z = network.standardize(features[:, None], fit["mean"], fit["scale"])[:, 0]
     members = []
     for member in np.asarray(fit["params"]):
-        logits, _, _ = network.forward(member, z, len(CLASSES))
+        logits, _, _ = network.forward(
+            member, z, len(CLASSES), multiply=feature_product
+        )
         if not np.isfinite(logits).all():
             raise ValueError("Invalid neural logits")
         # Both onset and continuation represent a wet future window.
@@ -106,7 +114,10 @@ def conditional(features, *, fit=None):
         raise ValueError("Invalid conditional input")
     if fit is None:
         fit = model()
-    logits = features @ np.asarray(fit["coefficients"]).T + fit["intercepts"]
+    logits = (
+        np.sum(features[:, None, :] * np.asarray(fit["coefficients"]), axis=-1)
+        + fit["intercepts"]
+    )
     if not np.isfinite(logits).all():
         raise ValueError("Invalid conditional logits")
     gate, start, persist = expit(logits).T

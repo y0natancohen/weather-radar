@@ -128,7 +128,7 @@ class Experiments(unittest.TestCase):
                     weight = 0.43068643150024627
                     p = (1 - weight) * p + weight * regional[issue][2]
                 elif h == 60:
-                    weight = 0.2889506833020463
+                    weight = 0.28895068330204615
                     p = 1 - ((1 - weight) * (1 - p) + weight * (1 - regional[issue][-1]))
                 self.assertEqual(row["wet_probability"], [[p]])
                 self.assertEqual(row["wet_shares"], models[h][1])

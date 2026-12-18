@@ -1,6 +1,6 @@
 # Phase 70 · Neural rain at +60
 
-**Recommend the neural occurrence model on the grid and 28.89506833020463% regional weight in the matched Coast blend.** The [decision](decision.json) changes only +60. Keep the existing conditional intensity shares in the grid. At the matched station, combine all five probability masses with the same weight before computing conditional shares. Keep v4's matched +15 and +30 probabilities, including the Phase 64 input to +30.
+**Recommend the neural occurrence model on the grid and 28.895068330204615% regional weight in the matched Coast blend.** The [decision](decision.json) changes only +60. Keep the existing conditional intensity shares in the grid. At the matched station, combine all five probability masses with the same weight before computing conditional shares. Keep v4's matched +15 and +30 probabilities, including the Phase 64 input to +30.
 
 The [regional study](../68-transfer/README.md) identified this challenger after inspection. The regional weights and the matched blend use different training data. The neural fit uses pre-2026 issues and transports echoes 70 minutes from the latest available scan. The frozen v2-centered benchmark sets the new blend weight. All results are retrospective. No forecast uses a future scan or a gauge reading from its verification window.
 
@@ -14,7 +14,7 @@ Compare wet probabilities at the Coast gauge on exactly the same eligible issues
 | Additional receipts | 86 | .000092 | .000048 |
 | Combined | 3,551 | .047327 | .046412 |
 
-At the original validation cutoffs, weighted F1 rose from .4020 to .4304. Precision improved .3002 → .3785 while recall fell .6079 → .4988. Refit the inclusive alert cutoff on 6,272 eligible out-of-training issues, including validation. The resulting grid threshold is .16328606096086304. In the [December replay](../68-transfer/delayed.json), Brier improved .106453 → .096581 on 268 on-time pairs and worsened .136548 → .137327 on 252 late pairs. Omitting one day reversed the on-time gain. [Calibration and uncertainty](../69-regional-release/diagnostics.json) cover the expanded sample. The three-lead regional mean improved .034615 → .034310 from v5. Keep the existing ten-minute scan lag contract.
+At the original validation cutoffs, weighted F1 rose from .4020 to .4304. Precision improved .3002 → .3785 while recall fell .6079 → .4988. Refit the inclusive alert cutoff on 6,272 eligible out-of-training issues, including validation. The resulting grid threshold is .16328606096086296. In the [December replay](../68-transfer/delayed.json), Brier improved .106453 → .096581 on 268 on-time pairs and worsened .136548 → .137327 on 252 late pairs. Omitting one day reversed the on-time gain. [Calibration and uncertainty](../69-regional-release/diagnostics.json) cover the expanded sample. The three-lead regional mean improved .034615 → .034310 from v5. Keep the existing ten-minute scan lag contract.
 
 ## Matched Coast decision
 
@@ -28,7 +28,7 @@ The original comparator is the [v4 forecast](../66-coast-transfer/README.md) ret
 
 There were 48 wet targets in 655 matched issues. The [paired diagnostics](results.json) show the refit improved Brier for the 35 onsets (.384416 → .353667) and worsened it for the 13 continuing windows (.321505 → .334840). Mean ranked probability score improved .036958 → .036811. Some issues lack a verified Now label and can only enter the overall comparison. The 95% interval from 5,000 paired UTC issue-date draws spans zero (−.003636 to +.001703). Omitting December 16 reverses the gain. A small difference between the fitted and original weights does not establish a unique optimum.
 
-The earlier-only F1 cutoff uses issues whose last label precedes the six-hour dry gap. The later partition starts December 15 at 06:00 UTC. On its 362 issues the new cutoff reduced false alarms from 104 to 80 with two misses for each model. F1 rose from .4176 to .4810. For release, the inclusive threshold fitted on all 655 eligible predictions is .39052715096511914. At each model's full refit, false alarms stayed at 43, misses increased from 16 to 17, and F1 fell from .5203 to .5082. These refit counts describe calibration. Brier ranks probabilities.
+The earlier-only F1 cutoff uses issues whose last label precedes the six-hour dry gap. The later partition starts December 15 at 06:00 UTC. On its 362 issues the new cutoff reduced false alarms from 104 to 80 with two misses for each model. F1 rose from .4176 to .4810. For release, the inclusive threshold fitted on all 655 eligible predictions is .39052715096511903. At each model's full refit, false alarms stayed at 43, misses increased from 16 to 17, and F1 fell from .5203 to .5082. These refit counts describe calibration. Brier ranks probabilities.
 
 ## Coverage and evidence
 

@@ -25,7 +25,7 @@ CONFIG = read_config("champion.json")
 POLICY = read_config("thresholds.json")
 LEADS = [0, 15, 30, 60]
 REGIONAL_WEIGHT_30 = 0.43068643150024627
-REGIONAL_WEIGHT_60 = 0.2889506833020463
+REGIONAL_WEIGHT_60 = 0.28895068330204615
 
 
 def blend(coast, regional, weight):

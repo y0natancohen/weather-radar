@@ -9,7 +9,7 @@ from geometry import OVERLAY, radar_cell
 from predictor import CONFIG, ChampionPredictor, distribution, load_predictor, validate_snapshot
 
 
-WEIGHTS = {30: 0.43068643150024627, 60: 0.2889506833020463}
+WEIGHTS = {30: 0.43068643150024627, 60: 0.28895068330204615}
 
 
 def inputs(issue=1800):

@@ -48,6 +48,9 @@ def features(panel, kind):
 
 def freeze(panel, scorer, frozen, recent):
     issue, x, p, current, y = features(panel, "panel")
+    served = transitions.neural_probability(x)
+    np.testing.assert_allclose(served, p, rtol=0, atol=1e-12)
+    p = served
     prior, actual = evidence()
     np.testing.assert_array_equal(prior["issue"], issue)
     np.testing.assert_array_equal(prior["p"], current[:, 2])

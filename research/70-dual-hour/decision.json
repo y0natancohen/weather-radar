@@ -3,7 +3,7 @@
   "benchmark": "cb999521c1c7e7e1e292aaa7de3348f030a8dc7ee65a8395f851e9ca730f54e1",
   "model": "tel_aviv_unified_v6",
   "fit": "d14039dda7ac1ff46abbb4073db1cd2634c6d51c6100812defad99ec39cea78d",
-  "features": "024ae5b56d62fea77ad4e2aa7fbf77bb12ac64ad5ac645bcd1fa5ec639fd9558",
+  "features": "3895c0cb09e2fb8d3384ba42ba2d23a2bdd4c3b47fb9e5d4a688be81cb52f70d",
   "grid": {
     "earlier_cutoff_alerts": {
       "current": {
@@ -32,14 +32,14 @@
     },
     "recent": {
       "current": 9.207650340233897e-05,
-      "nn_dual": 4.790198652305533e-05
+      "nn_dual": 4.7901986523055366e-05
     },
     "pooled": {
       "current": 0.04732685243305495,
       "nn_dual": 0.04641175549436232
     },
     "n": 6272,
-    "release_threshold": 0.16328606096086304,
+    "release_threshold": 0.16328606096086296,
     "refit": {
       "tp": 451,
       "fp": 987,
@@ -114,11 +114,11 @@
       "weight": 0.2642137976492278,
       "mean_brier": 0.11846195986337422,
       "brier60": 0.15017059281272455,
-      "submission": "961a76b540d2e8649b0f6d77be3ca3fcac251bce2901ad2b2fd526daad11e0f7",
-      "later_brier": 0.054776697951292745,
+      "submission": "f892dc8d0b65308a24fad65e12c0210f9459e6a8b8a30cbce015080732f306aa",
+      "later_brier": 0.05477669795129273,
       "original_brier": 0.06288091956517,
       "signal": {
-        "release_threshold": 0.38004165691875735,
+        "release_threshold": 0.38004165691875724,
         "refit": {
           "tp": 32,
           "fp": 45,
@@ -159,14 +159,14 @@
       }
     },
     "refit": {
-      "weight": 0.2889506833020463,
+      "weight": 0.28895068330204615,
       "mean_brier": 0.11845704662247826,
       "brier60": 0.15015585309003668,
-      "submission": "708ae841c5feacc6158070c94f96f095c5195e2c41534d66ec4febb516245482",
+      "submission": "c40a858e25097b592444352ddfb18fe4fef176f80978935c3a56032f1284790e",
       "later_brier": 0.054598234643048034,
       "original_brier": 0.06268550968824758,
       "signal": {
-        "release_threshold": 0.39052715096511914,
+        "release_threshold": 0.39052715096511903,
         "refit": {
           "tp": 31,
           "fp": 43,
@@ -176,7 +176,7 @@
           "recall": 0.6458333333333334,
           "f1": 0.5081967213114754
         },
-        "threshold": 0.16003814982015996,
+        "threshold": 0.16003814982015985,
         "fit": {
           "tp": 5,
           "fp": 18,

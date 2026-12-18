@@ -355,9 +355,26 @@ def comparison(path):
     extra = latest(data)
     grid = regional(sample, y, data["p"], data, extra)
     candidates = frozen(data)
-    pairs = coast(extended(data, extra), candidates)
+    panel = extended(data, extra)
+    pairs = coast(panel, candidates)
     arms = {k: s for k, (s, _) in pairs.items()}
     choice = decide(arms)
+    # The fit uses full precision. Even a sub-tolerance difference at an
+    # inclusive cutoff must preserve the recorded alerts on every reader.
+    cutoff = grid["release_threshold"]
+    actual = transitions.neural_probability(data["x"])
+    more = transitions.neural_probability(data["new_features60"])
+    np.testing.assert_array_equal(actual >= cutoff, data["p"] >= cutoff)
+    np.testing.assert_array_equal(more >= cutoff, data["new_neural60"] >= cutoff)
+    _, times, station, _, _, _, archived = panel
+    take = np.isin(data["issue"], times)
+    expected = np.r_[actual[take], more[extra["match"]]]
+    weight = arms[choice]["weight"]
+    station_cutoff = arms[choice]["signal"]["release_threshold"]
+    np.testing.assert_array_equal(
+        mix(station[:, 2], expected, weight) >= station_cutoff,
+        mix(station[:, 2], archived, weight) >= station_cutoff,
+    )
     return (
         {
             "target_id": TARGET,

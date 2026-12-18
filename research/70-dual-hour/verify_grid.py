@@ -47,7 +47,7 @@ def verify(data, frozen):
         np.testing.assert_array_equal(p[:, :2], old["candidate"][:, :2])
         expected = old["neural60"]
         np.testing.assert_allclose(p[:, 2], expected, rtol=0, atol=1e-8)
-        cutoff = 0.16328606096086304
+        cutoff = 0.16328606096086296
         np.testing.assert_array_equal(p[:, 2] >= cutoff, expected >= cutoff)
         print(len(rows), "maximum hour error", np.max(abs(expected - p[:, 2])))
 

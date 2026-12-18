@@ -12,7 +12,17 @@ from pathlib import Path
 import numpy as np
 from frozen import LEADS, grid, station, transitions
 
-LAST = 1797495900
+
+# A radar issue may predate the original export while its target was still
+# in the future. Start after the earliest *verified* horizon boundary.
+def last_verified(h):
+    with np.load(
+        Path(__file__).resolve().parents[1] / f"64-regional/lead{h}.npz"
+    ) as panel:
+        return int(panel["issue"][-1])
+
+
+LAST = min(map(last_verified, LEADS))
 
 
 def jobs(data):

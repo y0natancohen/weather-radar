@@ -36,6 +36,35 @@ class RegionalDecisionTest(unittest.TestCase):
                 self.assertTrue((actual >= cutoff).all())
                 np.testing.assert_allclose(actual, cutoff, rtol=0, atol=1e-14)
 
+    def test_horizon_specific_extension(self):
+        extra = {"issue": np.array([300, 600, 900]), "readings": np.zeros((3, 3, 5))}
+        extra["readings"][1, 0, :] = 0.1
+        extra["readings"][2, 2, -1] = np.nan
+        np.testing.assert_array_equal(
+            d.eligible_extension(extra, 0, 600), [False, False, True]
+        )
+        np.testing.assert_array_equal(
+            d.eligible_extension(extra, 2, 300), [False, True, False]
+        )
+        extra["readings"][0, 1, 1] = -1
+        with self.assertRaisesRegex(ValueError, "Invalid receipt reading"):
+            d.eligible_extension(extra, 1, 300)
+        with self.assertRaisesRegex(ValueError, "Unordered receipt"):
+            d.eligible_extension(dict(extra, issue=np.array([300, 300, 900])), 0, 300)
+
+    def test_completed_boundary_windows_are_scored(self):
+        for h in (15, 30):
+            with np.load(d.HERE / f"lead{h}.npz") as panel:
+                extension = panel["split"] == "extension"
+                self.assertEqual(int(extension.sum()), 88)
+                np.testing.assert_array_equal(
+                    panel["issue"][extension][:2], [1797495000, 1797495900]
+                )
+                if h == 15:
+                    np.testing.assert_array_equal(
+                        panel["readings"][extension][0], [0.1, 0.3, 0.3, 0.1, 0.1]
+                    )
+
     def test_invalid_receipt_rejected(self):
         with np.load(d.HERE / "lead15.npz") as data:
             original = dict(data)

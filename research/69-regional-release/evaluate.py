@@ -6,7 +6,16 @@ from datetime import datetime
 from pathlib import Path
 
 import numpy as np
-from decision69 import HERE, PRIOR, ROOT, decision66, policy, score, transitions
+from decision69 import (
+    HERE,
+    PRIOR,
+    ROOT,
+    decision66,
+    eligible_extension,
+    policy,
+    score,
+    transitions,
+)
 from score import Scorer, checksum
 
 
@@ -21,7 +30,16 @@ def build(panel, extra, h):
             if h == 15
             else base["features"][:, 1:]
         )
-        eligible = np.isfinite(extra["readings"][:, j]).all(axis=1)
+        boundary = base["issue"][-1]
+        eligible = eligible_extension(extra, j, boundary)
+        pending = panel["receipt"] & (panel["issue"] * 60 > boundary)
+        np.testing.assert_array_equal(
+            panel["issue"][pending] * 60,
+            extra["issue"][
+                (extra["issue"] > boundary)
+                & (extra["issue"] <= panel["issue"][-1] * 60)
+            ],
+        )
         inputs = np.vstack([x, extra[f"features{h}"][eligible]])
         old = np.r_[base["p"], extra["current"][eligible, j]]
         new = (
@@ -88,7 +106,10 @@ def run(args):
             "until": int(extra["until"]),
         }
         replay, _ = decision66.archive()
-        aligned = {t for t, _ in replay["issues"]} & set(extra["issue"].tolist())
+        matched = np.isfinite(extra["coast"]).all(axis=1)
+        aligned = {t for t, _ in replay["issues"]} & set(
+            extra["issue"][matched].tolist()
+        )
         diagnostic["supplement_overlap"] = len(aligned)
         write("decision.json", report)
         write("results.json", diagnostic)

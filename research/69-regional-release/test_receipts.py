@@ -6,6 +6,12 @@ import receipts
 
 
 class ReceiptTest(unittest.TestCase):
+    def test_start_after_earliest_verified_lead(self):
+        self.assertEqual(receipts.LAST, 1797490500)
+        self.assertEqual(receipts.last_verified(15), 1797491700)
+        self.assertEqual(receipts.last_verified(30), 1797491700)
+        self.assertEqual(receipts.last_verified(60), receipts.LAST)
+
     def test_four_scans_as_of_issue(self):
         t = receipts.LAST + 300
         raw = [bytes([k]) for k in range(4)]

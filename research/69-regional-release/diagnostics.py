@@ -11,6 +11,7 @@ from scipy.special import softmax
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(HERE.parent / "65-transitions")]
+from decision69 import eligible_extension
 from panel import HORIZONS, t
 
 from serving import transitions
@@ -59,13 +60,25 @@ def evaluate(j, h, panel, neural, extra, coefficients):
             atol=1e-10,
             rtol=0,
         )
+        use = eligible_extension(extra, j, base["issue"][-1])
+        extra = {
+            key: extra[key][use]
+            for key in (
+                "issue",
+                "readings",
+                "current",
+                "features60",
+                "neural60",
+                "shares",
+            )
+        }
         shares = np.vstack([softmax(logits[:, 1:], axis=1), extra["shares"][:, j]])
         readings = np.vstack([base["readings"][test], extra["readings"][:, j]])
     np.testing.assert_allclose(shares.sum(axis=1), 1, atol=1e-10, rtol=0)
     y = t.labels(readings.ravel(), np.arange(len(readings)) * 5 + 2)
     np.testing.assert_array_equal(y[: m.sum()], panel["labels"][m, j + 1])
-    if (y < 0).any() or np.any(extra["readings"][:, j] != 0):
-        raise ValueError("Expected complete evaluation and dry receipt extension")
+    if (y < 0).any():
+        raise ValueError("Incomplete evaluation")
     issue = np.r_[panel["issue"][m] * 60, extra["issue"]]
     if np.any(np.diff(issue) <= 0):
         raise ValueError("Overlapping evaluation issues")
@@ -89,7 +102,7 @@ def evaluate(j, h, panel, neural, extra, coefficients):
             ):
                 np.testing.assert_array_equal(release[key][keep], expected)
             candidate = release["candidate"][keep]
-    # The dry supplement lacks a continuous gauge record for identifying storm breaks.
+    # The supplement lacks a continuous gauge record for identifying storm breaks.
     groups = panel["groups"][m, j]
     groups = np.r_[groups, np.full(len(extra["issue"]), groups[-1])]
     current, baseline = metrics(old, shares, y, w)
@@ -120,7 +133,7 @@ def run(panel_dir, latest):
     ):
         np.testing.assert_array_equal(panel["issue"], neural["issue"])
         result = {
-            "bootstrap": "5000 paired storm/day draws, seed 62. Dry extension grouped with last original cluster.",
+            "bootstrap": "5000 paired storm/day draws, seed 62. Extension grouped with last original cluster.",
             "candidates": {
                 "15": "blend15",
                 "30": "conditional",

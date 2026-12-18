@@ -32,6 +32,17 @@ def score(p, wet, weights):
     return float(np.average((p - wet) ** 2, weights=weights))
 
 
+def eligible_extension(extra, j, last):
+    # A single issue can already be scored at +15 while its +60 target
+    # was still unobserved at the historical export boundary.
+    window = extra["readings"][:, j]
+    if np.any(np.diff(extra["issue"]) <= 0):
+        raise ValueError("Unordered receipt issues")
+    if np.any(~np.isnan(window) & (~np.isfinite(window) | (window < 0))):
+        raise ValueError("Invalid receipt reading")
+    return (extra["issue"] > last) & np.isfinite(window).all(axis=1)
+
+
 def evaluate(h, data):
     stamp = data["issue"]
     n = len(stamp)

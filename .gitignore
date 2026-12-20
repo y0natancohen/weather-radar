@@ -1,4 +1,5 @@
 .location.json
+/.worktrees/
 rain.log
 __pycache__/
 .env

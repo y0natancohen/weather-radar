@@ -1,3 +1,12 @@
+# Local worktrees
+
+Keep every linked worktree under `./.worktrees/` in the main checkout. The first entry in `git worktree list` identifies that checkout, even when another worktree has the `main` branch checked out.
+
+Run one of these commands from the main checkout root. Always specify the path so the rule applies on machines with different Worktrunk defaults.
+
+- Git — `git worktree add -b codex/example .worktrees/codex-example`
+- Worktrunk — `wt switch --create codex/example --path .worktrees/codex-example`
+
 # Rain evaluation and approval
 
 Every new evaluation and champion decision must use the sum of five complete minute readings from target −2 through +2. Use `research/rain_target.py` and the frozen `v2-centered` benchmark for Coast comparisons. Historical results from other windows cannot qualify a model. Rescore the incumbent and candidate on identical eligible rows. Never substitute a missing minute with zero.

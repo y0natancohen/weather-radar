@@ -154,12 +154,11 @@ def timeline(leads, motion):
     return result
 
 
-def validate_snapshot(snapshot, config=CONFIG):
+def validate_anchors(snapshot, config):
     try:
         check_grid(snapshot, config["model"])
-        check_timeline(snapshot["intermediate"], snapshot["grid"])
         if "station_radar_30" in snapshot or "motion" in snapshot:
-            raise ValueError("Private station input in champion")
+            raise ValueError("Private station or motion input in champion")
         cell = snapshot["coast_cell"]
         if cell is not None and (
             cell != station_cell(snapshot["grid"]) or any(type(i) is not int for i in cell)
@@ -167,6 +166,13 @@ def validate_snapshot(snapshot, config=CONFIG):
             raise ValueError("Unexpected station cell")
     except (TypeError, KeyError) as exc:
         raise ValueError("Malformed champion snapshot") from exc
+
+
+def validate_snapshot(snapshot, config=CONFIG):
+    validate_anchors(snapshot, config)
+    if "intermediate" not in snapshot:
+        raise ValueError("Missing five-minute probabilities")
+    check_timeline(snapshot["intermediate"], snapshot["grid"])
 
 
 def check_station(coast, expected):

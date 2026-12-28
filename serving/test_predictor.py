@@ -211,6 +211,10 @@ class PredictionTest(unittest.TestCase):
         grid, coast = inputs()
         model = load_predictor()
         snapshot = model.predict(grid, coast, 1840)
+        anchors = dict(snapshot)
+        del anchors["intermediate"]
+        with self.assertRaisesRegex(ValueError, "Missing five-minute"):
+            validate_snapshot(anchors)
         for bad in (None, {}, dict(grid["motion"], extra=[[0]]),
                     {**grid["motion"], "5": [[.5]]},
                     {**grid["motion"], "55": [[True, 1], [0, .5]]},

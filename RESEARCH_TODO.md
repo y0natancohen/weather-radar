@@ -1,5 +1,14 @@
 # Research TODO
 
+## Rolling forecasts between published times
+
+The browser uses linear interpolation of the four v6 distributions. Keep those forecasts and their rain decisions unchanged. Compare future methods with both linear interpolation and a 50/50 blend of linear rain probability and the shared motion model at each intermediate time.
+
+- [ ] Replay actual page delays at one-minute resolution, including the 15-minute delay case. Measure the displayed Now row, all visible 15-minute steps, and coverage before expiry. Use complete centered gauge windows and report confirmed arrivals separately.
+- [ ] On independent storms, compare the equal blend with a shared five-minute rain network that also sees the retrained dual-flow radar fields. Match training periods and compare with and without the registered Combined tracker. Score identical targets by Brier, split onset and continuing rain, and report storm-level uncertainty. Recheck transfer to matched Coast and other gauges.
+- [ ] Profile the equal blend and dense dual-flow option across the full Jetson grid. Measure issue-to-publication time, memory, payload size and missed updates with existing provider limits. Check retry and expiry behavior.
+- [ ] Before proposing a serving change, check whether a more complex model reduces Brier by at least 2% against the equal blend, improves on confirmed arrivals, and keeps its advantage under storm deletion and grouped uncertainty intervals. Keep intermediate probabilities free of rain signals unless thresholds are evaluated and approved separately.
+
 ## Completed · Review the matched Coast +30 blend
 
 - [x] [Explain the +60 gain and test transfer](research/66-coast-transfer/README.md) on the promoted v3 forecast. Compare the existing +15 and +30 leads and an exploratory +50 interpolation.

@@ -43,9 +43,13 @@ function openPage({owner = false, response, now = Date.now} = {}) {
       removeProperty(key) { delete this[key]; }
     }
   };
+  const document = {
+    getElementById, createElement, createTextNode: text => text, body, hidden: false,
+    addEventListener(name, callback) { this[name] = callback; }
+  };
   runInNewContext(bars + "\n" + app, {
     ResizeObserver: class { observe() {} },
-    document: {getElementById, createElement, createTextNode: text => text, body, addEventListener() {}},
+    document,
     window: {isSecureContext: true},
     navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
@@ -67,7 +71,11 @@ function openPage({owner = false, response, now = Date.now} = {}) {
       }
     }
   }
-  return {body, getElementById, positions, forecasts, paths, advance, refresh};
+  function setHidden(hidden) {
+    document.hidden = hidden;
+    document.visibilitychange();
+  }
+  return {body, getElementById, positions, forecasts, paths, advance, refresh, setHidden};
 }
 
 test("a pending location prompt offers a retry and ignores its late result", async () => {
@@ -270,7 +278,7 @@ test("an expired forecast clears and recovers on the next automatic check", asyn
 
 const issueTime = Date.parse("2026-12-13T11:50:00Z");
 const minute = 60000;
-function forecastData(status = "fresh") {
+function forecastData(status = "fresh", checked = issueTime + 20000) {
   const probabilities = [
     [1, 0, 0, 0, 0], [.1, .3, .15, .3, .15],
     [.4, .2, .1, .2, .1], [.6, 0, .1, .1, .2]
@@ -280,7 +288,7 @@ function forecastData(status = "fresh") {
     target_at: new Date(issueTime + lead_minutes * minute).toISOString()
   }));
   return {
-    version: 2, as_of: new Date(issueTime + 20000).toISOString(),
+    version: 2, as_of: new Date(checked).toISOString(),
     grid: {status, issued_at: new Date(issueTime).toISOString(), forecasts}
   };
 }
@@ -293,7 +301,7 @@ async function homeForecast(now, data = forecastData()) {
 }
 
 test("a delayed 13:50 issue starts at the phone's 14:05 minute and keeps exact targets", async () => {
-  const {getElementById} = await homeForecast(() => issueTime + 15 * minute + 42000, forecastData("delayed"));
+  const {getElementById} = await homeForecast(() => issueTime + 15 * minute + 42000, forecastData("delayed", issueTime + 15 * minute));
   const chart = getElementById("chart").children;
   expect(getElementById("issue").textContent).toBe("13:50");
   expect(getElementById("outlook-heading").textContent).toBe("Next 45 min");
@@ -331,7 +339,7 @@ test("an exact issue includes the +45 estimate and never extends beyond +60", as
 
 test("a late issue shortens the visible horizon and disappears on expiry before a retry returns", async () => {
   let now = issueTime + 19 * minute;
-  const {getElementById, refresh} = await homeForecast(() => now, forecastData("delayed"));
+  const {getElementById, refresh} = await homeForecast(() => now, forecastData("delayed", now));
   expect(getElementById("outlook-heading").textContent).toBe("Next 30 min");
   expect(getElementById("chart").children.map(row => row.children[0].children[0].textContent))
     .toEqual(["Now · 14:09", "14:24", "14:39"]);
@@ -364,4 +372,33 @@ test("invalid times and incomplete distributions cannot produce a rolling bar", 
     expect(getElementById("result").hidden).toBe(true);
     expect(getElementById("notice").textContent).toContain("incomplete");
   }
+});
+
+test("a forecast that crossed station expiry in transit cannot supply Now", async () => {
+  const boundary = issueTime + 15 * minute;
+  const {getElementById} = await homeForecast(() => boundary + 500, forecastData("delayed", boundary - 500));
+  expect(getElementById("result").hidden).toBe(true);
+  expect(getElementById("notice").textContent).toMatch(/expired|checking/i);
+});
+
+test("resuming a hidden phone page advances the estimate and hides expired rows", async () => {
+  let now = issueTime + 4 * minute + 50000;
+  const {getElementById, setHidden, positions, refresh} = openPage({
+    now: () => now, response: Response.json(forecastData())
+  });
+  positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
+  await Bun.sleep(0);
+  setHidden(true);
+  now += 20000;
+  refresh();
+  setHidden(false);
+  expect(getElementById("chart").children[0].children[0].children[0].textContent).toBe("Now · 13:55");
+  expect(positions).toHaveLength(1);
+  setHidden(true);
+  now += 30 * minute;
+  refresh();
+  expect(positions).toHaveLength(1);
+  setHidden(false);
+  expect(getElementById("result").hidden).toBe(true);
+  expect(positions).toHaveLength(2);
 });

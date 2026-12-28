@@ -88,6 +88,14 @@ class SpatialModels(unittest.TestCase):
         )
         np.testing.assert_allclose(w * 9, np.repeat([1, 2, 4], [9, 8, 9]))
 
+    def test_spatial_fit_rejects_missing_or_different_targets(self) -> None:
+        for tag in ({}, {"target_id": "trailing"}):
+            with (
+                self.subTest(tag=tag),
+                self.assertRaisesRegex(ValueError, "complete centered"),
+            ):
+                s.fit({}, None, None, {**sample(), **tag}, None)
+
     def test_reject_split_violation(self):
         data = sample()
         data["issue"][3] = (s.t.replay.midnight(1) - 60) * 60

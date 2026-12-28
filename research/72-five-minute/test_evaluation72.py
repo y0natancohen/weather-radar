@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from io import BytesIO
 
 import numpy as np
 from issued72 import DAY, verified
@@ -16,6 +17,7 @@ from models72 import (
     mix,
 )
 from pydantic import ValidationError
+from rain_target import TARGET
 
 
 def example():
@@ -37,6 +39,19 @@ def example():
 
 
 class TestEvaluation(unittest.TestCase):
+    def test_saved_panels_require_the_centered_target(self) -> None:
+        data = example().model_dump(exclude_none=True)
+        for tag in ({}, {"target_id": "trailing"}):
+            with self.subTest(tag=tag), BytesIO() as stream:
+                np.savez(stream, **data, **tag)
+                stream.seek(0)
+                with self.assertRaisesRegex(ValueError, "complete centered"):
+                    Panel.load(stream)
+        with BytesIO() as stream:
+            np.savez(stream, **data, target_id=TARGET)
+            stream.seek(0)
+            np.testing.assert_array_equal(Panel.load(stream).label, data["label"])
+
     def test_actual_offsets(self):
         p = interpolation(np.array([[0.35, 0.93, 0.63, 0.32]]))
         np.testing.assert_allclose(

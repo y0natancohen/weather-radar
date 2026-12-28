@@ -208,6 +208,7 @@ def fit_predict(features, regional):
 
 
 def fit(panel, trajectories, patches, regional, output):
+    t.require_target(regional)
     issue = regional["issue"]
     if (np.diff(issue) <= 0).any():
         raise ValueError("Duplicate or unsorted issue stamps")

@@ -15,7 +15,7 @@ from sklearn.linear_model import LogisticRegression
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "coast-benchmark"), str(HERE.parent)]
 from decisions import best_threshold
-from rain_target import TARGET
+from rain_target import require_target
 
 ANCHOR = np.array([0, 15, 30, 60])
 LEAD = np.setdiff1d(np.arange(0, 61, 5), ANCHOR)
@@ -81,8 +81,7 @@ class Panel(BaseModel):
     @classmethod
     def load(cls, path):
         with np.load(path) as d:
-            if "target_id" in d and str(d["target_id"]) != TARGET:
-                raise ValueError("Wrong target")
+            require_target(d)
             return cls(**{k: d[k] for k in cls.model_fields if k in d})
 
 

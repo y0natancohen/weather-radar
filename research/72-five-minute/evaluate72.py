@@ -14,8 +14,9 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from issued72 import issued
 from metrics72 import rolling, score
-from models72 import HERE, LEAD, TARGET, Panel, cutoff, strategies
+from models72 import HERE, LEAD, Panel, cutoff, strategies
 from prefect import flow, task
+from rain_target import TARGET
 
 
 def digest(path):

@@ -167,6 +167,6 @@ Check each release in a signed-out browser and a paired browser. Compare a newly
 
 ### Spatial forecast release
 
-Use the [matched Coast evidence](../research/coast-transfer/DECISION.md) and [hour decision](../research/70-dual-hour/README.md). Check the table with `uv run --locked python research/70-dual-hour/decision70.py | cmp - serving/thresholds.json`. Keep the Coast client, spatial module, Phase 57 and 58 fit files, Phase 51 inputs, regional Phase 59, 64 and 69 fits and all readers in the same immutable release. Keep the source collector, five-minute cutoff, lock and retry schedules unchanged.
+Use the [matched Coast evidence](../research/coast-transfer/DECISION.md) and [hour decision](../research/70-dual-hour/README.md). Check the frozen anchor thresholds with `uv run --locked python research/70-dual-hour/decision70.py | cmp - research/unified/thresholds-v6.json`. Check the full policy with `uv run --locked python research/74-timeline/decision74.py | cmp - serving/thresholds.json`. Keep the Coast client, spatial module, Phase 57 and 58 fit files, Phase 51 inputs, regional Phase 59, 64, 69 and 70 fits, the [Phase 74 motion fit](timeline_motion.json) and all readers in the same immutable release. Keep the source collector, five-minute cutoff, lock and retry schedules unchanged.
 
 Follow the [single champion rollout and rollback procedure](UNIFIED.md#delivery-and-acceptance). Readers reject snapshots from a different release. Keep the source cache and historical forecasts intact.

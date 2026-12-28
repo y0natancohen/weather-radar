@@ -17,7 +17,7 @@ sys.path.insert(0, str(PREV))
 import coast72 as c
 
 from research.rain_target import require_target
-from serving import motion
+from serving import timeline_motion as motion
 
 
 def scans(v2, recent, latest, panel):

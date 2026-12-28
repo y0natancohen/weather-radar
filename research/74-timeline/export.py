@@ -14,7 +14,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "research/73-motion")]
 import rain73
 
 from research.rain_target import TARGET, require_target
-from serving import motion
+from serving import timeline_motion as motion
 
 
 def export(bank, patches, destination):

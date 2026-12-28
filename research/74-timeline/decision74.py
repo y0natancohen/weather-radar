@@ -75,7 +75,7 @@ def evaluate(bank, replay):
         return {
             "target_id": TARGET,
             "model": "tel_aviv_unified_v7",
-            "fit": digest(SERVING / "motion.json"),
+            "fit": digest(SERVING / "timeline_motion.json"),
             "leads": LEADS,
             "grid": compare(grid, archive["spatial_flow"]),
             "coast": compare(coast, matched["motion"]),
@@ -86,7 +86,7 @@ def release(report):
     require_target(report)
     config = json.loads((SERVING / "champion.json").read_bytes())
     if (
-        report["fit"] != digest(SERVING / "motion.json")
+        report["fit"] != digest(SERVING / "timeline_motion.json")
         or report["leads"] != LEADS
         or report["model"] != config["model"]
         or config["model"] != "tel_aviv_unified_v7"

@@ -22,7 +22,8 @@ from nowcast import features
 
 from research.models import GRID
 from research.rain_target import require_target
-from serving import motion, transitions
+from serving import timeline_motion as motion
+from serving import transitions
 
 NEIGHBORHOOD = motion_kernel(np.zeros((1, 3, 2)))[0]
 

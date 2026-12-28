@@ -11,7 +11,7 @@ if sys.version_info < (3, 12):  # noqa: UP036 - discovery also runs on the Pytho
 import grid
 import numpy as np
 
-from serving import motion
+from serving import timeline_motion as motion
 
 
 class MotionTest(unittest.TestCase):

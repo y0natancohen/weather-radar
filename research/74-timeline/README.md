@@ -41,7 +41,7 @@ D=.radar-week/74
 R=research/74-timeline
 mkdir -p "$D"
 uv run --locked python "$R/export.py" "$BANK" "$PATCH63" "$D/motion.json"
-cmp "$D/motion.json" serving/motion.json
+cmp "$D/motion.json" serving/timeline_motion.json
 uv run --locked python "$R/replay.py" "$BANK" "$V2" "$RECENT" "$LATEST" "$D/replay.npz"
 uv run --locked --with scikit-learn==1.9.1 --with pydantic==2.13.5 --with pyarrow==25.0.1 python "$R/decision74.py" --evaluate "$BANK" "$D/replay.npz" > "$D/decision.json"
 cmp "$D/decision.json" "$R/decision.json"

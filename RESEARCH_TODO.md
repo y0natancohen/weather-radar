@@ -2,6 +2,8 @@
 
 ## Rolling forecasts between published times
 
+[Five-minute rain evaluation](research/72-five-minute/README.md) · [Motion evaluation](research/73-motion/README.md) · [Rebuild both reports](research/73-motion/REPRODUCE.md)
+
 The browser uses linear interpolation of the four v6 distributions. Keep those forecasts and their rain decisions unchanged. Compare future methods with both linear interpolation and a 50/50 blend of linear rain probability and the shared motion model at each intermediate time.
 
 - [ ] Replay actual page delays at one-minute resolution, including the 15-minute delay case. Measure the displayed Now row, all visible 15-minute steps, and coverage before expiry. Use complete centered gauge windows and report confirmed arrivals separately.

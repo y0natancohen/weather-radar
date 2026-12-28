@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rain between forecast times · Motion study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:#133339;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:24px 22px 60px}header{background:#10353a;color:#f8fcf4;border-radius:20px;padding:clamp(20px,4vw,48px)}
+h1{font-size:clamp(35px,5.3vw,65px);line-height:1.04;letter-spacing:-.052em;margin:14px 0 22px}p{max-width:82ch;margin:9px 0}header p{color:#d6e9e4;font-size:18px}
+small,.note{font-size:14px;color:#4a6467}.eyebrow{font-weight:700;letter-spacing:.15em;color:#8ae3c6;font-size:12px;text-transform:uppercase}
+section{background:white;border-radius:16px;padding:clamp(15px,3vw,30px);margin-top:18px;border:1px solid #dae4df;min-width:0}
+h2{font-size:26px;letter-spacing:-.035em;line-height:1.24;margin:0 0 8px}h3{font-size:18px;margin:22px 0 4px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;align-items:end}
+label{display:grid;gap:4px;font-size:13px;font-weight:650;max-width:100%}select,button{font:inherit;color:inherit;border-radius:6px;cursor:pointer}
+select{background:#f6f8f6;padding:9px;border:1px solid #a4bbb7;min-width:0;font-size:15px;max-width:100%}
+button{background:#fbfdfc;border:1px solid #86ada6;padding:8px 12px;font-size:14px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0}
+.tile{padding:13px;background:#f3f7f4;border-radius:9px}.tile:nth-child(3){background:#dcf4ed}.tile strong{display:block;font-size:clamp(19px,3vw,28px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;margin:14px 0 8px}table{width:100%;border-collapse:separate;border-spacing:2px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:6px 9px}th{color:#465f63;font-size:13px;background:#f3f6f3;font-weight:600}td{border-bottom:1px solid #e6ece9}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#f3f6f3}td:has(button){padding:0;border:none}
+td button{width:100%;border:2px solid transparent;text-align:right;border-radius:4px;padding:7px 9px;font-weight:500}
+td button:hover,td button[aria-pressed=true]{border-color:#153e49;font-weight:bold}#chart{height:345px}.good{color:#006952}.bad{color:#9c4d2e}
+#chosen{color:#096d58;font-weight:700}#focus{scroll-margin:14px}.positive{background:#e4f6ef}.negative{background:#faeadd}
+@media(max-width:670px){main{padding:10px}.tiles{grid-template-columns:repeat(2,1fr)}.controls{gap:8px}th,td{padding:6px}#chart{height:290px}header p{font-size:16px}h2{font-size:22px}.tile{padding:10px}section{margin-top:12px}}
+</style>
+<script>@@PLOTLY@@</script></head>
+<body><main>
+<header><div class="eyebrow">Rain radar &nbsp; / &nbsp; Research 73 &nbsp; / &nbsp; 28 Dec 2026</div>
+<h1>Rain between forecast times</h1>
+<p id="finding"></p><p>We held the four published forecasts fixed and tested nine additional times. Every candidate eligible for selection used Combined, the registered radar tracker.</p></header>
+<section id="focus"><h2>How accurate was the rain forecast?</h2>
+<p id="chosen"></p><p id="support" class="note"></p>
+<div class="controls"><label>Replay<select id="sample"><option value="regional">Regional · all issues</option><option value="receipt">Regional · confirmed arrivals</option><option value="historical">Regional · historical</option><option value="interior">Regional · within radar grid</option><option value="coast">Coast · receipt overlap</option><option value="frozen">Coast · frozen overlap</option></select></label>
+<label>Compare with the references<select id="pick"></select></label><button id="reset">Show development choice</button></div>
+<div class="tiles" id="stats"></div><div id="chart"></div>
+<p class="note">Lower Brier scores mean smaller squared errors in rain probability. The mean weights each of the nine new times equally. Gaps at +15 and +30 separate the intervals between published forecasts.</p>
+<div class="scroll" id="detail"></div>
+<p class="note">Δ is the selected row’s Brier minus the previous 50/50 blend. Negative values favor the selected row. Intervals use 5,000 paired draws of storms and quiet days. Lead intervals adjust for nine comparisons. The mean uses a 95% interval. Precision and recall use thresholds set on earlier data.</p>
+</section>
+<section><h2>Compare all motion and probability combinations</h2>
+<p>Select a cell to see its nine forecasts above. Green indicates lower error than the previous blend. The star marks the choice made on earlier storms.</p>
+<div class="controls"><label>Target<select id="lead"></select></label><label>Cell values<select id="measure"><option value="brier">Brier · lower is better</option><option value="gain_pct">Gain over previous blend (%)</option><option value="unweighted">Unweighted Brier</option><option value="rps">Five-class ranked probability score</option><option value="log_loss">Log loss</option><option value="onset">Rain starts · Brier</option><option value="clearing">Rain stops · Brier</option><option value="continuing">Rain continues · Brier</option><option value="dry">Stays dry · Brier</option><option value="f1">F1 · higher is better</option></select></label></div>
+<div id="refs" class="note"></div><div class="scroll" id="grid"></div>
+<p><b>C</b> is Combined. <b>Flow</b> adds both rank and mask projections. <b>Warp</b> moves the two predicted anchor maps toward the target before mixing them. <b>Frozen</b> reuses the dual-flow network. <b>Dense</b> trains it on all 13 times. The matched control uses the previous inputs on the shorter training period.</p>
+<p><b>Direct</b> uses the shared rain network. <b>50/50</b> averages it with interpolation. <b>Weight</b> learns one fixed ratio. <b>Offset</b> uses motion to correct the interpolated log odds. <b>Joint</b> adds the network’s disagreement to that correction. <b>Gate</b> adapts the ratio for each forecast.</p>
+<h3>What changed when we added one input?</h3>
+<p class="note">Matched comparisons hold the other inputs and probability rule fixed. Counts describe related model variants and do not represent independent experiments.</p>
+<div class="scroll" id="effects"></div></section>
+<section><h2>Did the training period matter?</h2>
+<p>We excluded 956 early issues from every new model to keep the gauge training period separate from dual-flow training. After seeing the main scores, we restored those issues for all nine input sets without an added dual network. This second run is exploratory. The matched control reproduced every previous network probability exactly.</p>
+<p id="sensitivity"></p><div class="scroll" id="history"></div><p class="note">The table sorts by earlier development error. It shows mean scores across all nine times. Positive gains favor the new model over the previous 50/50 blend.</p></section>
+<section><h2>Where did the radar echoes go?</h2>
+<p>6,909 verified maps across the nine times, from three December storms and quiet periods. A higher 9×9 fractions skill score (FSS) means better local agreement. A central area ratio of 1 means the predicted and observed echo areas match.</p>
+<div class="scroll" id="echo"></div>
+<p class="note">The extra 0.50 dual-flow rows test sensitivity to the echo cutoff. Neither cutoff is a rain alert threshold. This radar check cannot promote a new tracker.</p></section>
+<section><h2>What the replay can tell us</h2>
+<p>We fitted the rain networks on 4,504 earlier issues and used 2,721 development issues to choose among 96 champion-inclusive candidates. All 105 forecasts, including nine controls, were scored against the same available gauge readings. The selected rule had to beat the previous blend by at least 2%, improve on confirmed arrivals, and retain its advantage under storm deletion and the grouped interval.</p>
+<p>The later storms appeared in previous research. This is a retrospective comparison at a gauge. The subsets overlap. A target requires all five observations from two minutes before through two minutes after its timestamp. One-minute forecasts, full-map costs and new storms remain untested.</p>
+</section></main><script>
+const D=@@DATA@@;
+const $=id=>document.getElementById(id),num=(x,k=5)=>x==null?'—':x.toFixed(k),sign=(x,k=5)=>x==null?'—':(x>0?'+':'')+num(x,k);
+const rules={direct:'Direct',half:'50/50',weight:'Weight',offset:'Offset',joint:'Joint',gate:'Gate'};
+const arms={champ:'C',champ_flow:'C + flow',champ_warped:'C + warp',champ_flow_warped:'C + flow + warp',champ_frozen:'C + frozen',champ_flow_frozen:'C + flow + frozen',champ_warped_frozen:'C + warp + frozen',champ_flow_warped_frozen:'C + flow + warp + frozen',champ_dense:'C + dense',champ_flow_dense:'C + flow + dense',champ_warped_dense:'C + warp + dense',champ_flow_warped_dense:'C + flow + warp + dense',stationary:'C + static blend',rankwarp:'C + rank warp',rank:'C + rank',mask:'C + mask',matched72:'Matched control'};
+const base={linear:'Linear',half72:'Previous 50/50',network72:'Previous network'};
+const desc=m=>base[m]||arms[m.split('.')[0]]+' · '+rules[m.split('.')[1]];
+const leads=['5','10','20','25','35','40','45','50','55'], label=l=>l==='mean'?'Mean':'+'+l;
+const table=(h,rows)=>'<table><thead><tr>'+h.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const ref=D.scores.regional.mean[D.chosen];
+$('finding').textContent='The development choice scored '+num(ref.brier,6)+' on the regional replay, '+num(Math.abs(ref.gain_pct),2)+'% '+(ref.gain_pct>0?'better':'worse')+' than the previous 50/50 blend. '+(ref.high>=0 && ref.low<=0?'The uncertainty interval includes a tie.':'');
+$('chosen').textContent='Development choice • '+desc(D.chosen);
+for (const m of Object.keys(D.dev)) $('pick').add(new Option(desc(m),m));
+$('pick').value=D.chosen;
+for (const l of ['mean',...leads]) $('lead').add(new Option(label(l),l));
+function update(){
+ const c=$('sample').value,m=$('pick').value,all=D.scores[c],u=D.coverage[c],r=all.mean[m];
+ $('support').textContent=u.issues.toLocaleString('en-US')+' issues • '+u.n.reduce((a,b)=>a+b).toLocaleString('en-US')+' gauge pairs • '+u.wet_groups+' wet groups • '+u.distinct_wet_targets+' distinct wet targets';
+ $('stats').innerHTML=[['Linear',num(all.mean.linear.brier,6)],['Previous 50/50',num(all.mean.half72.brier,6)],['Selected row',num(r.brier,6)],['Gain vs previous',sign(r.gain_pct,2)+'%']].map(([n,v])=>'<div class="tile"><small>'+n+'</small><strong>'+v+'</strong></div>').join('');
+ const lines=[...new Set(['linear','half72',m])].map((k,i)=>({type:'scatter',mode:'lines+markers',name:i===2?'Selected row':desc(k),x:[5,10,15,20,25,30,35,40,45,50,55],y:[5,10,15,20,25,30,35,40,45,50,55].map(l=>all[l]?.[k].brier??null),line:{color:['#8a939b','#bc591c','#007869'][i],width:2.5,dash:i===0?'dot':'solid'},marker:{size:7},hovertemplate:'%{y:.6f}<extra>%{fullData.name}</extra>'}));
+ Plotly.react('chart',lines,{font:{family:'system-ui',color:'#23484c',size:12},margin:{l:52,r:17,t:10,b:40},legend:{orientation:'h',y:1.17,font:{size:11}},xaxis:{tickvals:leads.map(Number),tickprefix:'+',ticksuffix:'′',showgrid:false},yaxis:{gridcolor:'#e3e9e5',tickformat:'.3f'},hovermode:'x unified',dragmode:false},{responsive:true,displayModeBar:false,scrollZoom:false});
+ $('detail').innerHTML=table(['Lead','Pairs','Wet','Linear','Prev. 50/50','Selected','Δ','Interval for Δ','Precision','Recall','F1'],[...leads,'mean'].map((l,i)=>{
+  const a=all[l],b=a[m],avg=l==='mean';
+  return [label(l),avg?'—':u.n[i],avg?'—':u.wet[i],num(a.linear.brier,6),num(a.half72.brier,6),num(b.brier,6),sign(b.vs_half72,6),sign(avg?b.low:b.low_adjusted)+' to '+sign(avg?b.high:b.high_adjusted),...['precision','recall','f1'].map(q=>num(b[q],3))];
+ }));
+ matrix()
+}
+function matrix(){
+ const c=$('sample').value,l=$('lead').value,s=D.scores[c][l],q=$('measure').value;
+ const fmt=x=>q==='gain_pct'?sign(x,2):num(x,6);
+ $('refs').textContent=Object.entries(base).map(([k,v])=>v+' '+fmt(s[k][q])).join('  •  ');
+ const diff=x=>(x-s.half72[q])*(q==='gain_pct'||q==='f1'?1:-1);
+ const scale=Math.max(1e-10,...Object.values(s).map(r=>Math.abs(diff(r[q]))));
+ $('grid').innerHTML=table(['Radar inputs',...Object.values(rules)],Object.entries(arms).map(([a,n])=>[n,...Object.keys(rules).map(r=>{
+  const k=a+'.'+r,x=s[k][q],d=diff(x);
+  const bg=x==null?'#eee':'rgba('+(d>0?'45,174,132':'228,136,80')+','+(Math.abs(d/scale)*.4+.04)+')';
+  return '<button data-id="'+k+'" aria-pressed="'+(k===$('pick').value)+'" style="background:'+bg+'" title="'+desc(k)+'">'+(k===D.chosen?'★ ':'')+fmt(x)+'</button>';
+ })]));
+ const names={pure_flow:'Add both pure flows',warp:'Add mask warp',frozen:'Add frozen dual',dense:'Add dense dual',retrain:'Dense vs frozen dual',combined:'Add C to matched control',moving_vs_stationary:'Mask warp vs static blend',rank_vs_mask_warp:'Rank warp vs mask warp'};
+ $('effects').innerHTML=table(['Change','Brier improved','Mean Δ Brier','Best Δ','Worst Δ'],D.effects.filter(e=>e.cohort===c&&e.lead===l).map(e=>[names[e.effect],e.improved+' / '+e.pairs,...['mean_delta','best','worst'].map(a=>sign(+e[a],6))]));
+}
+$('grid').onclick=e=>{if(e.target.dataset.id){$('pick').value=e.target.dataset.id;update();$('focus').scrollIntoView()}};
+$('pick').onchange=$('sample').onchange=update;
+$('lead').onchange=$('measure').onchange=matrix;
+$('reset').onclick=()=>{$('pick').value=D.chosen;update()};
+const names={combined:'Combined',rank:'Rank flow',mask:'Mask flow',still:'Persistence',stationary:'Static blend',warped:'Mask warp',rank_warped:'Rank warp',frozen:'Frozen dual',dense:'Dense dual',frozen_linear:'Frozen static blend',dense_linear:'Dense static blend'};
+const radar=(a,common)=>Object.entries(a).filter(([k])=>names[k]&&(!common||['frozen','dense'].includes(k))).map(([k,v])=>[names[k],common||!/(frozen|dense)/.test(k)?'0.50':'0.34',...['fss','brier','central_csi','central_area_bias'].map(j=>num(v.means[j],4)),...leads.map(l=>num(v.leads[l].fss,3))]);
+$('echo').innerHTML=table(['Tracker','Cutoff','FSS','Pixel error','Central CSI','Area ratio',...leads.map(l=>'FSS '+label(l))],[...radar(D.echo,false),...radar(D.extra,true)]);
+const H=D.history.selected,F=D.full;
+$('sensitivity').textContent='The earlier data selected '+desc(H)+'. Its regional gain was '+sign(F.regional[H].gain_pct,2)+'%. Its gain on confirmed arrivals was '+sign(F.receipt[H].gain_pct,2)+'%.';
+$('history').innerHTML=table(['Full training period','Development','Regional','Gain (%)','95% interval for Δ','Receipts','Gain (%)'],Object.keys(F.regional).sort((a,b)=>D.history.validation[a]-D.history.validation[b]).map(m=>[desc(m),num(D.history.validation[m],6),num(F.regional[m].brier,6),sign(F.regional[m].gain_pct,2),sign(F.regional[m].low)+' to '+sign(F.regional[m].high),num(F.receipt[m].brier,6),sign(F.receipt[m].gain_pct,2)]));
+update();
+</script></body></html>

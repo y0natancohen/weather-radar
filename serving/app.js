@@ -7,7 +7,8 @@ const forecastEndpoint = ownerPage ? "/api/owner-forecast" : "/api/forecast?vers
 const zone = "Asia/Jerusalem";
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: zone, hour: "2-digit", minute: "2-digit"});
 const date = new Intl.DateTimeFormat("en-GB", {timeZone: zone, day: "numeric", month: "short"});
-const leads = [0, 15, 30, 60];
+const anchors = [0, 15, 30, 60];
+const intermediateLeads = [5, 10, 20, 25, 35, 40, 45, 50, 55];
 const minute = 60000;
 let displayed = null;
 let minuteTimer;
@@ -88,18 +89,24 @@ function clearRainTheme() {
 
 function forecastRows(grid, now) {
   const issue = Date.parse(grid.issued_at);
-  const rows = grid.forecasts;
-  if (!Number.isFinite(issue) || !Array.isArray(rows) || rows.length !== leads.length ||
-      rows.some((row, i) => row?.lead_minutes !== leads[i] ||
+  const valid = (rows, leads) => Array.isArray(rows) && rows.length === leads.length &&
+    !rows.some((row, i) => row?.lead_minutes !== leads[i] ||
         Date.parse(row.target_at) !== issue + leads[i] * minute ||
         !Array.isArray(row.probabilities) || row.probabilities.length !== colors.length ||
         row.probabilities.some(p => !Number.isFinite(p) || p < 0 || p > 1) ||
-        Math.abs(row.probabilities.reduce((sum, p) => sum + p, 0) - 1) > 1e-6)) {
+        Math.abs(row.probabilities.reduce((sum, p) => sum + p, 0) - 1) > 1e-6);
+  const hasMotion = grid.intermediate !== undefined || grid.model === "tel_aviv_unified_v7";
+  if (!Number.isFinite(issue) || !valid(grid.forecasts, anchors) ||
+      (hasMotion && !valid(grid.intermediate, intermediateLeads))) {
     throw new Error("The forecast response was incomplete. Try again.");
   }
   if (now < issue) {
     throw new Error("The forecast does not cover the current time. Check your device clock or try again.");
   }
+  const rows = hasMotion
+    ? grid.forecasts.concat(grid.intermediate).sort((a, b) => a.lead_minutes - b.lead_minutes)
+    : grid.forecasts;
+  const leads = rows.map(row => row.lead_minutes);
   const visible = [];
   for (let target = now; target <= issue + 60 * minute; target += 15 * minute) {
     const lead = (target - issue) / minute;

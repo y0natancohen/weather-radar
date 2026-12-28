@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 from http.client import HTTPConnection
 import os
 import json
@@ -60,6 +61,11 @@ def check_champion(connection: HTTPConnection) -> None:
         response = connection.getresponse()
         public = json.loads(response.read())
         assert response.status == 200 and public["model"] == private["model"]
+        assert len(private["grid"]["intermediate"]) == 9
+        for a, b in zip(public["grid"]["intermediate"], private["grid"]["intermediate"], strict=True):
+            assert datetime.fromisoformat(a["target_at"]) == datetime.fromisoformat(b["target_at"])
+            for key in ("lead_minutes", "rain_threshold", "rain_signal", "probabilities"):
+                assert a[key] == b[key], ("intermediate", key)
         for product in ("grid", "coast"):
             assert public[product]["status"] == "fresh"
             for a, b in zip(public[product]["forecasts"], private[product]["forecasts"], strict=True):

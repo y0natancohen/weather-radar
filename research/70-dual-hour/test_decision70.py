@@ -30,7 +30,7 @@ class HourDecisionTest(unittest.TestCase):
         ]
         baseline["grid"]["thresholds"]["60"] = self.result["grid"]["release_threshold"]
         self.assertEqual(policy, baseline)
-        self.assertEqual(policy, hour.read(hour.ROOT / "serving/thresholds.json"))
+        self.assertEqual(policy, hour.read(hour.HERE.parent / "unified/thresholds-v6.json"))
 
     def test_inclusive_cutoff_on_point_and_grid(self):
         cutoff = self.result["grid"]["release_threshold"]
@@ -48,7 +48,7 @@ class HourDecisionTest(unittest.TestCase):
             ("grid", "wrong"),
         ):
             with (
-                patch.dict(hour.predictor.CONFIG, {key: value}),
+                patch.dict(hour.FROZEN_CONFIG, {key: value}),
                 self.assertRaisesRegex(ValueError, "serving configuration"),
             ):
                 hour.release()

@@ -48,7 +48,7 @@ class HistoryTests(unittest.TestCase):
             self.assertEqual(growth.call_args.args[1], (5, 8, 11, 17))
             self.assertCountEqual(
                 [tuple(c.args[1]) for c in trajectory.call_args_list],
-                [(8, 11, 17)] * 3 + [(8, 17)],
+                [(8, 11, 17)] * 4 + [(6, 7, 9, 10, 12, 13, 14, 15, 16)] * 2,
             )
         self.assertEqual(len(p), 4)
         self.assertTrue(all(0 <= v <= 1 for v in p))

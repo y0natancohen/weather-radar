@@ -21,7 +21,9 @@ type Bounds = {
   west: number; east: number; north: number; south: number; image_size: number;
   x0: number; y0: number; width: number; height: number;
 };
+const intermediateLeads = [5, 10, 20, 25, 35, 40, 45, 50, 55];
 type Grid = {
+  intermediate: Record<string, number[][]>;
   model: string; coast_cell: [number, number] | null;
   issue_time: number; scan_time: number; grid: Bounds;
   leads: {minutes: number; wet_shares: number[] | number[][][]; wet_probability: number[][]}[];
@@ -35,7 +37,7 @@ type FetchBinding = {fetch(request: Request): Promise<Response>};
 type Env = OwnerEnv & {FORECASTS: Store; PUBLISH_KEY?: string; ASSETS: FetchBinding; WEATHER_BRIDGE_KEY?: string};
 
 // The previous KV value must remain intact for coordinated rollback.
-const forecastKey = "champion-v6";
+const forecastKey = "champion-v7";
 const cityCentre = {latitude: 32.08, longitude: 34.78};
 const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
 const json = (body: unknown, status = 200) =>
@@ -79,7 +81,7 @@ function shares(values: unknown) {
 }
 
 function validSnapshot(data: unknown, now: number): data is Grid {
-  if (!fields(data, ["model", "issue_time", "scan_time", "grid", "coast_cell", "leads"]) ||
+  if (!fields(data, ["model", "issue_time", "scan_time", "grid", "coast_cell", "leads", "intermediate"]) ||
       data.model !== champion.model || !validBounds(data.grid)) return false;
   const {grid, coast_cell: cell, issue_time: issue, leads} = data;
   if (typeof issue !== "number" || !Number.isSafeInteger(issue) || issue <= 0 || issue % 300 ||
@@ -91,6 +93,8 @@ function validSnapshot(data: unknown, now: number): data is Grid {
     Array.isArray(v) && v.length === grid.height &&
     v.every(line => Array.isArray(line) && line.length === grid.width && line.every(valid));
   const horizons = [0, 15, 30, 60];
+  if (!fields(data.intermediate, intermediateLeads.map(String)) ||
+      !Object.values(data.intermediate).every(rows => matrix(rows, probability))) return false;
   return Array.isArray(leads) && leads.length === horizons.length && leads.every((row, i) =>
     fields(row, ["minutes", "wet_probability", "wet_shares"]) && row.minutes === horizons[i] &&
     matrix(row.wet_probability, probability) && (shares(row.wet_shares) || matrix(row.wet_shares, shares)));
@@ -105,6 +109,27 @@ function unavailable(reason: string, issue?: number) {
   return {status: "unavailable", reason, issued_at: issue ? iso(issue) : null, forecasts: []};
 }
 
+function intensity(row: Grid["leads"][number], x: number, y: number) {
+  const shares = row.wet_shares;
+  return Array.isArray(shares[0]) ? (shares as number[][][])[y][x] : shares as number[];
+}
+
+function intermediate(data: Grid, x: number, y: number, product: "coast" | "grid") {
+  return intermediateLeads.map(h => {
+    const index = data.leads.findIndex(row => row.minutes > h);
+    const a = data.leads[index - 1], b = data.leads[index];
+    const weight = (h - a.minutes) / (b.minutes - a.minutes);
+    let left = (1 - weight) * a.wet_probability[y][x], right = weight * b.wet_probability[y][x];
+    // Two dry anchors still carry conditional shares for motion-only rain.
+    if (left + right === 0) [left, right] = [1 - weight, weight];
+    const wet = data.intermediate[h][y][x];
+    const last = intensity(b, x, y);
+    const masses = intensity(a, x, y).map((p, i) => wet * ((left * p + right * last[i]) / (left + right)));
+    return {...decision(product, h, wet), lead_minutes: h, target_at: iso(data.issue_time + h * 60),
+      probabilities: [1 - wet, ...masses]};
+  });
+}
+
 function gridResult(data: Grid, location: Point, now: number) {
   const b = data.grid;
   const mercator = (lat: number) => Math.asinh(Math.tan(lat * Math.PI / 180));
@@ -115,10 +140,10 @@ function gridResult(data: Grid, location: Point, now: number) {
   const fused = data.coast_cell?.[0] === x && data.coast_cell[1] === y;
   const state = status(data.issue_time, now, fused ? 900 : 1800);
   if (state === "unavailable") return unavailable("expired", data.issue_time);
-  return {status: state, model: data.model, issued_at: iso(data.issue_time), scan_at: iso(data.scan_time), forecasts: data.leads.map(row => {
+  return {status: state, model: data.model, issued_at: iso(data.issue_time), scan_at: iso(data.scan_time),
+    intermediate: intermediate(data, x, y, fused ? "coast" : "grid"), forecasts: data.leads.map(row => {
     const wet = row.wet_probability[y][x];
-    const shares = row.wet_shares;
-    const mix = Array.isArray(shares[0]) ? (shares as number[][][])[y][x] : shares as number[];
+    const mix = intensity(row, x, y);
     const product = fused && row.minutes > 0 ? "coast" : "grid";
     return {...decision(product, row.minutes, wet), lead_minutes: row.minutes, target_at: iso(data.issue_time + row.minutes * 60),
       probabilities: [1 - wet, ...mix.map(share => share * wet)]};

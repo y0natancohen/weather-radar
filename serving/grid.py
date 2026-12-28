@@ -25,7 +25,7 @@ from geometry import OVERLAY
 from source_store import SourceStore
 
 
-MODEL = "regional_transitions_v2"
+MODEL = "regional_transitions_v3"
 LIVE_HORIZONS = (0,) + HORIZONS
 
 
@@ -55,7 +55,7 @@ def build_grid(slot, frames):
         rank = persistence = np.zeros(shape)
     if growth.shape != (len(steps), *shape) or not np.isfinite(growth).all():
         raise ValueError("Invalid radar projection")
-    future, base = regional.predict_with_base(frames, fields)
+    future, base, motion = regional.predict_grid(frames, fields)
     # The approved matched blend depends on the original Phase 64 radar expert.
     px, py = live.pixel(*live.COAST)
     station30 = float(base[30][0][py - live.CENTER[1] + 31, px - live.CENTER[0] + 31])
@@ -78,7 +78,7 @@ def build_grid(slot, frames):
     return dict(version=1, model=MODEL, station_radar_30=station30, issue_time=issue, scan_time=issue-600, generated_at=int(time.time()),
                 grid=dict(width=size, height=size, x0=live.CENTER[0]-live.HALF_SCORE+2,
                           y0=live.CENTER[1]-live.HALF_SCORE+2, **OVERLAY),
-                leads=leads)
+                leads=leads, motion=motion)
 
 
 def write_snapshot(path, snapshot):
@@ -170,7 +170,7 @@ def refresh(path, source_cache=None):
                 raise TimeoutError("The +15 minute target has already passed")
             if store is not None:
                 snapshot["inputs"] = {"as_of": issue, "radar": manifest,
-                                      "feature_version": "regional-grid-v6"}
+                                      "feature_version": "regional-grid-v7"}
                 snapshot = store.save_issue("grid", issue, snapshot)
                 check_revision(snapshot)
             write_snapshot(path, snapshot)

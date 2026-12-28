@@ -16,8 +16,9 @@ function snapshot(time = issue) {
   const shares = matrix([0, 0, 0.25, 0.75]);
   shares[4][0] = [1, 0, 0, 0];
   return {
-    model: "tel_aviv_unified_v6", issue_time: time, scan_time: time - 600,
+    model: "tel_aviv_unified_v7", issue_time: time, scan_time: time - 600,
     grid: bounds, coast_cell: [0, 4],
+    intermediate: Object.fromEntries([5, 10, 20, 25, 35, 40, 45, 50, 55].map(h => [h, matrix(0.5)])),
     leads: [0, 15, 30, 60].map(minutes => {
       const wet = matrix(0.2);
       wet[4][0] = minutes === 0 ? 0.75 : 0.5;
@@ -27,7 +28,7 @@ function snapshot(time = issue) {
 }
 
 function setup(initial: unknown = snapshot()) {
-  const data = new Map<string, unknown>([["champion-v6", initial]]);
+  const data = new Map<string, unknown>([["champion-v7", initial]]);
   const reads: string[] = [];
   const writes: string[] = [];
   const env = {PUBLISH_KEY: "test-only", ASSETS: {fetch: async () => new Response(null)}, FORECASTS: {
@@ -53,8 +54,8 @@ function setup(initial: unknown = snapshot()) {
 test("a single snapshot supplies both phone intensity and the matching station forecast", async () => {
   const {forecast, reads} = setup();
   const result = await (await forecast(station)).json();
-  expect(reads).toEqual(["champion-v6"]);
-  expect(result.model).toBe("tel_aviv_unified_v6");
+  expect(reads).toEqual(["champion-v7"]);
+  expect(result.model).toBe("tel_aviv_unified_v7");
   expect(result.grid.model).toBe(result.model);
   expect(result.coast.model).toBe(result.model);
   expect(result.grid.issued_at).toBe(result.coast.issued_at);
@@ -165,7 +166,7 @@ test("only the publisher can write the configured champion and observations requ
   revised.leads[0].wet_probability[0][0] = 0.7;
   expect((await publish(revised)).status).toBe(409);
   expect((await publish(snapshot(issue - 300))).status).toBe(409);
-  expect(writes).toEqual(["champion-v6"]);
+  expect(writes).toEqual(["champion-v7"]);
 });
 
 test("invalid snapshots cannot replace or impersonate the active champion", async () => {
@@ -181,6 +182,8 @@ test("invalid snapshots cannot replace or impersonate the active champion", asyn
     {grid: {...bounds, west: 32}}, {grid: {...bounds, image_size: 941}},
     {grid: {...bounds, width: 5}}, {grid: {...bounds, north: bounds.south}},
     {issue_time: issue + 1, scan_time: issue - 599}, {scan_time: issue}, snapshot(issue + 600),
+    {intermediate: undefined}, {intermediate: {}}, {intermediate: {...good.intermediate, "5": [[0.4]]}},
+    {intermediate: {...good.intermediate, "55": matrix(-1)}}, {intermediate: {...good.intermediate, debug: matrix(1)}},
     {leads: good.leads.slice(1)}, {leads: [...good.leads].reverse()},
     ...[{wet_probability: [[0.1]]}, {wet_probability: matrix(1.1)}, {wet_shares: matrix([1,0,1,0])},
       {wet_shares: [0,0,0,-1]}, {private: "private"}].map(row => ({leads: [{...first, ...row}, ...good.leads.slice(1)]}))
@@ -237,4 +240,35 @@ test("regional and matched Coast expiry use the original issue until a newer pub
   } finally {
     Date.now = original;
   }
+});
+
+test("the nine intermediate rows use the selected cell, conditional mass and its own decision policy", async () => {
+  const data = snapshot();
+  data.intermediate[5][4][0] = policies.coast.thresholds["5"];
+  data.intermediate[5][0][3] = policies.grid.thresholds["5"];
+  const {forecast} = setup(data);
+  for (const [point, policy] of [[station, policies.coast], [city, policies.grid]] as const) {
+    const {grid} = await (await forecast(point)).json();
+    expect(grid.forecasts).toHaveLength(4);
+    expect(grid.intermediate.map((r: {lead_minutes: number}) => r.lead_minutes)).toEqual([5, 10, 20, 25, 35, 40, 45, 50, 55]);
+    const first = grid.intermediate[0];
+    const wet = policy.thresholds["5"];
+    expect(first.rain_signal).toBe(true);
+    expect(first.rain_threshold).toBe(wet);
+    expect(first.target_at).toBe(new Date((issue + 300) * 1000).toISOString());
+    expect(first.probabilities[0]).toBe(1 - wet);
+    const expected = point === station ? [13/16, 1/16, 1/16, 1/16] : [1/12, 1/12, 1/4, 7/12];
+    expected.forEach((share, i) => expect(first.probabilities[i + 1]).toBeCloseTo(wet * share, 12));
+  }
+});
+
+test("motion rain between dry anchors retains the conditional intensity mix", async () => {
+  const data = snapshot();
+  data.leads[0].wet_probability[4][0] = 0;
+  data.leads[1].wet_probability[4][0] = 0;
+  const result = await (await setup(data).forecast(station)).json();
+  const p = result.grid.intermediate[0].probabilities;
+  expect(p[0]).toBe(.5);
+  expect(p[1]).toBeCloseTo(.375, 12);
+  expect(p[4]).toBeCloseTo(1/24, 12);
 });

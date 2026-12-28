@@ -82,7 +82,30 @@ def utc(seconds):
     return datetime.fromtimestamp(seconds, timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def forecast(snapshot, location, place, now):
+def intensity(row, x, y):
+    shares = row["wet_shares"]
+    return shares[y][x] if isinstance(shares[0], list) else shares
+
+
+def intermediate(snapshot, x, y, product):
+    rows = []
+    for a, b in zip(snapshot["leads"], snapshot["leads"][1:]):
+        first, last = intensity(a, x, y), intensity(b, x, y)
+        for h in range(a["minutes"] + 5, b["minutes"], 5):
+            weight = (h - a["minutes"]) / (b["minutes"] - a["minutes"])
+            left = (1 - weight) * a["wet_probability"][y][x]
+            right = weight * b["wet_probability"][y][x]
+            # Two dry anchors still carry conditional shares for motion-only rain.
+            if left + right == 0:
+                left, right = 1 - weight, weight
+            wet = snapshot["intermediate"][str(h)][y][x]
+            masses = [wet * ((left * i + right * j) / (left + right)) for i, j in zip(first, last)]
+            rows.append(dict(lead_minutes=h, target_at=utc(snapshot["issue_time"] + h * 60),
+                             probabilities=[1 - wet] + masses, **decision(product, h, wet)))
+    return rows
+
+
+def forecast(snapshot, location, place, now, *, timeline=False):
     """Render one cell from a validated champion snapshot."""
     issue = snapshot["issue_time"]
     scan = snapshot["scan_time"]
@@ -94,16 +117,17 @@ def forecast(snapshot, location, place, now):
     rows = []
     for row in snapshot["leads"]:
         lead = row["minutes"]
-        shares = row["wet_shares"]
-        if isinstance(shares[0], list):
-            shares = shares[y][x]
+        shares = intensity(row, x, y)
         wet = row["wet_probability"][y][x]
         policy = "coast" if fused and lead else "grid"
         rows.append(dict(lead_minutes=lead, target_at=utc(row["target_time"]),
                          experimental=row["experimental"], probabilities=[1-wet]+[wet*s for s in shares],
                          **decision(policy, lead, wet)))
-    return dict(place=place, status="fresh" if age <= FRESH_SECONDS else "stale",
+    result = dict(place=place, status="fresh" if age <= FRESH_SECONDS else "stale",
                 issued_at=utc(issue), scan_at=utc(scan), classes=CLASSES, forecasts=rows)
+    if timeline:
+        result["intermediate"] = intermediate(snapshot, x, y, "coast" if fused else "grid")
+    return result
 
 
 def coast_forecast(snapshot, now):
@@ -151,7 +175,7 @@ def forecast_v2(snapshot, location, place, now):
     status = "fresh" if now - snapshot["issue_time"] <= FRESH_SECONDS else "delayed"
     published = utc(snapshot["published_at"])
     try:
-        grid = forecast(snapshot, location, place, now)
+        grid = forecast(snapshot, location, place, now, timeline=True)
     except APIError as exc:
         if exc.code not in ("outside_coverage", "expired"):
             raise

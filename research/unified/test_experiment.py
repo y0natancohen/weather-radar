@@ -95,6 +95,7 @@ class Experiments(unittest.TestCase):
                 "version": 1,
                 "model": CONFIG["grid"],
                 "station_radar_30": regional[issue][2],
+                "motion": {str(h): [[.5]] for h in (5,10,20,25,35,40,45,50,55)},
                 "scan_time": issue - 600,
                 "grid": {**OVERLAY, "x0": x, "y0": y, "width": 1, "height": 1},
                 "leads": [

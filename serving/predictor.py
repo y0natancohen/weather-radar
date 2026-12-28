@@ -24,6 +24,7 @@ def read_config(name):
 CONFIG = read_config("champion.json")
 POLICY = read_config("thresholds.json")
 LEADS = [0, 15, 30, 60]
+INTERMEDIATE = [h for h in range(5, 60, 5) if h not in LEADS]
 REGIONAL_WEIGHT_30 = 0.43068643150024627
 REGIONAL_WEIGHT_60 = 0.28895068330204615
 
@@ -132,10 +133,32 @@ def check_grid(data, model):
             raise ValueError("Invalid forecast row")
 
 
+def check_timeline(values, bounds):
+    if (
+        not isinstance(values, dict)
+        or set(values) != set(map(str, INTERMEDIATE))
+        or not all(matrix(rows, bounds, probability) for rows in values.values())
+    ):
+        raise ValueError("Invalid five-minute probabilities")
+
+
+def timeline(leads, motion):
+    result = {}
+    for a, b in zip(leads, leads[1:]):
+        for h in range(a["minutes"] + 5, b["minutes"], 5):
+            weight = (h - a["minutes"]) / (b["minutes"] - a["minutes"])
+            result[str(h)] = [
+                [(blend(left, right, weight) + flow) / 2 for left, right, flow in zip(x, y, z)]
+                for x, y, z in zip(a["wet_probability"], b["wet_probability"], motion[str(h)])
+            ]
+    return result
+
+
 def validate_snapshot(snapshot, config=CONFIG):
     try:
         check_grid(snapshot, config["model"])
-        if "station_radar_30" in snapshot:
+        check_timeline(snapshot["intermediate"], snapshot["grid"])
+        if "station_radar_30" in snapshot or "motion" in snapshot:
             raise ValueError("Private station input in champion")
         cell = snapshot["coast_cell"]
         if cell is not None and (
@@ -194,6 +217,10 @@ class StationGridPredictor(ChampionPredictor):
                 raise ValueError("Coast input published in the future")
             if issue == grid["issue_time"]:
                 self.apply_station(result, coast, station30)
+        # Match the station first so both endpoints come from the final forecast.
+        motion = result.pop("motion", None)
+        check_timeline(motion, grid["grid"])
+        result["intermediate"] = timeline(result["leads"], motion)
         validate_snapshot(result, self.config)
         return result
 
@@ -235,7 +262,7 @@ def load_predictor(config=CONFIG):
         or config["station"] != list(radar_cell(32.058, 34.7588))
     ):
         raise ValueError("Expected one configured champion and the Coast station")
-    for kind, leads in (("grid", LEADS), ("coast", LEADS[1:])):
+    for kind, leads in (("grid", LEADS + INTERMEDIATE), ("coast", LEADS[1:] + INTERMEDIATE)):
         policy = POLICY[kind]
         if (
             policy["model"] != config[kind]
@@ -243,7 +270,7 @@ def load_predictor(config=CONFIG):
             or not all(probability(t) for t in policy["thresholds"].values())
         ):
             raise ValueError("Threshold policy does not match configured expert")
-    if config["predictor"] == "station_grid_v6":
+    if config["predictor"] == "station_grid_v7":
         if POLICY["coast"]["predictor"] != config["predictor"]:
             raise ValueError("Coast thresholds do not match predictor")
         return StationGridPredictor(config)

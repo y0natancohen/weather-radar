@@ -2,7 +2,7 @@ import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
-from predictor import POLICY, station_input
+from predictor import INTERMEDIATE, POLICY, station_input
 
 from calibration import horizon_models
 from geometry import OVERLAY, radar_cell
@@ -16,6 +16,7 @@ def inputs(issue=1800):
     grid = {
         "version": 1,
         "station_radar_30": 0.4,
+        "motion": {str(h): [[0.6, 0.7], [0.8, 0.9]] for h in INTERMEDIATE},
         "issue_time": issue,
         "scan_time": issue - 600,
         "published_at": issue + 10,
@@ -55,6 +56,7 @@ class PredictionTest(unittest.TestCase):
             {"predictor": "station_grid_v3"},
             {"predictor": "station_grid_v4"},
             {"predictor": "station_grid_v5"},
+            {"predictor": "station_grid_v6"},
             {"grid": "different"},
             {"station": [464, 459]},
             {"model": ["a", "b"]},
@@ -185,6 +187,42 @@ class PredictionTest(unittest.TestCase):
             self.assertEqual(row["wet_shares"][1][0], [0, 1, 0, 0])
         without_station = load_predictor().predict(grid, None, 1950)
         self.assertEqual(without_station["leads"], original["leads"])
+
+    def test_half_motion_uses_the_final_station_mass_and_unchanged_neighbors(self):
+        grid, coast = inputs()
+        model = load_predictor()
+        for expert in (None, coast):
+            result = model.predict(grid, expert, 1840)
+            self.assertNotIn("motion", result)
+            self.assertEqual(set(result["intermediate"]), set(map(str, INTERMEDIATE)))
+            for h in INTERMEDIATE:
+                with self.subTest(h=h, fused=expert is not None):
+                    before = max(r["minutes"] for r in result["leads"] if r["minutes"] < h)
+                    after = min(r["minutes"] for r in result["leads"] if r["minutes"] > h)
+                    anchors = {r["minutes"]: r["wet_probability"][1][1] for r in result["leads"]}
+                    expected = ((after-h)*anchors[before]+(h-before)*anchors[after])/(after-before)
+                    actual = result["intermediate"][str(h)]
+                    self.assertAlmostEqual(actual[1][1], (expected + .9) / 2)
+                    self.assertAlmostEqual(actual[0][0], .35)
+            with self.assertRaises(ValueError):
+                validate_snapshot(dict(result, motion=grid["motion"]))
+
+    def test_motion_and_champion_require_all_nine_finite_grids(self):
+        grid, coast = inputs()
+        model = load_predictor()
+        snapshot = model.predict(grid, coast, 1840)
+        anchors = dict(snapshot)
+        del anchors["intermediate"]
+        with self.assertRaisesRegex(ValueError, "Missing five-minute"):
+            validate_snapshot(anchors)
+        for bad in (None, {}, dict(grid["motion"], extra=[[0]]),
+                    {**grid["motion"], "5": [[.5]]},
+                    {**grid["motion"], "55": [[True, 1], [0, .5]]},
+                    {**grid["motion"], "25": [[.7, .1], [0, float("nan")]]}):
+            with self.assertRaises(ValueError):
+                model.predict(dict(grid, motion=bad), coast, 1840)
+            with self.assertRaises(ValueError):
+                validate_snapshot(dict(snapshot, intermediate=bad))
 
     def test_old_grid_cannot_be_rebranded_as_new_champion(self):
         grid, coast = inputs()

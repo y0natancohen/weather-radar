@@ -21,7 +21,7 @@ from predictor import (
     check_station,
     probability,
     unique_keys,
-    validate_snapshot,
+    validate_anchors,
 )
 
 WIDTH = radar.WIDTH
@@ -131,12 +131,12 @@ class LocationPredictor(ChampionPredictor):
             "coast_cell": None,
             "leads": compile_leads(p, issue, joint=joint),
         }
-        validate_snapshot(result, self.policy)
+        validate_anchors(result, self.policy)
         return result
 
     def lookup(self, result, latitude, longitude, now):
         """Read one location using this candidate's cutoffs. Omit signals for stale issues."""
-        validate_snapshot(result, self.policy)
+        validate_anchors(result, self.policy)
         if (
             result["grid"] != BOUNDS
             or result["coast_cell"] is not None

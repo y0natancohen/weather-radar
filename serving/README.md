@@ -1,6 +1,6 @@
 # Phone champion
 
-See the [v6 release record](../research/70-dual-hour/COMPLETION.md) for the v5 rollback target and verification evidence. The [serving contract](UNIFIED.md) defines one predictor, one immutable snapshot and one public key. The [configuration](champion.json) selects the implementation. The phone consumes five probabilities and a calibrated rain decision per lead. Only the station pixel can use the same-issue Coast probability.
+See the [v7 candidate and migration](../research/74-timeline/README.md) and the [v6 release record](../research/70-dual-hour/COMPLETION.md) for the v5 rollback target and verification evidence. The [serving contract](UNIFIED.md) defines one predictor, one immutable snapshot and one public key. The [configuration](champion.json) selects the implementation. The phone consumes five probabilities and a calibrated rain decision per lead. Only the station pixel can use the same-issue Coast probability.
 
 ## Internal loopback experts
 
@@ -47,6 +47,8 @@ On a host with an active cron daemon and no persistent user manager, use the sin
 ## Phone forecast
 
 The private mobile page offers Home and foreground phone location. The Jetson serves a shared regional forecast snapshot. Radar acquisition and motion projection run separately from HTTP requests. The 0m estimate projects the newest scan ten minutes to issue time. It estimates total rainfall across the five gauge minutes centered on issue time. The [Phase 59 model](../research/59-local/README.md) adds observed neighborhood echo strength from the last two scans to the projected coverage, echo strength and persistence used by Phase 57. The spatial Now model averages wet probabilities over a 25×25 neighborhood with a one-pixel Gaussian width and reflection at the grid boundary. It retains the center cell’s conditional intensity shares. The archived calibration comes from Tel Aviv Coast. At the matched gauge cell the station expert supplies +15 occurrence. Mix station and regional class probabilities at [+30](../research/66-coast-transfer/README.md) and [+60](../research/65-coast60/README.md). Other cells keep radar occurrence. The [Phase 64 regional fit](../research/64-regional/README.md) uses a radar refit at +15, combined tracking at +30 and neural coverage at +60. Each cell gets its own conditional intensity shares. Matched Coast forecasts keep the prior shares at +15. The API marks +30 and +60 experimental. The forecast applies at the displayed target time. Locations outside the supported grid receive a coverage error.
+
+The v2 grid keeps the four rows in `forecasts` and adds nine rows in `intermediate` at +5, +10, +20, +25, +35, +40, +45, +50 and +55. Each carries five class probabilities, target time, lead, rain threshold and signal. The v1 response and separate station forecast retain their original horizons.
 
 The browser shows Now at the current device minute, followed by 15-minute steps through the last supported time. It displays Israel time and keeps the original issue time visible. Exact targets use the published probabilities. Between targets, the browser linearly interpolates all five classes from the two surrounding rows of one issue. Only fresh, exact targets can display a published rain signal. The page recalculates on minute changes and when it becomes visible. It asks the server to recheck a cached forecast at the 15-minute boundary because the expiry depends on the requested cell.
 
@@ -165,6 +167,6 @@ Check each release in a signed-out browser and a paired browser. Compare a newly
 
 ### Spatial forecast release
 
-Use the [matched Coast evidence](../research/coast-transfer/DECISION.md) and [hour decision](../research/70-dual-hour/README.md). Check the table with `uv run --locked python research/70-dual-hour/decision70.py | cmp - serving/thresholds.json`. Keep the Coast client, spatial module, Phase 57 and 58 fit files, Phase 51 inputs, regional Phase 59, 64 and 69 fits and all readers in the same immutable release. Keep the source collector, five-minute cutoff, lock and retry schedules unchanged.
+Use the [matched Coast evidence](../research/coast-transfer/DECISION.md) and [hour decision](../research/70-dual-hour/README.md). Check the frozen anchor thresholds with `uv run --locked python research/70-dual-hour/decision70.py | cmp - research/unified/thresholds-v6.json`. Check the full policy with `uv run --locked python research/74-timeline/decision74.py | cmp - serving/thresholds.json`. Keep the Coast client, spatial module, Phase 57 and 58 fit files, Phase 51 inputs, regional Phase 59, 64, 69 and 70 fits, the [Phase 74 motion fit](timeline_motion.json) and all readers in the same immutable release. Keep the source collector, five-minute cutoff, lock and retry schedules unchanged.
 
 Follow the [single champion rollout and rollback procedure](UNIFIED.md#delivery-and-acceptance). Readers reject snapshots from a different release. Keep the source cache and historical forecasts intact.

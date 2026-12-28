@@ -27,9 +27,11 @@ class PublisherTests(unittest.TestCase):
     def test_only_fused_fields_leave_device(self):
         result = project(build(self.root, 1850))
         self.assertEqual(
-            set(result), {"model", "issue_time", "scan_time", "coast_cell", "grid", "leads"}
+            set(result), {"model", "issue_time", "scan_time", "coast_cell", "grid", "leads", "intermediate"}
         )
         self.assertNotIn("sensitive", json.dumps(result))
+        self.assertNotIn("motion", result)
+        self.assertEqual(len(result["intermediate"]), 9)
         self.assertNotIn("station_radar_30", json.loads((self.root / "champion.json").read_text()))
         self.assertEqual(result["leads"][1]["wet_probability"][1][1], 0.9)
         self.assertEqual(result["coast_cell"], [1, 1])

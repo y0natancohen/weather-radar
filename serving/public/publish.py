@@ -23,7 +23,7 @@ GRID_FIELDS = ("west", "east", "north", "south", "image_size", "width", "height"
 
 def project(snapshot):
     validate_snapshot(snapshot)
-    result = {k: snapshot[k] for k in ("model", "issue_time", "scan_time", "coast_cell")}
+    result = {k: snapshot[k] for k in ("model", "issue_time", "scan_time", "coast_cell", "intermediate")}
     result["grid"] = {k: snapshot["grid"][k] for k in GRID_FIELDS}
     result["leads"] = [
         {k: row[k] for k in ("minutes", "wet_probability", "wet_shares")}

@@ -22,6 +22,7 @@ from nowcast import features
 
 from research.models import GRID
 from research.rain_target import require_target
+from serving import timeline_motion as motion
 from serving import transitions
 
 NEIGHBORHOOD = motion_kernel(np.zeros((1, 3, 2)))[0]
@@ -87,34 +88,33 @@ def _projections(frames, *, early):
     combined, strength = tr.forecast(
         frames, flow["lk"], [5, 8, 14] if early else [8], "combined"
     )
-    pure, rank = tr.forecast(frames, flow["rank"], [5, 14] if early else [14])
-    scores, _ = learned.infer(learned.features(frames), model()["dual"])
+    pure, rank = tr.forecast(frames, flow["rank"], [5, 8, 14] if early else [14])
+    images = learned.features(frames)
+    scores, _ = learned.infer(images, model()["dual"])
     middle = tracker_features(combined[int(early)], strength[int(early)], 30)
     late = tracker_features(scores[2], rank[-1], 60, neural=True)
-    short = hour = None
-    if early:
-        short = np.concatenate(
+    if not early:
+        return middle, late
+    tracks = [
+        np.concatenate(
             [
-                tracker_features(pure[0], rank[0], 15),
-                tracker_features(combined[0], strength[0], 15),
-                tracker_features(scores[0], rank[0], 15, neural=True)[..., ::2],
+                tracker_features(pure[i], rank[i], h),
+                middle if h == 30 else tracker_features(combined[i], strength[i], h),
             ],
             axis=-1,
         )
-        hour = np.concatenate(
-            [
-                tracker_features(pure[1], rank[1], 60),
-                tracker_features(combined[2], strength[2], 60),
-                late[..., ::2],
-            ],
-            axis=-1,
-        )
-    return middle, late, short, hour
+        for i, h in enumerate(LEADS)
+    ]
+    short = np.concatenate(
+        [tracks[0], tracker_features(scores[0], rank[0], 15, neural=True)[..., ::2]],
+        axis=-1,
+    )
+    hour = np.concatenate([tracks[2], late[..., ::2]], axis=-1)
+    return middle, late, short, hour, tracks, images, flow
 
 
 def projections(frames):
-    middle, late, _, _ = _projections(frames, early=False)
-    return middle, late
+    return _projections(frames, early=False)
 
 
 def _echoes(frames, fields):
@@ -187,10 +187,10 @@ def predict(frames, fields):
     return _probabilities(design(frames, fields))
 
 
-def transition_design(frames, fields):
+def _design(frames, fields):
     projected, local = _echoes(frames, fields)
-    areas = _motion_areas(fields, projected, [15, 60])
-    combined, dual, short, hour = _projections(frames, early=True)
+    areas = _motion_areas(fields, projected, LEADS)
+    combined, dual, short, hour, tracks, images, flow = _projections(frames, early=True)
     rows = _base_design(projected, local, areas[60], combined, dual)
     # The neural fit consumes raw echo strengths and local ranks, before
     # the square-root transform used by the five-class regional predictor.
@@ -199,12 +199,26 @@ def transition_design(frames, fields):
     early = np.concatenate([lead, now, local, target, areas[15], short], axis=-1)
     last = projected[3, :, 2:-2, 2:-2].transpose(1, 2, 0)
     late = np.concatenate([lead[..., ::-1], now, local, last, areas[60], hour], axis=-1)
-    return rows, early, late
+    return (rows, early, late), (projected, local, areas, tracks, images), flow
+
+
+def transition_design(frames, fields):
+    return _design(frames, fields)[0]
+
+
+def predict_grid(frames, fields):
+    anchors, context, flow = _design(frames, fields)
+    steps = [(h + 10) // 5 for h in motion.LEADS]
+    trajectories = [learned.tr.forecast(frames, flow[k], steps) for k in ("rank", "lk")]
+    return (*_anchors(*anchors), motion.predict(*context, trajectories))
 
 
 def predict_with_base(frames, fields):
     """Keep the matched Coast blend on the original Phase 64 probability."""
-    rows, early, late = transition_design(frames, fields)
+    return _anchors(*transition_design(frames, fields))
+
+
+def _anchors(rows, early, late):
     base = _probabilities(rows)
     shape = base[15][0].shape
     p15 = transitions.neural_probability(early.reshape(-1, 24)).reshape(shape)

@@ -397,15 +397,18 @@ def comparison(path):
     )
 
 
+FROZEN_CONFIG = read(HERE.parent / "unified/champion-v6.json")
+
+
 def release():
     result, _, _ = comparison(HERE / "lead60.npz")
     if read(HERE / "decision.json") != result:
         raise ValueError("Changed +60 decision")
     arm = result["arms"][result["selected"]]
     if (
-        predictor.CONFIG["model"] != MODEL
-        or predictor.CONFIG["predictor"] != PREDICTOR
-        or predictor.CONFIG["grid"] != GRID
+        FROZEN_CONFIG["model"] != MODEL
+        or FROZEN_CONFIG["predictor"] != PREDICTOR
+        or FROZEN_CONFIG["grid"] != GRID
         or arm["weight"] != predictor.REGIONAL_WEIGHT_60
     ):
         raise ValueError("Unexpected +60 serving configuration")

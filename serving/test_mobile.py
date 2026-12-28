@@ -14,11 +14,12 @@ import mobile
 
 COAST = (32.058, 34.7588)
 NEIGHBOR = (32.058, 34.755)
-MODEL = "tel_aviv_unified_v6"
+MODEL = "tel_aviv_unified_v7"
 
 
 def snapshot(issue):
     return dict(version=1, issue_time=issue, scan_time=issue-600,
+                intermediate={str(h): [[.2,.3],[.4,.5]] for h in (5,10,20,25,35,40,45,50,55)},
                 model=MODEL, published_at=issue, coast_cell=None,
                 grid=dict(width=2, height=2, x0=460, y0=462, **mobile.OVERLAY),
                 leads=[dict(minutes=h, target_time=issue+60*h, experimental=h!=15,
@@ -40,6 +41,28 @@ class MobileForecastTest(unittest.TestCase):
         rows = mobile.forecast(self.grid, COAST, "home", self.issue)["forecasts"]
         self.assertTrue(rows[0]["rain_signal"])
         self.assertEqual(rows[0]["probabilities"][0], .7)
+
+    def test_timeline_uses_final_cell_mass_and_lead_specific_thresholds(self):
+        self.grid["coast_cell"] = [1, 1]
+        self.grid["leads"][0]["wet_shares"] = [1, 0, 0, 0]
+        self.grid["leads"][1]["wet_shares"] = [0, 1, 0, 0]
+        for point, product, x in ((COAST, "coast", 1), (NEIGHBOR, "grid", 0)):
+            wet = mobile.POLICY[product]["thresholds"]["5"]
+            self.grid["intermediate"]["5"][1][x] = wet
+            result = mobile.forecast_v2(self.grid, point, "current", self.issue)
+            rows = result["grid"]["intermediate"]
+            self.assertEqual([r["lead_minutes"] for r in rows], [5,10,20,25,35,40,45,50,55])
+            self.assertEqual(rows[0]["target_at"], mobile.utc(self.issue + 300))
+            self.assertEqual(rows[0]["rain_threshold"], wet)
+            self.assertTrue(rows[0]["rain_signal"])
+            self.assertAlmostEqual(rows[0]["probabilities"][1], wet * (6/7 if x else 2/3))
+            self.assertAlmostEqual(sum(rows[0]["probabilities"]), 1)
+        for row in self.grid["leads"][:2]:
+            row["wet_probability"][1][1] = 0
+        self.grid["intermediate"]["5"][1][1] = .6
+        first = mobile.forecast_v2(self.grid, COAST, "home", self.issue)["grid"]["intermediate"][0]
+        self.assertAlmostEqual(first["probabilities"][1], .4)
+        self.assertAlmostEqual(first["probabilities"][2], .2)
 
     def test_cell_specific_intensity(self):
         for row in self.grid["leads"]:
@@ -148,6 +171,8 @@ class MobileForecastTest(unittest.TestCase):
             self.assertEqual((status, pair["model"]), (200, MODEL))
             status, legacy = self.post(version=1)
             self.assertEqual(status, 200)
+            self.assertNotIn("intermediate", legacy)
+            self.assertEqual(len(pair["grid"]["intermediate"]), 9)
             self.assertEqual(legacy["forecasts"], pair["grid"]["forecasts"])
             self.assertEqual(legacy["coast"]["forecasts"], pair["coast"]["forecasts"])
             self.assertNotIn("input_health", json.dumps([legacy, pair]))

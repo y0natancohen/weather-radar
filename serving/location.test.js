@@ -407,3 +407,48 @@ test("resuming a hidden phone page advances the estimate and hides expired rows"
   expect(getElementById("result").hidden).toBe(true);
   expect(positions).toHaveLength(2);
 });
+
+function timelineData() {
+  const data = forecastData();
+  data.grid.model = "tel_aviv_unified_v7";
+  data.grid.intermediate = [5, 10, 20, 25, 35, 40, 45, 50, 55].map(lead_minutes => ({
+    lead_minutes, target_at: new Date(issueTime + lead_minutes * minute).toISOString(),
+    probabilities: [.2, 0, .8, 0, 0], rain_signal: true
+  }));
+  return data;
+}
+
+test("the phone uses issued five-minute predictions and interpolates only the intervening minutes", async () => {
+  const exact = await homeForecast(() => issueTime + 5 * minute, timelineData());
+  const first = exact.getElementById("chart").children[0];
+  expect(first.children[0].children[0].textContent).toBe("Now · 13:55");
+  expect(first.children[0].children[1].textContent).toBe("Rain signal · 80% chance");
+  expect(first.children[1].attributes["aria-label"]).toContain("Light 80%");
+  const between = await homeForecast(() => issueTime + 2 * minute, timelineData());
+  const rows = between.getElementById("chart").children;
+  expect(rows[0].children[0].children[1].textContent).toBe("32% rain");
+  expect(rows[0].children[1].attributes["aria-label"]).toContain("Light 32%");
+  expect(rows[1].children[0].children[1].textContent).toBe("86% rain");
+  const stale = timelineData();
+  stale.as_of = new Date(issueTime + 15 * minute).toISOString();
+  stale.grid.status = "delayed";
+  const delayed = await homeForecast(() => issueTime + 15 * minute, stale);
+  expect(delayed.getElementById("chart").children.map(r => r.children[0].children[1].textContent))
+    .toEqual(["90% rain", "60% rain", "80% rain", "40% rain"]);
+});
+
+test("incomplete, reordered or mixed-issue timelines cannot degrade to anchor interpolation", async () => {
+  for (const change of [
+    grid => delete grid.intermediate,
+    grid => grid.intermediate.pop(),
+    grid => grid.intermediate.reverse(),
+    grid => grid.intermediate[0].target_at = grid.issued_at,
+    grid => grid.intermediate[0].probabilities[0] = 1.1
+  ]) {
+    const data = timelineData();
+    change(data.grid);
+    const page = await homeForecast(() => issueTime + minute, data);
+    expect(page.getElementById("result").hidden).toBe(true);
+    expect(page.getElementById("notice").textContent).toContain("incomplete");
+  }
+});

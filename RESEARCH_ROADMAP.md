@@ -2,6 +2,8 @@
 
 **Use the [verified v6 release](research/70-dual-hour/COMPLETION.md) as the December 18 serving baseline.** Check the active revision and latest verified issue before scoring a challenger. See the [research queue](RESEARCH_TODO.md) for the next experiments.
 
+[Phase 74](research/74-timeline/README.md) implements the fixed 50/50 blend as a v7 candidate. Use the four original anchors and compare the nine additional leads against both linear interpolation and the equal blend. Keep the regional and station comparisons separate. Activation requires approval and a coordinated migration.
+
 [Phase 73](research/73-motion/README.md) compared 96 combinations using the registered Combined tracker. Retain the previous equal blend as the offline reference. Check the five-minute dual-flow network on new storms before reconsidering it. No change to the tracker registry or serving policy.
 
 [Phase 72](research/72-five-minute/README.md) evaluated nine additional five-minute targets offline. Linear interpolation is the reference for a browser using v6. Averaging it with a single shared radar motion model reduced regional Brier by 5.00% in an exploratory check. Check full-grid publication cost and receipt sensitivity before proposing a serving change. No new lead or threshold is approved.

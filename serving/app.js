@@ -8,6 +8,9 @@ const zone = "Asia/Jerusalem";
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: zone, hour: "2-digit", minute: "2-digit"});
 const date = new Intl.DateTimeFormat("en-GB", {timeZone: zone, day: "numeric", month: "short"});
 const leads = [0, 15, 30, 60];
+const minute = 60000;
+let displayed = null;
+let minuteTimer;
 let place = "home";
 let sequence = 0;
 let request = null;
@@ -83,43 +86,71 @@ function clearRainTheme() {
   document.body.style.removeProperty("--rain");
 }
 
-function renderGrid(data, now) {
-  const rows = data.forecasts;
-  if (!Array.isArray(rows) || rows.length !== leads.length || rows.some((row, i) =>
-    row.lead_minutes !== leads[i] || row.probabilities.length !== colors.length ||
-    row.probabilities.some((p) => !Number.isFinite(p) || p < 0 || p > 1))) {
+function forecastRows(grid, now) {
+  const issue = Date.parse(grid.issued_at);
+  const rows = grid.forecasts;
+  if (!Number.isFinite(issue) || !Array.isArray(rows) || rows.length !== leads.length ||
+      rows.some((row, i) => row?.lead_minutes !== leads[i] ||
+        Date.parse(row.target_at) !== issue + leads[i] * minute ||
+        !Array.isArray(row.probabilities) || row.probabilities.length !== colors.length ||
+        row.probabilities.some(p => !Number.isFinite(p) || p < 0 || p > 1) ||
+        Math.abs(row.probabilities.reduce((sum, p) => sum + p, 0) - 1) > 1e-6)) {
     throw new Error("The forecast response was incomplete. Try again.");
   }
-  const stale = data.status === "delayed";
+  if (now < issue) {
+    throw new Error("The forecast does not cover the current time. Check your device clock or try again.");
+  }
+  const visible = [];
+  for (let target = now; target <= issue + 60 * minute; target += 15 * minute) {
+    const lead = (target - issue) / minute;
+    const right = leads.findIndex(value => value >= lead);
+    if (leads[right] === lead) {
+      visible.push(rows[right]);
+      continue;
+    }
+    const weight = (lead - leads[right - 1]) / (leads[right] - leads[right - 1]);
+    const left = rows[right - 1].probabilities;
+    // Only published targets have calibrated rain signals.
+    visible.push({
+      target_at: new Date(target).toISOString(),
+      probabilities: left.map((p, i) => p + weight * (rows[right].probabilities[i] - p))
+    });
+  }
+  return visible;
+}
+
+function renderGrid(data, now, expires) {
+  const rows = forecastRows(data, now);
+  const stale = data.status === "delayed" || Date.now() - Date.parse(data.issued_at) > 6 * minute;
+  byId("outlook-heading").textContent = "Next " + (rows.length - 1) * 15 + " min";
   const issue = byId("issue");
   issue.dateTime = data.issued_at;
   issue.textContent = localTime(data.issued_at, now);
   clearChart(byId("chart"));
-  for (const row of rows) {
+  for (const [index, row] of rows.entries()) {
     const panel = element("div", undefined, "forecast-row");
     const labels = element("div", undefined, "row-label");
-    const targetTime = element("time", row.lead_minutes === 0 && !stale ? "Now" : localTime(row.target_at, now), "clock");
+    const time = localTime(row.target_at, now);
+    const targetTime = element("time", index === 0 ? "Now · " + time : time, "clock");
     targetTime.dateTime = row.target_at;
-    if (row.lead_minutes === 0) {
-      targetTime.append(element("span", " ±2 min", "lead"));
-      targetTime.title = "Five minutes centered on the issue time";
-    }
+    if (index === 0) targetTime.append(element("span", " ±2 min", "lead"));
+    targetTime.title = row.lead_minutes === undefined
+      ? "Estimated between published forecasts" : "Published forecast";
     labels.append(targetTime);
     const dry = row.probabilities[0];
     const chance = displayPercentages([dry, 1 - dry])[1];
-    const signal = row.rain_signal === true && !stale &&
-      (row.lead_minutes === 0 || new Date(row.target_at) > now);
     const risk = element("span", chance + " rain", "lead");
-    if (signal) {
+    if (row.rain_signal === true && !stale) {
       risk.textContent = "Rain signal · " + chance + " chance";
       risk.className = "rain-signal";
     }
     labels.append(risk);
-    if (row.lead_minutes > 0 && new Date(row.target_at) <= now) labels.append(element("span", "Target passed", "exp"));
     panel.append(labels, probabilityBar(row.probabilities));
     byId("chart").append(panel);
   }
+  byId("notice").hidden = !stale;
   if (stale) {
+    byId("notice").textContent = "The next forecast is delayed. Checking for updates automatically.";
     clearRainTheme();
   } else {
     const rain = 1 - rows[0].probabilities[0];
@@ -127,6 +158,9 @@ function renderGrid(data, now) {
     // At this point in the sand-to-slate palette, white text overtakes black in contrast.
     document.body.dataset.rainTheme = rain >= 0.726 ? "dark" : "light";
   }
+  displayed = {grid: data, time: now, expires};
+  clearTimeout(minuteTimer);
+  minuteTimer = setTimeout(refresh, now + minute - Date.now());
 }
 
 function render(data) {
@@ -138,17 +172,27 @@ function render(data) {
       ? ` The forecast issued at ${localTime(grid.issued_at, new Date(data.as_of))} has expired.` : "";
     throw new Error(`The radar forecast is temporarily unavailable.${last} This page will retry automatically.`);
   }
-  renderGrid(grid, new Date(data.as_of));
+  const issue = Date.parse(grid.issued_at);
+  const checked = Date.parse(data.as_of);
+  if (!Number.isFinite(checked) || checked < issue) {
+    throw new Error("The forecast response was incomplete. Try again.");
+  }
+  // Only the server knows if this cell is still eligible after 15 minutes.
+  const expires = issue + (checked < issue + 15 * minute ? 15 : 30) * minute;
+  const now = Date.now();
+  if (now >= expires) {
+    throw new Error("The forecast expired in transit. This page will retry automatically.");
+  }
+  renderGrid(grid, Math.floor(now / minute) * minute, expires);
   if (data.model) document.body.dataset.forecastModel = data.model;
   else delete document.body.dataset.forecastModel;
   byId("result").hidden = false;
-  byId("notice").hidden = grid.status !== "delayed";
-  if (grid.status === "delayed") {
-    byId("notice").textContent = "The next forecast is delayed. Showing the last forecast until it expires. This page checks for updates automatically.";
-  }
 }
 
 function hideForecast() {
+  clearTimeout(minuteTimer);
+  displayed = null;
+  byId("outlook-heading").textContent = "Rain outlook";
   clearRainTheme();
   delete document.body.dataset.forecastModel;
   byId("result").hidden = true;
@@ -159,7 +203,7 @@ async function load(showLoading) {
   const token = ++sequence;
   request?.abort();
   busy = true;
-  nextUpdate = Date.now() + 60000;
+  nextUpdate = Date.now() + minute;
   byId("home").setAttribute("aria-pressed", String(place === "home"));
   byId("current").setAttribute("aria-pressed", String(place === "current"));
   byId("current").textContent = place === "current" ? "My location" : "Use my location";
@@ -233,7 +277,19 @@ byId("home").addEventListener("click", () => select("home"));
 byId("current").addEventListener("click", () => select("current"));
 byId("retry").addEventListener("click", () => select(place));
 function refresh() {
-  if (!document.hidden && !busy && !needsLocationAction && Date.now() >= nextUpdate) load(false);
+  if (document.hidden || needsLocationAction) return;
+  const now = Date.now();
+  const time = Math.floor(now / minute) * minute;
+  if (displayed && (now >= displayed.expires || time < displayed.time)) {
+    hideForecast();
+    byId("notice").textContent = "Checking for a current forecast…";
+    if (!busy) load(false);
+    return;
+  }
+  if (displayed && time !== displayed.time) {
+    renderGrid(displayed.grid, time, displayed.expires);
+  }
+  if (!busy && now >= nextUpdate) load(false);
 }
 document.addEventListener("visibilitychange", refresh);
 setInterval(refresh, 15000);

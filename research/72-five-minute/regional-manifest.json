@@ -1,0 +1,36 @@
+{
+  "version": "597dfd879896c4db26a6f9f30dc5ee90252ebbb3",
+  "target": "rain_sum_m2_p2_v1",
+  "leads": [
+    5,
+    10,
+    20,
+    25,
+    35,
+    40,
+    45,
+    50,
+    55
+  ],
+  "sha256": {
+    "coast72.py": "5bbb8538e4d29bc3def6149889aac01ca9b70cb0c13f5f04cb1e6a03eba65e1a",
+    "evaluate72.py": "1fc8e876cd6e9e682acab8ce8b67106546375ebfc2a9c3a39cb1df1f4083aa16",
+    "export72.py": "1750547edd7b76a3ccc612599c5be43cdeb59d22a323af3cbd26ee0bac647947",
+    "issued72.py": "10d7708e497af210b97ef250faf1221be7f11d484683804c860a4f9a35bdb277",
+    "metrics72.py": "646010d48db2b0adbc2edc5d30ba61ec3d79a2480d0352688cb17d87b3b28e25",
+    "models72.py": "c2bbc22015373c6eb9e3cd9a6a72c48aedf489e7f5a7482288dbf3a74398d83c",
+    "regional72.py": "50da5ac28e9b89cd7fc999fba98c0bc154ab7bc0805b97ee36d5d2024b0fbb63",
+    "report72.py": "01b469f73a92eeb80efc3130b06f3d345036c635101848b69e84e09d5325d9a4",
+    "spatial72.py": "86859b169ead2f7cc225ceaf2b80d1a70591efe35814e4342a8a08c11a5e4176",
+    "test_coast72.py": "b5ee1527923ae2c7e2099efa3321dac6ed00037bc123a98aff1e7ab9a53563d6",
+    "test_evaluation72.py": "1c4be9a8a379bd55bdaa2263cb4a05ec425e31d712dba2476a49743ba31aa09d",
+    "test_regional72.py": "87349fe69b15baa5f673bf4e1f13c1423d4147d0c392b43c82f1c5e18364b8e4",
+    "test_spatial72.py": "18080aaec1d80e54f2c3794adbc434ef070d4e32734f0c2b699b1ec4fe82c131",
+    "transfer72.py": "b8a66b3c85aea4f5ee07b62aa9cdc83978ee4947f4ca1bbb221b05d23595eda9",
+    "PROTOCOL.md": "1b5eae0f1cc1f29c1e0c1a3a3bd7a5afef578931a6b8385c39727caf1c5e6600",
+    "champion.json": "c7c3a9ecfc57a06f86990e301fff896ad1fd11d0eb8e183041287514a1b5527c",
+    "regional.npz": "5ae88d4bc2779b0fee0e94f0235ea87a01b9df32ba1814cba665223641a8753b",
+    "spatial.npz": "0834bfcec526ffdf9d1c26143b0cbc7b4378d047abf284aa1e1640b487617c6c",
+    "trajectories.npz": "8a6347a931f5213d18a4fd778bdd7bf523d1d613f29ae57180046c53bac03f04"
+  }
+}

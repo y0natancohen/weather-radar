@@ -5,7 +5,10 @@ import { runInNewContext } from "node:vm";
 const bars = readFileSync(new URL("./bars.js", import.meta.url), "utf8");
 const app = readFileSync(new URL("./app.js", import.meta.url), "utf8");
 
-function openPage({owner = false, response} = {}) {
+function openPage({owner = false, response, now = Date.now} = {}) {
+  class BrowserDate extends Date {
+    static now() { return now(); }
+  }
   const timers = new Map();
   let refresh;
   const nodes = new Map();
@@ -40,9 +43,13 @@ function openPage({owner = false, response} = {}) {
       removeProperty(key) { delete this[key]; }
     }
   };
+  const document = {
+    getElementById, createElement, createTextNode: text => text, body, hidden: false,
+    addEventListener(name, callback) { this[name] = callback; }
+  };
   runInNewContext(bars + "\n" + app, {
     ResizeObserver: class { observe() {} },
-    document: {getElementById, createElement, createTextNode: text => text, body, addEventListener() {}},
+    document,
     window: {isSecureContext: true},
     navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
@@ -54,7 +61,7 @@ function openPage({owner = false, response} = {}) {
     setInterval(callback) { refresh = callback; },
     setTimeout(callback, delay) { timers.set(callback, delay); return callback; },
     clearTimeout(callback) { timers.delete(callback); },
-    AbortController, Date
+    AbortController, Date: BrowserDate
   });
   function advance(ms) {
     for (const [callback, delay] of timers) {
@@ -64,7 +71,11 @@ function openPage({owner = false, response} = {}) {
       }
     }
   }
-  return {body, getElementById, positions, forecasts, paths, advance, refresh};
+  function setHidden(hidden) {
+    document.hidden = hidden;
+    document.visibilitychange();
+  }
+  return {body, getElementById, positions, forecasts, paths, advance, refresh, setHidden};
 }
 
 test("a pending location prompt offers a retry and ignores its late result", async () => {
@@ -161,7 +172,7 @@ test("phone forecast shows its issue time and colors the page from the current g
       target_at: row.target_at, wet_probability: i === 0 ? 0.03 : 0.003
     }))}
   });
-  const {body, getElementById, positions} = openPage({response});
+  const {body, getElementById, positions} = openPage({response, now: () => Date.parse(issue)});
   positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
   await Bun.sleep(0);
 
@@ -189,7 +200,7 @@ test.each(["fresh", "delayed"])("only a fresh wet forecast sets a dark backgroun
     version: 2, model: "fixture_champion", as_of: status === "fresh" ? issued : "2026-12-13T01:15:00Z",
     grid: {status, issued_at: issued, forecasts}
   });
-  const {body, positions, getElementById} = openPage({response});
+  const {body, positions, getElementById} = openPage({response, now: () => Date.parse(issued)});
   positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
   await Bun.sleep(0);
   expect(getElementById("result").hidden).toBe(false);
@@ -229,7 +240,7 @@ test.each(["fresh", "delayed"])("only timely decisions signal rain (%s)", async 
     probabilities: [.8, .05, .05, .05, .05]
   }));
   const response = Response.json({version: 2, as_of: issue, grid: {status, issued_at: issue, forecasts}});
-  const {positions, getElementById} = openPage({response});
+  const {positions, getElementById} = openPage({response, now: () => Date.parse(issue)});
   positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: Date.now()});
   await Bun.sleep(0);
   const labels = getElementById("chart").children.map(row => row.children[0].children[1].textContent);
@@ -243,30 +254,151 @@ test("an expired forecast clears and recovers on the next automatic check", asyn
     lead_minutes, target_at: new Date(Date.parse(issued) + lead_minutes * 60000).toISOString(),
     probabilities: [1, 0, 0, 0, 0]
   }));
-  const original = Date.now;
   let now = Date.parse(issued);
-  Date.now = () => now;
-  try {
-    const {positions, getElementById, refresh} = openPage({response: [
-      Response.json({version: 2, as_of: issued, grid: {
-        status: "unavailable", reason: "expired", issued_at: "2026-12-18T05:40:00Z", forecasts: []
-      }}, {status: 503}),
-      Response.json({version: 2, as_of: issued, grid: {status: "fresh", issued_at: issued, forecasts}})
-    ]});
-    positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
-    await Bun.sleep(0);
+  const {positions, getElementById, refresh} = openPage({now: () => now, response: [
+    Response.json({version: 2, as_of: issued, grid: {
+      status: "unavailable", reason: "expired", issued_at: "2026-12-18T05:40:00Z", forecasts: []
+    }}, {status: 503}),
+    Response.json({version: 2, as_of: issued, grid: {status: "fresh", issued_at: issued, forecasts}})
+  ]});
+  positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
+  await Bun.sleep(0);
+  expect(getElementById("result").hidden).toBe(true);
+  expect(getElementById("notice").textContent).toMatch(/temporarily unavailable.*07:40.*expired.*retry automatically/);
+  expect(getElementById("retry").hidden).toBe(false);
+  now += 60000;
+  refresh();
+  positions[1].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
+  await Bun.sleep(0);
+  expect(getElementById("result").hidden).toBe(false);
+  expect(getElementById("notice").hidden).toBe(true);
+  expect(getElementById("retry").hidden).toBe(true);
+  expect(getElementById("issue").textContent).toBe("08:45");
+});
+
+const issueTime = Date.parse("2026-12-13T11:50:00Z");
+const minute = 60000;
+function forecastData(status = "fresh", checked = issueTime + 20000) {
+  const probabilities = [
+    [1, 0, 0, 0, 0], [.1, .3, .15, .3, .15],
+    [.4, .2, .1, .2, .1], [.6, 0, .1, .1, .2]
+  ];
+  const forecasts = [0, 15, 30, 60].map((lead_minutes, i) => ({
+    lead_minutes, probabilities: probabilities[i], rain_signal: true,
+    target_at: new Date(issueTime + lead_minutes * minute).toISOString()
+  }));
+  return {
+    version: 2, as_of: new Date(checked).toISOString(),
+    grid: {status, issued_at: new Date(issueTime).toISOString(), forecasts}
+  };
+}
+
+async function homeForecast(now, data = forecastData()) {
+  const page = openPage({response: Response.json(data), now});
+  page.getElementById("home").click();
+  await Bun.sleep(0);
+  return page;
+}
+
+test("a delayed 13:50 issue starts at the phone's 14:05 minute and keeps exact targets", async () => {
+  const {getElementById} = await homeForecast(() => issueTime + 15 * minute + 42000, forecastData("delayed", issueTime + 15 * minute));
+  const chart = getElementById("chart").children;
+  expect(getElementById("issue").textContent).toBe("13:50");
+  expect(getElementById("outlook-heading").textContent).toBe("Next 45 min");
+  expect(chart.map(row => row.children[0].children[0].textContent)).toEqual(["Now · 14:05", "14:20", "14:35", "14:50"]);
+  expect(chart.map(row => row.children[0].children[1].textContent)).toEqual(["90% rain", "60% rain", "50% rain", "40% rain"]);
+  expect(chart.every(row => row.children[0].children.length === 2)).toBe(true);
+  expect(chart[2].children[1].attributes["aria-label"]).toBe("Dry 50%, Very light 10%, Light 10%, Moderate 15%, Heavy 15%");
+  expect(getElementById("notice").textContent).toContain("delayed");
+});
+
+test("the browser minute interpolates every class, including the theme, without a synthetic rain signal", async () => {
+  let now = issueTime + 5 * minute + 59000;
+  const {body, getElementById, advance, forecasts} = await homeForecast(() => now);
+  const chart = getElementById("chart");
+  const first = chart.children[0];
+  expect(first.children[0].children[0].dateTime).toBe("2026-12-13T11:55:00.000Z");
+  expect(first.children[1].attributes["aria-label"]).toBe("Dry 70%, Very light 10%, Light 5%, Moderate 10%, Heavy 5%");
+  expect(first.children[0].children[1].textContent).toBe("30% rain");
+  expect(parseFloat(body.style["--rain"])).toBeCloseTo(30);
+  expect(chart.children[1].children[0].children[1].textContent).toBe("80% rain");
+  now += 1000;
+  advance(1000);
+  expect(chart.children[0].children[0].children[0].textContent).toBe("Now · 13:56");
+  expect(chart.children[0].children[0].children[1].textContent).toBe("36% rain");
+  expect(forecasts).toHaveLength(1);
+});
+
+test("an exact issue includes the +45 estimate and never extends beyond +60", async () => {
+  const {getElementById} = await homeForecast(() => issueTime);
+  const chart = getElementById("chart").children;
+  expect(chart).toHaveLength(5);
+  expect(chart[3].children[0].children[1].textContent).toBe("50% rain");
+  expect(chart[4].children[0].children[1].textContent).toBe("Rain signal · 40% chance");
+});
+
+test("a late issue shortens the visible horizon and disappears on expiry before a retry returns", async () => {
+  let now = issueTime + 19 * minute;
+  const {getElementById, refresh} = await homeForecast(() => now, forecastData("delayed", now));
+  expect(getElementById("outlook-heading").textContent).toBe("Next 30 min");
+  expect(getElementById("chart").children.map(row => row.children[0].children[0].textContent))
+    .toEqual(["Now · 14:09", "14:24", "14:39"]);
+  now = issueTime + 30 * minute;
+  refresh();
+  expect(getElementById("result").hidden).toBe(true);
+});
+
+test("an older cached response needs a server check at the station expiry boundary", async () => {
+  let now = issueTime + 14 * minute + 50000;
+  const {getElementById, positions, refresh} = openPage({
+    now: () => now, response: Response.json(forecastData("delayed"))
+  });
+  positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
+  await Bun.sleep(0);
+  expect(getElementById("result").hidden).toBe(false);
+  now += 10000;
+  refresh();
+  expect(getElementById("result").hidden).toBe(true);
+  expect(positions).toHaveLength(2);
+});
+
+test("invalid times and incomplete distributions cannot produce a rolling bar", async () => {
+  for (const badTime of [true, false]) {
+    const data = forecastData();
+    const row = data.grid.forecasts[1];
+    if (badTime) row.target_at = data.grid.issued_at;
+    else row.probabilities = [.1, 0, 0, 0, 0];
+    const {getElementById} = await homeForecast(() => issueTime + minute, data);
     expect(getElementById("result").hidden).toBe(true);
-    expect(getElementById("notice").textContent).toMatch(/temporarily unavailable.*07:40.*expired.*retry automatically/);
-    expect(getElementById("retry").hidden).toBe(false);
-    now += 60000;
-    refresh();
-    positions[1].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
-    await Bun.sleep(0);
-    expect(getElementById("result").hidden).toBe(false);
-    expect(getElementById("notice").hidden).toBe(true);
-    expect(getElementById("retry").hidden).toBe(true);
-    expect(getElementById("issue").textContent).toBe("08:45");
-  } finally {
-    Date.now = original;
+    expect(getElementById("notice").textContent).toContain("incomplete");
   }
+});
+
+test("a forecast that crossed station expiry in transit cannot supply Now", async () => {
+  const boundary = issueTime + 15 * minute;
+  const {getElementById} = await homeForecast(() => boundary + 500, forecastData("delayed", boundary - 500));
+  expect(getElementById("result").hidden).toBe(true);
+  expect(getElementById("notice").textContent).toMatch(/expired|checking/i);
+});
+
+test("resuming a hidden phone page advances the estimate and hides expired rows", async () => {
+  let now = issueTime + 4 * minute + 50000;
+  const {getElementById, setHidden, positions, refresh} = openPage({
+    now: () => now, response: Response.json(forecastData())
+  });
+  positions[0].success({coords: {latitude: 3, longitude: 4}, timestamp: now});
+  await Bun.sleep(0);
+  setHidden(true);
+  now += 20000;
+  refresh();
+  setHidden(false);
+  expect(getElementById("chart").children[0].children[0].children[0].textContent).toBe("Now · 13:55");
+  expect(positions).toHaveLength(1);
+  setHidden(true);
+  now += 30 * minute;
+  refresh();
+  expect(positions).toHaveLength(1);
+  setHidden(false);
+  expect(getElementById("result").hidden).toBe(true);
+  expect(positions).toHaveLength(2);
 });

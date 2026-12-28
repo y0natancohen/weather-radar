@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rain forecast · Five-minute evaluation</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f5f6f1;color:#133537;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 20px 60px}
+header{background:#102f33;color:#f6fcf8;border-radius:20px;padding:clamp(20px,4vw,40px)}
+h1{font-size:clamp(27px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:14px 0}
+header p{max-width:740px;margin:0;color:#d5e4de}
+small{font-size:12px;letter-spacing:.13em;font-weight:650;text-transform:uppercase;color:#88d6c2}
+fieldset{border:none;padding:0;display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 14px}
+label{flex:1;min-width:min(235px,100%);font-weight:600;font-size:13px}
+select{width:100%;font:inherit;font-size:15px;margin-top:5px;padding:12px 8px;background:white;color:inherit;border:1px solid #c2ceca;border-radius:9px}
+section{background:#fff;border-radius:16px;padding:18px 20px;margin:15px 0;border:1px solid #dfe5df}
+h2{font-size:20px;margin:0 0 6px;letter-spacing:-.025em}
+p{margin:6px 0}.muted,footer{font-size:14px;color:#476665}
+#plot{height:335px} #stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#stats>div{flex:1;min-width:130px}
+strong{display:block;font-size:24px;letter-spacing:-.03em}
+mark{background:#d8f1e7;color:#005f51;border-radius:4px;padding:2px 5px;font-weight:600}
+.scroll{overflow:auto}table{width:100%;font-size:14px;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid #e7ece7;text-align:right}
+th{font-weight:550;color:#476665;font-size:13px}td:first-child,th:first-child{text-align:left}
+tr.active{background:#e1f5ee} tr:hover{background:#f1f6f3}
+button{font:inherit;color:#086859;border:none;background:none;padding:3px 0;text-decoration:underline;cursor:pointer}
+footer{padding:8px;max-width:850px} summary{font-weight:600;cursor:pointer}
+@media(max-width:550px){main{padding:12px}section{padding:14px 10px}#plot{height:292px}th,td{padding:8px}}
+</style>
+<main>
+<header><small>Rain radar · Study 72 · Dec 2026</small>
+<h1>Filling the forecast gaps</h1>
+<p>Four published times. Nine intermediate estimates. Each forecast uses only information available at issue time under the replay assumptions. Every score compares the same five-minute gauge windows.</p></header>
+<fieldset>
+<label>Evaluation sample<select id="sample">
+<option value="regional">Regional radar · full test</option><option value="receipt">Regional · confirmed scan receipts</option><option value="historical">Regional · historical scans</option>
+<option value="complete">Regional · all nine labels complete</option><option value="coast">Matched Coast · receipt replay</option><option value="final">As issued · finalized dry windows</option><option value="provisional">As issued · provisional windows</option>
+<option value="regional_development">Regional · development only</option><option value="coast_development">Coast · development only</option>
+</select></label>
+<label>Compare with linear interpolation<select id="method"></select></label>
+<label>Measure<select id="metric"></select></label>
+</fieldset>
+<p class="muted" id="scope"></p>
+<details><summary>What the blends use</summary>
+<p>The 50/50 blend averages linear interpolation and a shared neural forecast with radar projected to the exact lead. The 63.5% version fits one weight on earlier data. Lead-specific weights fit nine. These three follow-ups use the same network and are exploratory. The validation blend can instead switch between networks, regression and trees at each lead.</p>
+<p>All blends retain the four published predictions. They distribute each new rain probability across wet intensities using the interpolated class mix. Brier measures rain occurrence and RPS measures the five-class distribution.</p></details>
+<section><div id="stats" aria-live="polite"></div><div id="plot"></div><p class="muted" id="help"></p></section>
+<section><h2>At each new forecast time</h2>
+<p class="muted" id="guide"></p>
+<div class="scroll"><table id="byLead"></table></div></section>
+<section><h2>Across the nine new times</h2><p class="muted">Select a method to compare it above. An asterisk marks exploratory blends added after the first comparison. Lower Brier scores indicate better rain probabilities. Each lead has equal weight.</p>
+<div class="scroll"><table id="byModel"></table></div></section>
+<footer><details open><summary>How to read the comparison</summary>
+<p>Forecasts target measurable rain during the five minutes centered on the displayed time. The regional and matched station forecasts use the same Coast gauge. Their test dates overlap. The two samples cannot be pooled.</p>
+<p>We used earlier data to choose models and fit alert thresholds. We ranked models by probability error. F1, precision and recall describe alerts. The ranked probability score (RPS) measures the complete five-class bar. A dash indicates a metric with no defined value or an unavailable intensity distribution.</p>
+<p>Intervals use 5,000 paired resamples of storms and quiet days. They describe the selected comparison only. Searching for the lowest test score among many alternatives can make small gains look better than they are. The primary comparison uses the model chosen on earlier data at each lead.</p>
+<p id="choice"></p></details></footer>
+</main>
+<script>/*PLOT*/</script>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), sample=$('sample'), method=$('method'), metric=$('metric');
+const names={linear:'Linear interpolation',previous:'Earlier endpoint',nearest:'Nearest endpoint',cosine:'Cosine interpolation',cubic:'Shape-preserving cubic',log_odds:'Linear log odds',fit_weight:'Fitted endpoint weights',four_anchor:'Four-anchor regression',direct:'Direct regression',conditional:'Conditional regression',boost:'Boosted trees',multiclass:'Five-class regression',motion:'Motion regression',motion_classes:'Five-class motion',spatial_context:'Shared spatial network',spatial_flow:'Shared network + motion',selected:'Best on validation per lead',single:'One model from validation',blend:'Validation blend',half:'50/50 blend *',global_mix:'63.5% motion blend *',lead_mix:'Lead-specific weights *'};
+const metrics={brier:'Brier score',unweighted:'Unweighted Brier',log_loss:'Log loss',bias:'Probability bias',rps:'Five-class RPS',onset:'Rain onset Brier',continuing:'Continuing rain Brier',clearing:'Clearing Brier',dry:'Dry to dry Brier',f1:'Alert F1',precision:'Alert precision',recall:'Alert recall'};
+const print=(v,n=5)=>Number.isFinite(v)?v.toFixed(n):'—';
+const signed=v=>v>0?'+'+print(v):print(v);
+const num=n=>n.toLocaleString('en-US');
+function opts(node,keys,labels,fav){
+ node.replaceChildren(...keys.map(k=>new Option(labels[k],k)));
+ node.value=keys.includes(fav)?fav:keys[0];
+}
+function render(){
+ const key=sample.value, meta=data.cohorts[key], all=data.rows.filter(r=>r.cohort===key);
+ const summary=all.filter(r=>r.lead==='mean').sort((a,b)=>a.brier-b.brier);
+ const methods=summary.map(r=>r.method).filter(k=>k!=='linear');
+ const pref=method.value||'half';
+ opts(method,methods,names,methods.includes(pref)?pref:(methods.includes('half')?'half':'fit_weight'));
+ const pick=method.value, a=summary.find(r=>r.method===pick), base=summary.find(r=>r.method==='linear');
+ opts(metric,Object.keys(metrics).filter(k=>Number.isFinite(a[k])&&Number.isFinite(base[k])),metrics,metric.value);
+ const m=metric.value, label=names[pick], title=metrics[m];
+ const series=k=>all.filter(r=>r.method===k&&r.lead!=='mean');
+ const rows=series(pick), ref=series('linear');
+ const explain=key==='final'?'Final observations were all dry. Use only for dry-weather error.':key==='provisional'?'Gauge revisions are still possible. Very few wet targets qualify.':key.includes('development')?'Used for fitting or selection. Exclude from skill claims.':key==='complete'?'Only issues with all nine intermediate targets available.':key==='coast'?'Matched station probabilities. Three wet storm groups dominate this sample.':key==='receipt'?'Only scans received by issue time. A subset of the full regional test.':key==='historical'?'Assumes scans arrived on schedule. A subset of the regional test.':'Includes original historical sampling weights and unit-weight scan receipts.';
+ $('scope').textContent=num(meta.issues)+' issues · '+num(meta.n.reduce((a,b)=>a+b))+' forecast pairs · '+num(meta.distinct_wet_targets)+' distinct wet targets. '+explain;
+ const stat=(s,v)=>'<div><span class="muted">'+s+'</span><strong>'+v+'</strong></div>';
+ $('stats').innerHTML=stat('Linear',print(base[m]))+stat(label,print(a[m]))+stat('Δ vs linear',signed(a[m]-base[m]))+(m==='brier'&&a.low!=null?stat('95% interval for Δ',print(a.low,4)+' to '+print(a.high,4)):'');
+ const trace=(arr,name,color,symbol)=>({x:arr.map(r=>+r.lead),y:arr.map(r=>r[m]),name,mode:'lines+markers',marker:{size:8,symbol},line:{width:2.5,color},hovertemplate:'%{y:.5f}<extra>'+name+'</extra>'});
+ Plotly.react('plot',[trace(ref,'Linear','#0c7569','circle'),trace(rows,label,'#aa532e','diamond')],{margin:{t:14,r:15,b:55,l:58},hovermode:'x unified',legend:{orientation:'h',x:0,y:1.03,yanchor:'bottom',font:{size:11}},font:{family:'Arial',color:'#254546'},xaxis:{title:{text:'Minutes after issue'},tickvals:ref.map(r=>+r.lead),gridcolor:'#eef3f0'},yaxis:{tickformat:'.4f',gridcolor:'#e4ece7',nticks:6},showlegend:true},{displayModeBar:false,responsive:true});
+ $('help').textContent=title+' · '+(m==='bias'?'Closer to zero is better. Positive values indicate overprediction.':['f1','precision','recall'].includes(m)?'Higher is better.':'Lower is better.')+' Lines connect tested times only. The original anchors stay fixed.';
+ const table=(head,body)=>'<thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.join('')+'</tbody>';
+ const line=(values,active=false)=>'<tr class="'+(active?'active':'')+'">'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ const ci=m==='brier'&&a.low!=null;
+ $('guide').textContent=ci?'Differences are relative to linear. Intervals are pointwise.':'Both methods use the same observed targets at each time.';
+ $('byLead').innerHTML=table(['Lead','Pairs','Wet','Linear',label,'Difference',...(ci?['95% interval']:[])],rows.map((r,j)=>line(['+'+r.lead,num(meta.n[j]),meta.wet[j],print(ref[j][m]),print(r[m]),signed(r[m]-ref[j][m]),...(ci?[print(r.low)+' to '+print(r.high)]:[])])));
+ $('byModel').innerHTML=table(['Method','Brier','Difference','RPS','F1','Precision','Recall'],summary.map(r=>line([r.method==='linear'?'Linear interpolation':'<button data-key="'+r.method+'">'+names[r.method]+'</button>',print(r.brier),signed(r.delta),print(r.rps),print(r.f1,3),print(r.precision,3),print(r.recall,3)],r.method===pick)));
+ $('choice').textContent='Regional choices on validation · '+ref.map((r,j)=>'+'+r.lead+' '+names[data.selected[j]]).join(' · ')+'. The single model was '+names[data.single]+'.';
+}
+$('byModel').onclick=e=>{if(e.target.dataset.key){method.value=e.target.dataset.key;render();method.focus()}};
+for(const el of [sample,method,metric]) el.onchange=render;
+render();
+</script>
+</html>

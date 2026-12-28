@@ -2,6 +2,10 @@
 
 **Use the [verified v6 release](research/70-dual-hour/COMPLETION.md) as the December 18 serving baseline.** Check the active revision and latest verified issue before scoring a challenger. See the [research queue](RESEARCH_TODO.md) for the next experiments.
 
+[Phase 73](research/73-motion/README.md) compared 96 combinations using the registered Combined tracker. Retain the previous equal blend as the offline reference. Check the five-minute dual-flow network on new storms before reconsidering it. No change to the tracker registry or serving policy.
+
+[Phase 72](research/72-five-minute/README.md) evaluated nine additional five-minute targets offline. Linear interpolation is the reference for a browser using v6. Averaging it with a single shared radar motion model reduced regional Brier by 5.00% in an exploratory check. Check full-grid publication cost and receipt sensitivity before proposing a serving change. No new lead or threshold is approved.
+
 The [single predictor](serving/UNIFIED.md) uses smoothed Phase 59 for Now, a neural blend at +15, conditional occurrence at +30 and neural occurrence at +60. At matched Coast, +15 uses station motion. The +30 blend keeps the Phase 64 regional input. The +60 blend uses Phase 70. Compare on identical rows with complete centered five-minute labels.
 
 [Phase 66](research/66-coast-transfer/README.md) traced the largest total +60 gain to dry windows. At +30 the fitted radar blend gained 5.23% on receipts, with weaker performance during continuing rain. Use the approved 43.07% regional weight at +30. Compare future work against this blend and examine onset and continuing rain separately. The +50 estimate uses interpolation and lacks an official benchmark lead.

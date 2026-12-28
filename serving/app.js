@@ -122,7 +122,6 @@ function forecastRows(grid, now) {
 function renderGrid(data, now, expires) {
   const rows = forecastRows(data, now);
   const stale = data.status === "delayed" || Date.now() - Date.parse(data.issued_at) > 6 * minute;
-  byId("outlook-heading").textContent = "Next " + (rows.length - 1) * 15 + " min";
   const issue = byId("issue");
   issue.dateTime = data.issued_at;
   issue.textContent = localTime(data.issued_at, now);
@@ -150,7 +149,7 @@ function renderGrid(data, now, expires) {
   }
   byId("notice").hidden = !stale;
   if (stale) {
-    byId("notice").textContent = "The next forecast is delayed. Checking for updates automatically.";
+    byId("notice").textContent = "The next forecast is delayed. Showing the last forecast until it expires. This page checks for updates automatically.";
     clearRainTheme();
   } else {
     const rain = 1 - rows[0].probabilities[0];
@@ -192,7 +191,6 @@ function render(data) {
 function hideForecast() {
   clearTimeout(minuteTimer);
   displayed = null;
-  byId("outlook-heading").textContent = "Rain outlook";
   clearRainTheme();
   delete document.body.dataset.forecastModel;
   byId("result").hidden = true;

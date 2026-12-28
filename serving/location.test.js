@@ -35,6 +35,7 @@ function openPage({owner = false, response, now = Date.now} = {}) {
     }
     return nodes.get(id);
   }
+  getElementById("outlook-heading").textContent = "The next hour";
   const body = {
     hasAttribute: key => owner && key === "data-owner",
     dataset: {},
@@ -304,12 +305,14 @@ test("a delayed 13:50 issue starts at the phone's 14:05 minute and keeps exact t
   const {getElementById} = await homeForecast(() => issueTime + 15 * minute + 42000, forecastData("delayed", issueTime + 15 * minute));
   const chart = getElementById("chart").children;
   expect(getElementById("issue").textContent).toBe("13:50");
-  expect(getElementById("outlook-heading").textContent).toBe("Next 45 min");
+  expect(getElementById("outlook-heading").textContent).toBe("The next hour");
   expect(chart.map(row => row.children[0].children[0].textContent)).toEqual(["Now · 14:05", "14:20", "14:35", "14:50"]);
   expect(chart.map(row => row.children[0].children[1].textContent)).toEqual(["90% rain", "60% rain", "50% rain", "40% rain"]);
   expect(chart.every(row => row.children[0].children.length === 2)).toBe(true);
   expect(chart[2].children[1].attributes["aria-label"]).toBe("Dry 50%, Very light 10%, Light 10%, Moderate 15%, Heavy 15%");
-  expect(getElementById("notice").textContent).toContain("delayed");
+  expect(getElementById("notice").textContent).toBe(
+    "The next forecast is delayed. Showing the last forecast until it expires. This page checks for updates automatically."
+  );
 });
 
 test("the browser minute interpolates every class, including the theme, without a synthetic rain signal", async () => {
@@ -332,6 +335,7 @@ test("the browser minute interpolates every class, including the theme, without 
 test("an exact issue includes the +45 estimate and never extends beyond +60", async () => {
   const {getElementById} = await homeForecast(() => issueTime);
   const chart = getElementById("chart").children;
+  expect(getElementById("outlook-heading").textContent).toBe("The next hour");
   expect(chart).toHaveLength(5);
   expect(chart[3].children[0].children[1].textContent).toBe("50% rain");
   expect(chart[4].children[0].children[1].textContent).toBe("Rain signal · 40% chance");
@@ -340,11 +344,12 @@ test("an exact issue includes the +45 estimate and never extends beyond +60", as
 test("a late issue shortens the visible horizon and disappears on expiry before a retry returns", async () => {
   let now = issueTime + 19 * minute;
   const {getElementById, refresh} = await homeForecast(() => now, forecastData("delayed", now));
-  expect(getElementById("outlook-heading").textContent).toBe("Next 30 min");
+  expect(getElementById("outlook-heading").textContent).toBe("The next hour");
   expect(getElementById("chart").children.map(row => row.children[0].children[0].textContent))
     .toEqual(["Now · 14:09", "14:24", "14:39"]);
   now = issueTime + 30 * minute;
   refresh();
+  expect(getElementById("outlook-heading").textContent).toBe("The next hour");
   expect(getElementById("result").hidden).toBe(true);
 });
 

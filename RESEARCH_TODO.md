@@ -5,7 +5,9 @@
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
 - [x] [Compare station calibration eligibility](research/76-station-calibration/README.md) with both labels and unchanged occurrence. The fixed blend qualifies for review. Activation requires a separate decision.
 - [x] [Compare radar-conditioned intensity](research/77-radar-intensity/README.md) with v7 and the 50/50 blend. The +15-only adjustment qualifies for review. V7 retains lower error on brief bursts.
-- [ ] Reproduce the locked +15-only rule in the full predictor with issue-time rank, including intermediate probabilities, missing-station behavior and cost. Check the same rule on independent storms and report brief bursts separately. Keep one forecast. Obtain approval before activation.
+- [x] [Reproduce the +15-only rule in serving](research/78-near-serving/README.md) with issue-time rank, intermediate probabilities, missing-station behavior, local cost and burst diagnostics.
+- [ ] Decide on promotion. If approved, fit release cutoffs, refresh the reference and migrate the publisher and readers together.
+- [ ] Evaluate the locked rule on independent storms. Investigate the Heavy+ and brief-burst regressions within one forecast.
 - [ ] Check the trained v7 conversion on independent gauges and quantify how much the ranking depends on conversion. Evaluate additional leads and burst experts within the unified output as diagnostics.
 
 ## Rolling forecasts between published times

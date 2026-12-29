@@ -157,7 +157,7 @@ def timeline(leads, motion):
 def validate_anchors(snapshot, config):
     try:
         check_grid(snapshot, config["model"])
-        if "station_radar_30" in snapshot or "motion" in snapshot:
+        if {"station_radar_30", "station_rank_15", "motion"}.intersection(snapshot):
             raise ValueError("Private station or motion input in champion")
         cell = snapshot["coast_cell"]
         if cell is not None and (
@@ -223,6 +223,7 @@ class StationGridPredictor(ChampionPredictor):
                 raise ValueError("Coast input published in the future")
             if issue == grid["issue_time"]:
                 self.apply_station(result, coast, station30)
+        result.pop("station_rank_15", None)
         # Match the station first so both endpoints come from the final forecast.
         motion = result.pop("motion", None)
         check_timeline(motion, grid["grid"])
@@ -230,14 +231,17 @@ class StationGridPredictor(ChampionPredictor):
         validate_snapshot(result, self.config)
         return result
 
+    def shares_for_issue(self, grid):
+        return self.station_shares
+
     def apply_station(self, result, coast, station30):
         check_station(coast, self.config["coast"])
         x, y = result["coast_cell"] = station_cell(result["grid"])
+        conditional = self.shares_for_issue(result)
         result["leads"] = copy.deepcopy(result["leads"])
         for row, expert in zip(result["leads"][1:], coast["leads"]):
             wet = expert["wet_probability"]
-            # Coast predicts occurrence only. Its approved intensity mix predates the regional refit.
-            station = self.station_shares[row["minutes"]]
+            station = conditional[row["minutes"]]
             shares = row["wet_shares"]
             if row["minutes"] in (30, 60):
                 weight = REGIONAL_WEIGHT_30 if row["minutes"] == 30 else REGIONAL_WEIGHT_60
@@ -256,6 +260,27 @@ class StationGridPredictor(ChampionPredictor):
                     shares = [[shares for _ in line] for line in row["wet_probability"]]
                     row["wet_shares"] = shares
                 shares[y][x] = station.copy()
+
+
+class NearRadarPredictor(StationGridPredictor):
+    """Phase 77 frozen station fit. Each prediction uses only its own issue's rank."""
+
+    def __init__(self, config):
+        self.config = config.copy()
+        self.station_shares = {
+            15: [0.2724471208262592, 0.13266806970382947, 0.33929771505376344, 0.2555870944161479],
+            30: [0.29887866994824197, 0.15187798847693978, 0.29666248021762026, 0.252580861357198],
+            60: [0.2627269440109618, 0.15825023154315584, 0.31002835610703006, 0.2689944683388523],
+        }
+
+    def shares_for_issue(self, grid):
+        rank = grid.get("station_rank_15")
+        if type(rank) not in (int, float) or not 0 <= rank <= 16:
+            raise ValueError("Missing or invalid +15 Coast echo rank")
+        score = 0.2151458396971326 * (math.sqrt(rank) - 1.6231692808367684)
+        tilted = [p * math.exp(k * score) for k, p in enumerate(self.station_shares[15])]
+        total = sum(tilted)
+        return {**self.station_shares, 15: [p / total for p in tilted]}
 
 
 def load_predictor(config=CONFIG):
@@ -277,10 +302,14 @@ def load_predictor(config=CONFIG):
         ):
             raise ValueError("Threshold policy does not match configured expert")
     if config["predictor"] == "station_grid_v7":
-        if POLICY["coast"]["predictor"] != config["predictor"]:
-            raise ValueError("Coast thresholds do not match predictor")
-        return StationGridPredictor(config)
-    raise ValueError("Unknown champion implementation")
+        implementation = StationGridPredictor
+    elif config["predictor"] == "station_grid_near":
+        implementation = NearRadarPredictor
+    else:
+        raise ValueError("Unknown champion implementation")
+    if POLICY["coast"]["predictor"] != config["predictor"]:
+        raise ValueError("Coast thresholds do not match predictor")
+    return implementation(config)
 
 
 CHAMPION = load_predictor()

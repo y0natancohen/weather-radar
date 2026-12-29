@@ -58,7 +58,11 @@ def build_grid(slot, frames):
     future, base, motion = regional.predict_grid(frames, fields)
     # The approved matched blend depends on the original Phase 64 radar expert.
     px, py = live.pixel(*live.COAST)
-    station30 = float(base[30][0][py - live.CENTER[1] + 31, px - live.CENTER[0] + 31])
+    y = py - live.CENTER[1] + live.HALF_SCORE
+    x = px - live.CENTER[0] + live.HALF_SCORE
+    station30 = float(base[30][0][y - 2, x - 2])
+    # Rank is on the uncropped projection, before the two-cell output margin.
+    rank15 = 0.0 if fields is None else float(fields["rank"][LIVE_HORIZONS.index(15), y, x])
     issue = int(slot.timestamp())
     # Reserve the same two-cell margin as the point forecaster.
     growth = growth[:, 2:-2, 2:-2].astype(float)
@@ -75,7 +79,8 @@ def build_grid(slot, frames):
                           experimental=horizon != 15, wet_shares=shares.tolist(),
                           wet_probability=wet.tolist()))
     size = shape[0] - 4
-    return dict(version=1, model=MODEL, station_radar_30=station30, issue_time=issue, scan_time=issue-600, generated_at=int(time.time()),
+    return dict(version=1, model=MODEL, station_radar_30=station30, station_rank_15=rank15,
+                issue_time=issue, scan_time=issue-600, generated_at=int(time.time()),
                 grid=dict(width=size, height=size, x0=live.CENTER[0]-live.HALF_SCORE+2,
                           y0=live.CENTER[1]-live.HALF_SCORE+2, **OVERLAY),
                 leads=leads, motion=motion)

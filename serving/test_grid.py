@@ -61,6 +61,8 @@ class GridTest(unittest.TestCase):
         future, base = grid.regional.predict_with_base(self.frames, grid.live.features(self.frames, (2,5,8,14)))
         x, y = predictor.station_cell(result["grid"])
         self.assertEqual(result["station_radar_30"], base[30][0][y,x])
+        projection = grid.live.features(self.frames, (5,))["rank"][0]
+        self.assertEqual(result["station_rank_15"], float(projection[y + 2, x + 2]))
         for h, lead in [(15, lead15), (30, lead30), (60, lead60)]:
             expected = softmax(features[h] @ fit["coefficients"][str(h)], axis=-1)
             q = grid.np.array(lead["wet_probability"])
@@ -115,7 +117,9 @@ class GridTest(unittest.TestCase):
 
     def test_clear_sky_and_invalid_features(self):
         frames = [(grid.np.zeros_like(m), grid.np.zeros_like(r)) for m,r in self.frames]
-        now = grid.build_grid(self.slot, frames)["leads"][0]
+        snapshot = grid.build_grid(self.slot, frames)
+        self.assertEqual(snapshot["station_rank_15"], 0)
+        now = snapshot["leads"][0]
         self.assertLess(grid.np.max(now["wet_probability"]), .01)
         with self.assertRaises(ValueError):
             grid.nowcast.predict(1., grid.np.nan, 1., 0., 0.)

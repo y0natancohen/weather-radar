@@ -4,7 +4,8 @@
 
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
 - [x] [Compare station calibration eligibility](research/76-station-calibration/README.md) with both labels and unchanged occurrence. The fixed blend qualifies for review. Activation requires a separate decision.
-- [ ] Condition station intensity shares on issue-time radar strength to address the loss during observed Heavy+ windows. Compare with v7 and the fixed 50/50 blend using v3. Keep the same occurrence model and one distribution. Check off-center rain, wet centers, Heavy+ cases, calibration and leave-one-storm-out results separately.
+- [x] [Compare radar-conditioned intensity](research/77-radar-intensity/README.md) with v7 and the 50/50 blend. The +15-only adjustment qualifies for review. V7 retains lower error on brief bursts.
+- [ ] Reproduce the locked +15-only rule in the full predictor with issue-time rank, including intermediate probabilities, missing-station behavior and cost. Check the same rule on independent storms and report brief bursts separately. Keep one forecast. Obtain approval before activation.
 - [ ] Check the trained v7 conversion on independent gauges and quantify how much the ranking depends on conversion. Evaluate additional leads and burst experts within the unified output as diagnostics.
 
 ## Rolling forecasts between published times

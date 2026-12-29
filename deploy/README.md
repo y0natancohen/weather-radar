@@ -68,6 +68,11 @@ The controller stages a clean archive on the same filesystem and checks the
 current public issue and receipt. It records a pending transaction, updates
 the Worker if needed and switches the six cron jobs and private reader.
 A separate systemd unit keeps the reader alive after the controller exits.
+During activation and rollback the controller allows ten seconds for the previous
+reader to exit. It checks the new process and local forecast endpoint every
+half second for up to 30 seconds. Only a missing process or a refused connection
+allows another attempt. HTTP errors, invalid forecasts and steady-state check
+failures still fail immediately.
 The release needs a newer scheduled issue within 15 minutes, a matching
 upload digest, a fresh public timestamp and all four grid leads. Missing
 station input can produce a valid radar-only issue. Also follow the signed-out,

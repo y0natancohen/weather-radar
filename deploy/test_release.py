@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 import install
 
@@ -40,6 +40,39 @@ class ScheduleTests(unittest.TestCase):
         for text in (before + lines[1] + "\n", before.replace(OLD, NEW, 1), before.replace(lines[1], "")):
             with self.assertRaises(ValueError):
                 jetson.schedule(text, OLD, NEW)
+
+
+class ReadinessTests(unittest.TestCase):
+    def test_wait_for_process_then_for_socket(self):
+        with patch.object(jetson, "reader", side_effect=[None, 32, 32]), \
+                patch.object(jetson, "urlopen") as open_url, patch.object(jetson.time, "sleep") as sleep:
+            response = open_url.return_value
+            response.__enter__.return_value.read.return_value = b'{"model":"v7"}'
+            open_url.side_effect = [URLError(ConnectionRefusedError()), response]
+            self.assertEqual(jetson.read_forecast("url", NEW, True), {"model": "v7"})
+            self.assertEqual(sleep.call_count, 2)
+
+    def test_fail_fast_on_http_errors_or_steady_state_refusal(self):
+        with patch.object(jetson, "reader", return_value=32), patch.object(jetson.time, "sleep") as sleep:
+            for starting, error in [(True, HTTPError("url", 503, "down", {}, None)),
+                                    (False, URLError(ConnectionRefusedError()))]:
+                with patch.object(jetson, "urlopen", side_effect=error), self.assertRaises(URLError):
+                    jetson.read_forecast("url", NEW, starting)
+            sleep.assert_not_called()
+
+    def test_bound_startup_wait_even_when_process_is_alive(self):
+        with patch.object(jetson, "reader", return_value=32), \
+                patch.object(jetson, "urlopen", side_effect=URLError(ConnectionRefusedError())), \
+                patch.object(jetson.time, "monotonic", side_effect=[0, 29.8, 30]), \
+                patch.object(jetson.time, "sleep"), self.assertRaisesRegex(TimeoutError, NEW):
+            jetson.read_forecast("url", NEW, True)
+
+    def test_stuck_old_reader_blocks_launch(self):
+        with patch.object(jetson, "reader", return_value=32), patch.object(jetson.os, "kill"), \
+                patch.object(jetson.time, "monotonic", side_effect=[0, 10]), \
+                patch.object(jetson.subprocess, "check_call") as launch, self.assertRaises(TimeoutError):
+            jetson.restart(OLD, NEW)
+        launch.assert_not_called()
 
 
 class PropagationTests(unittest.TestCase):

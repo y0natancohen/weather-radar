@@ -10,6 +10,7 @@ import signal
 import subprocess
 import sys
 import time
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path.home() / ".local/share/weather-radar"
@@ -45,19 +46,41 @@ def restart(old, new):
     pid = reader(old)
     if pid is not None:
         os.kill(pid, signal.SIGTERM)
-        time.sleep(1)
+        deadline = time.monotonic() + 10
+        while reader(old) is not None:
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Previous forecast reader did not stop")
+            time.sleep(0.25)
     if reader(new) is None:
-        cmd = ["/usr/bin/flock", "-n", str(MOBILE / "web.lock"), "/usr/bin/python3",
+        # The lock owner may briefly outlive the reader it launched.
+        cmd = ["/usr/bin/flock", "-w", "5", str(MOBILE / "web.lock"), "/usr/bin/python3",
                str(ROOT / "releases" / new / "serving/mobile.py"),
                "--snapshot", str(MOBILE / "data/champion.json"), "--location", str(MOBILE / "home.json")]
         # Keep the reader outside the oneshot service's process group after the check exits.
         subprocess.check_call(["systemd-run", "--user", "--quiet"] + cmd)
-        time.sleep(2)
-    if reader(new) is None or reader(old) is not None:
-        raise RuntimeError("Forecast reader did not switch")
 
 
-def health(revision):
+def read_forecast(request, revision, starting):
+    # The process exists before SQLite initialization and the loopback bind.
+    deadline = time.monotonic() + 30
+    while True:
+        pid = reader(revision)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Forecast reader startup timed out for " + revision)
+        if pid is not None:
+            try:
+                with urlopen(request, timeout=min(10, remaining)) as response:
+                    return json.load(response)
+            except URLError as error:
+                if not starting or not isinstance(error.reason, ConnectionRefusedError):
+                    raise
+        if not starting:
+            raise RuntimeError("Forecast reader unavailable for " + revision)
+        time.sleep(min(0.5, remaining))
+
+
+def health(revision, starting=False):
     sys.path.insert(0, str(ROOT / "releases" / revision / "serving"))
     from predictor import validate_snapshot
 
@@ -66,8 +89,7 @@ def health(revision):
     request = Request("http://127.0.0.1:8767/api/forecast?version=2",
                       data=b'{"latitude":32.08,"longitude":34.78}',
                       headers={"Content-Type": "application/json"})
-    with urlopen(request, timeout=10) as response:
-        result = json.load(response)
+    result = read_forecast(request, revision, starting)
     if result["model"] != snapshot["model"] or reader(revision) is None:
         raise RuntimeError("Private reader mismatch")
     sys.path.insert(0, str(ROOT / "releases" / revision / "serving/public"))
@@ -107,7 +129,9 @@ def switch(action, old, new):
     elif current != after.read_text():
         raise RuntimeError("Schedule changed outside deployment")
     restart(old, new)
-    health(new)
+    health(new, starting=True)
+    if reader(old) is not None:
+        raise RuntimeError("Previous forecast reader still running")
 
 
 if __name__ == "__main__":

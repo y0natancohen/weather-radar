@@ -25,11 +25,11 @@ class GridTest(unittest.TestCase):
     def test_tapered_spatial_fit_on_archived_frames(self):
         config = dict(predictor.CONFIG, predictor=predictor.TAPERED, model=predictor.TAPERED_MODEL)
         result = grid.build_grid(self.slot, self.frames, config=config)
-        grid.np.testing.assert_allclose(result["station_rate"], [
-            [.4552356441, .3565884171, .1731451120, .0150308269],
-            [.5661501502, .3281798622, .0986617728, .0070082148],
-            [.4554975361, .3277594283, .1991747766, .0175682590],
-        ], rtol=0, atol=1e-6)
+        fields = grid.live.features(self.frames, (2, 5, 8, 14))
+        _, context, _ = grid.regional._design(self.frames, fields)
+        x, y = predictor.station_cell(result["grid"])
+        expected = grid.tapered.predict(context, x, y)
+        grid.np.testing.assert_allclose(result["station_rate"], expected, rtol=0, atol=1e-10)
         with self.assertRaisesRegex(ValueError, "another revision"):
             grid.check_revision(result)
         with patch.dict(grid.CONFIG, config):
@@ -37,6 +37,22 @@ class GridTest(unittest.TestCase):
             del result["station_rate"]
             with self.assertRaisesRegex(ValueError, "another revision"):
                 grid.check_revision(result)
+
+    def test_tapered_probabilities_on_identical_features(self):
+        # Radar projections differ across architectures. Freeze the station inputs
+        # from the same archived scans to isolate the fitted intensity model.
+        np = grid.np
+        with np.load(Path(__file__).parent / "fixtures/tapered.npz") as data:
+            point = np.broadcast_to(data["point"][:, :, None, None], (4, 3, 5, 5))
+            local = np.broadcast_to(data["local"], (3, 3, 2))
+            areas = {h: np.broadcast_to(v, (3, 3, 3)) for h, v in zip((15, 30, 60), data["areas"])}
+            tracks = [np.broadcast_to(v, (3, 3, 8)) for v in data["tracks"]]
+            actual = grid.tapered.predict((point, local, areas, tracks, data["patch"]), 2, 2)
+        grid.np.testing.assert_allclose(actual, [
+            [.4552356441, .3565884171, .1731451120, .0150308269],
+            [.5661501502, .3281798622, .0986617728, .0070082148],
+            [.4554975361, .3277594283, .1991747766, .0175682590],
+        ], rtol=0, atol=1e-10)
 
     def test_wet_snapshot_uses_each_projection_and_calibration(self):
         issue = int(self.slot.timestamp())

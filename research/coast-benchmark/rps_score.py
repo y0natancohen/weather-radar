@@ -113,6 +113,8 @@ def compare(directory, candidate=None):
         return result
     submission, signature = read_json(candidate)
     challenger = report(submission, *inputs)
+    if submission["model"] == incumbent["model"] and submission["issues"] != incumbent["issues"]:
+        raise ValueError("Changed predictions require a distinct model ID")
     delta = challenger["rps"] - result["incumbent"]["rps"]
     return dict(result, candidate=challenger, candidate_sha256=signature, delta_rps=delta,
                 verdict="REVIEW" if delta < 0 else "HOLD")

@@ -72,6 +72,13 @@ class UnifiedReviewTest(unittest.TestCase):
         self.assertAlmostEqual(sum(result["candidate"]["brier"].values()) / 4,
                                result["candidate"]["rps"])
 
+    def test_incumbent_id_is_reserved_for_exact_self_comparison(self):
+        self.submit(LIGHT, model=self.incumbent["model"])
+        self.assertEqual(scoring.compare(self.root, self.submission)["verdict"], "HOLD")
+        self.submit(HEAVY, model=self.incumbent["model"])
+        with self.assertRaisesRegex(ValueError, "distinct model ID"):
+            scoring.compare(self.root, self.submission)
+
     def test_loss_and_tie_skip_archive(self):
         for now in (DRY, LIGHT):
             self.submit(now)

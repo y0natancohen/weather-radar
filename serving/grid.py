@@ -20,6 +20,8 @@ from models import GRID
 from serving import collect_sources as ims
 import nowcast
 import regional
+import tapered
+from predictor import CONFIG, TAPERED
 from calibration import HORIZONS
 from geometry import OVERLAY
 from source_store import SourceStore
@@ -39,7 +41,7 @@ def spatial_mean(wet):
     return np.sum(np.ascontiguousarray(windows * weights), axis=(-2, -1))
 
 
-def build_grid(slot, frames):
+def build_grid(slot, frames, *, config=CONFIG):
     """Project each horizon at its own lead from the latest available scan."""
     steps = tuple((10 + horizon) // 5 for horizon in LIVE_HORIZONS)
     live.cv2.setNumThreads(1)
@@ -55,7 +57,7 @@ def build_grid(slot, frames):
         rank = persistence = np.zeros(shape)
     if growth.shape != (len(steps), *shape) or not np.isfinite(growth).all():
         raise ValueError("Invalid radar projection")
-    future, base, motion = regional.predict_grid(frames, fields)
+    future, base, motion, context = regional.predict_grid(frames, fields)
     # The approved matched blend depends on the original Phase 64 radar expert.
     px, py = live.pixel(*live.COAST)
     station30 = float(base[30][0][py - live.CENTER[1] + 31, px - live.CENTER[0] + 31])
@@ -75,10 +77,13 @@ def build_grid(slot, frames):
                           experimental=horizon != 15, wet_shares=shares.tolist(),
                           wet_probability=wet.tolist()))
     size = shape[0] - 4
-    return dict(version=1, model=MODEL, station_radar_30=station30, issue_time=issue, scan_time=issue-600, generated_at=int(time.time()),
+    result = dict(version=1, model=MODEL, station_radar_30=station30, issue_time=issue, scan_time=issue-600, generated_at=int(time.time()),
                 grid=dict(width=size, height=size, x0=live.CENTER[0]-live.HALF_SCORE+2,
                           y0=live.CENTER[1]-live.HALF_SCORE+2, **OVERLAY),
                 leads=leads, motion=motion)
+    if config["predictor"] == TAPERED:
+        result["station_rate"] = tapered.predict(context, px - result["grid"]["x0"], py - result["grid"]["y0"])
+    return result
 
 
 def write_snapshot(path, snapshot):
@@ -94,7 +99,7 @@ def write_snapshot(path, snapshot):
 
 
 def check_revision(snapshot):
-    if snapshot["model"] != MODEL:
+    if snapshot["model"] != MODEL or ("station_rate" in snapshot) != (CONFIG["predictor"] == TAPERED):
         raise ValueError("Grid already issued by another revision")
 
 
@@ -169,8 +174,8 @@ def refresh(path, source_cache=None):
                     store.record_skip("grid", issue, "deadline")
                 raise TimeoutError("The +15 minute target has already passed")
             if store is not None:
-                snapshot["inputs"] = {"as_of": issue, "radar": manifest,
-                                      "feature_version": "regional-grid-v7"}
+                version = "regional-grid-tapered80" if CONFIG["predictor"] == TAPERED else "regional-grid-v7"
+                snapshot["inputs"] = {"as_of": issue, "radar": manifest, "feature_version": version}
                 snapshot = store.save_issue("grid", issue, snapshot)
                 check_revision(snapshot)
             write_snapshot(path, snapshot)

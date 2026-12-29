@@ -10,6 +10,12 @@ The [Phase 74 timeline](../research/74-timeline/README.md) averages motion proba
 
 The Worker reads and writes `champion-v7`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-v7`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
 
+## Inactive tapered candidate
+
+[Phase 80](../research/80-tapered/README.md) implements `tapered80_spatial` with `station_grid_tapered`. This model requires the same predictor identity in the Coast threshold policy. The private grid adds three conditional distributions in `station_rate` and records `regional-grid-tapered80`. Invalid or missing distributions block publication. Reuse the existing radar projections. No extra requests or full-grid learned fits are needed. Never reuse a cached issue across a configuration change.
+
+The publisher maps all cells to peak-rate categories after station fusion. Only matching Coast receives the learned intensity adjustment. Leave static replay and eyewitness labels on their original scales. The Worker uses `champion-tapered80` for this configuration. Stage a fresh issue and readers together with separate state and receipts. Keep the old key and files intact for rollback. Activation requires approval.
+
 ## Implementation plan
 
 Follow the rows in order. Each row depends on the preceding contract. Complexity uses a 1–10 scale.

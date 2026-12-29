@@ -452,3 +452,14 @@ test("incomplete, reordered or mixed-issue timelines cannot degrade to anchor in
     expect(page.getElementById("notice").textContent).toContain("incomplete");
   }
 });
+
+test("the tapered reader uses peak-rate labels and requires the five-minute timeline", async () => {
+  const data = timelineData();
+  data.model = data.grid.model = "tapered80_spatial";
+  const page = await homeForecast(() => issueTime, data);
+  expect(page.getElementById("legend").children.map(item => item.children[1]))
+    .toEqual(["Dry", "Light", "Moderate", "Heavy", "Violent"]);
+  expect(page.getElementById("chart").children[0].children[1].attributes["aria-label"]).toContain("Violent");
+  delete data.grid.intermediate;
+  expect((await homeForecast(() => issueTime, data)).getElementById("result").hidden).toBe(true);
+});

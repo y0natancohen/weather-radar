@@ -2,6 +2,10 @@
 
 ## Unified intensity
 
+- [x] [Replay tapered spatial intensity](research/80-tapered/README.md) against v7, radar-only adjustment, fixed midpoint, #68 and wet-center through +30. Keep v7 active pending approval.
+- [ ] At +15, separate wet-center eligibility, mean versus peak training and taper strength in controlled comparisons. Study duration and peak together inside one unified forecast. Check burst errors, false alarms, calibration and distinct events. Preserve the frozen RPS ranking.
+- [ ] Study missed rain signals separately with identical input availability. Verify cross-device radar projection drift and threshold crossings near cutoffs. Measure publication timing including acquisition and retries before any proposed switch.
+
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
 - [x] [Compare station calibration eligibility](research/76-station-calibration/README.md) with both labels and unchanged occurrence. The fixed blend qualifies for review. Activation requires a separate decision.
 - [x] [Compare radar-conditioned intensity](research/77-radar-intensity/README.md) with v7 and the 50/50 blend. The +15-only adjustment qualifies for review. V7 retains lower error on brief bursts.

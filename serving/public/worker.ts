@@ -37,7 +37,7 @@ type FetchBinding = {fetch(request: Request): Promise<Response>};
 type Env = OwnerEnv & {FORECASTS: Store; PUBLISH_KEY?: string; ASSETS: FetchBinding; WEATHER_BRIDGE_KEY?: string};
 
 // The previous KV value must remain intact for coordinated rollback.
-const forecastKey = "champion-v7";
+const forecastKey = champion.predictor === "station_grid_tapered" ? "champion-tapered80" : "champion-v7";
 const cityCentre = {latitude: 32.08, longitude: 34.78};
 const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
 const json = (body: unknown, status = 200) =>

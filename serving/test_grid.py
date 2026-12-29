@@ -22,6 +22,22 @@ class GridTest(unittest.TestCase):
                  for _,p in grid.live.frame_schedule(self.slot)]
         self.frames = [grid.live.image_fields(path) for path in paths]
 
+    def test_tapered_spatial_fit_on_archived_frames(self):
+        config = dict(predictor.CONFIG, predictor=predictor.TAPERED, model=predictor.TAPERED_MODEL)
+        result = grid.build_grid(self.slot, self.frames, config=config)
+        grid.np.testing.assert_allclose(result["station_rate"], [
+            [.4552356441, .3565884171, .1731451120, .0150308269],
+            [.5661501502, .3281798622, .0986617728, .0070082148],
+            [.4554975361, .3277594283, .1991747766, .0175682590],
+        ], rtol=0, atol=1e-6)
+        with self.assertRaisesRegex(ValueError, "another revision"):
+            grid.check_revision(result)
+        with patch.dict(grid.CONFIG, config):
+            grid.check_revision(result)
+            del result["station_rate"]
+            with self.assertRaisesRegex(ValueError, "another revision"):
+                grid.check_revision(result)
+
     def test_wet_snapshot_uses_each_projection_and_calibration(self):
         issue = int(self.slot.timestamp())
         with patch.object(grid.time, "time", return_value=issue + 7):

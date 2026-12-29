@@ -73,7 +73,7 @@ class MotionTest(unittest.TestCase):
             for m in (25, 30, 35, 40)
         ]
         fields = grid.live.features(frames, (2, 5, 8, 14))
-        _, _, actual = r.predict_grid(frames, fields)
+        _, _, actual, _ = r.predict_grid(frames, fields)
         y, x = phase.Y - 10, phase.X - 10
         projected, local = r._echoes(frames, fields)
         area = r._motion_areas(fields, projected, r.LEADS)

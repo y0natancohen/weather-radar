@@ -43,11 +43,20 @@ class GridTest(unittest.TestCase):
         # from the same archived scans to isolate the fitted intensity model.
         np = grid.np
         with np.load(Path(__file__).parent / "fixtures/tapered.npz") as data:
-            point = np.broadcast_to(data["point"][:, :, None, None], (4, 3, 5, 5))
-            local = np.broadcast_to(data["local"], (3, 3, 2))
-            areas = {h: np.broadcast_to(v, (3, 3, 3)) for h, v in zip((15, 30, 60), data["areas"])}
-            tracks = [np.broadcast_to(v, (3, 3, 8)) for v in data["tracks"]]
-            actual = grid.tapered.predict((point, local, areas, tracks, data["patch"]), 2, 2)
+            # Distinct coordinates expose axis swaps and incorrect crop margins.
+            x, y = 28, 35
+            point = np.full((4, 3, 66, 66), np.nan)
+            point[:, :, y+2, x+2] = data["point"]
+            local = np.full((62, 62, 2), np.nan)
+            local[y, x] = data["local"]
+            areas = {h: np.full((62, 62, 3), np.nan) for h in (15, 30, 60)}
+            tracks = np.full((3, 62, 62, 8), np.nan)
+            for j, h in enumerate(areas):
+                areas[h][y, x] = data["areas"][j]
+            tracks[:, y, x] = data["tracks"]
+            images = np.full((3, 82, 82, 15), 255, dtype=np.uint8)
+            images[:, y-2:y+23, x-2:x+23] = data["patch"]
+            actual = grid.tapered.predict((point, local, areas, tracks, images), x, y)
         grid.np.testing.assert_allclose(actual, [
             [.4552356441, .3565884171, .1731451120, .0150308269],
             [.5661501502, .3281798622, .0986617728, .0070082148],

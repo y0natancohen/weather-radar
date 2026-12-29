@@ -18,7 +18,7 @@ sys.path.insert(0, str(REGIONAL))
 from decision import policy
 from decisions import evaluate
 from predictor import blend
-from promote import load_archive, prepare
+from binary_replay import load_archive, prepare
 from rain_target import observed
 from score import LEADS, Scorer, brier, checksum, read_values
 

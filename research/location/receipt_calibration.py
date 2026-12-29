@@ -18,7 +18,7 @@ import weather_gps
 from decisions import evaluate
 from gps_metrics import metrics, mix
 from optional_sources import observed_cavok
-from promote import prepare
+from binary_replay import prepare
 from rain_target import observed
 from replay_scans import COAST
 from scipy.optimize import minimize

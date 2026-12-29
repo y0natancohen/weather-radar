@@ -1,6 +1,6 @@
 # Tel Aviv rain nowcast
 
-Current evaluations and champion decisions use [five-minute rain totals](RESEARCH_GUIDE.md#what-counts-as-truth). Historical model descriptions below retain their original targets.
+Rank unified rain forecasts with [four-lead ranked probability score](research/coast-benchmark/DECISIONS.md) on peak three-minute rainfall rates. This [benchmark migration](research/coast-benchmark/REPLAY.md) preserves the serving v7 accumulation categories and thresholds.
 
 The phone reads one [configured champion](serving/champion.json). The [predictor](serving/predictor.py) combines radar and a same-issue station expert at the Tel Aviv Coast cell. It returns Now, +15, +30 and +60 minutes with five intensity probabilities. The gauge cell uses the station expert at +15 and blends station and regional radar at [+30](research/66-coast-transfer/README.md) and [+60](research/70-dual-hour/README.md). Other locations use [regional radar fits](research/69-regional-release/README.md) with a neural blend at +15 and a conditional model at +30 and neural occurrence at +60. [Release record and follow-up research](research/70-dual-hour/COMPLETION.md) · [Serving contract](serving/UNIFIED.md) · [Experiment plan](research/unified/PLAN.md) · [Evidence](research/unified/RESULTS.md)
 

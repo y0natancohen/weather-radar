@@ -17,7 +17,7 @@ from decision70 import (
     transitions,
 )
 from decision70 import latest as parse_latest
-from promote import prepare
+from binary_replay import prepare
 from rain_target import observed
 from score import Scorer, checksum
 

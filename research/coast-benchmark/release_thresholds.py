@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 from decisions import best_threshold, evaluate
-from promote import load_archive
+from binary_replay import load_archive
 from score import LEADS, checksum
 
 HERE = Path(__file__).resolve().parent

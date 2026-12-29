@@ -9,7 +9,7 @@ Run one of these commands from the main checkout root. Always specify the path s
 
 # Rain evaluation and approval
 
-Every new evaluation and champion decision must use the sum of five complete minute readings from target −2 through +2. Use `research/rain_target.py` and the frozen `v2-centered` benchmark for Coast comparisons. Historical results from other windows cannot qualify a model. Rescore the incumbent and candidate on identical eligible rows. Never substitute a missing minute with zero.
+Use the [v3-peak3 benchmark](research/coast-benchmark/DECISIONS.md) and `research/rain_target.py` for unified rain evaluation. Verify on the strongest three-minute mean inside five complete minute-ending depths centered on each target. Exclude incomplete windows before freezing the schedule. Never substitute zero or drop candidate rows. Compare five probabilities on identical observations, even when training labels differ. Preserve the v7 translation from training data only. Keep v2 binary replays historical.
 
 If a change affects evaluation methods, labels, thresholds, scoring, datasets used for decisions, or a champion, obtain the user's explicit approval for that specific change before merge or activation. This approval is required in addition to the review loop below, including for autonomous releases.
 
@@ -17,7 +17,7 @@ If a change affects evaluation methods, labels, thresholds, scoring, datasets us
 
 Decide and publish in the same release using the best verified data available. Never wait for additional observations, run a shadow deployment, split traffic, or run an A/B test. Use retrospective comparisons and document uncertainty. Keep the incumbent when the candidate loses. A scientific uncertainty alone must not delay publication. Approval, review, CI and production verification still apply.
 
-Rank binary champions by Brier score alone. Run the [decision pipeline](research/coast-benchmark/DECISIONS.md) and fit the F1-maximizing rain threshold per product and horizon on all eligible out-of-training predictions for the selected model. Keep the probability unchanged. Publish the model, thresholds and matching readers together.
+Rank unified challengers solely by lower normalized five-class RPS, averaged equally over Now, +15, +30 and +60. Retain the incumbent on ties. Run the [decision pipeline](research/coast-benchmark/DECISIONS.md). Keep boundary Brier scores, calibration, rain decisions and transitions diagnostic. Fit inclusive F1-maximizing thresholds per product and lead on all eligible out-of-training forecasts after selection. Publish the unchanged probabilities, matching decisions and readers together. Refresh the frozen reference with any approved champion replacement.
 
 # Pull request merges
 

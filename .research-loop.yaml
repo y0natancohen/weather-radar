@@ -9,6 +9,6 @@ log:
 results_dirs:
   - "research/"
   - "experiments_log/"
-judge: "python3 research/judge.py"
+judge: "uv run --locked python research/coast-benchmark/rps_score.py"
 commit_policy: ask-per-program
 branch_model: "feature-branch"

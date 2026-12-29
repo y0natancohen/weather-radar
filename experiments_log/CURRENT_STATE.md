@@ -4,9 +4,9 @@
 
 ## Which baseline to use
 
-The December 18 release runs v6. Compare new forecasts against v6 on the grid and at matched Coast. Retain v5 for rollback.
+The [frozen v3 comparison](../research/coast-benchmark/REPLAY.md) uses translated v7 at matched Coast. Its four-lead normalized RPS is 0.06534854. The evaluation migration leaves the served forecast unchanged.
 
-Read the [release handoff](../research/70-dual-hour/COMPLETION.md) and check the running revision before scoring a challenger. The packaged Phase 51 reference scores .121991. The v4 and v5 matched forecasts score .118557 and the promoted v6 forecast .118457 on the same frozen v2-centered issues. These scores average the three future leads. The [regional](../research/69-regional-release/README.md) and [matched](../research/70-dual-hour/README.md) decisions have different comparison populations.
+The [December 18 release handoff](../research/70-dual-hour/COMPLETION.md) documents the earlier binary comparison. For continuity, the three future leads still have a separate rain Brier diagnostic. Keep regional and matched Coast results separate.
 
 Use the deployment controller, versioned reader and matching receipt to identify production. A selected candidate in a research checkout does not establish the live revision. Preserve the [independent tracker registry](../research/62-radar-tracking/tracker_champion.json).
 

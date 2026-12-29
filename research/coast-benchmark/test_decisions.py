@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from build import write_rows
 from decisions import best_threshold, counts, evaluate
-from promote import load_archive, prepare
+from binary_replay import load_archive, prepare
 from score import LEADS, TARGET, VERSION, checksum, content_digest
 
 CAPTURE = Path(__file__).parent / "decisions-20261217"
@@ -90,7 +90,7 @@ class ThresholdTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid"):
             evaluate(data, LEADS, 0)
 
-    def test_promotion_requires_strict_brier_win_and_matching_archive(self):
+    def test_historical_binary_review_reproduces_strict_brier_rule(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             keys = [("2026-12-03T03:00:00Z", lead) for lead in LEADS]

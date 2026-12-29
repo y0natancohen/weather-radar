@@ -1,15 +1,21 @@
 # Research TODO
 
+## Unified intensity
+
+- [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
+- [ ] **Separate PR for station calibration.** Compare center-minute eligibility with rain anywhere in a complete centered five-minute window, under both total and peak-rate labels. Include tests for each possible wet minute, fully dry windows and missing readings. Fix occurrence, blend weights, thresholds, timing and inputs. Check Moderate+ calibration and leave-one-storm-out sensitivity. Keep later and frozen scores separate and rank on v3 only.
+- [ ] Check the trained v7 conversion on independent gauges and quantify how much the ranking depends on conversion. Evaluate additional leads and burst experts within the unified output as diagnostics.
+
 ## Rolling forecasts between published times
 
 [Five-minute rain evaluation](research/72-five-minute/README.md) · [Motion evaluation](research/73-motion/README.md) · [Rebuild both reports](research/73-motion/REPRODUCE.md)
 
-The browser uses linear interpolation of the four v6 distributions. Keep those forecasts and their rain decisions unchanged. Compare future methods with both linear interpolation and a 50/50 blend of linear rain probability and the shared motion model at each intermediate time.
+V7 blends linear rain probability and the shared motion model equally at intermediate times. Compare future methods with that blend and linear interpolation.
 
 - [ ] Replay actual page delays at one-minute resolution, including the 15-minute delay case. Measure the displayed Now row, all visible 15-minute steps, and coverage before expiry. Use complete centered gauge windows and report confirmed arrivals separately.
 - [ ] On independent storms, compare the equal blend with a shared five-minute rain network that also sees the retrained dual-flow radar fields. Match training periods and compare with and without the registered Combined tracker. Score identical targets by Brier, split onset and continuing rain, and report storm-level uncertainty. Recheck transfer to matched Coast and other gauges.
 - [ ] Profile the equal blend and dense dual-flow option across the full Jetson grid. Measure issue-to-publication time, memory, payload size and missed updates with existing provider limits. Check retry and expiry behavior.
-- [ ] Before proposing a serving change, check whether a more complex model reduces Brier by at least 2% against the equal blend, improves on confirmed arrivals, and keeps its advantage under storm deletion and grouped uncertainty intervals. Keep intermediate probabilities free of rain signals unless thresholds are evaluated and approved separately.
+- [ ] Report intermediate Brier changes and onset, continuation and cessation errors on confirmed arrivals. Rank any unified challenger by the four-anchor benchmark. Changes only to intermediate leads require separate review.
 
 ## Completed · Review the matched Coast +30 blend
 

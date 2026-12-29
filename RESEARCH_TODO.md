@@ -3,7 +3,8 @@
 ## Unified intensity
 
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
-- [ ] **Separate PR for station calibration.** Compare center-minute eligibility with rain anywhere in a complete centered five-minute window, under both total and peak-rate labels. Include tests for each possible wet minute, fully dry windows and missing readings. Fix occurrence, blend weights, thresholds, timing and inputs. Check Moderate+ calibration and leave-one-storm-out sensitivity. Keep later and frozen scores separate and rank on v3 only.
+- [x] [Compare station calibration eligibility](research/76-station-calibration/README.md) with both labels and unchanged occurrence. The fixed blend qualifies for review. Activation requires a separate decision.
+- [ ] Condition station intensity shares on issue-time radar strength to address the loss during observed Heavy+ windows. Compare with v7 and the fixed 50/50 blend using v3. Keep the same occurrence model and one distribution. Check off-center rain, wet centers, Heavy+ cases, calibration and leave-one-storm-out results separately.
 - [ ] Check the trained v7 conversion on independent gauges and quantify how much the ranking depends on conversion. Evaluate additional leads and burst experts within the unified output as diagnostics.
 
 ## Rolling forecasts between published times

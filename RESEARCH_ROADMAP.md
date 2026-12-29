@@ -1,6 +1,6 @@
 # Tel Aviv rain research roadmap
 
-**Use v7 and the [v3-peak3 benchmark](research/coast-benchmark/DECISIONS.md).** The [migration replay](research/coast-benchmark/REPLAY.md) retained v7. Compare on the same complete centered windows at Now, +15, +30 and +60. Lower mean normalized RPS alone qualifies a challenger for review. Check the active revision before scoring. Investigate station calibration in a [separate change](RESEARCH_TODO.md). Earlier Brier decisions below describe their original experiments.
+**Use v7 and the [v3-peak3 benchmark](research/coast-benchmark/DECISIONS.md).** The [migration replay](research/coast-benchmark/REPLAY.md) retained v7. Compare on the same complete centered windows at Now, +15, +30 and +60. Lower mean normalized RPS alone qualifies a challenger for review. Check the active revision before scoring. The [station calibration replay](research/76-station-calibration/README.md) qualifies a fixed 50/50 blend for review. Keep the serving reference unchanged pending approval. Investigate conditional intensity during heavy rain in the [research queue](RESEARCH_TODO.md). Earlier Brier decisions below describe their original experiments.
 
 [Phase 74](research/74-timeline/README.md) implements the fixed 50/50 blend as a v7 candidate. Use the four original anchors and compare the nine additional leads against both linear interpolation and the equal blend. Keep the regional and station comparisons separate. Activation requires approval and a coordinated migration.
 

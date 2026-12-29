@@ -107,7 +107,7 @@ def paired(delta, groups):
                 omit_storm={str(g): float(d) for g, d in zip(unique, omitted, strict=True) if g > 0})
 
 
-def analyze(panel, bars, native, mask, destination):
+def analyze(panel, bars, native, mask, destination, *, prefix="station76_", pairs=None):
     issues = panel["issue"][mask].tolist()
     ticks = panel["ticks"][mask]
     y, previous = map(np.array, observations(issues, ticks))
@@ -122,7 +122,7 @@ def analyze(panel, bars, native, mask, destination):
         mass = all_rows[mask]
         np.testing.assert_array_equal(mass[:, 0], bars["total_center"][mask, 0])
         np.testing.assert_array_equal(mass[:, :, 0], bars["total_center"][mask, :, 0])
-        submission = dict(CONTRACT, model="station76_" + name,
+        submission = dict(CONTRACT, model=prefix + name,
                           issues=list(zip(issues, mass.tolist(), strict=True)))
         metrics = report(submission, y, previous, issues)
         if destination is not None:
@@ -142,9 +142,12 @@ def analyze(panel, bars, native, mask, destination):
         name: paired((value - losses["total_center"]).mean(1), group)
         for name, value in losses.items() if name != "total_center"
     }
-    comparisons["rate_window_vs_rate_center"] = paired(
-        (losses["rate_window"] - losses["rate_center"]).mean(1), group
-    )
+    if pairs is None:
+        pairs = [("rate_window", "rate_center")]
+    for candidate, reference in pairs:
+        comparisons[f"{candidate}_vs_{reference}"] = paired(
+            (losses[candidate] - losses[reference]).mean(1), group
+        )
     return dict(n=len(issues), moderate_observed=(y[:, 1:] >= 2).mean(0).tolist(),
                 future_counts={k: int(v[:, 1:].sum()) for k, v in slices.items()},
                 wet_groups=np.unique(group[wet[:, 1:].any(1)]).tolist(),
@@ -163,7 +166,7 @@ def review(bench, path, panel, later, mass):
         for offset, value in enumerate(row, -2):
             if minutes.setdefault(t + offset * 60, value / 10) != value / 10:
                 raise ValueError("Conflicting gauge reading")
-    archive = dict(model="station76_" + path.name, target_id=CONTRACT["target_id"],
+    archive = dict(model=read_json(submission)[0]["model"], target_id=CONTRACT["target_id"],
                    benchmark_sha256=checksum(submission), leads=list(LEADS),
                    issues=list(zip(issues, (1 - mass[later, :, 0]).tolist(), strict=True)),
                    minutes=sorted(minutes.items()), holdout_start=None)

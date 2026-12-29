@@ -18,7 +18,7 @@ GAUGE = RESEARCH / "32-maximum/gauge.csv.gz"
 GAUGE_SHA = "7f1a01da7061130795b603837457cec1a5acbd0577aa67f52ebb104cf3dc18b5"
 
 
-def training_windows():
+def indexed_windows():
     if checksum(GAUGE) != GAUGE_SHA:
         raise ValueError("Unexpected training archive")
     windows = []
@@ -39,7 +39,7 @@ def training_windows():
                     # that cohort available to isolate the center-minute rule.
                     full = [target + offset for offset in OFFSETS]
                     inside = full[0] >= start and full[-1] < end
-                    windows.append((lead, weights[scan], keys, full, inside))
+                    windows.append((int((stamp + AGE * MIN).timestamp() // 60), lead, weights[scan], keys, full, inside))
                     needed.update(full)
     readings = {}
     with gzip.open(GAUGE, "rt") as stream:
@@ -49,9 +49,14 @@ def training_windows():
                 if t in readings:
                     raise ValueError("Duplicate training minute")
                 readings[t] = float(row["mm"])
-    for lead, weight, keys, full, inside in windows:
+    for issue, lead, weight, keys, full, inside in windows:
         historical = inside and all(t in readings for t in full)
-        yield (lead, weight, [readings.get(t, np.nan) for t in keys]), historical
+        yield issue, (lead, weight, [readings.get(t, np.nan) for t in keys]), historical
+
+
+def training_windows():
+    for _, row, historical in indexed_windows():
+        yield row, historical
 
 
 def fit(windows, *, center_only=False):

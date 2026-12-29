@@ -2,6 +2,8 @@
 
 **Use v7 and the [v3-peak3 benchmark](research/coast-benchmark/DECISIONS.md).** The [migration replay](research/coast-benchmark/REPLAY.md) retained v7. Compare on the same complete centered windows at Now, +15, +30 and +60. Lower mean normalized RPS alone qualifies a challenger for review. Check the active revision before scoring. The [station calibration replay](research/76-station-calibration/README.md) qualifies a fixed 50/50 blend for review. Keep the serving reference unchanged pending approval. The [radar calibration replay](research/77-radar-intensity/README.md) favors applying projected rank only at +15 on top of the fixed blend. Verify serving parity and examine brief bursts in the [research queue](RESEARCH_TODO.md). Earlier Brier decisions below describe their original experiments.
 
+[Station forecast expiry](research/station-expiry/README.md) stays at 15 minutes. A longer lifetime covered one five-minute dry gap in the continuous v7 period. [Revisit expiry](research/station-expiry/README.md#when-to-revisit) if it repeatedly interrupts coverage during rain across separate storms, especially at onset.
+
 [Phase 74](research/74-timeline/README.md) implements the fixed 50/50 blend as a v7 candidate. Use the four original anchors and compare the nine additional leads against both linear interpolation and the equal blend. Keep the regional and station comparisons separate. Activation requires approval and a coordinated migration.
 
 [Phase 73](research/73-motion/README.md) compared 96 combinations using the registered Combined tracker. Retain the previous equal blend as the offline reference. Check the five-minute dual-flow network on new storms before reconsidering it. No change to the tracker registry or serving policy.

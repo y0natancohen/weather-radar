@@ -6,7 +6,7 @@ from itertools import groupby
 import math
 
 from score import TARGET, require_target
-from rain_target import observed
+from rain_target import RATE_TARGET, observed, rate_observed
 
 
 def counts(rows, threshold):
@@ -52,8 +52,16 @@ def utc(seconds):
     return datetime.fromtimestamp(seconds, timezone.utc).isoformat()
 
 
-def evaluate(archive, leads, earliest):
-    require_target(archive)
+def evaluate(archive, leads, earliest, *, target=TARGET):
+    if target == RATE_TARGET:
+        if archive["target_id"] != target:
+            raise ValueError("Expected the rate target for threshold fitting")
+        label_at = rate_observed
+    elif target == TARGET:
+        require_target(archive)
+        label_at = observed
+    else:
+        raise ValueError("Unknown threshold target")
     if not isinstance(archive["model"], str) or not archive["model"].strip():
         raise ValueError("Missing model ID")
     if archive["leads"] != list(leads):
@@ -89,7 +97,7 @@ def evaluate(archive, leads, earliest):
             excluded["gap"] += 1
             partition = 2
         for lead, p in zip(leads, probabilities, strict=True):
-            label = observed(gauge, issue + lead * 60, unit=60)
+            label = label_at(gauge, issue + lead * 60, unit=60)
             if label is None:
                 excluded["incomplete"] += 1
                 continue
@@ -106,7 +114,7 @@ def evaluate(archive, leads, earliest):
             threshold=threshold, fit=counts(fit, threshold),
             holdout=counts(holdout, threshold), holdout_at_half=counts(holdout, 0.5),
         )
-    return dict(target_id=TARGET, model=archive["model"], comparison=">=",
+    return dict(target_id=target, model=archive["model"], comparison=">=",
                 fit_targets_end_exclusive=utc(end) if end is not None else None,
                 holdout_start=utc(split) if split is not None else None,
                 first_issue=utc(archive["issues"][0][0]), last_issue=utc(previous),

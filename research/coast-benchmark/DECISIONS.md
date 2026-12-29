@@ -1,34 +1,57 @@
-# Prepare F1 thresholds for a champion
+# Unified champion review
 
-Use `score.py` for experiments. Use `promote.py` for every Coast promotion review. Supply the exact probabilities that would be served, including any probability calibration fitted before benchmark scoring. A strictly lower equal-lead Brier score on the verified v2-centered rows qualifies a challenger for review. Ties and losses return `rejected` without fitting anything. Replay the winner on available later data to produce a matching forecast archive. Approval and activation remain separate.
+Use `v3-peak3` at matched Coast. The [replay](REPLAY.md) establishes the v7 reference. The research loop and promotion command both call `rps_score.compare`. Keep the separate radar tracker judge for historical experiments.
 
-Run from the checkout root. Set DATA to the parent of the frozen v2-centered directory. The checked-in archives contain only probabilities at the public Coast gauge and minute readings, without phone positions or observations.
+## Target and ranking
+
+At each issue take Now, +15, +30 and +60 minutes. For each target require the five minute-ending gauge depths at offsets −2 through +2. Use the maximum of the three consecutive three-minute means in mm/min. At zero choose Dry. Positive rates start at Light. Moderate, Heavy and Violent begin at 1/24, 1/6 and 5/6 mm/min, respectively. These are 2.5, 10 and 50 mm/h equivalents. A burst can qualify anywhere in the window. Use only features available by issue, including for Now.
+
+For each forecast compute squared probability error at the Rain, Moderate+, Heavy+ and Violent boundaries. Average the four errors, then average observations within each lead and give each lead 25%. Compare both models on every frozen key. Only a strictly lower normalized five-class RPS qualifies for review. Ties and losses keep the incumbent. Never compare raw native scores across different outcomes. If training labels differ, convert forecasts to the common distribution using a mapping fitted outside evaluation.
+
+## Build and score
+
+Use Python 3.12 from the checkout root. Keep the verified matched replay panel, submissions and threshold archives outside Git. The panel is the Coast replay from the rate study. The builder checks its pinned SHA-256, uses only split 1, checks overlapping minutes, and applies [training-only transition frequencies](v7-rate-map.json) to the four archived v7 distributions. The matrix rows index v7 accumulation classes, columns index rate classes. The scorer checks the complete benchmark digest and the configured incumbent. If the approved model changes, freeze its aligned probabilities in a new reviewed reference before the next comparison.
 
 ```sh
 r=research/coast-benchmark
-f=$r/decisions-20261217
-uv run --locked python "$r/promote.py" --data "$DATA" --incumbent \
-  --archive "$f/coast.json.gz" --output .radar-week/decisions/phase51
-uv run --locked python "$r/promote.py" --grid-replay \
-  --archive "$f/grid.json.gz" --output .radar-week/decisions/phone
-uv run --locked python "$r/promote.py" --data "$DATA" --candidate predictions.csv.gz \
-  --archive later-forecasts.json.gz --output .radar-week/decisions/challenger
+DATA=.radar-week/coast-benchmark
+uv run --locked python "$r/freeze_rate.py" "$PANEL" --data "$DATA"
+uv run --locked python "$r/rps_score.py" candidate.json --data "$DATA"
+uv run --locked python "$r/promote.py" --data "$DATA" --candidate candidate.json \
+  --archive later.json.gz --output .radar-week/decisions/challenger
 ```
 
-The command writes decision.json atomically. Repeating an identical run is safe. Choose a new run directory if inputs or results change. Attach the decision report to the promotion review. Match the model, forecast submission and archive digests before approval. When changing the official incumbent, update the approved benchmark reference for subsequent comparisons. The command never changes a served probability, deploys a warning or replaces the official incumbent.
+Generate a UTF-8 JSON submission with the following fields. The timestamps in `benchmark.json` under `incumbent.issues` match the original [v2 input snapshots](README.md#input-contract). Use only those timestamps when scheduling predictions. The other fields of that file are verification data.
 
-## Archive contract
+| Field | Required value |
+|---|---|
+| version | `v3-peak3` |
+| metric_id | `normalized_rps_4x4_v1` |
+| target_id | `rain_peak3_in_centered5_v1` |
+| classes | `["Dry","Light","Moderate","Heavy","Violent"]` |
+| leads | `[0,15,30,60]` |
+| model | Unique frozen fit and calibration identifier |
+| issues | All 561 ordered pairs `[issue_epoch_seconds,[now,p15,p30,p60]]`. Each forecast contains five finite unrounded probabilities in class order, summing to one. |
 
-Use gzip-compressed JSON with the following fields. See the two frozen examples above.
+The judge emits `REVIEW` or `HOLD`. Review writes `decision.json` atomically and accepts identical reruns. A loss or tie returns `rejected` before accessing later data. A winner with valid threshold evidence receives `pending_approval`. The pipeline never changes deployed probabilities or thresholds. User approval and independent review remain required before activation.
 
-- `target_id` must match research/rain_target.py. Supply a unique `model` string for the frozen fit and probability calibration.
-- `benchmark_sha256` is the SHA-256 of the submitted forecast file, including compression. The grid diagnostic omits this field. The producer must use the same frozen predictor on the benchmark and later issues. A digest binds the declaration to a submission but cannot verify the forecasting process itself.
-- `leads` lists 15, 30 and 60 minutes in order. Grid replay also includes 0 first.
-- `issues` lists [issue epoch seconds, array of unrounded rain probabilities in lead order]. Use strictly increasing five-minute timestamps. Exclude other model revisions. For Coast, all issues must follow the final benchmark label window.
-- `minutes` lists [epoch seconds, millimeters] at the gauge. Omit missing readings. Only five complete readings centered on the target yield a label.
-- `holdout_start` is an issue timestamp fixed before analyzing performance. Require six complete dry hours immediately before it. Fit only on issues whose last label ends before that break. The holdout starts at the split. Use null if no split is available. The full refit requires wet and dry labels per lead.
+## Diagnostics
 
-The exact sweep sorts probabilities once per lead and tests each distinct value, including all equal probabilities together. A positive decision uses p ≥ threshold. On equal F1 choose the higher threshold to reduce extra alarms. The report retains full precision. Keep the historical split diagnostic separate. Refit release_threshold on all eligible rows including the dry gap. The refit scores describe the fit only. F1 does not enter the Brier score.
+Read `by_lead` for RPS, class counts, four boundary Briers and reliability by probability decile. Each occupied bin includes its population, mean forecast and observed frequency. Probability one belongs to the last bin. `future_rain_brier` preserves the three-future-lead binary comparison. `brier.rain` includes Now.
+
+The frozen diagnostic calls rain at ≥0.5. It reports counts, precision, recall and F1. Onset restricts to a dry previous window. Cessation restricts to a wet previous window and calls dry at <0.5. The previous window is centered five minutes before the verifying target. Missing prior windows affect only transition diagnostics. These are observed-state slices for error analysis. No future state enters the predictor. Undefined ratios are null. None of these diagnostics can veto or qualify a challenger.
+
+## F1 thresholds after selection
+
+Use a gzip JSON archive for the same model on later out-of-training issues. For an incumbent refit replace `--candidate candidate.json` with `--incumbent`. Use `--grid-replay` to fit regional thresholds for diagnostics only.
+
+- `model`, `target_id` and `leads` match the selected submission.
+- `benchmark_sha256` is the exact submission SHA-256, or the frozen benchmark file digest for an incumbent refit. Omit it for grid diagnostics.
+- `issues` lists `[issue_epoch_seconds,[p_rain_now,p_rain_15,p_rain_30,p_rain_60]]`. Use strictly increasing five-minute timestamps and unrounded rain probabilities. The first Now window must start after the last benchmark +60 window ends.
+- `minutes` lists unique `[epoch_seconds,depth_mm]` readings. Omit unavailable minutes. Skip incomplete label windows.
+- `holdout_start` is null or a predefined five-minute issue after six complete dry hours. For split diagnostics, fit only on targets ending before the dry gap.
+
+Fit the inclusive F1-maximizing cutoff independently per lead on every eligible row, including the dry gap. Require wet and dry observations. Resolve ties toward the higher threshold. Retain the unmodified probabilities. A digest binds the declared archive to a submission. Reviewers must still verify the forecast process and data availability.
 
 ## December 17 retrospective replay
 

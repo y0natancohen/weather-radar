@@ -634,7 +634,7 @@ def paired_keys(rows):
 
 def decisions_report(data, submissions, receipt_forecasts, output):
     from decisions import evaluate as evaluate_archive
-    from promote import prepare
+    from binary_replay import prepare
 
     path = output / "coast.csv"
     with path.open("w", newline="") as f:

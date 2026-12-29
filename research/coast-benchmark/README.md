@@ -1,8 +1,12 @@
 # Tel Aviv Coast model comparison
 
+Use [v3-peak3](DECISIONS.md) for all unified forecast decisions. The [migration replay](REPLAY.md) compares v7 and five alternatives. Use the original input snapshots below to reproduce the same issue schedule. Keep gauge outcomes separate from prediction inputs.
+
+## Historical binary reproduction
+
 Use `v2-centered` to compare binary rain probabilities at 15, 30 and 60 minutes. Each model gets the same input snapshots. The comparison reports one Brier score per model, averaged equally over the three leads. A strictly lower score earns **BETTER**. The verdict applies to the recovered weather in this version.
 
-For promotion review, run [the champion decision pipeline](DECISIONS.md). It selects by Brier score and fits per-lead F1 thresholds on later issues.
+The v2 verdict describes only binary skill. Archived studies use `binary_replay.py` to reconstruct their original reports.
 
 ## Use the dataset
 

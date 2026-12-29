@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 BENCH = HERE.parent / "coast-benchmark"
 sys.path.insert(0, str(BENCH))
 from panel59 import live
-from promote import load_archive, prepare
+from binary_replay import load_archive, prepare
 from rain_target import observed
 from run_output import run_output
 from score import LEADS, Scorer, checksum, read_values

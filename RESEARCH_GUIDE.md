@@ -2,13 +2,23 @@
 
 For current model roles, the five-minute evaluation contract and the next experiment, start with the [research roadmap](RESEARCH_ROADMAP.md). The original +15 protocol and its prospective ledger remain reproducible below.
 
-## What we want to predict
+## What counts as truth
+
+For a forecast at 13:00 require every minute-ending gauge depth from 12:58 to 13:02. Compute each of the three consecutive three-minute sums and divide the largest by three. The unit is mm/min. Use Dry at zero, Light above zero, Moderate from 1/24, Heavy from 1/6 and Violent from 5/6. Only information available at issue may enter the prediction. Verify Now after two more minutes.
+
+Use [the frozen benchmark](research/coast-benchmark/DECISIONS.md) to compare calibrated probabilities on this common outcome. Each of four lead times and each of four cumulative probability boundaries has equal weight. Keep the original training objective if useful. Translate other targets using training data only before submitting.
+
+## Historical +15 study
+
+The rest of this guide records the earlier accumulation experiment. Its eligibility, classes and promotion rules apply only when reproducing that work.
+
+### What we wanted to predict
 
 Someone in Tel Aviv deciding when to go out needs probabilities at a specific place and time. Every five minutes, issue probabilities for the five-minute total around each target timestamp. The official model covers +15 minutes. Evaluate +5, +10, +30 and +60 separately when developing other leads. A good +15 result alone cannot qualify an hour-ahead forecast.
 
 Show five mutually exclusive percentages in this order: dry, very light rain, light rain, moderate rain, heavy rain. They sum to 100% before display rounding. The sum of the last four gives the probability of measurable rain. A rain-window alert, cloud cover and radar echo at a pixel answer different questions. Keep those as separate products. The original radar-map study gave 60% weight to central Tel Aviv and 40% to the surrounding area. The current primary comparison is a point forecast at Tel Aviv Coast. A home forecast verified against that gauge is a spatial proxy. [Forward test](research/38-forward/README.md)
 
-## What counts as truth
+### Historical total labels
 
 Sum the five IMS gauge readings from two minutes before the target through two minutes after it. For 13:00 this means 12:58–13:02 inclusive. A single wet neighbor counts even when 13:00 is dry. Require all five readings. Missing or invalid windows have no label. Use the same targets at every lead, including Now.
 

@@ -463,7 +463,7 @@ class TransferPanels(unittest.TestCase):
             t.coast_report(data, tracks, 1)
 
     def test_review_archive_binds_prediction_rows_to_submission(self):
-        import promote
+        import binary_replay
 
         submitted = [
             ([100, 200], [0.8, 0.2]),
@@ -487,7 +487,7 @@ class TransferPanels(unittest.TestCase):
         )
         data = {"motion": {200: [], 0: []}, "archive": archive, "scorer": scorer}
         with patch.object(
-            promote, "prepare", return_value={"status": "pending_approval"}
+            binary_replay, "prepare", return_value={"status": "pending_approval"}
         ) as review:
             summary = t.decisions_report(data, submitted, later, self.root)
         path = self.root / "coast.csv"
@@ -516,7 +516,7 @@ class TransferPanels(unittest.TestCase):
         )
         archive["metadata"] = float("nan")
         with (
-            patch.object(promote, "prepare") as prepare,
+            patch.object(binary_replay, "prepare") as prepare,
             self.assertRaisesRegex(ValueError, "Out of range float"),
         ):
             t.decisions_report(data, submitted, later, self.root)
@@ -540,7 +540,7 @@ class TransferPanels(unittest.TestCase):
 
     def test_decisions_reject_later_only_methods_and_stale_tracker_archives(self):
         import decisions
-        import promote
+        import binary_replay
 
         scorer = SimpleNamespace(
             benchmark=SimpleNamespace(directory=self.root),
@@ -566,7 +566,7 @@ class TransferPanels(unittest.TestCase):
                 self.subTest(message=message),
                 patch.object(decisions, "evaluate", return_value={}),
                 patch.object(
-                    promote, "prepare", return_value={"status": "pending"}
+                    binary_replay, "prepare", return_value={"status": "pending"}
                 ) as prepare,
             ):
                 with self.assertRaisesRegex(ValueError, message):

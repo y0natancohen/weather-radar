@@ -1,7 +1,7 @@
 import {isOwner, openOwnerSession, type OwnerEnv} from "./owner";
 export {WeatherOwner} from "./weather-owner";
 import {renderPage} from "./page";
-import {apiError, isPrivateApi, privateApi} from "./private-api";
+import {apiError, checkForecastScale, isPrivateApi, privateApi} from "./private-api";
 
 import champion from "../champion.json";
 import policies from "../thresholds.json";
@@ -222,6 +222,8 @@ export default {
       return env.ASSETS.fetch(request);
     }
     if (request.method !== "POST") return new Response(null, {status: 405, headers: {Allow: "POST"}});
+    const error = checkForecastScale(request);
+    if (error) return error;
     let input: unknown;
     try { input = await request.json(); }
     catch { return json({error: {message: "Invalid JSON."}}, 400); }

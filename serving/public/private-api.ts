@@ -15,6 +15,13 @@ export function apiError(status: number, message: string): Response {
   return Response.json({error: {message}}, {status, headers: {"Cache-Control": "private, no-store"}});
 }
 
+// Tabs can keep polling across a rollout. The old legend would mislabel all four wet classes.
+export function checkForecastScale(request: Request): Response | undefined {
+  const browser = request.headers.has("Origin") || request.headers.has("Sec-Fetch-Site");
+  if (browser && request.headers.get("X-Rain-Scale") !== "peak3-v1")
+    return apiError(409, "Forecast categories have changed. Reload this page.");
+}
+
 export async function readBody(request: Request, limit: number): Promise<Uint8Array | Response> {
   const size = Number(request.headers.get("Content-Length"));
   if (size > limit) return apiError(413, "Request too large.");
@@ -52,6 +59,10 @@ export async function privateApi(request: Request, service: PrivateService | und
       return apiError(403, "Open the forecast page to submit this request.");
     if (request.headers.get("Content-Type")?.split(";")[0].trim() !== "application/json")
       return apiError(415, "Send a JSON request.");
+    if (route.action === "forecast") {
+      const error = checkForecastScale(request);
+      if (error) return error;
+    }
     const limit = url.pathname.startsWith("/api/push/") ? 4096 : 1024;
     const data = await readBody(request, limit);
     if (data instanceof Response) return data;

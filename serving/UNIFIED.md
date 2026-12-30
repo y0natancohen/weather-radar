@@ -10,6 +10,8 @@ The [Phase 74 timeline](../research/74-timeline/README.md) averages motion proba
 
 The Worker reads and writes `champion-quarter82`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-quarter82`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
 
+Browser forecast requests must send `X-Rain-Scale: peak3-v1` from the updated legend script. A tab still using accumulation labels receives HTTP 409 with a reload prompt. Apply this check to public, owner and direct browser requests. The private bridge and non-browser probes can still request the versioned forecast without browser headers.
+
 ## Quarter-weight intensity
 
 [Phase 82](../research/82-quarter/README.md) uses `quarter82_spatial` with `station_grid_quarter`. Select this pair only with a matching Coast policy. Reuse existing grid projections with no new network requests. Mark the private input revision `regional-grid-quarter82` and require two conditional distributions in `station_rate`. Reject stale grids from a different revision. Preserve the last valid snapshot until normal expiry on failure.

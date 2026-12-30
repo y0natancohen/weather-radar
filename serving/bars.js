@@ -1,5 +1,6 @@
 "use strict";
 
+const forecastScale = "peak3-v1";
 const quarterModel = "quarter82_spatial";
 const classNames = ["Dry", "Very light", "Light", "Moderate", "Heavy"];
 const rateNames = ["Dry", "Light", "Moderate", "Heavy", "Violent"];

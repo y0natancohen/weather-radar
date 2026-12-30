@@ -54,7 +54,8 @@ function openPage({owner = false, response, now = Date.now} = {}) {
     window: {isSecureContext: true},
     navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
-    fetch: (path, {body}) => {
+    fetch: (path, {body, headers}) => {
+      expect(headers["X-Rain-Scale"]).toBe("peak3-v1");
       paths.push(path);
       forecasts.push(JSON.parse(body));
       return response ? Promise.resolve(Array.isArray(response) ? response.shift() : response) : new Promise(() => {});

@@ -326,6 +326,10 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/api/forecast" and not version_two:
             self.fail(APIError(404, "not_found", "Unknown route."))
             return
+        browser = "Origin" in self.headers or "Sec-Fetch-Site" in self.headers
+        if browser and self.headers.get("X-Rain-Scale") != "peak3-v1":
+            self.fail(APIError(409, "forecast_scale", "Forecast categories have changed. Reload this page."))
+            return
         try:
             data = self.read_json()
             home = data == {"place":"home"}

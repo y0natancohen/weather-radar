@@ -131,16 +131,26 @@ class MobileForecastTest(unittest.TestCase):
         stage.write_text(json.dumps(dict(self.grid, **fields)))
         stage.replace(self.path)
 
-    def post(self, body=None, version=2):
+    def post(self, body=None, version=2, **headers):
         conn = HTTPConnection(*self.server.server_address, timeout=2)
         try:
             route = "/api/forecast" if version == 1 else "/api/forecast?version=2"
             conn.request("POST", route, json.dumps({"place": "home"} if body is None else body),
-                         {"Content-Type": "application/json"})
+                         {"Content-Type": "application/json", **headers})
             response = conn.getresponse()
             return response.status, json.loads(response.read())
         finally:
             conn.close()
+
+    def test_browser_requires_a_peak_rate_legend(self):
+        self.start_forecast_server()
+        self.publish()
+        for version in (1, 2):
+            for header in ({"Origin": "https://example.org"}, {"Sec-Fetch-Site": "same-origin"}):
+                status, error = self.post(version=version, **header)
+                self.assertEqual(status, 409)
+                self.assertIn("Reload", error["error"]["message"])
+                self.assertEqual(self.post(version=version, **header, **{"X-Rain-Scale": "peak3-v1"})[0], 200)
 
     def test_legacy_station_file_cannot_bypass_champion(self):
         self.start_forecast_server()

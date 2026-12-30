@@ -240,8 +240,11 @@ async function load(showLoading) {
     const controller = new AbortController();
     request = controller;
     timeout = setTimeout(() => controller.abort(), 12000);
+    if (typeof forecastScale === "undefined") {
+      throw new Error("Forecast categories have changed. Reload this page.");
+    }
     const response = await fetch(forecastEndpoint, {
-      method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body),
+      method: "POST", headers: {"Content-Type":"application/json", "X-Rain-Scale": forecastScale}, body: JSON.stringify(body),
       cache: "no-store", signal: controller.signal
     });
     if (token !== sequence) return;

@@ -298,3 +298,17 @@ test("each regional and Coast decision includes the cutoff and excludes its pred
     }
   }
 });
+
+test("old browser tabs cannot label peak rates with the accumulation legend", async () => {
+  const {request, reads} = setup();
+  const post = (headers: HeadersInit) => request("/api/forecast?version=2", {
+    method: "POST", headers, body: JSON.stringify(city)
+  });
+  for (const headers of [{Origin: "https://example.org"}, {"Sec-Fetch-Site": "same-origin"}]) {
+    const res = await post(headers);
+    expect(res.status).toBe(409);
+    expect((await res.json()).error.message).toContain("Reload");
+  }
+  expect(reads).toHaveLength(0);
+  expect((await post({Origin: "https://example.org", "X-Rain-Scale": "peak3-v1"})).status).toBe(200);
+});

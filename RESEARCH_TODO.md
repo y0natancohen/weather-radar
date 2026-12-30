@@ -12,14 +12,21 @@
 - [x] Retire the [radar-adjusted](research/78-near-serving/README.md) and [tapered](research/80-tapered/README.md) implementations after the [wet-center comparison](research/81-wet-center/README.md).
 - [x] [Replay quarter-weight mean through +30](research/82-quarter/README.md) with full timelines, station fallback, Jetson timing, reader parity and the locked comparison.
 - [x] [Promote quarter-weight through +30](research/82-quarter/RELEASE.md), review Jetson decisions, refit product cutoffs and replace the frozen incumbent on the existing schedule.
-- [ ] Explain cross-device flips at +25, +30, +35, +45 and +55. Freeze decoded inputs, isolate projection, motion and regional arithmetic, then measure on representative Jetson replays. Keep inclusive ties and avoid ad hoc offsets.
-- [ ] Separate occurrence misses from conditional intensity errors in the +15 burst regression. Check storm-level uncertainty, Heavy+ reliability, onset and cessation. Compare a burst expert inside one forecast against the promoted model and the tapered reference on independent storms.
-- [ ] Audit the +15 refit on new eligible storms. Report additional hits and false alarms by lead and compare direct wet probabilities with round trips through the dry bar. Keep normalized RPS as the sole ranking metric.
-- [ ] Compare joint duration and intensity training against shifted mean and peak within one forecast. Check calibration, distinct bursts, dry errors and +15 misses. Investigate missed occurrence separately.
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
 - [x] [Compare station calibration eligibility](research/76-station-calibration/README.md) with both labels and unchanged occurrence. The fixed blend qualifies for review. Activation requires a separate decision.
 - [x] [Compare radar-conditioned intensity](research/77-radar-intensity/README.md) with v7 and the 50/50 blend. The +15-only adjustment qualifies for review. V7 retains lower error on brief bursts.
-- [ ] Check the trained v7 conversion on independent gauges and quantify how much the ranking depends on conversion. Evaluate additional leads and burst experts within the unified output as diagnostics.
+
+### Follow-ups from [PR #73](https://github.com/y0natancohen/weather-radar/pull/73)
+
+Use [quarter82_spatial](research/82-quarter/RELEASE.md) as the baseline. Keep one five-category forecast. Rank by [normalized RPS](research/coast-benchmark/DECISIONS.md) alone, weighting Now, +15, +30 and +60 equally. Use the [split review](#unified-coast-dataset) before claiming gains on independent storms. Both existing panels informed research.
+
+- [ ] **Rain occurrence.** Trace why the released forecast gave no rain signal in 46 of 113 frozen Heavy+ windows and 10 of 25 later windows. For [brief bursts](research/82-quarter/README.md#error-analysis), it missed 25 of 50 and 5 of 19 after refitting. Separate weak wet probabilities from cutoff effects. Report onset, continuation and cessation by lead, with precision, recall, F1 and false alarms.
+- [ ] **Conditional intensity.** Explain why +15 burst RPS rose 8.92% frozen and 9.32% later versus v7. Hold wet probabilities fixed and measure how well the model separates light from heavy rain when wet. Check Heavy+ reliability, boundary Brier scores and dry-window errors. Count distinct events and storms alongside overlapping forecasts.
+- [ ] **Burst modeling.** Compare joint duration and intensity training, shifted mean, shifted peak and a burst expert inside one ensemble. Include the [tapered reference](research/80-tapered/README.md). Test sensitivity to the weight of wet windows with a dry center. Report intermediate leads and storm-level uncertainty without adding another promotion score.
+- [ ] **Coast +15 cutoff.** Validate 55.23% against 57.49% on new storms. The [656-issue refit](research/82-quarter/cutoffs.json) recovered three hits and added two false alarms. Check whether the small frozen declines in pooled rain and onset F1 persist. Compare direct wet values with values reconstructed from the dry bar at inclusive cutoffs.
+- [ ] **Jetson projection.** Reproduce the five cross-device flips at +25, +30, +35, +45 and +55 for both models. Identical grids gave 273 matching calls. Freeze decoded inputs, isolate motion and regional arithmetic, then estimate frequency on representative issues. Keep inclusive ties without offsets.
+- [ ] **Transfer and calibration.** Check the training-only v7 conversion against independent gauges. Quantify how much the conversion affects ranking. Keep matched Coast, regional and station-unavailable results separate.
+- [ ] **Publication delay.** Measure issue-to-display latency across scheduled forecasts. The [first scheduled release](https://github.com/y0natancohen/weather-radar/pull/73#issuecomment-8212774347) took 182 seconds to build locally. Separate radar arrival, computation, upload and public availability. Include delayed and missed issues in the [rolling forecast checks](#rolling-forecasts-between-published-times).
 
 ## Rolling forecasts between published times
 

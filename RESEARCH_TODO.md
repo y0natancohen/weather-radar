@@ -10,8 +10,11 @@
 ## Unified intensity
 
 - [x] Retire the [radar-adjusted](research/78-near-serving/README.md) and [tapered](research/80-tapered/README.md) implementations after the [wet-center comparison](research/81-wet-center/README.md).
-- [x] [Replay quarter-weight mean through +30](research/82-quarter/README.md) with full timelines, station fallback, Jetson timing, reader parity and the locked comparison. Keep v7 until approval.
-- [ ] Before any switch, review platform differences near rain cutoffs, fit thresholds per product and lead, and coordinate predictor, policy, readers, issue state, rollback and the frozen reference.
+- [x] [Replay quarter-weight mean through +30](research/82-quarter/README.md) with full timelines, station fallback, Jetson timing, reader parity and the locked comparison.
+- [x] [Promote quarter-weight through +30](research/82-quarter/RELEASE.md), review Jetson decisions, refit product cutoffs and replace the frozen incumbent on the existing schedule.
+- [ ] Explain cross-device flips at +25, +30, +35, +45 and +55. Freeze decoded inputs, isolate projection, motion and regional arithmetic, then measure on representative Jetson replays. Keep inclusive ties and avoid ad hoc offsets.
+- [ ] Separate occurrence misses from conditional intensity errors in the +15 burst regression. Check storm-level uncertainty, Heavy+ reliability, onset and cessation. Compare a burst expert inside one forecast against the promoted model and the tapered reference on independent storms.
+- [ ] Audit the +15 refit on new eligible storms. Report additional hits and false alarms by lead and compare direct wet probabilities with round trips through the dry bar. Keep normalized RPS as the sole ranking metric.
 - [ ] Compare joint duration and intensity training against shifted mean and peak within one forecast. Check calibration, distinct bursts, dry errors and +15 misses. Investigate missed occurrence separately.
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
 - [x] [Compare station calibration eligibility](research/76-station-calibration/README.md) with both labels and unchanged occurrence. The fixed blend qualifies for review. Activation requires a separate decision.

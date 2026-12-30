@@ -75,3 +75,4 @@
 | 81 | 2026-12-30 | Wet-center spatial | Verify quarter-weight mean through +30 next. RPS fell 1.74% frozen and 5.15% later. Burst RPS rose 3.31% and 2.20%. Keep v7. | [Factorial study](../research/81-wet-center/README.md) |
 | 82 | 2026-12-30 | Quarter-weight serving | Eligible for review. RPS improved 1.74% frozen and 5.15% later compared with v7. At +15, burst error increased 8.92% and 9.32%. No promotion. | [Replay](../research/82-quarter/README.md) |
 | Data | 2026-12-30 | Coast observation history | Preserve the registered v3-peak3 keys and v7. Keep the added issues unassigned pending split review. | [Coverage and reproducibility](../research/coast-history/README.md) |
+| Release | 2026-12-30 | Quarter-weight promotion | Select quarter82_spatial on the same 561 frozen issues. RPS fell from 0.06534854 to 0.06421029. Refit inclusive signals and retain regional Now. Track +15 burst losses separately. | [Release evidence](../research/82-quarter/RELEASE.md) |

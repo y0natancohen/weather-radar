@@ -1,6 +1,7 @@
 """Replay matched forecasts through the grid, both predictors and the phone reader."""
 
 import argparse
+import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
@@ -21,6 +22,7 @@ import predictor
 from replay_station import FUTURE, PANEL_SHA256, release
 from score import Benchmark, checksum
 
+V7 = predictor.StationGridPredictor(json.loads((RESEARCH / "unified/champion-v7.json").read_bytes()))
 MODEL = predictor.QUARTER_MODEL
 CONFIG = dict(predictor.CONFIG, model=MODEL, predictor=predictor.QUARTER)
 CANDIDATE = predictor.QuarterPredictor(CONFIG)
@@ -65,7 +67,7 @@ def replay(job):
     )
     bars = []
     decisions = []
-    for predictor_impl in (predictor.CHAMPION, CANDIDATE):
+    for predictor_impl in (V7, CANDIDATE):
         source = (
             grid if predictor_impl is CANDIDATE else {k: v for k, v in grid.items() if k != "station_rate"}
         )
@@ -78,7 +80,11 @@ def replay(job):
         decisions.append([row["rain_signal"] for row in rows])
     if decisions[0] != decisions[1]:
         raise ValueError("Changed rain signal")
-    return t, grid["station_rate"], bars
+    # Reconstructing wet from 1 - P(dry) can move an inclusive decision by one float.
+    x, y = snapshot["coast_cell"]
+    direct = {row["minutes"]: row["wet_probability"][y][x] for row in snapshot["leads"]}
+    direct.update({int(h): v[y][x] for h, v in snapshot["intermediate"].items()})
+    return t, grid["station_rate"], bars, [direct[h] for h in sorted(direct)]
 
 
 def reconstruct(panel, args):
@@ -90,10 +96,10 @@ def reconstruct(panel, args):
             rows.append(row)
             if i % 100 == 0:
                 print("Replayed", i + 1, flush=True)
-    times, rates, predictions = map(np.asarray, zip(*rows, strict=True))
+    times, rates, predictions, direct = map(np.asarray, zip(*rows, strict=True))
     np.testing.assert_array_equal(times, issues)
     with args.output.open("xb") as f:
-        np.savez(f, issues=times, rates=rates, v7=predictions[:, 0], candidate=predictions[:, 1])
+        np.savez(f, issues=times, direct=direct, rates=rates, v7=predictions[:, 0], candidate=predictions[:, 1])
 
 
 def main():

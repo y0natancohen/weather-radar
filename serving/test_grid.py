@@ -30,7 +30,7 @@ class GridTest(unittest.TestCase):
         x, y = predictor.station_cell(result["grid"])
         expected = grid.quarter.predict(context, x, y)
         grid.np.testing.assert_allclose(result["station_rate"], expected, rtol=0, atol=1e-10)
-        with self.assertRaisesRegex(ValueError, "another revision"):
+        with patch.dict(grid.CONFIG, predictor="station_grid_v7"), self.assertRaisesRegex(ValueError, "another revision"):
             grid.check_revision(result)
         with patch.dict(grid.CONFIG, config):
             grid.check_revision(result)
@@ -206,7 +206,7 @@ class GridTest(unittest.TestCase):
                 self.assertEqual(result["published_at"], issue + 7)
                 self.assertEqual(result["inputs"]["as_of"], issue)
                 self.assertEqual(len(result["inputs"]["radar"]), 4)
-                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-v7")
+                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-quarter82")
                 self.assertEqual(store.get_issue("grid", issue), result)
                 with source_health.readonly(store.dbpath) as db:
                     health = source_health.window_report(db, issue, issue+8)["products"]["grid"]

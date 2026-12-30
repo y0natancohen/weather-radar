@@ -91,7 +91,8 @@ def candidate_predictor(shares):
     model = release.predictor
     if set(shares) != set(FUTURE) or not all(model.distribution(x) for x in shares.values()):
         raise ValueError("Invalid conditional station probabilities")
-    candidate = model.load_predictor(dict(model.CONFIG, model="station76_half"))
+    config = release.read(RESEARCH / "unified/champion-v7.json")
+    candidate = model.StationGridPredictor(dict(config, model="station76_half"))
     candidate.station_shares = {h: row.copy() for h, row in shares.items()}
     return candidate
 

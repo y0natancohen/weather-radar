@@ -76,9 +76,10 @@ class Experiments(unittest.TestCase):
         self,
     ):
         from geometry import OVERLAY, radar_cell
-        from predictor import CONFIG, load_predictor
+        from predictor import CONFIG
+        from test_predictor import v7_model
 
-        predictor = load_predictor()
+        predictor = v7_model()
         grid = study.archive(study.GRID, "grid", (0, *study.LEADS))
         coast = study.archive(study.COAST, "coast", study.LEADS)
         regional = dict(grid["issues"])

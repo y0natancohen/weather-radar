@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import mobile
 import predictor
-from test_predictor import inputs
+from test_predictor import V7, v7_inputs as inputs, v7_model
 
 
 CONFIG = dict(predictor.CONFIG, predictor=predictor.QUARTER, model=predictor.QUARTER_MODEL)
@@ -18,28 +18,30 @@ MAP = json.loads((ROOT / "research/coast-benchmark/v7-rate-map.json").read_bytes
 class QuarterTest(unittest.TestCase):
     def setUp(self):
         self.grid, self.coast = inputs()
-        self.model = predictor.QuarterPredictor(CONFIG)
+        self.model = predictor.CHAMPION
 
     def test_factory_requires_matching_policy_and_identity(self):
         with self.assertRaisesRegex(ValueError, "thresholds"):
-            predictor.load_predictor(CONFIG)
+            predictor.load_predictor(V7)
         with self.assertRaisesRegex(ValueError, "must match"):
-            predictor.load_predictor(dict(CONFIG, model=predictor.CONFIG["model"]))
+            predictor.load_predictor(dict(CONFIG, model=V7["model"]))
         with self.assertRaisesRegex(ValueError, "must match"):
-            predictor.load_predictor(dict(predictor.CONFIG, model=CONFIG["model"]))
-        with patch.dict(predictor.POLICY["coast"], predictor=predictor.QUARTER):
-            self.assertIsInstance(predictor.load_predictor(CONFIG), predictor.QuarterPredictor)
+            predictor.load_predictor(dict(V7, model=CONFIG["model"]))
+        with patch.dict(predictor.POLICY["coast"], predictor=V7["predictor"]):
+            with self.assertRaisesRegex(ValueError, "thresholds"):
+                predictor.load_predictor(CONFIG)
+        self.assertIsInstance(predictor.load_predictor(CONFIG), predictor.QuarterPredictor)
 
     def test_rejects_incomplete_or_leaked_rate_inputs(self):
         for bad in (None, RATES[:1], RATES + [RATES[0]], [RATES[0], [1, 0, 1, 0]]):
             with self.assertRaisesRegex(ValueError, "station intensity"):
                 self.model.predict(dict(self.grid, station_rate=bad), self.coast, 1850)
         with self.assertRaisesRegex(ValueError, "Private"):
-            predictor.CHAMPION.predict(dict(self.grid, station_rate=RATES), self.coast, 1850)
+            v7_model().predict(dict(self.grid, station_rate=RATES), self.coast, 1850)
 
     def test_translation_then_spatial_only_for_matched_coast(self):
         for packet in (self.coast, None, inputs(1500)[1]):
-            v7 = predictor.CHAMPION.predict(self.grid, packet, 1850)
+            v7 = v7_model().predict(self.grid, packet, 1850)
             grid = dict(self.grid, station_rate=RATES)
             before = deepcopy(grid)
             result = self.model.predict(grid, packet, 1850)

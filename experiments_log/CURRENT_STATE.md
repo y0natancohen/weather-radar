@@ -4,7 +4,7 @@
 
 ## Which baseline to use
 
-The [frozen v3 comparison](../research/coast-benchmark/REPLAY.md) uses translated v7 at matched Coast. Its four-lead normalized RPS is 0.06534854. The evaluation migration leaves the served forecast unchanged.
+The [v3 reference](../research/coast-benchmark/DECISIONS.md) uses [quarter82_spatial](../research/82-quarter/RELEASE.md) natively at matched Coast. Its four-lead normalized RPS is 0.06421029. Translated v7 scored 0.06534854 on the same issues.
 
 The [December 18 release handoff](../research/70-dual-hour/COMPLETION.md) documents the earlier binary comparison. For continuity, the three future leads still have a separate rain Brier diagnostic. Keep regional and matched Coast results separate.
 

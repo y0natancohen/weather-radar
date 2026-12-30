@@ -1,6 +1,6 @@
 # Quarter-weight mean through +30 at Coast
 
-**Eligible for review on frozen RPS. Keep v7 active pending a promotion decision.** The candidate beats v7 on both panels and all nine intermediate leads. It still increases +15 burst error. It has no way to recover a missed rain signal.
+**[Approved for promotion](RELEASE.md).** This report records the comparison before refitting rain decisions. The candidate beats v7 on both panels and all nine intermediate leads. It still increases +15 burst error. It has no way to recover a missed rain signal.
 
 [Aggregate results](results.json) · [Selection study](../81-wet-center/README.md) · [Scoring contract](../coast-benchmark/DECISIONS.md) · [Serving contract](../../serving/UNIFIED.md)
 
@@ -51,7 +51,7 @@ A brief burst has one or two Heavy+ minutes and at least one dry minute. Score t
 | Brief bursts at +60 | unchanged | unchanged |
 | Nearby dry-bracketed bursts | +4.36% | +10.72% |
 
-Versus #70 the candidate reduces the burst penalty on both panels. At current cutoffs the candidate and v7 both miss 25 of 50 and 6 of 19 bursts, plus 46 of 113 and 10 of 25 actual Heavy+ forecasts. Investigate missed occurrence separately. Keep shifted peak and shifted mean as diagnostic controls.
+Versus #70 the candidate reduces the burst penalty on both panels. At the v7 cutoffs the candidate and v7 both miss 25 of 50 and 6 of 19 bursts, plus 46 of 113 and 10 of 25 actual Heavy+ forecasts. Investigate missed occurrence separately. Keep shifted peak and shifted mean as diagnostic controls.
 
 ## Verification
 
@@ -61,7 +61,7 @@ The isolated publisher checked high and low echoes, station absence, fallback ti
 
 ## Reproduce
 
-Use Python 3.12 and the same private inputs as [Phase 80](../80-tapered/README.md#reproduce). Keep all per-issue files in a fresh ignored directory. Use the existing v7 configuration. Commands assume the repository root.
+Use Python 3.12 and the same private inputs as [Phase 80](../80-tapered/README.md#reproduce). Keep all per-issue files in a fresh ignored directory. Use the archived pre-promotion commit `b76c0bc2c8a9ce418315dd3be8f5e9f8f8894bcb` for this historical comparison. See the [release](RELEASE.md) for the new reference. Commands assume the repository root.
 
 ```sh
 export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1

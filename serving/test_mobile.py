@@ -14,7 +14,7 @@ import mobile
 
 COAST = (32.058, 34.7588)
 NEIGHBOR = (32.058, 34.755)
-MODEL = "tel_aviv_unified_v7"
+MODEL = "quarter82_spatial"
 
 
 def snapshot(issue):
@@ -33,7 +33,7 @@ class MobileForecastTest(unittest.TestCase):
         self.grid = snapshot(self.issue)
 
     def test_both_policies_include_threshold_equality(self):
-        for product, leads in (("grid", (0, 15, 30, 60)), ("coast", (15, 30, 60))):
+        for product, leads in (("grid", range(0, 61, 5)), ("coast", range(5, 61, 5))):
             for lead in leads:
                 threshold = mobile.POLICY[product]["thresholds"][str(lead)]
                 self.assertTrue(mobile.decision(product, lead, threshold)["rain_signal"])
@@ -89,7 +89,7 @@ class MobileForecastTest(unittest.TestCase):
 
     def test_point_projection_and_probability_order(self):
         result = mobile.forecast(self.grid, COAST, "home", self.issue+60)
-        self.assertEqual(result["classes"], ["dry","very light","light","moderate","heavy"])
+        self.assertEqual(result["classes"], ["dry","light","moderate","heavy","violent"])
         self.assertEqual(result["status"], "fresh")
         self.assertEqual([r["lead_minutes"] for r in result["forecasts"]], [0,15,30,60])
         for row,wet in zip(result["forecasts"],(.3,.1,.2,.4)):

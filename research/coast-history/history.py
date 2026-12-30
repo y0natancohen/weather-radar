@@ -3,6 +3,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import sqlite3
 import sys
@@ -12,15 +13,16 @@ from pathlib import Path
 
 import numpy as np
 import project47 as radar
-from freeze_rate import PANEL_SHA256, freeze, observations
+from freeze_rate import PANEL_SHA256, observations
 from project47 import R, t
 from rain_target import RATE_TARGET, RATE_THRESHOLDS, labels, rate_labels, rps
-from rps_score import FROZEN_SHA256, LEADS, VERSION, compare
+from rps_score import CONTRACT, LEADS, report
 from score import Benchmark, checksum
 
 sys.path.insert(0, str(R / "32-maximum"))
 import gauge
 
+V7_REFERENCE = "75ce036afaab2261f601c581d632c3bd7f8b4ee2aa85700660b1f3caee2db8c9"
 PINS = {
     "regional": "d972fb40c94a8d067b096970aa3fca544319a087e1e0736679d6b559144872d9",
     "coast": "77f7ca5ecacbf60e746fb68b2618eaaa0c2193955e41fd71bf2245b3766eb281",
@@ -344,23 +346,28 @@ def verify(path):
             panel = reconstruct(d, key)
             (np.savez_compressed if key == "matched" else np.savez)(out, **panel)
             checked(out, key)
-        freeze(out, Path(tmp))
-        original = compare(Path(tmp) / VERSION)
-        if original["benchmark_sha256"] != FROZEN_SHA256:
-            raise ValueError("Benchmark mismatch")
         bridge = json.loads((R / "coast-benchmark/v7-rate-map.json").read_bytes())
         matrix = np.array([bridge[str(h)] for h in LEADS])
         scores = {}
         for split in (1, 2):
             m = panel["split"] == split
-            y = observations(panel["issue"][m].tolist(), panel["ticks"][m])[0]
+            issues = panel["issue"][m].tolist()
+            y, previous = observations(issues, panel["ticks"][m])
             np.testing.assert_array_equal(y, d["y"][d["matched_split"] == split])
             p = np.einsum("nhi,hij->nhj", panel["mass"][m][:, ANCHORS // 5], matrix)
+            if split == 1:
+                # This archive contains native v7 bars even after a champion replacement.
+                v7 = dict(CONTRACT, model="tel_aviv_unified_v7", issues=list(zip(issues, p.tolist(), strict=True)))
+                frozen = dict(incumbent=v7, labels=y, previous=previous)
+                raw = json.dumps(frozen, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+                if hashlib.sha256(raw).hexdigest() != V7_REFERENCE:
+                    raise ValueError("Historical v7 benchmark mismatch")
+                original = report(v7, np.asarray(y), np.asarray(previous), issues)
             scores[split] = np.mean(
                 [rps(np.asarray(y)[:, j], p[:, j]) for j in range(4)]
             )
         np.testing.assert_allclose(
-            scores[1], original["incumbent"]["rps"], rtol=0, atol=1e-14
+            scores[1], original["rps"], rtol=0, atol=1e-14
         )
         print("Verified source archives and benchmark. v7 RPS", scores, flush=True)
 

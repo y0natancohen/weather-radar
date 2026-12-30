@@ -1,5 +1,12 @@
 # Research TODO
 
+## Unified Coast dataset
+
+- [ ] **Consolidate and refresh the dataset first.** Combine training history with the frozen (Nov 26–Dec 6, 2026, 561 issues) and later (Dec 12–18, 2026, 656 issues) panels. Recover missing radar and gauge data between Dec 6 and 12 and extend coverage past Dec 18 through the latest available observations, including the most recent week. Check timestamps and duplicates, report remaining gaps and show coverage before and after. Preserve split membership and reproduce both panels without changing labels, retraining or replacing the [benchmark](research/coast-benchmark/DECISIONS.md).
+- [ ] **Review the splits.** Compare chronological and storm-based splits for training, validation, calibration and testing. Check for overlapping inputs and targets across partitions. Treat both previously inspected panels as retrospective evidence.
+- [ ] **Rebuild the benchmark after split approval.** Replay v7 and challengers on identical observations using normalized five-category RPS at Now, +15, +30 and +60. Report brief bursts separately.
+- [ ] **Automate updates.** Make incremental imports safe to rerun, flag missing periods and version each dataset snapshot. Keep benchmark refreshes separate from routine imports.
+
 ## Unified intensity
 
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.

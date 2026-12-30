@@ -77,10 +77,11 @@ def inventory():
     return sorted(files), {datetime.strptime(d, "%Y%m%d").date() for d in scan_days}
 
 
-def merge(files):
+def merge(files, *, source_root=ROOT):
     values, covered, sources = {}, set(), []
     for path in files:
-        if "inland" in path.parts:
+        relative = path.relative_to(source_root)
+        if "inland" in relative.parts:
             continue
         with gzip.open(path, "rt") as f:
             packet = json.load(f)
@@ -101,7 +102,7 @@ def merge(files):
             while d < b.date():
                 covered.add(d)
                 d += DAY
-        sources.append(str(path.relative_to(ROOT)))
+        sources.append(str(relative))
         for row in records:
             if row["sid"] != "299":
                 raise ValueError(f"Mixed stations in {path}")

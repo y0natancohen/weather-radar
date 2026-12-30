@@ -73,3 +73,4 @@
 | 78 | 2026-12-29 | Radar adjustment through serving | Reproduced 0.61% frozen RPS gain but lost on bursts. Retire #68. | [Replay](../research/78-near-serving/README.md) |
 | 80 | 2026-12-29 | Tapered spatial | Improved frozen RPS 1.46% but raised burst error 7.63%. Retire #70. | [Replay](../research/80-tapered/README.md) |
 | 81 | 2026-12-30 | Wet-center spatial | Verify quarter-weight mean through +30 next. RPS fell 1.74% frozen and 5.15% later. Burst RPS rose 3.31% and 2.20%. Keep v7. | [Factorial study](../research/81-wet-center/README.md) |
+| Data | 2026-12-30 | Coast observation history | Preserve the registered v3-peak3 keys and v7. Keep the added issues unassigned pending split review. | [Coverage and reproducibility](../research/coast-history/README.md) |

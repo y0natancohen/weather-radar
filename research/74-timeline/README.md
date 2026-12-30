@@ -14,17 +14,17 @@ The proposed v7 predictor keeps the four v6 forecasts. Between them it combines 
 
 The [decision](decision.json) compares both forecasts on identical eligible rows at each lead. Lower Brier is better. Each lead gets equal weight in the mean. Every outcome uses five complete minute readings from two minutes before the target through two minutes after. Missing windows are excluded. The grid and matched Coast samples overlap at the same gauge. Do not pool them or infer performance across the entire coverage area.
 
-The [regional panel](../72-five-minute/REGIONAL.md) uses 5,460 training issues. The [station panel](../72-five-minute/COAST.md) uses the 561 frozen v2-centered cases and 656 later receipt reconstructions. Rebuild its motion values from verified radar inputs. Compare Now with the frozen probabilities and check the 814 shared issues against the spatial bank. Earlier model selection used some of these storms. Only three wet groups contribute to the confirmed regional receipts. The results are retrospective.
+The [regional fit](../72-five-minute/REGIONAL.md) uses 5,460 training issues. The [matched Coast history](../72-five-minute/COAST.md) supplies 1,217 station issues. Rebuild motion from verified radar inputs. Compare Now with the original probabilities and check the 814 shared issues against the spatial bank. Earlier model selection used some of these storms. Only three wet groups contribute to the confirmed regional receipts. The results are retrospective.
 
 | Sample | Issues | Linear | Equal blend | Relative reduction |
 |---|---:|---:|---:|---:|
 | Regional validation | 2,721 | .012399 | .011753 | 5.21% |
 | Regional test | 3,470 | .031234 | .029671 | 5.00% |
 | Regional test with confirmed receipts | 801 | .038041 | .037142 | 2.36% |
-| Matched Coast frozen | 561 | .121191 | .115978 | 4.30% |
-| Matched Coast later receipts | 656 | .044565 | .043079 | 3.33% |
 
-The regional test improved at all nine leads. Confirmed regional arrivals lost at +20 and +45. Matched Coast lost at +5 on later receipts (.038654 to .039007) and improved at the other eight leads. The maximum absolute motion probability difference across the 814 shared issues was 2.40 × 10⁻⁸.
+The original Coast checks reflect how Phase 72 built the anchors. On the 561 v2-centered issues used for calibration, linear Brier was .121191 and the equal blend scored .115978 (4.30% reduction). The receipt-time check required confirmed inputs. On those 656 issues, Brier fell from .044565 to .043079 (3.33%).
+
+The regional test improved at all nine leads. Confirmed regional arrivals lost at +20 and +45. The matched station receipt check lost at +5 (.038654 to .039007) and improved at the other eight leads. The maximum absolute motion probability difference across the 814 shared issues was 2.40 × 10⁻⁸.
 
 On one archived wet example the full local grid took 2.61 seconds and the predictor plus JSON serialization brought the total to 2.85 seconds. The public snapshot used 2,231,943 bytes including 686,223 bytes of intermediate probabilities. These are development machine observations. Jetson runtime, peak memory and the production publication deadline remain unverified for v7.
 

@@ -8,7 +8,7 @@
 
 The [paired rain experiment](TRANSFER.md) is separate from the radar rankings. The regional replay scores the phone-grid model at the Coast gauge on 3,465 eligible cases per horizon, with the original sampling weights. The Coast product is a different model. It already incorporates weather and motion. Both comparisons use the sum of five complete gauge minutes around each target. Brier is probability error. Lower is better.
 
-| Horizon | Served grid | Phase 61 feature refit | Refit + frozen radar | Grid → candidate F1 | Coast incumbent → 25% mixture on frozen v2 |
+| Horizon | Served grid | Phase 61 feature refit | Refit + frozen radar | Grid → candidate F1 | Coast incumbent → 25% mixture on registered v2 |
 |---|---:|---:|---:|---:|---:|
 | +15 | .044112 | .026187 | .027134 | .698 → .749 | .091757 → .092898 |
 | +30 | .045059 | .035402 | .033127 | .542 → .558 | .117306 → .117618 |
@@ -18,7 +18,7 @@ Regional Brier fell **24.8%** overall against the served grid, from .048762 to .
 
 **When the gauge was wet at both endpoints.** The grid forecast below 1% on 22 of 193 such cases at +15, 26 of 148 at +30 and 38 of 138 at +60. The new regional fit did so on 2, 3 and 0 respectively. These are raw counts on common rows. The issue-time gauge label is a retrospective diagnostic. It includes two minutes after issue and never enters the forecasts. A wet reading at both ends cannot establish uninterrupted rain. The same change increased error when rain ended. At +15, weighted Brier on the 133 wet-to-dry cases rose from .0096 to .1851.
 
-**Coast decision.** Keep the current motion model. The new mixture lost on every frozen horizon over 561 issues. The later receipt replay improved mean Brier by 1.06% but a simpler coverage input within the same 25% mixture did better. That later panel covered only three wet storm groups. The [full comparison](TRANSFER.md) reports precision, recall, earlier-fitted thresholds, reliability and sensitivity to timely inputs.
+**Coast decision.** Keep the current motion model. The new mixture lost on every benchmark horizon over 561 issues. The receipt replay improved mean Brier by 1.06% but a simpler coverage input within the same 25% mixture did better. That receipt check covered only three wet storm groups. The [full comparison](TRANSFER.md) reports precision, recall, earlier-fitted thresholds, reliability and sensitivity to timely inputs.
 
 ## What the radar test measured
 

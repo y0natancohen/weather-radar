@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 
 import numpy as np
 from diagnostics import episode_ids, write
-from panel import PANELS, RATE_CLASSES, F
+from panel import RATE_CLASSES, ROLES, F
 
 
 def utc(t):
@@ -39,7 +39,7 @@ def episodes(d, out):
     alerts = d.call[:, F]
     rows = []
     timing = []
-    for split, name in enumerate(PANELS, 1):
+    for split, name in enumerate(ROLES, 1):
         use = d.split == split
         for gap in [5, 15, 30, 60]:
             event = episode_ids(d, gap)[:, F]
@@ -51,7 +51,7 @@ def episodes(d, out):
                 sig = sub & alerts
                 records.append(
                     {
-                        "panel": name,
+                        "role": name,
                         "gap": gap,
                         "episode": eid,
                         "storm": d.storm[sub.any(1)][0],
@@ -85,7 +85,7 @@ def episodes(d, out):
             valid = d.call & timed
             timing.append(
                 dict(
-                    panel=name,
+                    role=name,
                     target=utc(t),
                     event=ids[d.target == t][0],
                     any_miss=(m & ~alerts).any(),
@@ -99,7 +99,7 @@ def episodes(d, out):
                     },
                 )
             )
-        cases = [x for x in timing if x["panel"] == name]
+        cases = [x for x in timing if x["role"] == name]
         common = [x for x in cases if x["available"] == 3]
         print(
             name,
@@ -135,7 +135,7 @@ def ledger(d, o):
             sum(x["matched"] for x in slot),
             np.percentile([x["published_at"] - x["issued"] for x in slot], [0, 50, 90, 95, 100]),
         )
-    print("later scan delay", np.percentile((d.received - d.scan)[d.split == 2, -1], [0, 50, 90, 100]))
+    print("confirmed scan delay", np.percentile((d.received - d.scan)[d.split == 2, -1], [0, 50, 90, 100]))
     gy, gx = np.mgrid[-12:13, -12:13]
     disk = np.hypot(gx, gy)
     for i, t in enumerate(d.issue):
@@ -178,7 +178,7 @@ def ledger(d, o):
                 else "weak"
             )
             row = dict(
-                panel=PANELS[d.split[i] - 1],
+                role=ROLES[d.split[i] - 1],
                 issue=utc(t),
                 target=utc(target),
                 lead=j * 5,
@@ -268,13 +268,13 @@ def ledger(d, o):
         "gauge_recent_age_min",
     ]
     groups = []
-    for name in PANELS:
+    for name in ROLES:
         for h in F * 5:
             for key in sorted({x["result"] for x in rows}):
-                cases = [x for x in rows if x["panel"] == name and x["lead"] == h and x["result"] == key]
+                cases = [x for x in rows if x["role"] == name and x["lead"] == h and x["result"] == key]
                 if not cases:
                     continue
-                group = {"panel": name, "lead": h, "result": key, "n": len(cases)}
+                group = {"role": name, "lead": h, "result": key, "n": len(cases)}
                 for col in features:
                     vals = [x[col] for x in cases if x[col] is not None]
                     group[col] = np.mean(vals) if vals else None

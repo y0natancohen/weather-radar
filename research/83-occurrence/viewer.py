@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 from cases import inputs
-from panel import PANELS, F, load
+from panel import ROLES, F, load
 from PIL import Image, ImageColor
 from plotly.offline import get_plotlyjs
 
@@ -64,7 +64,7 @@ def viewer(d, o):
     assert sum(row["burst"] == "True" for row in cases) == 69
     assert len(cases) == 182
     series = {}
-    for s, name in enumerate(PANELS, 1):
+    for s, name in enumerate(ROLES, 1):
         for j in [0, *F]:
             use = d.split == s
             series[name + str(j * 5)] = {

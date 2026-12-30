@@ -8,13 +8,13 @@ Lower Brier wins. Rescore both forecasts on identical issues, using the five com
 
 | Population | Issues | Motion +60 | Blend +60 |
 |---|---:|---:|---:|
-| Frozen v2-centered, Nov 26–Dec 6 | 561 | .152167 | .150456 |
-| Later matched receipts, Dec 12–17 | 569 | .065779 | .063225 |
+| Benchmark v2-centered, Nov 26–Dec 6 | 561 | .152167 | .150456 |
+| Matched receipts, Dec 12–17 | 569 | .065779 | .063225 |
 | Of those, from Dec 15 06:00 UTC | 276 | .105256 | .102081 |
 
-The frozen labels set the weight. Minimize squared error along the line from motion to radar by dividing the sum of (truth − motion) × (radar − motion) by the sum of (radar − motion)² and clipping to [0, 1]. The equal-lead Brier improved from .120410 to .119839 on this fit sample. The later replay used the fixed weight. Among 40 wet targets in its later partition, 33 occurred on December 16 UTC. For the 29 later onsets (dry Now, wet at +60), Brier worsened from .28050 to .31662. The storms informed prior experiments. These retrospective scores cannot establish gains across seasons or other locations.
+The benchmark labels set the weight. Minimize squared error along the line from motion to radar by dividing the sum of (truth − motion) × (radar − motion) by the sum of (radar − motion)² and clipping to [0, 1]. The equal-lead Brier improved from .120410 to .119839 on this fit sample. The receipt replay used the fixed weight. Among 40 wet targets in its December 15–17 interval, 33 occurred on December 16 UTC. For the 29 onsets in that interval (dry Now, wet at +60), Brier worsened from .28050 to .31662. The storms informed prior experiments. These retrospective scores cannot establish gains across seasons or other locations.
 
-The initial comparison had 561 complete later outcomes. The [regional archive](../64-regional/decision.json) supplied 37 more observed minutes for eight additional windows, including two wet ones. All 2,808 overlapping minutes agreed. We matched the receipt forecasts by issue, with the newest of four radar scans ten minutes old. We cannot reconstruct every direct station arrival time or infer how often the station reached publication.
+The initial comparison had 561 complete receipt outcomes. The [regional archive](../64-regional/decision.json) supplied 37 more observed minutes for eight additional windows, including two wet ones. All 2,808 overlapping minutes agreed. We matched the receipt forecasts by issue, with the newest of four radar scans ten minutes old. We cannot reconstruct every direct station arrival time or infer how often the station reached publication.
 
 ## Rain decision
 

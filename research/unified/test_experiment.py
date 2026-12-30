@@ -67,7 +67,7 @@ class Experiments(unittest.TestCase):
             "coast": scores(0.2),
             "candidate": scores(0.15),
         }
-        panels = {"frozen": {"scores": scores_by_model}}
+        panels = {"benchmark": {"scores": scores_by_model}}
         self.assertTrue(study.passes(panels, "candidate"))
         scores_by_model["candidate"][60]["rps"] = 0.2
         self.assertFalse(study.passes(panels, "candidate"))

@@ -20,7 +20,7 @@ from rps_score import LEADS, VERSION, compare
 A = np.array(LEADS) // 5
 F = A[1:]
 M = np.setdiff1d(np.arange(13), A)
-PANELS = ["Frozen", "Later"]
+ROLES = ["Benchmark", "Cutoff fit"]
 
 
 def read(file):
@@ -59,7 +59,7 @@ def load(q, history):
     d.p, d.bars = replay["direct"], replay["candidate"]
     np.testing.assert_array_equal(1 - d.p, d.bars[:, :, 0])
     np.testing.assert_array_equal(replay["v7"][:, :, 0], d.bars[:, :, 0])
-    previous = q / "v83/v7-frozen/benchmark.json"
+    (previous,) = (q / "v83").glob("v7-*/benchmark.json")
     checked(previous, read(R / "82-quarter/results.json")["benchmark_sha256"])
     old = read(previous)
     assert old["labels"] == current["labels"] and old["previous"] == current["previous"]
@@ -71,10 +71,10 @@ def load(q, history):
     )
     d.cut = policy(R.parent / "serving/thresholds.json")
     assert current["incumbent"]["classes"] == list(RATE_CLASSES)
+    receipts = d.split == 2
     for j in F:
-        later = d.split == 2
-        y = d.ticks[later, 5 * j : 5 * j + 5].sum(1) > 0
-        assert best_threshold(list(zip(d.p[later, j].tolist(), y.tolist(), strict=True))) == d.cut[j]
+        y = d.ticks[receipts, 5 * j : 5 * j + 5].sum(1) > 0
+        assert best_threshold(list(zip(d.p[receipts, j].tolist(), y.tolist(), strict=True))) == d.cut[j]
     d.old = policy(R / "unified/thresholds-v7.json")
     d.call = d.p >= d.cut
     d.target = d.issue[:, None] + 300 * np.arange(13)
@@ -127,7 +127,7 @@ def reproduce(d, q):
                 i,
                 [(h, d.y[d.issue == issue, h // 5].tolist()) for h, *_ in e["1"]["flips"]],
             )
-    for s, name in enumerate(PANELS, 1):
+    for s, name in enumerate(ROLES, 1):
         sel = d.split == s
         y, p, burst, prev = [a[sel][:, F] for a in (d.y, d.p, d.burst, d.prev)]
         print(name)
@@ -146,7 +146,7 @@ def reproduce(d, q):
                 assert rec[label] == counts(zip(call[mask] ^ dry, (y[mask] > 0) ^ dry, strict=True), 0.5)
             score = rps(d.y[sel][:, A], bars[sel])
             burst15 = rps(y[burst[:, 0], 0], bars[sel][burst[:, 0], 1])
-            historic = result[name.lower()]["metrics"]["v7" if key == "v7" else "quarter82_spatial"]
+            historic = result[name.lower().replace(" ", "_")]["metrics"]["v7" if key == "v7" else "quarter82_spatial"]
             np.testing.assert_allclose(
                 [score, burst15], [historic["rps"], historic["slices"]["burst15"]], atol=1e-12, rtol=0
             )

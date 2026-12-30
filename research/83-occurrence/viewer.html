@@ -21,7 +21,7 @@ th{background:#eaf0f3}tr:hover{background:#f3f6f9}a{color:#00695f}.tag{color:#07
 <h1>When heavy rain went uncalled</h1>
 <p>At +60, both experts fell below the matched cutoff in <b>25 of 30 misses</b>. Explore the evidence at issue time, then compare the cost of changing the forecast or its cutoff.</p>
 <nav><button class="active">Radar &amp; events</button><button>Probability &amp; cutoffs</button><button>Model comparisons</button></nav>
-<div class="controls"><label>Panel<select id="panel"><option>Frozen</option><option>Later</option></select></label>
+<div class="controls"><label>Issue role<select id="role"><option>Benchmark</option><option>Cutoff fit</option></select></label>
 <label id="leadLabel">Lead<select id="lead"><option value="60">+60</option><option value="30">+30</option><option value="15">+15</option><option value="0">Now</option></select></label>
 <label class="event">Observation<select id="kind"><option value="heavy">Heavy+</option><option value="burst">Brief burst</option></select></label>
 <label class="event">Outcome<select id="hit"><option value="False">Missed</option><option value="True">Detected</option></select></label>
@@ -29,7 +29,7 @@ th{background:#eaf0f3}tr:hover{background:#f3f6f9}a{color:#00695f}.tag{color:#07
 <section>
 <div id="headline"></div><div id="cards" class="stats"></div>
 <h3>Radar sequence</h3><div class="images" id="scans"></div>
-<div class="hint">Four issue-time inputs, a fixed mask-flow projection and one later observation. The white circle marks Coast. North is up. Each image spans about 123 km. Radar rank increases from dark blue through green, yellow and red to violet. Neighborhood maxima make small cells visible. The final scan is verification only.</div>
+<div class="hint">Four issue-time inputs, a fixed mask-flow projection and one verifying observation. The white circle marks Coast. North is up. Each image spans about 123 km. Radar rank increases from dark blue through green, yellow and red to violet. Neighborhood maxima make small cells visible. The final scan is verification only.</div>
 <div class="pair"><article><h3>How the probability changed</h3><div id="experts" class="chart"></div></article><article><h3>Forecasts for the same target</h3><div id="evolution" class="chart"></div></article></div>
 <div class="pair"><article><h3>Minute-ending depth around verification</h3><div class="chart" id="gauge"></div></article><article><h3>Case notes</h3><div id="detail"></div></article></div>
 </section>
@@ -38,9 +38,9 @@ th{background:#eaf0f3}tr:hover{background:#f3f6f9}a{color:#00695f}.tag{color:#07
 <article><h3>Signal quality and recovery</h3><div id="curve" class="chart"></div></article><article><h3>Cost of a lower cutoff</h3><div id="cost" class="chart"></div></article></div>
 <p>Vertical lines mark the released cutoff. Hover for values. Costs count additional dry windows per recovered Heavy+ window or newly detected rain episode. Gaps indicate an undefined ratio. FPR uses all dry observations. The display samples one-point increments. A different cutoff leaves every probability and RPS unchanged.</p>
 <div class="paper" id="thresholdTable"></div></section>
-<section hidden><p>Sorted by four-anchor RPS. “Native” recomputes the hour intensity mixture. Other rows hold the conditional distribution fixed. Plus and minus counts refer to Heavy+ wet signals gained and lost. ΔFP is the net change in dry false alarms. Nine Later-only fits use Frozen for training.</p>
+<section hidden><p>Sorted by four-anchor RPS. “Native” recomputes the hour intensity mixture. Other rows hold the conditional distribution fixed. Plus and minus counts refer to Heavy+ wet signals gained and lost. ΔFP is the net change in dry false alarms. Nine Cutoff fit-only fits use Benchmark for training.</p>
 <div id="models" class="paper"></div></section>
-<p class="hint">Retrospective. Both panels informed earlier choices. All times use UTC. No live decisions or production changes. See the study report for definitions and transfer limits.</p>
+<p class="hint">Retrospective. One Coast dataset. Only benchmark rows rank models. Cutoff fit rows were used to tune alerts. All times use UTC. No live decisions or production changes. See the study report for definitions and transfer limits.</p>
 <script>
 const D=/*DATA*/;
 const el=id=>document.getElementById(id),pct=x=>(+x*100).toFixed(1)+'%', nums=x=>x===''?null:+x;
@@ -60,11 +60,11 @@ function show(){
  plot('gauge',[{type:'bar',x,y:mm,marker:{color:x.map(v=>Math.abs(v)<=2?orange:blue)}}],{xaxis:{title:{text:'Minutes from target · orange verifies'}},yaxis:{title:{text:'mm'},rangemode:'tozero'}});
  const v=r.nearest===''?'No projected echo in the search patch':'Nearest projected echo '+(+r.nearest*.611).toFixed(1)+' km from Coast';
  const explain=r.call==='True'?'Final probability reached the inclusive cutoff.':r.lead==='15'?(r.motion_removed==='True'?'Station motion moved this forecast below cutoff.':'Station stayed below cutoff. The regional estimate had no weight.'):(r.station_crossed==='True'||r.regional_crossed==='True'? 'One expert crossed the matched cutoff. Fusion brought it below.':'Both experts fell short. No convex mix could have reached the cutoff.');
- el('detail').innerHTML='<p><b>'+explain+'</b></p><p>Five depths in mm &nbsp; <b>'+r.sequence_mm+'</b>. Previous window was '+r.previous+'.</p><p>'+v+'. Local motion '+Math.round(+r.speed_kmh)+' km/h'+(r.direction_deg?' toward '+Math.round(+r.direction_deg)+'°':'')+'. Mask coverage '+pct(r.pure)+', ten-path average '+pct(r.ensemble)+'.</p><p>Scan receipts '+(r.scan_status==='archive'?'unknown':'on time')+'. '+(r.missing.length?'Missing auxiliary values include '+r.missing.join(', ')+'.':'All auxiliary fields present.')+'</p><p class="hint">Regional has zero matched weight at +15. The station core learned a wider target. The dotted line marks the final decision cutoff. Each point to the right in the issue chart uses a later forecast. Gaps between issues do not imply published coverage.</p>';
+ el('detail').innerHTML='<p><b>'+explain+'</b></p><p>Five depths in mm &nbsp; <b>'+r.sequence_mm+'</b>. Previous window was '+r.previous+'.</p><p>'+v+'. Local motion '+Math.round(+r.speed_kmh)+' km/h'+(r.direction_deg?' toward '+Math.round(+r.direction_deg)+'°':'')+'. Mask coverage '+pct(r.pure)+', ten-path average '+pct(r.ensemble)+'.</p><p>Scan receipts '+(r.scan_status==='archive'?'unknown':'on time')+'. '+(r.missing.length?'Missing auxiliary values include '+r.missing.join(', ')+'.':'All auxiliary fields present.')+'</p><p class="hint">Regional has zero matched weight at +15. The station core learned a wider target. The dotted line marks the final decision cutoff. Each point to the right in the issue chart uses a more recent forecast. Gaps between issues do not imply published coverage.</p>';
 }
 function table(head,rows){return '<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
 function draw(){
- let panel=el('panel').value,lead=el('lead').value;
+ let role=el('role').value,lead=el('lead').value;
  document.querySelectorAll('section').forEach((e,j)=>e.hidden=j!==tab);
  document.querySelectorAll('nav button').forEach((e,j)=>e.classList.toggle('active',j===tab));
  document.querySelectorAll('.event').forEach(e=>e.style.display=tab?'none':'');
@@ -72,7 +72,7 @@ function draw(){
  el('lead').options[3].disabled=tab===0;
  if(!tab){
   if(lead==='0')lead=el('lead').value='60';
-  list=D.cases.filter(r=>r[el('kind').value]==='True'&&r.panel===panel&&r.lead===lead&&r.call===el('hit').value);
+  list=D.cases.filter(r=>r[el('kind').value]==='True'&&r.role===role&&r.lead===lead&&r.call===el('hit').value);
   el('back').disabled=el('next').disabled=el('case').disabled=!list.length;
   el('case').replaceChildren(...list.map((r,i)=>new Option((i+1)+' / '+list.length+'   ·   '+r.target+'   ·   '+pct(r.p),i)));
   if(!list.length){
@@ -83,9 +83,9 @@ function draw(){
   }
   show();return;
  }
- const choose=r=>r.panel===panel&&r.lead===lead;
+ const choose=r=>r.role===role&&r.lead===lead;
  if(tab===1){
-  const a=D.series[panel+lead],bins=D.bins.filter(choose),rr=D.curve.filter(choose),curve=rr.filter(r=>r.rule==='curve'),ref=rr.find(r=>r.rule==='release');
+  const a=D.series[role+lead],bins=D.bins.filter(choose),rr=D.curve.filter(choose),curve=rr.filter(r=>r.rule==='curve'),ref=rr.find(r=>r.rule==='release');
   el('policy').textContent=ref.n+' issues  ·  '+ref.heavy_miss+' of '+ref.heavy+' Heavy+ windows missed at '+pct(a.cut)+'  ·  '+ref.fp+' false alarms';
   plot('dist',['Dry','Light','Moderate','Heavy','Violent','Burst','Miss','Hit'].map((k,j)=>({type:'box',name:k,y:a.p.filter((_,i)=>j<5?a.y[i]===j:j===5?a.burst[i]:a.y[i]>=3&&a.call[i]===(j===7)),boxpoints:j>=3?'all':false,marker:{size:4}})),{showlegend:false,yaxis:axis,shapes:[line(a.cut,false)],xaxis:{tickangle:-28}});
   plot('rel',[{x:[0,1],y:[0,1],mode:'lines',line:{dash:'dot',color:slate}},{x:bins.map(r=>+r.mean),y:bins.map(r=>+r.observed),text:bins.map(r=>'n = '+r.n),mode:'markers+lines',marker:{size:bins.map(r=>6+Math.sqrt(+r.n)),color:teal}}],{showlegend:false,xaxis:{...axis,title:{text:'Predicted'}},yaxis:{...axis,title:{text:'Observed'}}});
@@ -94,14 +94,14 @@ function draw(){
   plot('cost',lines([['fp_per_recovery','FP / window'],['fp_per_new_event','FP / new episode']],curve.filter(r=>+r.threshold<=a.cut)),{xaxis:{tickformat:'.0%',range:[0,a.cut+.02]},shapes:[line(a.cut)]});
   el('thresholdTable').innerHTML=table(['Rule','Cutoff','Precision','Recall','F1','Heavy+ missed','Burst missed','FP','ΔFP','New episodes'],rr.filter(r=>r.rule!=='curve').map(r=>[r.rule,pct(r.threshold),...[r.precision,r.recall,r.f1].map(x=>x===''?'—':pct(x)),r.heavy_miss,r.burst_miss,r.fp,r.fp_change,r.new_events]));return;
  }
- let all=D.scores.filter(r=>r.panel===panel&&r.lead==='all').sort((a,b)=>a.rps-b.rps);
+ let all=D.scores.filter(r=>r.role===role&&r.lead==='all').sort((a,b)=>a.rps-b.rps);
  el('models').innerHTML=table(['Model','RPS','Future','+60','Middle','Rain Brier¹','Gained','Lost','ΔFP','F1¹'],all.map(r=>{
-  const s=k=>D.scores.find(x=>x.panel===panel&&x.model===r.model&&x.lead===k),c=D.calls.find(x=>x.panel===panel&&x.model===r.model);
+  const s=k=>D.scores.find(x=>x.role===role&&x.model===r.model&&x.lead===k),c=D.calls.find(x=>x.role===role&&x.model===r.model);
   return [r.model,...[r.rps,s('future').rps,s('60').rps,s('middle').rps,s('future').brier].map(v=>(+v).toFixed(7)),c.recovered,c.lost,c.fp_change,(+c.f1).toFixed(3)]
- }))+'<p>¹ Future anchors only. Decisions use the released cutoffs. Later includes transfer-only fits. It has no official ranking role.</p>';
+ }))+'<p>¹ Future anchors only. Decisions use the released cutoffs. Only the benchmark determines ranking. The cutoff fit rows also cover nine transfer experiments.</p>';
 }
 document.querySelectorAll('nav button').forEach((b,j)=>b.onclick=()=>{tab=j;draw()});
-for(const id of ['panel','lead','kind','hit'])el(id).onchange=draw;
+for(const id of ['role','lead','kind','hit'])el(id).onchange=draw;
 el('case').onchange=show;
 for(const [id,by] of [['next',1],['back',-1]])el(id).onclick=()=>{el('case').selectedIndex=(el('case').selectedIndex+by+list.length)%list.length;show()};
 draw();

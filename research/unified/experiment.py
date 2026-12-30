@@ -329,7 +329,7 @@ def passes(panels, name):
                     for a, b in zip(new["cumulative"], ref["cumulative"], strict=True)
                 ):
                     return False
-                if panel_name == "later":
+                if panel_name == "time_check":
                     for baseline in ("decisions", "release"):
                         for m in ("precision", "recall", "f1", "fp", "fn"):
                             a, b = new["decisions"][m], ref[baseline][m]
@@ -345,9 +345,9 @@ def passes(panels, name):
 def run(directory):
     rows, readings, split = replay()
     panels = {
-        "frozen": panel(*frozen(directory)),
+        "benchmark": panel(*frozen(directory)),
         "december": panel(rows, readings),
-        "later": panel(rows, readings, split),
+        "time_check": panel(rows, readings, split),
     }
     return {
         "target": TARGET,

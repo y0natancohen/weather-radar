@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 import numpy as np
-from panel import PANELS, RATE_CLASSES, A, F, M, best_threshold, counts, rps
+from panel import RATE_CLASSES, ROLES, A, F, M, best_threshold, counts, rps
 from scipy.special import logit
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -175,7 +175,7 @@ def fitted(p, y, beta=1):
 def sweep(d, out):
     event = episode_ids(d)
     rows = []
-    for s, name in enumerate(PANELS, 1):
+    for s, name in enumerate(ROLES, 1):
         use = d.split == s
         for j in A:
             p = d.p[use, j]
@@ -198,7 +198,7 @@ def sweep(d, out):
             ]:
                 rows.append(
                     dict(
-                        panel=name,
+                        role=name,
                         lead=j * 5,
                         rule=rule,
                         threshold=t,
@@ -211,7 +211,7 @@ def sweep(d, out):
 
 
 def schedule(d, cut):
-    return [(s, n, d.split == s, cut) for s, n in enumerate(PANELS, 1)]
+    return [(s, n, d.split == s, cut) for s, n in enumerate(ROLES, 1)]
 
 
 def evaluate(d, models, out):
@@ -236,7 +236,7 @@ def evaluate(d, models, out):
                 ("fp_net", (delta_fp[:, F] * (d.y[use][:, F] == 0)).sum(1)),
             ]:
                 stats, omit = uncertainty(diff, d.group[use], higher=metric == "recovered_net")
-                desc = {"panel": name, "model": model, "metric": metric}
+                desc = {"role": name, "model": model, "metric": metric}
                 blocks.append(dict(**desc, **stats))
                 omitted.extend(dict(**desc, drop=k, delta=v) for k, v in omit.items())
             if s == 2 and scope != "transfer":
@@ -253,7 +253,7 @@ def evaluate(d, models, out):
 
                 y = select(d.y)
                 prob = select(p)
-                meta = {"model": model, "panel": name, "lead": label}
+                meta = {"model": model, "role": name, "lead": label}
                 baseline = {k: select(models[k][0]) for k in ("climate", "persist")}
                 m, bins = probability(y, prob, select(bars), select(d.burst), baseline)
                 scores.append(dict(**meta, **m))

@@ -82,9 +82,9 @@ def compare(root, bench, out):
         raise ValueError("Unexpected Coast panel")
     with np.load(root / "eval.npz") as data, np.load(root / "replayed.npz") as replayed:
         panel, actual = dict(data), dict(replayed)
-    with np.load(root / "fits/forecasts.npz") as frozen:
-        bars = {k: frozen[k] for k in CONTROLS}
-        errors = parity(panel, actual, frozen[SELECTED])
+    with np.load(root / "fits/forecasts.npz") as forecasts:
+        bars = {k: forecasts[k] for k in CONTROLS}
+        errors = parity(panel, actual, forecasts[SELECTED])
     history = read_json(R / "81-wet-center/results.json")[0]
     archive, digest = read_json(bench / "benchmark.json")
     if digest != history["benchmark_sha256"]:
@@ -94,7 +94,7 @@ def compare(root, bench, out):
     )
     bars[MODEL] = actual["candidate"][:, ANCHORS]
     result = dict(model=MODEL, max_absolute_error=errors)
-    for name, split in (("frozen", 1), ("later", 2)):
+    for name, split in (("benchmark", 1), ("cutoff_fit", 2)):
         result[name] = evaluate(panel, panel["split"] == split, bars, actual["candidate"], history[name], out)
     decision = review(bench, out / "candidate", panel, panel["split"] == 2, bars[MODEL])
     if decision["candidate"]["model"] != MODEL:

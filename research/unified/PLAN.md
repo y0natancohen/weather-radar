@@ -2,7 +2,7 @@
 
 **Scope.** Use the deployed December 17 forecasts as controls. Score +15, +30 and +60 at the same Coast pixel. Now stays unchanged. This test cannot establish how far inland a station correction transfers. Keep all predictions and cutoffs offline.
 
-1. Verify the frozen `v2-centered` manifest, evaluation rows and snapshots. Check the compressed Coast replay and the uncompressed submission against the decision report. Reconstruct regional probabilities from the recorded projected coverage and serving parameters. Rebuild the five-class Phase 43 control from the same snapshots. Check complete centered five-minute totals against all 1,683 frozen labels. Fail on mismatched keys, hashes or incomplete truth.
+1. Verify the registered `v2-centered` manifest, evaluation rows and snapshots. Check the compressed Coast replay and the uncompressed submission against the decision report. Reconstruct regional probabilities from the recorded projected coverage and serving parameters. Rebuild the five-class Phase 43 control from the same snapshots. Check complete centered five-minute totals against all 1,683 benchmark labels. Fail on mismatched keys, hashes or incomplete truth.
 2. Verify both December replay digests and decision reports. Match issues, leads and raw gauge readings. Skip missing five-minute windows for all methods together. Keep every weather regime, including issues where Coast's motion input was unavailable. Preserve the December 15 06:00 UTC split and its six-hour dry break. Fit F1 thresholds on the matching earlier predictions whose last label ends before that break. No release threshold or later outcome enters those fits.
 3. Compare regional with Coast wet probability plus regional conditional intensities. Blend 5%, 10%, 25% and 50% regional probability into Coast. Test an upward radar odds correction (×4), a 25% blend after that correction, a 10% blend only when corrected radar exceeds Coast, and a 25% blend only when it falls below Coast. Test a 50% blend in log odds. Retain the grid's conditional intensity shares in each case. These are fixed hypotheses about radar underprediction, false alarms and complementary signals. Do not tune on the holdout.
 4. Rank by equal-lead Brier. Report normalized five-class ranked probability score (RPS), cumulative errors, calibration in the mean and lead-level results. For later replay report precision, recall, F1, misses and false alarms at earlier fitted cutoffs. Separate release threshold diagnostics. Use paired resampling of whole UTC dates. Report storm and transition diagnostics with their coverage.
@@ -16,7 +16,7 @@ uv run --locked python research/unified/experiment.py "$DATA" > /tmp/unified-sco
 cmp /tmp/unified-scores.json research/unified/results.json
 ```
 
-The public archive tests run without local snapshots. The full comparison needs the frozen dataset. No credentials, phone coordinates or network access are required.
+The public archive tests run without local snapshots. The full comparison needs the historical issue snapshots. No credentials, phone coordinates or network access are required.
 
 ## Follow-up after inspecting the first nine alternatives
 

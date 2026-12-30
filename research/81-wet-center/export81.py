@@ -9,7 +9,7 @@ from pathlib import Path
 from statistics import mean
 
 HERE = Path(__file__).resolve().parent
-PANELS = ("frozen", "later")
+PANELS = ("benchmark", "cutoff_fit")
 METRICS = ("rps", "slices.burst", "slices.heavy", "slices.burst15", "brier.heavy_plus")
 AXES = [("all", "center"), ("mean", "peak"), ("short", "through", "full", "taper", "half")]
 FACTORS = ("eligibility", "target", "schedule")
@@ -98,7 +98,7 @@ def export(folder, out):
                 panel_rank=rank,
                 core=name in data["core"],
                 baseline=name in BASES,
-                frozen_review=data["review"][name],
+                benchmark_review=data["review"][name],
                 **dict(flatten(row)),
             )
             for base in BASES:

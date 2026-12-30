@@ -176,11 +176,11 @@ def station_history(source, ledger, issues):
         r["issue_utc"]: r["snapshot"]
         for r in previous.csv_rows(bench.verified("eval.csv.gz"))
     }
-    later = RESEARCH / "coast-benchmark/decisions-20261217"
-    packet = later / "coast.json.gz"
+    receipts = RESEARCH / "coast-benchmark/decisions-20261217"
+    packet = receipts / "coast.json.gz"
     if (
         replay82.checksum(packet)
-        != release82.read(later / "coast.json")["archive_sha256"]
+        != release82.read(receipts / "coast.json")["archive_sha256"]
     ):
         raise ValueError("Changed historical Phase 51")
     historical = dict(json.loads(gzip.decompress(packet.read_bytes()))["issues"])
@@ -216,7 +216,7 @@ def station_history(source, ledger, issues):
             packet["issue_utc"] != stamp
             or datetime.fromisoformat(stamp).timestamp() != issues[i]
         ):
-            raise ValueError("Frozen station keys differ")
+            raise ValueError("Benchmark station keys differ")
         with (
             patch.object(blend, "predict", wraps=blend.predict) as pred,
             patch.object(

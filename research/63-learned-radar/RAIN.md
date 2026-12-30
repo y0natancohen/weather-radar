@@ -4,7 +4,7 @@
 
 The refit alone explains much of the gain over the served grid. At +15 it beat every tracker arm. At +30 the original combined tracker beat dual. At each horizon, the paired grid intervals for dual against the refit, combined and rank LK all include zero. Among the listed arms, rank LK scored best on historical radar confirmation but lost to dual on pooled grid Brier at all three leads.
 
-**The current Coast station forecast still wins the main comparison.** Its mean Brier on frozen v2 was 0.120410 against 0.121275 for the dual blend. The tiny +30 gain did not offset losses at +15 and +60. The blend improved on all three leads in December, with only three wet storms. Dropping early training issues preserved the overall direction of these findings.
+**The current Coast station forecast still wins the main comparison.** Its mean Brier on registered v2 was 0.120410 against 0.121275 for the dual blend. The tiny +30 gain did not offset losses at +15 and +60. The blend improved on all three leads in December, with only three wet storms. Dropping early training issues preserved the overall direction of these findings.
 
 ## When a wet forecast turns dry
 
@@ -62,7 +62,7 @@ Each cell reports the change in Brier for dual and its 95% interval. The grid po
 
 ## Alerts
 
-The first three score columns use precision / recall / F1. The final three columns count below-1% forecasts while it was raining, followed by the number that verified wet. The frozen Coast F1 comparison uses the retrospective served threshold. All other panels use cutoffs fitted on earlier issues separately for each arm.
+The first three score columns use precision / recall / F1. The final three columns count below-1% forecasts while it was raining, followed by the number that verified wet. The benchmark Coast F1 comparison uses the retrospective served threshold. All other panels use cutoffs fitted on earlier issues separately for each arm.
 
 | Sample | Lead | Served | Rank | Dual | Served below 1% | Rank below 1% | Dual below 1% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -94,7 +94,7 @@ Remove all pre-April 2, 2025 training rows from every refit. These numbers are m
 This retrospective test asks whether the [radar selection winner](selection.json) improves rain probabilities at one gauge. The [Phase 62 design](../62-radar-tracking/TRANSFER.md) fixes the training rows, inputs, receipt rules, labels, weights, controls and scoring. Every arm sees the same four scans ending ten minutes before issue. The learned trackers use no gauge observations. Each rain head uses complete gauge windows from two minutes before through two minutes after target. Now stays unchanged.
 
 - **Regional.** Fit through December 2025. Choose F1 cutoffs from January through June 2026. Pool the later historical sample at its design weights and the December receipt sample at unit weight. Compare the served grid forecast at Coast, a motion-aware feature refit, and that refit with each tracker. Compare with the refit to isolate the effect of adding tracker features.
-- **Coast.** Fit each radar head on 1,333 training issues. Blend 25% of its wet probability into 75% of the served motion forecast. Score all 561 frozen v2-centered evaluation issues per lead. The served threshold gives a retrospective F1 diagnostic because its fit used later data. Choose separate cutoffs on these evaluation rows for the later December replay. In that replay keep the issued motion forecast whenever the exact four-scan sequence is unavailable.
+- **Coast.** Fit each radar head on 1,333 training issues. Blend 25% of its wet probability into 75% of the served motion forecast. Score all 561 registered v2-centered evaluation issues per lead. The served threshold gives a retrospective F1 diagnostic because its fit used later data. Choose separate cutoffs on these evaluation rows for the December receipt replay. In that replay keep the issued motion forecast whenever the exact four-scan sequence is unavailable.
 - **Tracker features.** At each lead take the square roots of point and Gaussian neighborhood values for projected coverage and rank. Neural and smoothed arms replace both coverage values with continuous scores. Keep exact rank values from rank LK to avoid rounding effects. The FSS binary threshold never enters the rain fit. Use the original Phase 62 rank and combined outputs, pinned by file, transport and input hashes. Check every new rank coverage summary against those reference values within half a quantization step.
 - **Timing.** Before April 2, 2025 UTC use rank LK for both neural arms. This avoids fitting rain heads on neural predictions informed by later scans. This warm-up covers 956 regional inputs and 684 Coast training issues. A secondary check removes all warm-up issues when fitting the rain heads and keeps the same test schedule. Radar selection used historical 2026 scans, including some rain training or cutoff dates. Treat this as model development.
 - **Uncertainty.** Take paired differences in weighted Brier using 5,000 bootstrap samples of entire storm or day groups, seed 62. Negative differences favor the radar winner. The intervals describe a small set of previously inspected events and omit model selection uncertainty. The two panels overlap, so their scores must stay separate.

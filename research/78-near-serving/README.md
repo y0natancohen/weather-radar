@@ -1,9 +1,11 @@
 # Serving replay of the +15 radar adjustment
 
+[One Coast dataset](../coast-history/SPLITS.md) supplies all matched rows. **Benchmark** identifies the 561 issues used for model selection. **Cutoff fit** identifies the 656 issues used for fitting rain decisions. Scores on those rows are diagnostic.
+
 **Superseded.** Retire #68 without merging its serving path. [The controlled comparison](../81-wet-center/README.md) selected quarter-weight mean through +30 for verification. The findings below record the earlier experiment.
 
 
-The serving predictor reproduces the [Phase 77](../77-radar-intensity/README.md) result. Its largest frozen gain comes from +15. V7 still scores better during observed heavy rain and short bursts.
+The serving predictor reproduces the [Phase 77](../77-radar-intensity/README.md) result. Its largest benchmark gain comes from +15. V7 still scores better during observed heavy rain and short bursts.
 
 [Results and fitted cutoffs](results.json) · [Benchmark](../coast-benchmark/DECISIONS.md) · [Serving contract](../../serving/UNIFIED.md)
 
@@ -17,7 +19,7 @@ Reuse the current grid projection at the station before the two-cell crop. A cle
 
 Score the actual phone reader distributions at Now, +15, +30 and +60 with the fixed training-only v7 translation. Compare against the same complete five-minute windows using the strongest three-minute mean. Each anchor has weight ¼. Lower normalized five-category RPS wins. We kept the Phase 77 rule fixed for this replay.
 
-| Lead | Frozen v7 | Frozen candidate | Later v7 | Later candidate |
+| Lead | Benchmark v7 | Benchmark candidate | Cutoff fit v7 | Cutoff fit candidate |
 |---|---:|---:|---:|---:|
 | Now | 0.05665810 | 0.05665810 | 0.01721663 | 0.01721663 |
 | +15 | 0.05625490 | 0.05470986 | 0.02284761 | 0.02089193 |
@@ -26,21 +28,21 @@ Score the actual phone reader distributions at Now, +15, +30 and +60 with the fi
 | **Mean** | **0.06534854** | **0.06495160** | **0.02364068** | **0.02255476** |
 | Issues | 561 | 561 | 656 | 656 |
 
-The official frozen v7 score is 0.06534854161850. Rebuilding v7 gave 0.06534854161409. The official difference is −0.00039694 (−0.61%). The later difference is −0.00108592 (−4.59%). The results file labels the rebuilt v7 forecast `total_center` and the candidate `half_near`.
+The official benchmark v7 score is 0.06534854161850. Rebuilding v7 gave 0.06534854161409. The official difference is −0.00039694 (−0.61%). The cutoff fit difference is −0.00108592 (−4.59%). The results file labels the rebuilt v7 forecast `total_center` and the candidate `half_near`.
 
-Paired 95% intervals from 10,000 whole-group resamples were [−0.000608, +0.000146] frozen and [−0.002140, −0.000031] later. Every single group omission favored the candidate against v7. Only four frozen and three later groups contained future rain. Phase 77 explored schedules on both panels. This replay checks implementation on the same evidence. The intervals exclude selection uncertainty.
+Paired 95% intervals from 10,000 whole-group resamples were [−0.000608, +0.000146] benchmark and [−0.002140, −0.000031] cutoff fit. Every single group omission favored the candidate against v7. Only four benchmark and three cutoff fit groups contained future rain. Phase 77 explored schedules for both roles. This replay checks implementation on the same evidence. The intervals exclude selection uncertainty.
 
 ## Heavy rain and brief bursts
 
-| Diagnostic | Frozen v7 | Frozen candidate | Later v7 | Later candidate |
+| Diagnostic | Benchmark v7 | Benchmark candidate | Cutoff fit v7 | Cutoff fit candidate |
 |---|---:|---:|---:|---:|
 | Heavy+ Brier across all anchors | .054009 | .053603 | .013240 | .011743 |
 | RPS on actual future Heavy+ | .341731 | .369432 | .398347 | .418712 |
 | RPS on future brief bursts | .263283 | .280134 | .238980 | .255832 |
 
-On the frozen panel, the 1,247 dry future windows contribute −0.001378 to the change in overall RPS. The 230 rainy windows with a dry center contribute −0.000573. The 206 with a wet center contribute +0.001554. These three contributions sum to the net −0.000397 after rounding. Now contributes zero. The slices below overlap those groups.
+On benchmark rows, the 1,247 dry future windows contribute −0.001378 to the change in overall RPS. The 230 rainy windows with a dry center contribute −0.000573. The 206 with a wet center contribute +0.001554. These three contributions sum to the net −0.000397 after rounding. Now contributes zero. The slices below overlap those groups.
 
-On actual Heavy+ windows (113 frozen, 25 later) RPS rises 8.11% and 5.11%. On brief bursts (50 and 19 windows) it rises 6.40% and 7.05%. These contain one or two heavy minutes and at least one dry minute. The peak-three label can be below Heavy. Multiple forecasts can cover one storm. Treat these as diagnostic slices. Do not claim a better burst warning.
+On actual Heavy+ windows (113 benchmark, 25 cutoff fit) RPS rises 8.11% and 5.11%. On brief bursts (50 and 19 windows) it rises 6.40% and 7.05%. These contain one or two heavy minutes and at least one dry minute. The peak-three label can be below Heavy. Multiple forecasts can cover one storm. Treat these as diagnostic slices. Do not claim a better burst warning.
 
 ## Serving parity
 
@@ -53,7 +55,7 @@ On actual Heavy+ windows (113 frozen, 25 later) RPS rises 8.11% and 5.11%. On br
 
 The decision pipeline returned `pending_approval`. The benchmark converts native probabilities for scoring only. The isolated replay keeps current decision cutoffs to identify any effect of intensity alone. The F1 refit suggests 0.552275 at Coast +15 versus 0.574860 in production. The Coast Now diagnostic cannot replace the regional Now cutoff. No cutoff was applied to production.
 
-If approved, complete product and lead threshold fitting, refresh the frozen reference, and switch the single configuration, policy, publisher and readers together. Changes to the predictor require a coordinated migration. Keep v7 available for rollback.
+If approved, complete product and lead threshold fitting, refresh the registered reference, and switch the single configuration, policy, publisher and readers together. Changes to the predictor require a coordinated migration. Keep v7 available for rollback.
 
 ## Reproduce
 

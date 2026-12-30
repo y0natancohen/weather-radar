@@ -14,7 +14,7 @@ sys.path.insert(0, str(RESEARCH / "coast-benchmark"))
 from decisions import best_threshold, counts
 from freeze_rate import PANEL_SHA256
 from rain_target import RATE_TARGET, rate_labels
-from rps_score import CONTRACT, FROZEN_SHA256, LEADS
+from rps_score import CONTRACT, REFERENCE_SHA256, LEADS
 from score import checksum
 
 MODEL = "quarter82_spatial"
@@ -38,11 +38,11 @@ def refit(panel, replay):
         np.testing.assert_array_equal(1 - wet, bars[:, :, 0])
         np.testing.assert_array_equal(bars[:, :, 0], forecasts["v7"][use, :, 0])
         np.testing.assert_allclose(data["mass"][use, :, 0], bars[:, :, 0], rtol=0, atol=1e-7)
-        frozen = data["split"] == 1
-        if data["issue"][use].min() <= data["issue"][frozen].max() + (max(LEADS) + 4) * 60:
+        benchmark = data["split"] == 1
+        if data["issue"][use].min() <= data["issue"][benchmark].max() + (max(LEADS) + 4) * 60:
             raise ValueError("Overlapping benchmark and threshold minutes")
         submission = dict(CONTRACT, model=MODEL, issues=list(zip(
-            data["issue"][frozen].tolist(), forecasts["candidate"][frozen][:, np.array(LEADS) // 5].tolist(),
+            data["issue"][benchmark].tolist(), forecasts["candidate"][benchmark][:, np.array(LEADS) // 5].tolist(),
             strict=True,
         )))
     centers = np.arange(len(ticks))[:, None] * ticks.shape[1] + 2 + np.array(FUTURE)
@@ -55,7 +55,7 @@ def refit(panel, replay):
         rows = list(zip(wet[:, h // 5].tolist(), (labels[:, j] > 0).tolist(), strict=True))
         threshold = best_threshold(rows)
         leads[str(h)] = dict(threshold=threshold, before=counts(rows, prior[str(h)]), after=counts(rows, threshold))
-    return dict(model=MODEL, target_id=RATE_TARGET, benchmark_sha256=FROZEN_SHA256,
+    return dict(model=MODEL, target_id=RATE_TARGET, benchmark_sha256=REFERENCE_SHA256,
                 issues=len(ticks), leads=leads), submission
 
 
@@ -67,7 +67,7 @@ def release_policy(historical):
         raise ValueError("Unexpected quarter-weight configuration")
     report = read(HERE / "cutoffs.json")
     if (report["model"] != MODEL or report["target_id"] != RATE_TARGET
-            or report["benchmark_sha256"] != FROZEN_SHA256 or report["issues"] != 656
+            or report["benchmark_sha256"] != REFERENCE_SHA256 or report["issues"] != 656
             or set(report["leads"]) != set(map(str, FUTURE))):
         raise ValueError("Unexpected Coast cutoff evidence")
     thresholds = historical["coast"]["thresholds"].copy()

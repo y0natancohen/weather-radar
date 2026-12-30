@@ -8,7 +8,7 @@ Advance the hybrid to [Coast promotion review](../coast-benchmark/DECISIONS.md).
 
 The phone shows the regional radar grid. The API also carries a separate, stronger binary forecast for the Coast gauge. The current Now fit adds the mean unprojected radar rank in a 3 × 3 neighborhood at issue minus 10 and 15 minutes. The hybrid keeps the original projection-only Phase 57 mapping for its +30 and +60 corrections. At the time of the archive audit the publisher still ran the earlier Now formula. Phase 58 is a research extension for later leads. The [flow audit](FLOW.md) traces the paths and station inputs.
 
-I reconstructed the same four scans at each of 561 Coast issues on nine UTC dates, November 26 to December 6. The latest scan ends ten minutes before issue. Each forecast uses the same location and complete five-minute gauge total centered on its target. [The comparison](comparison.json) includes every eligible issue, with equal weights. Scores are binary Brier error, lower is better. Now has 142 wet windows. The future leads have 137, 148 and 151. Only the future leads count toward the official mean.
+I reconstructed four scans per issue using the 561 v2-centered keys in the [Coast history](../coast-history/README.md). They cover nine UTC dates from November 26 to December 6. The latest scan ends ten minutes before issue. Each forecast uses the same location and complete five-minute gauge total centered on its target. [The comparison](comparison.json) includes every eligible issue, with equal weights. Scores are binary Brier error, lower is better. Now has 142 wet windows. The future leads have 137, 148 and 151. Only the future leads count toward the official mean.
 
 | Forecast at Coast | Now | +15 | +30 | +60 |
 |---|---:|---:|---:|---:|
@@ -23,7 +23,7 @@ I reconstructed the same four scans at each of 561 Coast issues on nine UTC date
 | Phase 49 learned blend | — | 0.093396 | 0.118736 | 0.158587 |
 | Phase 51 with weather correction | — | 0.094463 | 0.118488 | 0.153021 |
 
-**The refit transferred.** Against the old grid the full radar model lowered error 28.6% at Now and 31.8% at +15. Fitting a new coverage curve alone accounted for the entire gain on this panel. The refit changed the target, calibration and training procedure together. It cannot isolate the effect of the label window. Phase 58 already included the Now features at +15 and +60. Its earlier selection kept only coverage at +30. The [broader weighted grid study](../58-future/README.md) found a further +15 benefit from the added features. These nine dates use a different sampling distribution.
+**The refit transferred.** Against the old grid the full radar model lowered error 28.6% at Now and 31.8% at +15. Fitting a new coverage curve alone accounted for the entire gain on these dates. The refit changed the target, calibration and training procedure together. It cannot isolate the effect of the label window. Phase 58 already included the Now features at +15 and +60. Its earlier selection kept only coverage at +30. The [broader weighted grid study](../58-future/README.md) found a further +15 benefit from the added features. These nine dates use a different sampling distribution.
 
 **The baseline matters.** The full radar model still had 14.9% more +15 error than Phase 51. Phase 51 itself lost to Phase 49 at +15 here but gained at +60. The [direct feature experiment](TRANSFER.md) kept Phase 51 and added projected and Now rank and persistence contrasts. Error rose from 0.121991 to 0.122146. Removing the rank terms with other coefficients fixed gave 0.121941. On broad weak echoes the adjustment often cut the probability. For the diagnostic subset with projected rank divided by five minus coverage below −0.20, the actual wet rate rose from 37.5% on training rows to 67.3% in evaluation. Phase 51 predicted 51.2% and 62.8% respectively.
 
@@ -67,9 +67,9 @@ Group by what the gauge measured at issue and at +15. These are endpoint labels,
 - December 3 at 05:30. The gauge stayed dry. A strong echo raised the direct rank adjustment from 73.8% to 78.1%. The fixed correction lowered it to 71.0% and the hybrid to 63.9%. Both reduced the probability error but still triggered a false alarm.
 - December 6 at 18:30. Phase 57 estimated 0.5% rain and the gauge was dry. Fifteen minutes later the gauge recorded 0.9 mm. A strong approaching echo helped the direct rank correction, raising 70.5% to 75.0%. The hybrid reduced it to 62.6%. A low Now probability can coexist with a high short-term forecast.
 
-## What the later archive showed
+## What the December 12–14 availability check showed
 
-[The replay](live.json) covers December 12–14 UTC, including one wet event on December 14. The reference is the recorded Phase 51 forecast, verified from its saved packet. Candidates are simulations. The export froze December 16 at 19:45 UTC. Each gauge day freezes at the end of the following UTC day. Forecasts must have been archived more than five minutes before the future target. Of 598 archived issues, 595 had at least one eligible target, giving 1,773 pairs with 68 wet outcomes. We score each lead separately before taking the mean.
+[The replay](live.json) uses the issue log from December 12–14 UTC, including one wet event on December 14. Its availability check covers every eligible Phase 51 issue, including forecasts that lacked four timely radar scans. The reference is the recorded Phase 51 forecast, verified from its saved packet. Candidates are simulations. The export froze December 16 at 19:45 UTC. Each gauge day freezes at the end of the following UTC day. Forecasts must have been archived more than five minutes before the future target. Of 598 archived issues, 595 had at least one eligible target, giving 1,773 pairs with 68 wet outcomes. We score each lead separately before taking the mean.
 
 | Rule over the same 1,773 pairs | +15 | +30 | +60 | Mean | Detections | False alarms |
 |---|---:|---:|---:|---:|---:|---:|
@@ -88,7 +88,7 @@ The strict rule uses only those 267 issues for corrections, retaining the issued
 
 ## Next check
 
-The December 12–14 study ends before the December 15 06:00 UTC holdout. It cannot provide release cutoffs. Replay the exact candidate on the [December 12–17 Coast issues](../coast-benchmark/decisions-20261217/coast.json) and use their gauge minutes. Bind the candidate archive to the scored CSV digest. Preserve the holdout diagnostic, then refit F1 cutoffs on all eligible out-of-training predictions. Keep probability values unchanged.
+The December 12–14 study ends before the decision check starting December 15 at 06:00 UTC. It cannot provide release cutoffs. Replay the exact candidate on the [December 12–17 Coast issues](../coast-benchmark/decisions-20261217/coast.json) and use their gauge minutes. Bind the candidate archive to the scored CSV digest. Preserve the earlier-fit diagnostic, then refit F1 cutoffs on all eligible out-of-training predictions. Keep probability values unchanged.
 
 Score the full schedule with Phase 51 fallback and retain separate age groups. Record scan observation and receipt, publication time, station ages, empty subsets and the reason for each fallback. Reuse the publisher's frames without waiting for an extra fetch. Keep missing sequences distinct from clear radar. Report the overall paired score, detections and false alarms, including dry-to-wet transitions. Separately test Kfar with real age and receipt-time masking. The [delay intervention](FLOW.md) rules out the simulated Kfar delay as an explanation for the +15 loss here.
 

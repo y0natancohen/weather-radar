@@ -1,20 +1,22 @@
 # Quarter-weight mean through +30 at Coast
 
-**[Approved for promotion](RELEASE.md).** This report records the comparison before refitting rain decisions. The candidate beats v7 on both panels and all nine intermediate leads. It still increases +15 burst error. It has no way to recover a missed rain signal.
+[One Coast dataset](../coast-history/SPLITS.md) supplies all matched rows. **Benchmark** identifies the 561 issues used for model selection. **Cutoff fit** identifies the 656 issues used for fitting rain decisions. Scores on those rows are diagnostic.
+
+**[Approved for promotion](RELEASE.md).** This report records the comparison before refitting rain decisions. The candidate beats v7 for both roles and all nine intermediate leads. It still increases +15 burst error. It has no way to recover a missed rain signal.
 
 [Aggregate results](results.json) · [Selection study](../81-wet-center/README.md) · [Scoring contract](../coast-benchmark/DECISIONS.md) · [Serving contract](../../serving/UNIFIED.md)
 
 ## What changed
 
-Keep every complete wet training window. Multiply its historical training weight by 0.25 if the middle minute is dry. Fit the classifier on five-minute mean rates. Keep the training-only mean-to-peak conversion at its original weights. Do not use future center observations at inference. The historical four-scan inputs and fitted parameters are fixed across both panels.
+Keep every complete wet training window. Multiply its historical training weight by 0.25 if the middle minute is dry. Fit the classifier on five-minute mean rates. Keep the training-only mean-to-peak conversion at its original weights. Do not use future center observations at inference. The historical four-scan inputs and fitted parameters are fixed across both roles.
 
-After v7 fusion, translate the four anchors for all cells with the frozen v7 map. Replace conditional wet probabilities at matched Coast for +15 and +30 only. Preserve occurrence and the existing rain cutoffs. Now and +60 retain translated v7. Without a matching station issue all anchors retain translated v7. Each intermediate forecast uses the bounding class masses and existing motion-based rain probability. Output one five-category forecast in the common vocabulary.
+After v7 fusion, translate the four anchors for all cells with the fixed v7 map. Replace conditional wet probabilities at matched Coast for +15 and +30 only. Preserve occurrence and the existing rain cutoffs. Now and +60 retain translated v7. Without a matching station issue all anchors retain translated v7. Each intermediate forecast uses the bounding class masses and existing motion-based rain probability. Output one five-category forecast in the common vocabulary.
 
 ## Replayed comparison
 
-Lower is better. The first column alone ranks candidates. Each entry uses the same target and matched issue keys. The serving replay rebuilds the candidate and native v7 from decoded scans. The official reference is frozen translated v7. Other configurations use their Phase 81 forecasts. Both panels contributed to previous research, including model selection.
+Lower is better. The first column alone ranks candidates. Each entry uses the same target and matched issue keys. The serving replay rebuilds the candidate and native v7 from decoded scans. At the time the official reference was translated v7. Other configurations use their Phase 81 forecasts. The same issues contributed to previous research, including model selection.
 
-| Forecast | Frozen RPS, 561 issues | Later RPS, 656 issues |
+| Forecast | Benchmark RPS, 561 issues | Cutoff fit RPS, 656 issues |
 |---|---:|---:|
 | v7 | .06534854 | .02364068 |
 | v7 with +15 radar | .06530613 | .02362081 |
@@ -26,9 +28,9 @@ Lower is better. The first column alone ranks candidates. Each entry uses the sa
 | Shifted mean through +30 | .06458569 | .02307161 |
 | **Quarter weight through +30** | **.06421029** | .02242272 |
 
-Frozen RPS falls 1.74% versus v7 and 0.28% versus #70. Later RPS falls 5.15% versus v7 but rises 1.61% versus #70. Paired 95% bootstrap intervals for the difference versus v7 are [−.001479, −.000081] and [−.002496, −.000015]. Against #70 the intervals are [−.000343, +.000020] and [+.000014, +.000627]. These 10,000 draws resample eight and nine groups and do not adjust for selection. Small differences from Phase 81 interval endpoints reflect the replay bootstrap seed.
+Benchmark RPS falls 1.74% versus v7 and 0.28% versus #70. Cutoff fit RPS falls 5.15% versus v7 but rises 1.61% versus #70. Paired 95% bootstrap intervals for the difference versus v7 are [−.001479, −.000081] and [−.002496, −.000015]. Against #70 the intervals are [−.000343, +.000020] and [+.000014, +.000627]. These 10,000 draws resample eight and nine groups and do not adjust for selection. Small differences from Phase 81 interval endpoints reflect the replay bootstrap seed.
 
-| Lead | Frozen v7 | Frozen candidate | Later v7 | Later candidate |
+| Lead | Benchmark v7 | Benchmark candidate | Cutoff fit v7 | Cutoff fit candidate |
 |---|---:|---:|---:|---:|
 | Now | .056658 | .056658 | .017217 | .017217 |
 | +15 | .056255 | .053290 | .022848 | .019377 |
@@ -38,9 +40,9 @@ Frozen RPS falls 1.74% versus v7 and 0.28% versus #70. Later RPS falls 5.15% ver
 
 ## Error analysis
 
-A brief burst has one or two Heavy+ minutes and at least one dry minute. Score the unchanged centered peak-three target. Only 18 of 50 frozen and 7 of 19 later burst forecasts verify as Heavy+. The narrow dry-bracketed proxy has just 11 and three forecasts. The full burst sample covers three and two storm groups. Avoid inferring a general effect from one storm.
+A brief burst has one or two Heavy+ minutes and at least one dry minute. Score the unchanged centered peak-three target. Only 18 of 50 benchmark and 7 of 19 cutoff fit burst forecasts verify as Heavy+. The narrow dry-bracketed proxy has just 11 and three forecasts. The full burst sample covers three and two storm groups. Avoid inferring a general effect from one storm.
 
-| Change in forecast error versus v7 | Frozen | Later |
+| Change in forecast error versus v7 | Benchmark | Cutoff fit |
 |---|---:|---:|
 | Dry future windows | −8.37% | −9.28% |
 | Wet future windows | −0.57% | −4.24% |
@@ -51,7 +53,7 @@ A brief burst has one or two Heavy+ minutes and at least one dry minute. Score t
 | Brief bursts at +60 | unchanged | unchanged |
 | Nearby dry-bracketed bursts | +4.36% | +10.72% |
 
-Versus #70 the candidate reduces the burst penalty on both panels. At the v7 cutoffs the candidate and v7 both miss 25 of 50 and 6 of 19 bursts, plus 46 of 113 and 10 of 25 actual Heavy+ forecasts. Investigate missed occurrence separately. Keep shifted peak and shifted mean as diagnostic controls.
+Versus #70 the candidate reduces the burst penalty for both roles. At the v7 cutoffs the candidate and v7 both miss 25 of 50 and 6 of 19 bursts, plus 46 of 113 and 10 of 25 actual Heavy+ forecasts. Investigate missed occurrence separately. Keep shifted peak and shifted mean as diagnostic controls.
 
 ## Verification
 

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from rps_score import FROZEN_SHA256, LEADS, VERSION, benchmark_parser, read_json, report
+from rps_score import REFERENCE_SHA256, LEADS, VERSION, benchmark_parser, read_json, report
 from rain_target import rate_observed
 from run_output import run_output
 from score import checksum
@@ -27,7 +27,7 @@ def observations(issues, ticks):
     labels = [[label(t + 60 * h) for h in LEADS] for t in issues]
     previous = [[label(t + 60 * (h - 5)) for h in LEADS] for t in issues]
     if np.any(np.asarray(labels) < 0):
-        raise ValueError("Missing frozen outcome")
+        raise ValueError("Missing registered outcome")
     return labels, previous
 
 
@@ -45,17 +45,17 @@ def freeze(panel, destination, submission):
     if incumbent["model"] != json.loads(selected.read_bytes())["model"]:
         raise ValueError("Expected a native replay of the configured champion")
     report(incumbent, np.asarray(labels), np.asarray(previous), issues)
-    frozen = dict(incumbent=incumbent, labels=labels, previous=previous)
+    registered = dict(incumbent=incumbent, labels=labels, previous=previous)
     with run_output(destination / VERSION) as staging:
         path = staging / "benchmark.json"
-        path.write_text(json.dumps(frozen, sort_keys=True, allow_nan=False, separators=(",", ":")))
-        if checksum(path) != FROZEN_SHA256:
+        path.write_text(json.dumps(registered, sort_keys=True, allow_nan=False, separators=(",", ":")))
+        if checksum(path) != REFERENCE_SHA256:
             raise ValueError(f"Unexpected benchmark digest {checksum(path)}")
 
 
 if __name__ == "__main__":
     parser = benchmark_parser(__doc__)
     parser.add_argument("panel", type=Path, help="verified coast-inputs.npz from the rate study")
-    parser.add_argument("--incumbent", type=Path, required=True, help="native frozen submission")
+    parser.add_argument("--incumbent", type=Path, required=True, help="native registered submission")
     args = parser.parse_args()
     freeze(args.panel, args.data, args.incumbent)

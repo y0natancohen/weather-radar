@@ -12,7 +12,7 @@
   "split": "2026-12-15T06:00:00+00:00",
   "strict_wins": [],
   "panels": {
-    "frozen": {
+    "benchmark": {
       "classes": {
         "15": [
           424,
@@ -2834,7 +2834,7 @@
         }
       }
     },
-    "later": {
+    "time_check": {
       "classes": {
         "15": [
           443,

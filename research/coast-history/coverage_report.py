@@ -1,4 +1,4 @@
-"""Report the original and expanded schedules without assigning any new split."""
+"""Summarize Coast history by UTC issue, with overlapping provenance masks."""
 
 import argparse
 import csv
@@ -8,11 +8,15 @@ from pathlib import Path
 
 import numpy as np
 from history import ANCHORS, START, checksum, rate_labels
-from plotly.offline import get_plotlyjs
 
 
 def stamp(t):
     return datetime.fromtimestamp(int(t), UTC).strftime("%Y-%m-%d %H:%M")
+
+
+def matched_gap(times):
+    i = np.diff(times).argmax()
+    return times[i] + 300, times[i + 1] - 300
 
 
 def scope(d):
@@ -21,25 +25,24 @@ def scope(d):
     regional[d["regional_index"]] = True
     coast = np.zeros_like(regional)
     coast[d["coast_index"]] = ~d["coast_test"]
-    frozen, later = [d["matched_split"] == i for i in (1, 2)]
-    union = regional | coast | frozen | later
-    cut = issue[later].max()
+    matched = d["matched_split"] > 0
+    union = regional | coast | matched
+    start, end = matched_gap(issue[matched])
+    cut = issue[matched][-1]
     complete = (d["y"] >= 0).all(1)
     week = issue > d["scan_time"][-1] + 600 - 7 * 86400
     result = {
+        "All issues": np.ones_like(regional),
+        "Complete issues": complete,
+        "Matched": matched,
         "Regional archive": regional,
         "Coast v2 train": coast,
-        "Frozen": frozen,
-        "Later": later,
-        "Both evaluations": frozen | later,
-        "Before · unique": union,
-        "Added · unique": ~union,
-        "Between panels": (issue > issue[frozen].max()) & (issue < issue[later].min()),
-        "After Later": issue > cut,
+        "Original issues": union,
+        "Added issues": ~union,
+        "Longest gap in matches": (issue >= start) & (issue <= end),
+        "After last match": issue > cut,
         "Last 7 days": week,
-        "After · unique": np.ones_like(regional),
-        "After · complete": complete,
-        "After Later · on time": (issue > cut) & (d["timing"] == "on_time") & complete,
+        "After last match · on time": (issue > cut) & (d["timing"] == "on_time") & complete,
         "Last 7 days · on time": week & (d["timing"] == "on_time") & complete,
     }
     for partition in ("train", "validation", "test"):
@@ -97,7 +100,7 @@ def coverage(d, masks, out):
     quartet = times[pos] == slots
     timing = d["timing"][pos]
     labels = (d["y"][pos] >= 0).all(1)
-    original = masks["Before · unique"][pos] & quartet
+    original = masks["Original issues"][pos] & quartet
     complete = quartet & labels
     on = (timing == "on_time") & quartet
     recent = np.arange(START, scans[-1] + 1, 300)
@@ -117,12 +120,11 @@ def coverage(d, masks, out):
             ("label", slots[quartet & ~labels], 300),
         ]:
             writer.writerows(runs(name, stamps, step))
-    frozen = times[masks["Frozen"]]
-    later = times[masks["Later"]]
+    matched = times[masks["Matched"]]
     windows = {
         "Recent": (slots[0], slots[-1]),
-        "Between panels": (frozen[-1] + 300, later[0] - 300),
-        "After Later": (later[-1] + 300, slots[-1]),
+        "Longest gap in matches": matched_gap(matched),
+        "After last match": (matched[-1] + 300, slots[-1]),
         "Last 7 days": (slots[-1] - 7 * 86400 + 300, slots[-1]),
     }
     audit = {}
@@ -175,8 +177,7 @@ def coverage(d, masks, out):
     mm = np.where(ok, d["gauge_tick"] / 10, np.nan)
     rain = rate_labels(mm, center)
     before = np.where(original, 1, 0)
-    before[quartet & (d["matched_split"][pos] == 1)] = 2
-    before[quartet & (d["matched_split"][pos] == 2)] = 3
+    before[quartet & masks["Matched"][pos]] = 2
     radar = np.select([on, quartet & (timing == "late"), quartet], [1, 2, 3], default=0)
     after = np.select(
         [~quartet, ~labels, on, timing == "late"], [0, 1, 2, 3], default=4
@@ -213,7 +214,7 @@ def coverage(d, masks, out):
         "daily": [
             daily(minute[ok]),
             daily(scans),
-            daily(times[masks["Before · unique"]]),
+            daily(times[masks["Original issues"]]),
             daily(times[(d["y"] >= 0).all(1)]),
         ],
     }
@@ -222,7 +223,7 @@ def coverage(d, masks, out):
 
 def table(stats):
     lines = [
-        "| Cohort | First UTC | Last UTC | Issues | All four | Storms | Dry | Light | Moderate | Heavy | Violent | Heavy+ pairs / times | Burst pairs / times |",
+        "| Issue selection | First UTC | Last UTC | Issues | All four | Storms | Dry | Light | Moderate | Heavy | Violent | Heavy+ pairs / times | Burst pairs / times |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for k, r in stats.items():
@@ -242,6 +243,8 @@ def table(stats):
 
 
 def main(path, out):
+    from plotly.offline import get_plotlyjs
+
     out.mkdir(parents=True, exist_ok=True)
     with np.load(path) as f:
         d = {k: f[k] for k in f.files if k not in ("scan_png", "scan_sha256", "x")}

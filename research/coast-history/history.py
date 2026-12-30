@@ -348,28 +348,28 @@ def verify(path):
             checked(out, key)
         bridge = json.loads((R / "coast-benchmark/v7-rate-map.json").read_bytes())
         matrix = np.array([bridge[str(h)] for h in LEADS])
-        scores = {}
-        for split in (1, 2):
-            m = panel["split"] == split
-            issues = panel["issue"][m].tolist()
-            y, previous = observations(issues, panel["ticks"][m])
-            np.testing.assert_array_equal(y, d["y"][d["matched_split"] == split])
-            p = np.einsum("nhi,hij->nhj", panel["mass"][m][:, ANCHORS // 5], matrix)
-            if split == 1:
-                # This archive contains native v7 bars even after a champion replacement.
-                v7 = dict(CONTRACT, model="tel_aviv_unified_v7", issues=list(zip(issues, p.tolist(), strict=True)))
-                frozen = dict(incumbent=v7, labels=y, previous=previous)
-                raw = json.dumps(frozen, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
-                if hashlib.sha256(raw).hexdigest() != V7_REFERENCE:
-                    raise ValueError("Historical v7 benchmark mismatch")
-                original = report(v7, np.asarray(y), np.asarray(previous), issues)
-            scores[split] = np.mean(
-                [rps(np.asarray(y)[:, j], p[:, j]) for j in range(4)]
-            )
-        np.testing.assert_allclose(
-            scores[1], original["rps"], rtol=0, atol=1e-14
+        issues = panel["issue"].tolist()
+        y, _ = observations(issues, panel["ticks"])
+        y = np.asarray(y)
+        np.testing.assert_array_equal(y, d["y"][d["matched_split"] > 0])
+        p = np.einsum("nhi,hij->nhj", panel["mass"][:, ANCHORS // 5], matrix)
+
+        # Only the historical reference keys can reproduce the archived v7 digest.
+        ref = panel["split"] == 1
+        keys = panel["issue"][ref].tolist()
+        labels_ref, previous = observations(keys, panel["ticks"][ref])
+        v7 = dict(
+            CONTRACT,
+            model="tel_aviv_unified_v7",
+            issues=list(zip(keys, p[ref].tolist(), strict=True)),
         )
-        print("Verified source archives and benchmark. v7 RPS", scores, flush=True)
+        reference = dict(incumbent=v7, labels=labels_ref, previous=previous)
+        raw = json.dumps(reference, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+        if hashlib.sha256(raw).hexdigest() != V7_REFERENCE:
+            raise ValueError("Historical v7 benchmark mismatch")
+        original = report(v7, np.asarray(labels_ref), np.asarray(previous), keys)
+        np.testing.assert_allclose(rps(y[ref], p[ref]), original["rps"], rtol=0, atol=1e-14)
+        print("Verified source archives and benchmark. Reference v7 RPS", original["rps"], flush=True)
 
 
 def build(root, archive, extra, panels, coast, output):

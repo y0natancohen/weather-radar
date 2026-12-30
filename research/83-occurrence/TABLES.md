@@ -1,8 +1,8 @@
 # Phase 83 comparison tables
 
-Lower RPS wins on Frozen. Now stays unchanged. Later measures retrospective transfer. The last nine fits appear only on Later because they used Frozen outcomes. The [study](README.md) defines each row. Native variants recompute the hour intensity mixture. Other contrasts preserve the original conditional anchor shares.
+One Coast dataset has 1,217 matched issues. Only the 561 benchmark rows rank models. The 656 cutoff fit rows give diagnostic results. The last nine fits used benchmark labels and have diagnostic scores only. Now stays unchanged. The [study](README.md) defines each row. Native variants recompute the hour intensity mixture. Other contrasts preserve the original conditional anchor shares.
 
-## Frozen
+## Benchmark
 
 RPS columns cover the four anchors, three future anchors, +60 alone and nine intermediate leads. Brier and F1 pool future rain. H+ reports original Heavy+ misses recovered and hits lost. ΔFP counts net extra dry calls. Burst misses use the official burst slice. All decisions use the released cutoffs.
 
@@ -52,7 +52,7 @@ RPS columns cover the four anchors, three future anchors, +60 alone and nine int
 
 ### Paired RPS sensitivity
 
-Candidate minus release. Percentile limits resample the original groups 10,000 times with replacement, preserving within-group pairing and issue counts. Omit range drops one group at a time. No adjustment for search or prior panel use.
+Candidate minus release. Percentile limits resample the original groups 10,000 times with replacement, preserving within-group pairing and issue counts. Omit range drops one group at a time. No adjustment for search or prior use of these observations.
 
 | Model | ΔRPS | Low 95% | High 95% | Omit min | Omit max |
 |---|---:|---:|---:|---:|---:|
@@ -120,7 +120,7 @@ Median percentage for each actual class, brief bursts, and Heavy+ misses or hits
 
 ### Operating points at the hour
 
-Compare the released cutoff, an F1 cutoff fitted only on earlier issues when available, and an oracle at the panel’s released dry false-alarm budget. The oracle takes the most permissive inclusive cutoff under that budget, respecting ties. It is an upper bound for that ordering. H+ shows misses. FP counts false alarms.
+Compare the released cutoff, an F1 cutoff fitted only on earlier issues when available, and an oracle at the role’s released dry false-alarm budget. The oracle takes the most permissive inclusive cutoff under that budget, respecting ties. It is an upper bound for that ordering. H+ shows misses. FP counts false alarms.
 
 | Model | Fixed H+ | Fixed FP | Earlier cutoff | Earlier H+ | Earlier FP | Earlier F1 | Oracle H+ | Oracle FP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -166,7 +166,7 @@ Compare the released cutoff, an F1 cutoff fitted only on earlier issues when ava
 | flow_hour | 26 | 34 | — | — | — | — | 26 | 38 |
 | flow_hour_native | 26 | 34 | — | — | — | — | 26 | 38 |
 
-## Later
+## Cutoff fit
 
 RPS columns cover the four anchors, three future anchors, +60 alone and nine intermediate leads. Brier and F1 pool future rain. H+ reports original Heavy+ misses recovered and hits lost. ΔFP counts net extra dry calls. Burst misses use the official burst slice. All decisions use the released cutoffs.
 
@@ -225,7 +225,7 @@ RPS columns cover the four anchors, three future anchors, +60 alone and nine int
 
 ### Paired RPS sensitivity
 
-Candidate minus release. Percentile limits resample the original groups 10,000 times with replacement, preserving within-group pairing and issue counts. Omit range drops one group at a time. No adjustment for search or prior panel use.
+Candidate minus release. Percentile limits resample the original groups 10,000 times with replacement, preserving within-group pairing and issue counts. Omit range drops one group at a time. No adjustment for search or prior use of these observations.
 
 | Model | ΔRPS | Low 95% | High 95% | Omit min | Omit max |
 |---|---:|---:|---:|---:|---:|
@@ -302,7 +302,7 @@ Median percentage for each actual class, brief bursts, and Heavy+ misses or hits
 
 ### Operating points at the hour
 
-Compare the released cutoff, an F1 cutoff fitted only on earlier issues when available, and an oracle at the panel’s released dry false-alarm budget. The oracle takes the most permissive inclusive cutoff under that budget, respecting ties. It is an upper bound for that ordering. H+ shows misses. FP counts false alarms.
+Compare the released cutoff, an F1 cutoff fitted only on earlier issues when available, and an oracle at the role’s released dry false-alarm budget. The oracle takes the most permissive inclusive cutoff under that budget, respecting ties. It is an upper bound for that ordering. H+ shows misses. FP counts false alarms.
 
 | Model | Fixed H+ | Fixed FP | Earlier cutoff | Earlier H+ | Earlier FP | Earlier F1 | Oracle H+ | Oracle FP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

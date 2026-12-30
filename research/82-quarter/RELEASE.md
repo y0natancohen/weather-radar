@@ -1,6 +1,6 @@
 # Quarter-weight promotion
 
-Use `quarter82_spatial` as the single champion. The [serving replay](README.md) scored 0.06421029 against translated v7 at 0.06534854 on the same 561 issues. Later RPS fell from 0.02364068 to 0.02242272 on 656 issues. Both panels informed research. Brief-burst RPS at +15 rose 8.92% and 9.32% respectively. Keep that diagnostic visible when evaluating the next model.
+Use `quarter82_spatial` as the single champion. The [serving replay](README.md) scored 0.06421029 against translated v7 at 0.06534854 on the same 561 issues. Cutoff fit RPS fell from 0.02364068 to 0.02242272 on 656 issues. These observations informed research. Brief-burst RPS at +15 rose 8.92% and 9.32% respectively. Keep that diagnostic visible when evaluating the next model.
 
 The public forecast uses Dry, Light, Moderate, Heavy and Violent. At every location the predictor maps the v7 anchors to peak-rate classes. At matched Coast only, the new spatial estimates replace the conditional intensity at +15 and +30. The intermediate leads interpolate the new class masses. Rain probabilities stay unchanged. For the [official reference](../coast-benchmark/DECISIONS.md), keep the keys, labels, previous outcomes, metric and equal anchor weights fixed. Replace the incumbent with its native bars exactly once. The new benchmark SHA-256 is `5e8667a90d84f7f9a2c18086f6415286219590df435ba2fa98a47c5e64a69d8b`.
 
@@ -8,7 +8,7 @@ The public forecast uses Dry, Light, Moderate, Heavy and Violent. At every locat
 
 Use the unrounded wet probability and classify equality as rain. Reconstruct regional anchors from their weighted release archives. Refit the [nine intermediate leads](../74-timeline/README.md) on each product's original eligible panel. The occurrence event is identical for the old and new intensity targets because any positive minute in a complete five-minute window enters at least one three-minute mean. Those cutoffs all reproduced. Now always uses the grid cutoff of 11.3064%.
 
-Fit matched Coast future anchors on all 656 eligible later issues, after the last frozen verification minute. [Direct wet values](cutoffs.json) reproduced the reviewed anchor decisions. The following F1 scores measure fit, with no claim of generalization.
+Fit matched Coast future anchors on all 656 eligible cutoff fit issues, after the last benchmark verification minute. [Direct wet values](cutoffs.json) reproduced the reviewed anchor decisions. The following F1 scores measure fit, with no claim of generalization.
 
 | Coast lead | Old cutoff | Release cutoff | Old F1 | Release F1 |
 |---|---:|---:|---:|---:|

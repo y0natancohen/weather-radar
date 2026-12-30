@@ -1,6 +1,8 @@
 # Station intensity calibration
 
-**Recommend the 50/50 station calibration for promotion review. Keep v7 active pending approval.** The full correction lost on the frozen benchmark. The blend passed the official review pipeline and improved the later replay. It lowered error for rain outside a dry center minute, at the cost of higher error during actual Heavy or Violent rain.
+[One Coast dataset](../coast-history/SPLITS.md) supplies all matched rows. **Benchmark** identifies the 561 issues used for model selection. **Cutoff fit** identifies the 656 issues used for fitting rain decisions. Scores on those rows are diagnostic.
+
+**Recommend the 50/50 station calibration for promotion review. Keep v7 active pending approval.** The full correction lost on the registered benchmark. The blend passed the official review pipeline and improved the cutoff fit replay. It lowered error for rain outside a dry center minute, at the cost of higher error during actual Heavy or Violent rain.
 
 [Scores, parameters and paired intervals](results.json) · [Benchmark contract](../coast-benchmark/DECISIONS.md) · [Follow-up](../../RESEARCH_TODO.md)
 
@@ -20,9 +22,9 @@ The original sample also required ten surrounding minutes outside the five-minut
 
 ## Matched comparisons
 
-The [v3-peak3 scorer](../coast-benchmark/rps_score.py) measures the strongest three-minute mean inside five complete minutes. It gives equal weight to Now, +15, +30 and +60. Lower RPS wins. Each model saw the same 561 frozen issues and 656 separate later issues. Only the frozen benchmark determines eligibility for review.
+The [v3-peak3 scorer](../coast-benchmark/rps_score.py) measures the strongest three-minute mean inside five complete minutes. It gives equal weight to Now, +15, +30 and +60. Lower RPS wins. Each model saw the same 561 benchmark issues and 656 issues eligible for cutoff fitting. Only the registered benchmark determines eligibility for review.
 
-| Station labels and training rule | Frozen RPS | Change vs v7 | Later RPS | Change vs v7 |
+| Station labels and training rule | Benchmark RPS | Change vs v7 | Cutoff fit RPS | Change vs v7 |
 |---|---:|---:|---:|---:|
 | Total, wet center (v7) | 0.065349 | — | 0.023641 | — |
 | Rate, wet center | 0.065557 | +0.32% | 0.023950 | +1.31% |
@@ -32,41 +34,41 @@ The [v3-peak3 scorer](../coast-benchmark/rps_score.py) measures the strongest th
 | Rate, any rain, five complete minutes | 0.065572 | +0.34% | 0.021924 | −7.26% |
 | **50/50 total blend** | **0.065070** | **−0.43%** | 0.022590 | −4.44% |
 
-For the controlled eligibility change alone, total-label RPS worsened 0.38% on frozen issues and improved 7.31% later. Within rate labels the corresponding changes were 0.03% worse and 8.47% better. Changing availability had little effect. Training directly on rate labels showed no consistent advantage.
+For the controlled eligibility change alone, total-label RPS worsened 0.38% on benchmark issues and improved 7.31% cutoff fit. Within rate labels the corresponding changes were 0.03% worse and 8.47% better. Changing availability had little effect. Training directly on rate labels showed no consistent advantage.
 
-The v7 accumulation probabilities use the frozen training-only conversion to rates. The direct rate experiments change only the station's wet shares. The regional contribution retains its original translation. The [earlier study](../coast-benchmark/REPLAY.md) also changed regional parameters and Now. Its any-wet scores answer a different question.
+The v7 accumulation probabilities use the fixed training-only conversion to rates. The direct rate experiments change only the station's wet shares. The regional contribution retains its original translation. The [earlier study](../coast-benchmark/REPLAY.md) also changed regional parameters and Now. Its any-wet scores answer a different question.
 
 ## One fixed blend
 
 After observing the opposing results, we tried one midpoint between v7's conditional shares and the corrected total-label fit on all complete windows. We used that same midpoint at all future leads. This is an exploratory comparison on reused observations. The stored `half_shares` specify one four-value distribution per lead in v7's native accumulation classes. The [replay](replay_station.py) can build a separate in-memory predictor with these parameters. The served model, station and regional rain probabilities, expert weights, inputs, five-minute interpolation and decision cutoffs are unchanged.
 
-| Lead | Frozen v7 | Frozen blend | Later v7 | Later blend |
+| Lead | Benchmark v7 | Benchmark blend | Cutoff fit v7 | Cutoff fit blend |
 |---|---:|---:|---:|---:|
 | Now | 0.056658 | 0.056658 | 0.017217 | 0.017217 |
 | +15 | 0.056255 | 0.055183 | 0.022848 | 0.021033 |
 | +30 | 0.067349 | 0.067508 | 0.026409 | 0.025206 |
 | +60 | 0.081133 | 0.080931 | 0.028089 | 0.026904 |
 
-Frozen +15 improved 1.91%, +30 regressed 0.24% and +60 improved 0.25%. Scoring the native total forecasts against observed totals also favored the blend by 0.26% frozen and 5.34% later. This checks sensitivity to the conversion. Compare only within each target.
+Benchmark +15 improved 1.91%, +30 regressed 0.24% and +60 improved 0.25%. Scoring the native total forecasts against observed totals also favored the blend by 0.26% on benchmark rows and 5.34% on cutoff fit rows. This checks sensitivity to the conversion. Compare only within each target.
 
 ## What users would notice
 
-The time and probability of rain stay identical. Given rain, the forecast shifts toward lighter intensities. Across the three future leads, Moderate+ occurred in 14.97% of frozen windows. V7 predicted 17.69% on average, the blend 15.23% and the full total correction 12.77%. Later the observed frequency was 4.12%, against 9.01%, 7.77% and 6.54% respectively. All three overpredicted Moderate+ later.
+The time and probability of rain stay identical. Given rain, the forecast shifts toward lighter intensities. Across the three future leads, Moderate+ occurred in 14.97% of benchmark windows. V7 predicted 17.69% on average, the blend 15.23% and the full total correction 12.77%. Cutoff fit the observed frequency was 4.12%, against 9.01%, 7.77% and 6.54% respectively. All three overpredicted Moderate+ cutoff fit.
 
-| Observed future window | Frozen count | Blend RPS change | Later count | Blend RPS change |
+| Observed future window | Benchmark count | Blend RPS change | Cutoff fit count | Blend RPS change |
 |---|---:|---:|---:|---:|
 | Dry | 1,247 | −11.76% | 1,800 | −11.12% |
 | Rain outside a dry center | 230 | −3.92% | 87 | −8.70% |
 | Wet center | 206 | +6.90% | 81 | +3.14% |
 | Heavy or Violent, either center state | 113 | +8.97% | 25 | +6.90% |
 
-The final row overlaps the two wet rows. It measures ordinal error conditional on observed heavy rain. It does not count missed alerts. Overall Heavy+ Brier improved from 0.054009 to 0.053721 frozen and 0.013240 to 0.011850 later. Lower error across all weather can coexist with worse predictions during actual downpours. The full total correction increased Heavy+ window RPS by 18.91% and 14.65% respectively.
+The final row overlaps the two wet rows. It measures ordinal error conditional on observed heavy rain. It does not count missed alerts. Overall Heavy+ Brier improved from 0.054009 to 0.053721 benchmark and 0.013240 to 0.011850 cutoff fit. Lower error across all weather can coexist with worse predictions during actual downpours. The full total correction increased Heavy+ window RPS by 18.91% and 14.65% respectively.
 
 ## Uncertainty and decision
 
-We resampled paired issue losses 10,000 times by archived storm and dry-day group. Four frozen groups and three later groups included wet future targets. The blend minus v7 RPS difference was −0.000279 with a 95% interval of [−0.000546, +0.000379] frozen and −0.001051 [−0.002052, −0.000025] later. Omitting frozen storm group 4 reversed the ranking (+0.000155). Every later storm omission still favored the blend. The intervals omit model selection uncertainty.
+We resampled paired issue losses 10,000 times by archived storm and dry-day group. Four benchmark groups and three cutoff fit groups included wet future targets. The blend minus v7 RPS difference was −0.000279 with a 95% interval of [−0.000546, +0.000379] benchmark and −0.001051 [−0.002052, −0.000025] cutoff fit. Omitting benchmark storm group 4 reversed the ranking (+0.000155). Every cutoff fit storm omission still favored the blend. The intervals omit model selection uncertainty.
 
-Only `station76_half` earned `pending_approval`. The decision pipeline refit diagnostic F1 cutoffs using later observations without applying them to v7. The score improvement supports a modest calibration adjustment. It does not demonstrate improved burst detection. Next test whether radar strength can inform the station's wet-class distribution, keeping one forecast and the same ranking rule.
+Only `station76_half` earned `pending_approval`. The decision pipeline refit diagnostic F1 cutoffs using subsequent observations without applying them to v7. The score improvement supports a modest calibration adjustment. It does not demonstrate improved burst detection. Next test whether radar strength can inform the station's wet-class distribution, keeping one forecast and the same ranking rule.
 
 ## Reproduce
 
@@ -80,4 +82,4 @@ cmp "$r/results.json" .radar-week/station76/results.json
 uv run --locked python -m unittest discover -s "$r"
 ```
 
-The replay checks the panel and historical archive digests, reconstructs the station contribution, checks the frozen incumbent and submits every variant through the same promotion code. Existing outputs must match byte for byte. Tests use tracked training observations and synthetic predictor inputs without the private panel.
+The replay checks the panel and historical archive digests, reconstructs the station contribution, checks the registered incumbent and submits every variant through the same promotion code. Existing outputs must match byte for byte. Tests use tracked training observations and synthetic predictor inputs without the private panel.

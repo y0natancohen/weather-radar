@@ -20,8 +20,8 @@ def export(root, destination):
     mapping = conversion(idx, mean, peak, w)
     weights = w * np.where(mm[:, 2] > 0, 1.0, 0.25)
     columns, scaler, model, probability = fit.logistic(x, idx, mean, weights, 3 * len(panel["issue"]))
-    with np.load(root / "fits/forecasts.npz") as frozen:
-        verified = frozen["soft25_mean_through"][:, 1:3]
+    with np.load(root / "fits/forecasts.npz") as forecasts:
+        verified = forecasts["soft25_mean_through"][:, 1:3]
     mass = (probability[:, :2] @ mapping) * (1 - verified[:, :, :1])
     np.testing.assert_allclose(mass, verified[:, :, 1:], rtol=0, atol=1e-12)
     result = dict(

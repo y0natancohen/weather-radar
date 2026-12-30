@@ -30,7 +30,7 @@ For [release decisions](decision.json) we then maximized weighted F1 on all 6,18
 
 ## Spatial and station checks
 
-- The [frozen v2-centered replay](frozen.json) ran the serving grid on 561 Coast issues, 1,683 paired forecasts. Regional fallback Brier fell from .192884 to .130804. All three leads improved. This snapshot set overlaps the regional analysis. It measures the grid at the station pixel without a matching station forecast.
+- The [registered v2-centered replay](frozen.json) ran the serving grid on 561 Coast issues, 1,683 paired forecasts. Regional fallback Brier fell from .192884 to .130804. All three leads improved. This snapshot set overlaps the regional analysis. It measures the grid at the station pixel without a matching station forecast.
 - The [Coast benchmark](../coast-transfer/DECISION.md) retains the matched expert. Replaying its archived predictions reproduced its decision. Matching Coast issues keep their original conditional intensity shares too.
 - [Bet Dagan](secondary.json) had only 46 eligible wet windows across 45 issues and 22 unique targets. Mean Brier fell from .726492 to .334691 and ranked probability score from .734536 to .493407. This sample cannot measure false positives or establish performance across the region. Compare future candidates on more sites with verified dry minutes.
 

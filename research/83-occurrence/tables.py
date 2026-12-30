@@ -10,9 +10,9 @@ def report(out):
         with (out / (name + ".csv")).open() as f:
             return list(csv.DictReader(f))
 
-    scores = {(r["panel"], r["model"], r["lead"]): r for r in rows("scores")}
-    calls = {(r["panel"], r["model"], r["lead"], r["rule"]): r for r in rows("calls")}
-    pairs = {(r["panel"], r["model"], r["metric"]): r for r in rows("paired")}
+    scores = {(r["role"], r["model"], r["lead"]): r for r in rows("scores")}
+    calls = {(r["role"], r["model"], r["lead"], r["rule"]): r for r in rows("calls")}
+    pairs = {(r["role"], r["model"], r["metric"]): r for r in rows("paired")}
 
     def fmt(v, d=6):
         return f"{float(v):.{d}f}" if v != "" else "—"
@@ -20,14 +20,14 @@ def report(out):
     md = [
         "# Phase 83 comparison tables",
         "",
-        "Lower RPS wins on Frozen. Now stays unchanged. Later measures retrospective transfer. The last nine fits appear only on Later because they used Frozen outcomes. The [study](README.md) defines each row. Native variants recompute the hour intensity mixture. Other contrasts preserve the original conditional anchor shares.",
+        "One Coast dataset has 1,217 matched issues. Only the 561 benchmark rows rank models. The 656 cutoff fit rows give diagnostic results. The last nine fits used benchmark labels and have diagnostic scores only. Now stays unchanged. The [study](README.md) defines each row. Native variants recompute the hour intensity mixture. Other contrasts preserve the original conditional anchor shares.",
         "",
     ]
-    for panel in ["Frozen", "Later"]:
-        names = [k for a, k, l in scores if a == panel and l == "all"]
+    for role in ["Benchmark", "Cutoff fit"]:
+        names = [k for a, k, l in scores if a == role and l == "all"]
         md.extend(
             [
-                f"## {panel}",
+                f"## {role}",
                 "",
                 "RPS columns cover the four anchors, three future anchors, +60 alone and nine intermediate leads. Brier and F1 pool future rain. H+ reports original Heavy+ misses recovered and hits lost. ΔFP counts net extra dry calls. Burst misses use the official burst slice. All decisions use the released cutoffs.",
                 "",
@@ -36,11 +36,11 @@ def report(out):
             ]
         )
         for k in names:
-            v = [fmt(scores[panel, k, l]["rps"], 8) for l in ["all", "future", "60", "middle"]]
-            m = calls[panel, k, "future", "fixed"]
+            v = [fmt(scores[role, k, l]["rps"], 8) for l in ["all", "future", "60", "middle"]]
+            m = calls[role, k, "future", "fixed"]
             v.extend(
                 [
-                    fmt(scores[panel, k, "future"]["brier"]),
+                    fmt(scores[role, k, "future"]["brier"]),
                     fmt(m["f1"], 4),
                     m["recovered"] + " / " + m["lost"],
                     m["fp_change"],
@@ -53,14 +53,14 @@ def report(out):
                 "",
                 "### Paired RPS sensitivity",
                 "",
-                "Candidate minus release. Percentile limits resample the original groups 10,000 times with replacement, preserving within-group pairing and issue counts. Omit range drops one group at a time. No adjustment for search or prior panel use.",
+                "Candidate minus release. Percentile limits resample the original groups 10,000 times with replacement, preserving within-group pairing and issue counts. Omit range drops one group at a time. No adjustment for search or prior use of these observations.",
                 "",
                 "| Model | ΔRPS | Low 95% | High 95% | Omit min | Omit max |",
                 "|---|---:|---:|---:|---:|---:|",
             ]
         )
         for k in names:
-            m = pairs[panel, k, "rps"]
+            m = pairs[role, k, "rps"]
             md.append(
                 "| "
                 + k
@@ -79,7 +79,7 @@ def report(out):
                 "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
-        dist = {(r["lead"], r["category"]): r for r in rows("distributions") if r["panel"] == panel}
+        dist = {(r["lead"], r["category"]): r for r in rows("distributions") if r["role"] == role}
         for j in range(0, 61, 5):
             v = [
                 fmt(float(dist[str(j), k]["median"]) * 100, 1) if (str(j), k) in dist else "—"
@@ -91,16 +91,16 @@ def report(out):
                 "",
                 "### Operating points at the hour",
                 "",
-                "Compare the released cutoff, an F1 cutoff fitted only on earlier issues when available, and an oracle at the panel’s released dry false-alarm budget. The oracle takes the most permissive inclusive cutoff under that budget, respecting ties. It is an upper bound for that ordering. H+ shows misses. FP counts false alarms.",
+                "Compare the released cutoff, an F1 cutoff fitted only on earlier issues when available, and an oracle at the role’s released dry false-alarm budget. The oracle takes the most permissive inclusive cutoff under that budget, respecting ties. It is an upper bound for that ordering. H+ shows misses. FP counts false alarms.",
                 "",
                 "| Model | Fixed H+ | Fixed FP | Earlier cutoff | Earlier H+ | Earlier FP | Earlier F1 | Oracle H+ | Oracle FP |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
         for k in names:
-            a = calls[panel, k, "60", "fixed"]
-            b = calls.get((panel, k, "60", "earlier_F1"))
-            c = calls[panel, k, "60", "oracle_fp"]
+            a = calls[role, k, "60", "fixed"]
+            b = calls.get((role, k, "60", "earlier_F1"))
+            c = calls[role, k, "60", "oracle_fp"]
             v = (
                 [a["heavy_miss"], a["fp"]]
                 + ([fmt(b["threshold"]), b["heavy_miss"], b["fp"], fmt(b["f1"], 4)] if b else ["—"] * 4)
@@ -116,18 +116,18 @@ def report(out):
         "UTC. Each row is a separate forecast. S is the station after motion. R is the actual regional input, or the unused regional comparator at +15. Values are wet probabilities. Shortfall is in percentage points. The rate is the peak three-minute mean in mm/h. Signal changes use a common matched cutoff. Echo clues are diagnostics. See the viewer and windows.csv for context.",
         "",
     ]
-    for panel in ["Frozen", "Later"]:
+    for role in ["Benchmark", "Cutoff fit"]:
         for lead in ("15", "30", "60"):
             md.extend(
                 [
-                    f"## {panel} +{lead}",
+                    f"## {role} +{lead}",
                     "",
                     "| Issue | Target | Storm / episode | Five depths (mm) | Rate | S | R | Final | Shortfall | Evidence |",
                     "|---|---|---|---|---:|---:|---:|---:|---:|---|",
                 ]
             )
             for r in rows("misses"):
-                if r["panel"] != panel or r["lead"] != lead:
+                if r["role"] != role or r["lead"] != lead:
                     continue
 
                 def above(k, r=r):

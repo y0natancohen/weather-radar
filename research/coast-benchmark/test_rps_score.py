@@ -30,7 +30,7 @@ class UnifiedReviewTest(unittest.TestCase):
             incumbent=self.incumbent, labels=[[3] * 4, [0] * 4],
             previous=[[-1, 0, 0, 0], [3] * 4],
         )))
-        self.enterContext(patch("rps_score.FROZEN_SHA256", checksum(self.base)))
+        self.enterContext(patch("rps_score.REFERENCE_SHA256", checksum(self.base)))
 
     def submit(self, now, **changes):
         data = dict(self.incumbent, model="test", issues=[

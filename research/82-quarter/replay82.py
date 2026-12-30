@@ -30,11 +30,11 @@ CANDIDATE = predictor.QuarterPredictor(CONFIG)
 
 def jobs(v2, recent, latest, issues):
     motion = archive.read_values(release.study.MOTION / "predictions.csv.gz", "p_rain")
-    frozen = [
+    benchmark = [
         (int(datetime.fromisoformat(t).timestamp()), paths, [motion[t, h] for h in FUTURE])
         for t, paths in archive.jobs(Benchmark(v2))
     ]
-    np.testing.assert_array_equal([t for t, _, _ in frozen], issues[:561])
+    np.testing.assert_array_equal([t for t, _, _ in benchmark], issues[:561])
     early = archive.read_ledger(recent, archive.EARLY)
     late = archive.read_ledger(latest, release.read(release.HERE / "decision.json")["latest"]["source"])
     radar = {int(t): rows for t, rows in early["radar"].items()}
@@ -44,7 +44,7 @@ def jobs(v2, recent, latest, issues):
     images = early["images"] | late["images"]
     station = dict(release.study.load_archive(release.study.MOTION / "coast.json.gz")["issues"])
     station.update(late["coast"])
-    yield from frozen
+    yield from benchmark
     for t in issues[561:]:
         yield t, archive.frames_as_of(t, radar, images), station[t]
 

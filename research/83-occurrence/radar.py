@@ -576,7 +576,7 @@ def examples(folder, out):
     for row, i in enumerate(choices):
         y = 183 + 237 * row
         stamp = datetime.fromtimestamp(int(times[i]), UTC)
-        text(44, y, f"{('Frozen', 'Later')[split[i] - 1]}   {stamp:%d %b %H:%M}", 20)
+        text(44, y, f"{('Benchmark', 'Cutoff fit')[split[i] - 1]}   {stamp:%d %b %H:%M}", 20)
         text(
             44,
             y + 36,

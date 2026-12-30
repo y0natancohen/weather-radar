@@ -18,7 +18,7 @@ The extractor inherits the [Phase 82 input checks](EXPERTS.md). For each issue i
 | 9–33 | Neighborhood summary, rank and combined-flow trackers, and spatial patch features |
 | 34–41 | Point and Gaussian neighborhood coverage and rank for each of two pure trajectories |
 
-The +55 point and context use the usual interpolation between +30 and +60. At each exact anchor the interpolation reaches the corresponding endpoint. Changing the lead updates its numerical value, point and patch context, trajectory horizon and Gaussian width together. This test cannot isolate any single channel or identify a physical timing error. Selection followed inspection of both panels, including the +55 result.
+The +55 point and context use the usual interpolation between +30 and +60. At each exact anchor the interpolation reaches the corresponding endpoint. Changing the lead updates its numerical value, point and patch context, trajectory horizon and Gaussian width together. This test cannot isolate any single channel or identify a physical timing error. Selection followed inspection of both roles, including the +55 result.
 
 The extractor checks that the archived motion output and linear interpolation reproduce the +55 direct probability. It repeats the +55 query alongside the new times and requires exact equality to the raw network value. A separate pass through the network using the captured inputs must match within 1e−13.
 

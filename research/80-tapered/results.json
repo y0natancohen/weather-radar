@@ -1,7 +1,7 @@
 {
   "benchmark_sha256": "75ce036afaab2261f601c581d632c3bd7f8b4ee2aa85700660b1f3caee2db8c9",
   "delta_rps": -0.0009557554412812225,
-  "frozen": {
+  "benchmark": {
     "burst": {
       "groups": 3,
       "rows": 50,
@@ -347,7 +347,7 @@
       }
     }
   },
-  "later": {
+  "cutoff_fit": {
     "burst": {
       "groups": 2,
       "rows": 19,

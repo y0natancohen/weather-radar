@@ -3,7 +3,7 @@
 import numpy as np
 from cases import utc
 from diagnostics import write
-from panel import PANELS, RATE_CLASSES, F
+from panel import RATE_CLASSES, ROLES, F
 
 
 def describe(d, o):
@@ -12,14 +12,14 @@ def describe(d, o):
     arrival = []
     tolerance = []
     matches = []
-    for s, name in enumerate(PANELS, 1):
+    for s, name in enumerate(ROLES, 1):
         sel = d.split == s
         for group in np.unique(d.group[sel]):
             m = d.group == group
             y, p, call = [v[m][:, F] for v in (d.y, d.p, d.call)]
             groups.append(
                 {
-                    "panel": name,
+                    "role": name,
                     "group": group,
                     "n": m.sum(),
                     "wet": (y > 0).sum(),
@@ -46,7 +46,7 @@ def describe(d, o):
                     continue
                 distributions.append(
                     dict(
-                        panel=name,
+                        role=name,
                         lead=j * 5,
                         category=label,
                         n=len(v),
@@ -73,7 +73,7 @@ def describe(d, o):
                     changed = yes & ~d.call[sel, j]
                     tolerance.append(
                         {
-                            "panel": name,
+                            "role": name,
                             "lead": j * 5,
                             "radius": distance * 5,
                             "rule": rule,
@@ -93,7 +93,7 @@ def describe(d, o):
                 pred = int(calls[0]) if len(calls) else None
                 arrival.append(
                     {
-                        "panel": name,
+                        "role": name,
                         "issue": utc(d.issue[i]),
                         "kind": kind,
                         "target": utc(d.target[i, first]),
@@ -117,7 +117,7 @@ def describe(d, o):
                         yes = d.p[idx, k] >= threshold
                         matches.append(
                             {
-                                "panel": name,
+                                "role": name,
                                 "contrast": kind,
                                 "short": j * 5,
                                 "lead": k * 5,

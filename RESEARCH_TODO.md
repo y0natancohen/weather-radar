@@ -1,5 +1,12 @@
 # Research TODO
 
+## Unified Coast dataset
+
+- [x] [Consolidate the historical data and recover observations through December 30](research/coast-history/README.md). Retain all source memberships. Keep the expanded rows outside official evaluation.
+- [ ] Re-evaluate the training, validation, calibration and test splits. Check overlapping radar inputs, target windows and storms across partitions. Treat Frozen and Later as previously inspected evidence.
+- [ ] After split approval, rebuild the official benchmark and rerun all model comparisons on identical observations. Preserve the old reference. Report receipt eligibility, Heavy+ and brief bursts alongside normalized five-class RPS.
+- [ ] Automate incremental dataset maintenance and benchmark refresh. Version snapshots, deduplicate revisions, recheck gaps, monitor freshness and retry within provider limits. Keep benchmark changes separately reviewed and approved.
+
 ## Unified intensity
 
 - [x] Retire the [radar-adjusted](research/78-near-serving/README.md) and [tapered](research/80-tapered/README.md) implementations after the [wet-center comparison](research/81-wet-center/README.md).

@@ -29,6 +29,7 @@ jobs:
         run: |
           uv run --locked python -m unittest research.test_rate_target
           uv run --locked python -m unittest discover -s research/coast-benchmark
+          uv run --locked python -m unittest discover -s research/coast-history
           uv run --locked python -m unittest discover -s research/42-centered
           uv run --locked python -m unittest discover -s research/45-forward60
           uv run --locked python -m unittest discover -s research/58-future

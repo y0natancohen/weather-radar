@@ -14,7 +14,7 @@ Rank rain probabilities by the equal-lead mean of weighted Brier scores. Compare
 
 Use 5,000 paired resamples of issue storm and quiet-day groups, preserving correlations across leads. Report 95% intervals on differences from linear. For the nine primary per-lead comparisons show Bonferroni-adjusted intervals as well. Repeat omitting each wet group. Prefer linear for the interface unless a more complex policy gives a repeatable improvement. As an engineering screen flag gains of at least 2% relative Brier with an interval excluding zero, no sign reversal on wet-group omission, and a gain on confirmed receipts. Report raw effects even if they miss that screen. These thresholds guide design discussion only. Small numbers of storms limit inference. No test-tuned alerts or model changes.
 
-## Independent checks
+## Station and publication checks
 
 Use the registered v2-centered Coast panel separately for calibration of simple methods at the matched station. Evaluate on matched receipts, without pooling them with overlapping regional rows. Assess actual archived v6 issues from December 19 onwards separately where available. Distinguish finalized observations from recent provisional readings. Exclude late publications from the affected forecast windows. Check the clock behavior of a 15-minute rolling display at five-minute offsets. This experiment cannot establish skill at intermediate one-minute offsets, beyond the last anchor or at unverified locations.
 

@@ -40,7 +40,7 @@ Production has no +50 lead. Approximate it with one third of the same issue's +3
 
 The registered benchmark has no official +50 score. For 467 historical issues, a row issued ten minutes earlier has a verified +60 label at exactly the desired +50 target. We used that label with the current issue's inputs only. The same interpolation change lost on this sample (.157790 → .158716). Directly fitting a blend of the two interpolated experts also gave mixed results. Keep +50 exploratory.
 
-At +15 the 26.42% radar weight helped on receipts (.042009 → .041096) but lost on the benchmark (.091757 → .092880). The separately fitted radar weight was only 0.69% and had a held-day loss of +.001584. Keep +15 unchanged.
+At +15 the 26.42% radar weight lowered receipt-time error (.042009 → .041096) but raised fit error (.091757 → .092880). The separately fitted radar weight was only 0.69% and had a held-day loss of +.001584. Keep +15 unchanged.
 
 ## Release decision
 
@@ -63,4 +63,4 @@ uv run --locked python -m unittest discover -s research/66-coast-transfer
 
 [Replay code](transfer66.py) · [Full results](results.json) · [Tests](test_transfer66.py)
 
-Fit each weight by minimizing squared error on the earlier benchmark, constrained to [0, 1]. For the direction rule, split by which expert predicts more rain. At the existing leads, mix all five class masses and compute RPS over four cumulative probabilities. Reproduce v3 before testing alternatives. Match issue times, require the verified Phase 64 receipt archives, reject conflicting readings and use five complete increments centered on each target. Preserve the original dry separation for diagnostic thresholds. Resample UTC dates in pairs 5,000 times. The intervals omit model selection uncertainty. The panels have been inspected repeatedly and cannot establish performance outside the matched Coast cell. The offline study makes no change to the release configuration.
+Fit each weight by minimizing squared error on the 561 weight-fitting rows, constrained to [0, 1]. For the direction rule, split by which expert predicts more rain. At the existing leads, mix all five class masses and compute RPS over four cumulative probabilities. Reproduce v3 before testing alternatives. Match issue times, require the verified Phase 64 receipt archives, reject conflicting readings and use five complete increments centered on each target. Preserve the original dry separation for diagnostic thresholds. Resample UTC dates in pairs 5,000 times. The intervals omit model selection uncertainty. The same Coast history has been inspected repeatedly and cannot establish performance outside the matched Coast cell. The offline study makes no change to the release configuration.

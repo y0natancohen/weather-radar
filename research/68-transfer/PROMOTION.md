@@ -142,7 +142,7 @@ git diff --check origin/main...HEAD
 
 For B, use the [Phase 69 replay commands](../69-regional-release/README.md#replay). CI replays the checked-in compact data without fitting networks or accessing private archives. Check the archived v4 policy separately and run the public asset routing test.
 
-For C, follow the [hour replay](../70-dual-hour/README.md#reproduce) for the [Coast decision](../coast-benchmark/DECISIONS.md#prepare-f1-thresholds-for-a-champion). Set DATA to the same benchmark parent used in B. The evaluator must emit both the exact submission and an archive bound to its digest. Use a fresh output directory when evidence changes.
+For C, follow the [hour replay](../70-dual-hour/README.md#reproduce) for the [Coast decision](../coast-benchmark/DECISIONS.md#prepare-f1-thresholds-for-a-champion). Set DATA to the same benchmark parent used in B. Use the Phase 69 grid reconstruction as FIT_GRID and its receipt export as RECEIPTS. The historical evaluator emits the exact submission and an archive bound to its digest. The commands retain its required flag and output names. Use a fresh output directory when evidence changes.
 
 ```sh
 hour=research/70-dual-hour

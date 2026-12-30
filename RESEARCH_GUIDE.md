@@ -1,5 +1,7 @@
 # Tel Aviv rain forecast research guide
 
+Use [one Coast dataset with chronological roles](research/coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. A further 656 matched issues supplied the rain cutoff fit. Keep added observations unassigned pending eligibility review.
+
 For current model roles, the five-minute evaluation contract and the next experiment, start with the [research roadmap](RESEARCH_ROADMAP.md). The original +15 protocol and its prospective ledger remain reproducible below.
 
 ## What counts as truth

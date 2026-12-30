@@ -1,5 +1,7 @@
 # Current state
 
+Use [one Coast dataset with chronological roles](../research/coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. A further 656 matched issues supplied the rain cutoff fit. Keep added observations unassigned pending eligibility review.
+
 [Next-session roadmap and current evaluation requirements](../RESEARCH_ROADMAP.md)
 
 ## Which baseline to use

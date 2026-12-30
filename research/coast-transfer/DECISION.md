@@ -22,7 +22,7 @@ For regional Now, average Phase 59 probabilities over a 25×25 patch with Gaussi
 
 ## Rain signals
 
-Rank by Brier alone. Use the full-precision per-product F1 cutoff with an inclusive comparison. Preserve the predicted probability. The December 15 06:00 UTC split has a six-hour dry gap. Each holdout score below uses the earlier fit. The separate release thresholds use all eligible rows including the gap. This is a retrospective split.
+For this historical decision Brier alone ranked probabilities. Use the full-precision per-product F1 cutoff with an inclusive comparison. Preserve the predicted probability. The December 15 06:00 UTC split has a six-hour dry gap. Each holdout score below uses the earlier fit. The separate release thresholds use all eligible rows including the gap. This is a retrospective split.
 
 | Coast lead | Phase 51 holdout F1 | Motion holdout F1 | Motion holdout precision / recall | False alarms / misses | Release cutoff |
 |---|---:|---:|---:|---:|---:|
@@ -34,7 +34,7 @@ At the full refit, Coast +15 had 35 false alarms and 32 misses, against 59 and 1
 
 ## Reproduction
 
-Start with the [verified panel](README.md#reproduction) and run [the extensions](EXTENSIONS.md#uncertainty-and-reproduction). On the ledger host, pipe export59.py with --capture coast and --capture now into separate private gzip files. Keep images, manifests and input records outside Git. For the historical Now manifest, serialize the first return value of Phase 32 radar.inventory() with JSON default=str after checking for conflicts. Use a checkout containing the archived radar collection.
+Start with the [verified issue keys](README.md#reproduction) and run [the extensions](EXTENSIONS.md#uncertainty-and-reproduction). On the ledger host, pipe export59.py with --capture coast and --capture now into separate private gzip files. Keep images, manifests and input records outside Git. For the historical Now manifest, serialize the first return value of Phase 32 radar.inventory() with JSON default=str after checking for conflicts. Use a checkout containing the archived radar collection.
 
 Set DATA to the parent of v2-centered and OUT to a private run directory. The submitted forecast digest covers the uncompressed CSV. The repository stores a gzip copy. The cutoff prediction archive carries that exact digest.
 

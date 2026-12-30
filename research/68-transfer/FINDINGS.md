@@ -46,7 +46,7 @@ Average the three lead scores equally. The proposed change implies a 1.89% poole
 
 The approved +30 blend scored .050341 against .053167 for v3 on 626 complete targets. The [supplement](../66-coast-transfer/README.md#release-decision) added 57 complete dry outcomes and ten incomplete windows. The calibrated cutoff is .45215309234592205. The change helped clearing but worsened continuing-rain Brier on the original receipts.
 
-A preliminary substitution using the archived arrays and fixed v4 weights gave the following point scores. Join by issue and use the same five-minute observations. The original arrays lack the supplemental 67 issues, so these are paired diagnostics only.
+The archived comparisons used fixed v4 weights. The fit diagnostic uses the November 26–December 6 keys that set those weights. The receipt diagnostic requires a timely radar quartet in the December 12–17 issue log. Join by issue and use the same five-minute observations. The original arrays lack the supplemental 67 issues, so these are paired diagnostics only. Each entry shows v4 → candidate.
 
 | Replace the regional input | 561 benchmark, v4 → candidate | 569 receipt, v4 → candidate |
 |---|---|---|

@@ -9,7 +9,7 @@ This Phase 72 replay uses the 1,217 matched rows in [Coast history](../coast-his
 
 Use unit weights. Each of the 1,217 issues has all 13 complete five-minute outcomes. Each outcome sums minute readings from two minutes before its target through two minutes after it, using [rain_target.py](../rain_target.py). The benchmark scorer checks the historical input manifest and all 1,683 benchmark rain labels. The receipt replay also checks the archived verification values against both full minute exports. These exports fill gaps between the previously verified leads. A missing reading would invalidate the corresponding target. Phase 62 assigns each issue a storm or quiet-day group at the issue minute.
 
-The nine intermediate leads on the test split yield 5,904 forecast pairs across 1,494 distinct target times. Of these, 139 target times are wet. Three storm groups contribute 101, 4 and 393 of the 498 wet forecast pairs. The largest group accounts for 79% of these pairs.
+The nine intermediate leads for the 656 receipt-eligible issues yield 5,904 forecast pairs across 1,494 distinct target times. Of these, 139 target times are wet. Three storm groups contribute 101, 4 and 393 of the 498 wet forecast pairs. The largest group accounts for 79% of these pairs.
 
 ## Forecast reconstruction
 

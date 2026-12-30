@@ -30,7 +30,7 @@ The original comparator is the [v4 forecast](../66-coast-transfer/README.md) ret
 | Neural, 26.42% | .118462 | .150171 | .062881 | .100757 | .054703 | .076900 |
 | Neural, 28.90% | .118457 | .150156 | .062686 | .100466 | .054526 | .076665 |
 
-There were 48 wet targets in 656 matched issues. The [paired diagnostics](results.json) show the refit improved Brier for the 35 onsets (.384416 → .353667) and worsened it for the 13 continuing windows (.321505 → .334840). Mean ranked probability score improved .036904 → .036759. Some issues lack a verified Now label and can only enter the overall comparison. The 95% interval from 5,000 paired UTC issue-date draws spans zero (−.003636 to +.001711). Omitting December 16 reverses the gain. A small difference between the fitted and original weights does not establish a unique optimum.
+The 656 receipt-eligible issues included 48 wet +60 targets. The [paired diagnostics](results.json) show the refit improved Brier for the 35 onsets (.384416 → .353667) and worsened it for the 13 continuing windows (.321505 → .334840). Mean ranked probability score improved .036904 → .036759. Some issues lack a verified Now label and can only enter the overall comparison. The 95% interval from 5,000 paired UTC issue-date draws spans zero (−.003636 to +.001711). Omitting December 16 reverses the gain. A small difference between the fitted and original weights does not establish a unique optimum.
 
 The earlier-only F1 cutoff uses issues whose last label precedes the six-hour dry gap. The holdout partition starts December 15 at 06:00 UTC. On its 363 issues the new cutoff reduced false alarms from 104 to 80 with two misses for each model. F1 rose from .4176 to .4810. For release, the inclusive threshold fitted on all 656 eligible predictions is .39052715096511903. At each model's full refit, false alarms stayed at 43, misses increased from 16 to 17, and F1 fell from .5203 to .5082. These refit counts describe calibration. Brier ranks probabilities.
 
@@ -40,7 +40,7 @@ Start after the last labeled Phase 64 +60 issue (Unix second 1797490500). This i
 
 The 87 additions overlap 28 of the 67 issues in the [v4 +30 supplement](../66-coast-transfer/README.md). The remaining 39 lack timely radar for this replay. Count each issue once and keep the matched +30 cutoff from the parent policy.
 
-[lead60.npz](lead60.npz) holds public-gauge feature vectors, unrounded probabilities and the new verification data. [decision70.py](decision70.py) checks the neural fit, reconstruction, Phase 64 archive, original scores, v4 submission, matched populations and policy. It reconstructs the matched archive from the checked-in motion forecast, observed minutes and new rows. The generated CSV and compressed promotion archive stay in the ignored output directory.
+[lead60.npz](lead60.npz) holds public-gauge feature vectors, unrounded probabilities and the new verification data. [decision70.py](decision70.py) checks the neural fit, reconstruction, Phase 64 archive, original scores, v4 submission, matched eligibility and policy. It reconstructs the matched archive from the checked-in motion forecast, observed minutes and new rows. The generated CSV and compressed promotion archive stay in the ignored output directory.
 
 ## Reproduce
 

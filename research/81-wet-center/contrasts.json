@@ -1,0 +1,836 @@
+{
+  "frozen": {
+    "rps": {
+      "matched": {
+        "all to center": {
+          "average": -0.5840276188892131,
+          "pairs": {
+            "all_mean_short to center_mean_short": -0.442259199674013,
+            "all_mean_through to center_mean_through": -0.22182317488996967,
+            "all_mean_full to center_mean_full": -0.25571476026372014,
+            "all_mean_taper to center_mean_taper": -0.5348647031220992,
+            "all_mean_half to center_mean_half": -0.5237979032633231,
+            "all_peak_short to center_peak_short": -0.7771519798179466,
+            "all_peak_through to center_peak_through": -0.6771691790484674,
+            "all_peak_full to center_peak_full": -0.7728937800798139,
+            "all_peak_taper to center_peak_taper": -0.8942235838837599,
+            "all_peak_half to center_peak_half": -0.7403779248490175
+          }
+        },
+        "mean to peak": {
+          "average": -0.27943828487503075,
+          "pairs": {
+            "all_mean_short to all_peak_short": -0.076211417093687,
+            "all_mean_through to all_peak_through": -0.14439092316901814,
+            "all_mean_full to all_peak_full": -0.17958716373006223,
+            "all_mean_taper to all_peak_taper": -0.09513060275585196,
+            "all_mean_half to all_peak_half": 0.03980703560640555,
+            "center_mean_short to center_peak_short": -0.41110419723762054,
+            "center_mean_through to center_peak_through": -0.5997369273275158,
+            "center_mean_full to center_peak_full": -0.6967661835461559,
+            "center_mean_taper to center_peak_taper": -0.45448948351751267,
+            "center_mean_half to center_peak_half": -0.17677298597928892
+          }
+        },
+        "taper to through": {
+          "average": -0.001016053840882396,
+          "pairs": {
+            "all_mean_taper to all_mean_through": -0.10890987690115482,
+            "all_peak_taper to all_peak_through": -0.158170197314321,
+            "center_mean_taper to center_mean_through": 0.20413165133097472,
+            "center_peak_taper to center_peak_through": 0.05888420752097152
+          }
+        },
+        "short to through": {
+          "average": 0.22617658379319186,
+          "pairs": {
+            "all_mean_short to all_mean_through": 0.1801616304424768,
+            "all_peak_short to all_peak_through": 0.11198212436714566,
+            "center_mean_short to center_mean_through": 0.40059765522652013,
+            "center_peak_short to center_peak_through": 0.21196492513662482
+          }
+        },
+        "through to full": {
+          "average": -0.3360814405643887,
+          "pairs": {
+            "all_mean_through to all_mean_full": -0.28607927368259245,
+            "all_peak_through to all_peak_full": -0.32127551424363654,
+            "center_mean_through to center_mean_full": -0.3199708590563429,
+            "center_peak_through to center_peak_full": -0.41700011527498304
+          }
+        },
+        "taper to half": {
+          "average": -0.2949591362526929,
+          "pairs": {
+            "all_mean_taper to all_mean_half": -0.40365607015720123,
+            "all_peak_taper to all_peak_half": -0.26871843179494376,
+            "center_mean_taper to center_mean_half": -0.39258927029842516,
+            "center_peak_taper to center_peak_half": -0.11487277276020141
+          }
+        }
+      },
+      "interaction": {
+        "short": -0.33489278014393353,
+        "through": -0.4553460041584977,
+        "full": -0.5171790198160937,
+        "taper": -0.3593588807616607,
+        "half": -0.21658002158569448
+      },
+      "attribution": {
+        "eligibility": -0.5900190871858104,
+        "target": -0.33143591114221105,
+        "schedule": -0.009014980790618814
+      },
+      "total": -0.9304699791186404
+    },
+    "slices.burst": {
+      "matched": {
+        "all to center": {
+          "average": 8.586061460790768,
+          "pairs": {
+            "all_mean_short to center_mean_short": 3.8011623731776876,
+            "all_mean_through to center_mean_through": 9.401883056500559,
+            "all_mean_full to center_mean_full": 13.876052934052947,
+            "all_mean_taper to center_mean_taper": 7.54934054616642,
+            "all_mean_half to center_mean_half": 3.5022320108508147,
+            "all_peak_short to center_peak_short": 4.978623846251293,
+            "all_peak_through to center_peak_through": 11.513295829892508,
+            "all_peak_full to center_peak_full": 17.254988732686083,
+            "all_peak_taper to center_peak_taper": 9.528202463606666,
+            "all_peak_half to center_peak_half": 4.454832814722697
+          }
+        },
+        "mean to peak": {
+          "average": 0.8302002111891913,
+          "pairs": {
+            "all_mean_short to all_peak_short": -0.019916006781553638,
+            "all_mean_through to all_peak_through": -0.32921875502432535,
+            "all_mean_full to all_peak_full": -0.20077874109741153,
+            "all_mean_taper to all_peak_taper": -0.12329081858686086,
+            "all_mean_half to all_peak_half": 0.02456899423069981,
+            "center_mean_short to center_peak_short": 1.1575454662920515,
+            "center_mean_through to center_peak_through": 1.7821940183676226,
+            "center_mean_full to center_peak_full": 3.178157057535724,
+            "center_mean_taper to center_peak_taper": 1.8555710988533851,
+            "center_mean_half to center_peak_half": 0.977169798102582
+          }
+        },
+        "taper to through": {
+          "average": -0.4701584996307253,
+          "pairs": {
+            "all_mean_taper to all_mean_through": -1.3266035005669885,
+            "all_peak_taper to all_peak_through": -1.532531437004453,
+            "center_mean_taper to center_mean_through": 0.5259390097671512,
+            "center_peak_taper to center_peak_through": 0.45256192928138883
+          }
+        },
+        "short to through": {
+          "average": -1.6399010673901526,
+          "pairs": {
+            "all_mean_short to all_mean_through": -4.519097860009788,
+            "all_peak_short to all_peak_through": -4.828400608252561,
+            "center_mean_short to center_mean_through": 1.0816228233130836,
+            "center_peak_short to center_peak_through": 1.7062713753886547
+          }
+        },
+        "through to full": {
+          "average": -1.972155521395993,
+          "pairs": {
+            "all_mean_through to all_mean_full": -4.59034122344594,
+            "all_peak_through to all_peak_full": -4.461901209519026,
+            "center_mean_through to center_mean_full": -0.11617134589355321,
+            "center_peak_through to center_peak_full": 1.279791693274548
+          }
+        },
+        "taper to half": {
+          "average": 1.9278419282008648,
+          "pairs": {
+            "all_mean_taper to all_mean_half": 4.134031567841978,
+            "all_peak_taper to all_peak_half": 4.2818913806595384,
+            "center_mean_taper to center_mean_half": 0.08692303252637298,
+            "center_peak_taper to center_peak_half": -0.7914782682244302
+          }
+        }
+      },
+      "interaction": {
+        "short": 1.177461473073605,
+        "through": 2.111412773391948,
+        "full": 3.3789357986331354,
+        "taper": 1.978861917440246,
+        "half": 0.9526008038718822
+      },
+      "attribution": {
+        "eligibility": 9.50922637870418,
+        "target": 0.8073597905650972,
+        "schedule": -0.4591125949680835
+      },
+      "total": 9.857473574301192
+    },
+    "slices.heavy": {
+      "matched": {
+        "all to center": {
+          "average": 10.425009855051073,
+          "pairs": {
+            "all_mean_short to center_mean_short": 4.403594944566342,
+            "all_mean_through to center_mean_through": 11.633277372573344,
+            "all_mean_full to center_mean_full": 16.986678486899436,
+            "all_mean_taper to center_mean_taper": 9.290623392115705,
+            "all_mean_half to center_mean_half": 4.574001125441382,
+            "all_peak_short to center_peak_short": 5.898150133139605,
+            "all_peak_through to center_peak_through": 14.10652283173195,
+            "all_peak_full to center_peak_full": 20.160047252401984,
+            "all_peak_taper to center_peak_taper": 11.503378560252173,
+            "all_peak_half to center_peak_half": 5.6938244513888066
+          }
+        },
+        "mean to peak": {
+          "average": 0.7526284438599534,
+          "pairs": {
+            "all_mean_short to all_peak_short": -0.5507212002266764,
+            "all_mean_through to all_peak_through": -0.40926082950903225,
+            "all_mean_full to all_peak_full": -0.011867368202689573,
+            "all_mean_taper to all_peak_taper": -0.36201283320776645,
+            "all_mean_half to all_peak_half": -0.13986950321322258,
+            "center_mean_short to center_peak_short": 0.943833988346588,
+            "center_mean_through to center_peak_through": 2.063984629649573,
+            "center_mean_full to center_peak_full": 3.161501397299859,
+            "center_mean_taper to center_peak_taper": 1.8507423349286993,
+            "center_mean_half to center_peak_half": 0.9799538227342021
+          }
+        },
+        "taper to through": {
+          "average": 0.3238334176230382,
+          "pairs": {
+            "all_mean_taper to all_mean_through": -0.8889921472106831,
+            "all_peak_taper to all_peak_through": -0.936240143511949,
+            "center_mean_taper to center_mean_through": 1.4536618332469555,
+            "center_peak_taper to center_peak_through": 1.6669041279678292
+          }
+        },
+        "short to through": {
+          "average": -0.15338442505903283,
+          "pairs": {
+            "all_mean_short to all_mean_through": -4.083628392067692,
+            "all_peak_short to all_peak_through": -3.942168021350048,
+            "center_mean_short to center_mean_through": 3.146054035939312,
+            "center_peak_short to center_peak_through": 4.266204677242297
+          }
+        },
+        "through to full": {
+          "average": -2.1664639056740476,
+          "pairs": {
+            "all_mean_through to all_mean_full": -5.21689202007625,
+            "all_peak_through to all_peak_full": -4.819498558769907,
+            "center_mean_through to center_mean_full": 0.1365090942498405,
+            "center_peak_through to center_peak_full": 1.2340258619001268
+          }
+        },
+        "taper to half": {
+          "average": 1.3160860328997432,
+          "pairs": {
+            "all_mean_taper to all_mean_half": 3.836558461786894,
+            "all_peak_taper to all_peak_half": 4.058701791781438,
+            "center_mean_taper to center_mean_half": -0.8800638048874312,
+            "center_peak_taper to center_peak_half": -1.7508523170819283
+          }
+        }
+      },
+      "interaction": {
+        "short": 1.4945551885732644,
+        "through": 2.4732454591586053,
+        "full": 3.173368765502549,
+        "taper": 2.2127551681364657,
+        "half": 1.1198233259474246
+      },
+      "attribution": {
+        "eligibility": 11.655158063420139,
+        "target": 0.8075708497172134,
+        "schedule": 0.3455409418748831
+      },
+      "total": 12.808269855012234
+    },
+    "slices.burst15": {
+      "matched": {
+        "all to center": {
+          "average": 16.8849111233648,
+          "pairs": {
+            "all_mean_short to center_mean_short": 16.460012364454943,
+            "all_mean_through to center_mean_through": 16.460012364454943,
+            "all_mean_full to center_mean_full": 16.460012364454943,
+            "all_mean_taper to center_mean_taper": 16.460012364454943,
+            "all_mean_half to center_mean_half": 7.198844155297318,
+            "all_peak_short to center_peak_short": 21.55872389075552,
+            "all_peak_through to center_peak_through": 21.55872389075552,
+            "all_peak_full to center_peak_full": 21.55872389075552,
+            "all_peak_taper to center_peak_taper": 21.55872389075552,
+            "all_peak_half to center_peak_half": 9.575322057508847
+          }
+        },
+        "mean to peak": {
+          "average": 2.269845976381055,
+          "pairs": {
+            "all_mean_short to all_peak_short": -0.08624144029945227,
+            "all_mean_through to all_peak_through": -0.08624144029945227,
+            "all_mean_full to all_peak_full": -0.08624144029945227,
+            "all_mean_taper to all_peak_taper": -0.08624144029945227,
+            "all_mean_half to all_peak_half": 0.3085336393961736,
+            "center_mean_short to center_peak_short": 5.01247008600112,
+            "center_mean_through to center_peak_through": 5.01247008600112,
+            "center_mean_full to center_peak_full": 5.01247008600112,
+            "center_mean_taper to center_peak_taper": 5.01247008600112,
+            "center_mean_half to center_peak_half": 2.685011541607703
+          }
+        },
+        "taper to through": {
+          "average": 0.0,
+          "pairs": {
+            "all_mean_taper to all_mean_through": 0.0,
+            "all_peak_taper to all_peak_through": 0.0,
+            "center_mean_taper to center_mean_through": 0.0,
+            "center_peak_taper to center_peak_through": 0.0
+          }
+        },
+        "short to through": {
+          "average": 0.0,
+          "pairs": {
+            "all_mean_short to all_mean_through": 0.0,
+            "all_peak_short to all_peak_through": 0.0,
+            "center_mean_short to center_mean_through": 0.0,
+            "center_peak_short to center_peak_through": 0.0
+          }
+        },
+        "through to full": {
+          "average": 0.0,
+          "pairs": {
+            "all_mean_through to all_mean_full": 0.0,
+            "all_peak_through to all_peak_full": 0.0,
+            "center_mean_through to center_mean_full": 0.0,
+            "center_peak_through to center_peak_full": 0.0
+          }
+        },
+        "taper to half": {
+          "average": 5.686091440045306,
+          "pairs": {
+            "all_mean_taper to all_mean_half": 10.799846410798567,
+            "all_peak_taper to all_peak_half": 11.194621490494193,
+            "center_mean_taper to center_mean_half": 1.5386782016409406,
+            "center_peak_taper to center_peak_half": -0.7887803427524772
+          }
+        }
+      },
+      "interaction": {
+        "short": 5.098711526300573,
+        "through": 5.098711526300573,
+        "full": 5.098711526300573,
+        "taper": 5.098711526300573,
+        "half": 2.3764779022115294
+      },
+      "attribution": {
+        "eligibility": 19.00936812760523,
+        "target": 2.463114322850834,
+        "schedule": 0.0
+      },
+      "total": 21.472482450456067
+    },
+    "brier.heavy_plus": {
+      "matched": {
+        "all to center": {
+          "average": -0.034876099205447555,
+          "pairs": {
+            "all_mean_short to center_mean_short": -0.2640526130817649,
+            "all_mean_through to center_mean_through": 0.4043904858370769,
+            "all_mean_full to center_mean_full": 0.30255512233983123,
+            "all_mean_taper to center_mean_taper": -0.22899627882245982,
+            "all_mean_half to center_mean_half": -0.5614778494967178,
+            "all_peak_short to center_peak_short": -0.052001848513151754,
+            "all_peak_through to center_peak_through": 0.4959786565772896,
+            "all_peak_full to center_peak_full": 0.2130565482943445,
+            "all_peak_taper to center_peak_taper": -0.08157627599316149,
+            "all_peak_half to center_peak_half": -0.5766369391957621
+          }
+        },
+        "mean to peak": {
+          "average": -0.14781967334893223,
+          "pairs": {
+            "all_mean_short to all_peak_short": -0.3745160388581052,
+            "all_mean_through to all_peak_through": -0.13419333540019832,
+            "all_mean_full to all_peak_full": -0.31669100679213774,
+            "all_mean_taper to all_peak_taper": -0.20461148156228853,
+            "all_mean_half to all_peak_half": 0.1177128586712721,
+            "center_mean_short to center_peak_short": -0.162465274289492,
+            "center_mean_through to center_peak_through": -0.04260516465998558,
+            "center_mean_full to center_peak_full": -0.40618958083762446,
+            "center_mean_taper to center_peak_taper": -0.0571914787329902,
+            "center_mean_half to center_peak_half": 0.10255376897222768
+          }
+        },
+        "taper to through": {
+          "average": 0.29452046189038505,
+          "pairs": {
+            "all_mean_taper to all_mean_through": -0.04342403549815699,
+            "all_peak_taper to all_peak_through": 0.02699411066393321,
+            "center_mean_taper to center_mean_through": 0.5899627291613797,
+            "center_peak_taper to center_peak_through": 0.6045490432343843
+          }
+        },
+        "short to through": {
+          "average": 0.9179957901024716,
+          "pairs": {
+            "all_mean_short to all_mean_through": 0.4937285373711974,
+            "all_peak_short to all_peak_through": 0.7340512408291042,
+            "center_mean_short to center_mean_through": 1.1621716362900392,
+            "center_peak_short to center_peak_through": 1.2820317459195456
+          }
+        },
+        "through to full": {
+          "average": -0.840582811702348,
+          "pairs": {
+            "all_mean_through to all_mean_full": -0.6531446080613307,
+            "all_peak_through to all_peak_full": -0.8356422794532701,
+            "center_mean_through to center_mean_full": -0.7549799715585763,
+            "center_peak_through to center_peak_full": -1.1185643877362152
+          }
+        },
+        "taper to half": {
+          "average": -0.7433283781432725,
+          "pairs": {
+            "all_mean_taper to all_mean_half": -0.6976049897908381,
+            "all_peak_taper to all_peak_half": -0.37528064955727747,
+            "center_mean_taper to center_mean_half": -1.030086560465096,
+            "center_peak_taper to center_peak_half": -0.8703413127598781
+          }
+        }
+      },
+      "interaction": {
+        "short": 0.2120507645686132,
+        "through": 0.09158817074021273,
+        "full": -0.08949857404548672,
+        "taper": 0.14742000282929835,
+        "half": -0.01515908969904442
+      },
+      "attribution": {
+        "eligibility": 0.14279649422559584,
+        "target": -0.11430301776295612,
+        "schedule": 0.28986780921629457
+      },
+      "total": 0.3183612856789343
+    }
+  },
+  "later": {
+    "rps": {
+      "matched": {
+        "all to center": {
+          "average": -4.863793140230477,
+          "pairs": {
+            "all_mean_short to center_mean_short": -2.11307512746367,
+            "all_mean_through to center_mean_through": -4.986393863768376,
+            "all_mean_full to center_mean_full": -7.533575715620715,
+            "all_mean_taper to center_mean_taper": -4.580131676657149,
+            "all_mean_half to center_mean_half": -2.8925866390058994,
+            "all_peak_short to center_peak_short": -2.6308381361483764,
+            "all_peak_through to center_peak_through": -6.101363390501732,
+            "all_peak_full to center_peak_full": -8.884978451882505,
+            "all_peak_taper to center_peak_taper": -5.43571263057444,
+            "all_peak_half to center_peak_half": -3.479275770681908
+          }
+        },
+        "mean to peak": {
+          "average": -0.2821145260788508,
+          "pairs": {
+            "all_mean_short to all_peak_short": 0.024117024726989594,
+            "all_mean_through to all_peak_through": 0.24038032719579763,
+            "all_mean_full to all_peak_full": 0.07711373800962362,
+            "all_mean_taper to all_peak_taper": 0.17262421569366865,
+            "all_mean_half to all_peak_half": 0.2883947426162431,
+            "center_mean_short to center_peak_short": -0.4936459839577164,
+            "center_mean_through to center_peak_through": -0.8745891995375594,
+            "center_mean_full to center_peak_full": -1.2742889982521666,
+            "center_mean_taper to center_peak_taper": -0.6829567382236221,
+            "center_mean_half to center_peak_half": -0.2982943890597657
+          }
+        },
+        "taper to through": {
+          "average": 0.021716175531823943,
+          "pairs": {
+            "all_mean_taper to all_mean_through": 0.25581635654038914,
+            "all_peak_taper to all_peak_through": 0.3235724680425181,
+            "center_mean_taper to center_mean_through": -0.15044583057083707,
+            "center_peak_taper to center_peak_through": -0.3420782918847744
+          }
+        },
+        "short to through": {
+          "average": 1.0214689868364106,
+          "pairs": {
+            "all_mean_short to all_mean_through": 2.499298333266522,
+            "all_peak_short to all_peak_through": 2.71556163573533,
+            "center_mean_short to center_mean_through": -0.3740204030381831,
+            "center_peak_short to center_peak_through": -0.7549636186180261
+          }
+        },
+        "through to full": {
+          "average": 0.6026875292862162,
+          "pairs": {
+            "all_mean_through to all_mean_full": 2.017020052187581,
+            "all_peak_through to all_peak_full": 1.853753463001407,
+            "center_mean_through to center_mean_full": -0.5301617996647581,
+            "center_peak_through to center_peak_full": -0.9298615983793651
+          }
+        },
+        "taper to half": {
+          "average": -1.6279320819366045,
+          "pairs": {
+            "all_mean_taper to all_mean_half": -2.596812819783837,
+            "all_peak_taper to all_peak_half": -2.4810422928612628,
+            "center_mean_taper to center_mean_half": -0.9092677821325874,
+            "center_peak_taper to center_peak_half": -0.524605432968731
+          }
+        }
+      },
+      "interaction": {
+        "short": -0.517763008684706,
+        "through": -1.114969526733357,
+        "full": -1.3514027362617902,
+        "taper": -0.8555809539172907,
+        "half": -0.5866891316760088
+      },
+      "attribution": {
+        "eligibility": -5.297516104776763,
+        "target": -0.3077510631192677,
+        "schedule": 0.00010046113048508647
+      },
+      "total": -5.605166706765545
+    },
+    "slices.burst": {
+      "matched": {
+        "all to center": {
+          "average": 9.816189841780039,
+          "pairs": {
+            "all_mean_short to center_mean_short": 6.173524337722995,
+            "all_mean_through to center_mean_through": 8.696313597157449,
+            "all_mean_full to center_mean_full": 15.375266392752378,
+            "all_mean_taper to center_mean_taper": 9.000910788482686,
+            "all_mean_half to center_mean_half": 4.225473823468269,
+            "all_peak_short to center_peak_short": 7.806449752009887,
+            "all_peak_through to center_peak_through": 11.177061561713648,
+            "all_peak_full to center_peak_full": 18.841582487586365,
+            "all_peak_taper to center_peak_taper": 11.409385647665028,
+            "all_peak_half to center_peak_half": 5.455930029241679
+          }
+        },
+        "mean to peak": {
+          "average": 1.145269746602175,
+          "pairs": {
+            "all_mean_short to all_peak_short": -0.35667763880424336,
+            "all_mean_through to all_peak_through": -0.1608191012671107,
+            "all_mean_full to all_peak_full": 0.6991302729015529,
+            "all_mean_taper to all_peak_taper": -0.06699013832549534,
+            "all_mean_half to all_peak_half": 0.002245069189756183,
+            "center_mean_short to center_peak_short": 1.2762477754826491,
+            "center_mean_through to center_peak_through": 2.3199288632890895,
+            "center_mean_full to center_peak_full": 4.165446367735542,
+            "center_mean_taper to center_peak_taper": 2.341484720856845,
+            "center_mean_half to center_peak_half": 1.2327012749631654
+          }
+        },
+        "taper to through": {
+          "average": 0.24456730166870758,
+          "pairs": {
+            "all_mean_taper to all_mean_through": 0.4257121024586685,
+            "all_peak_taper to all_peak_through": 0.3318831395170531,
+            "center_mean_taper to center_mean_through": 0.12111491113343203,
+            "center_peak_taper to center_peak_through": 0.09955905356567664
+          }
+        },
+        "short to through": {
+          "average": -0.07719929915052803,
+          "pairs": {
+            "all_mean_short to all_mean_through": -1.6484788352036486,
+            "all_peak_short to all_peak_through": -1.452620297666516,
+            "center_mean_short to center_mean_through": 0.874310424230806,
+            "center_peak_short to center_peak_through": 1.9179915120372464
+          }
+        },
+        "through to full": {
+          "average": -1.5488148179625094,
+          "pairs": {
+            "all_mean_through to all_mean_full": -5.564657935413752,
+            "all_peak_through to all_peak_full": -4.704708561245089,
+            "center_mean_through to center_mean_full": 1.1142948601811757,
+            "center_peak_through to center_peak_full": 2.959812364627628
+          }
+        },
+        "taper to half": {
+          "average": 1.840162992900863,
+          "pairs": {
+            "all_mean_taper to all_mean_half": 4.487768535002679,
+            "all_peak_taper to all_peak_half": 4.55700374251793,
+            "center_mean_taper to center_mean_half": -0.28766843001173853,
+            "center_peak_taper to center_peak_half": -1.396451875905418
+          }
+        }
+      },
+      "interaction": {
+        "short": 1.6329254142868925,
+        "through": 2.4807479645562003,
+        "full": 3.4663160948339886,
+        "taper": 2.40847485918234,
+        "half": 1.2304562057734092
+      },
+      "attribution": {
+        "eligibility": 10.076940657535857,
+        "target": 1.114423844919487,
+        "schedule": 0.25059006044986254
+      },
+      "total": 11.441954562905208
+    },
+    "slices.heavy": {
+      "matched": {
+        "all to center": {
+          "average": 8.865824419401186,
+          "pairs": {
+            "all_mean_short to center_mean_short": 5.123297774252361,
+            "all_mean_through to center_mean_through": 9.229256740884221,
+            "all_mean_full to center_mean_full": 13.030351689596044,
+            "all_mean_taper to center_mean_taper": 8.151668155863666,
+            "all_mean_half to center_mean_half": 3.9927431389716164,
+            "all_peak_short to center_peak_short": 6.426377450316977,
+            "all_peak_through to center_peak_through": 11.317249179449824,
+            "all_peak_full to center_peak_full": 16.2369225094215,
+            "all_peak_taper to center_peak_taper": 10.169598381175751,
+            "all_peak_half to center_peak_half": 4.980779174079888
+          }
+        },
+        "mean to peak": {
+          "average": -0.025244246219216594,
+          "pairs": {
+            "all_mean_short to all_peak_short": -1.1379714726675851,
+            "all_mean_through to all_peak_through": -1.0274112663128283,
+            "all_mean_full to all_peak_full": -1.1632799974105188,
+            "all_mean_taper to all_peak_taper": -1.107485098615826,
+            "all_mean_half to all_peak_half": -0.4918779935273419,
+            "center_mean_short to center_peak_short": 0.16510820339703047,
+            "center_mean_through to center_peak_through": 1.0605811722527732,
+            "center_mean_full to center_peak_full": 2.043290822414941,
+            "center_mean_taper to center_peak_taper": 0.9104451266962598,
+            "center_mean_half to center_peak_half": 0.49615804158092996
+          }
+        },
+        "taper to through": {
+          "average": 0.2976851189845167,
+          "pairs": {
+            "all_mean_taper to all_mean_through": -0.29866164299063847,
+            "all_peak_taper to all_peak_through": -0.2185878106876408,
+            "center_mean_taper to center_mean_through": 0.7789269420299163,
+            "center_peak_taper to center_peak_through": 0.9290629875864298
+          }
+        },
+        "short to through": {
+          "average": 0.6914160210692879,
+          "pairs": {
+            "all_mean_short to all_mean_through": -1.6130717560492671,
+            "all_peak_short to all_peak_through": -1.5025115496945103,
+            "center_mean_short to center_mean_through": 2.492887210582593,
+            "center_peak_short to center_peak_through": 3.388360179438336
+          }
+        },
+        "through to full": {
+          "average": -0.038069603958457765,
+          "pairs": {
+            "all_mean_through to all_mean_full": -2.1503273080804877,
+            "all_peak_through to all_peak_full": -2.2861960391781784,
+            "center_mean_through to center_mean_full": 1.6507676406313336,
+            "center_peak_through to center_peak_full": 2.6334772907935013
+          }
+        },
+        "taper to half": {
+          "average": 0.9462811359473238,
+          "pairs": {
+            "all_mean_taper to all_mean_half": 2.97541363940006,
+            "all_peak_taper to all_peak_half": 3.5910207444885445,
+            "center_mean_taper to center_mean_half": -1.1835113774919899,
+            "center_peak_taper to center_peak_half": -1.5977984626073196
+          }
+        }
+      },
+      "interaction": {
+        "short": 1.3030796760646157,
+        "through": 2.0879924385656015,
+        "full": 3.2065708198254597,
+        "taper": 2.0179302253120857,
+        "half": 0.9880360351082719
+      },
+      "attribution": {
+        "eligibility": 9.722781632114492,
+        "target": -0.03512899872377904,
+        "schedule": 0.30352363675564303
+      },
+      "total": 9.991176270146356
+    },
+    "slices.burst15": {
+      "matched": {
+        "all to center": {
+          "average": 29.101286414124825,
+          "pairs": {
+            "all_mean_short to center_mean_short": 28.800750931503718,
+            "all_mean_through to center_mean_through": 28.800750931503718,
+            "all_mean_full to center_mean_full": 28.800750931503718,
+            "all_mean_taper to center_mean_taper": 28.800750931503718,
+            "all_mean_half to center_mean_half": 13.149132220306978,
+            "all_peak_short to center_peak_short": 36.41868123741154,
+            "all_peak_through to center_peak_through": 36.41868123741154,
+            "all_peak_full to center_peak_full": 36.41868123741154,
+            "all_peak_taper to center_peak_taper": 36.41868123741154,
+            "all_peak_half to center_peak_half": 16.986003245280234
+          }
+        },
+        "mean to peak": {
+          "average": 1.9696662620490928,
+          "pairs": {
+            "all_mean_short to all_peak_short": -1.6639739759779852,
+            "all_mean_through to all_peak_through": -1.6639739759779852,
+            "all_mean_full to all_peak_full": -1.6639739759779852,
+            "all_mean_taper to all_peak_taper": -1.6639739759779852,
+            "all_mean_half to all_peak_half": -0.650068910144866,
+            "center_mean_short to center_peak_short": 5.953956329929837,
+            "center_mean_through to center_peak_through": 5.953956329929837,
+            "center_mean_full to center_peak_full": 5.953956329929837,
+            "center_mean_taper to center_peak_taper": 5.953956329929837,
+            "center_mean_half to center_peak_half": 3.186802114828388
+          }
+        },
+        "taper to through": {
+          "average": 0.0,
+          "pairs": {
+            "all_mean_taper to all_mean_through": 0.0,
+            "all_peak_taper to all_peak_through": 0.0,
+            "center_mean_taper to center_mean_through": 0.0,
+            "center_peak_taper to center_peak_through": 0.0
+          }
+        },
+        "short to through": {
+          "average": 0.0,
+          "pairs": {
+            "all_mean_short to all_mean_through": 0.0,
+            "all_peak_short to all_peak_through": 0.0,
+            "center_mean_short to center_mean_through": 0.0,
+            "center_peak_short to center_peak_through": 0.0
+          }
+        },
+        "through to full": {
+          "average": 0.0,
+          "pairs": {
+            "all_mean_through to all_mean_full": 0.0,
+            "all_peak_through to all_peak_full": 0.0,
+            "center_mean_through to center_mean_full": 0.0,
+            "center_peak_through to center_peak_full": 0.0
+          }
+        },
+        "taper to half": {
+          "average": 7.763599699842439,
+          "pairs": {
+            "all_mean_taper to all_mean_half": 16.02772134275789,
+            "all_peak_taper to all_peak_half": 17.04162640859101,
+            "center_mean_taper to center_mean_half": 0.37610263156115264,
+            "center_peak_taper to center_peak_half": -2.391051583540296
+          }
+        }
+      },
+      "interaction": {
+        "short": 7.617930305907822,
+        "through": 7.617930305907822,
+        "full": 7.617930305907822,
+        "taper": 7.617930305907822,
+        "half": 3.836871024973254
+      },
+      "attribution": {
+        "eligibility": 32.60971608445763,
+        "target": 2.144991176975926,
+        "schedule": 0.0
+      },
+      "total": 34.75470726143355
+    },
+    "brier.heavy_plus": {
+      "matched": {
+        "all to center": {
+          "average": -8.6108497992664,
+          "pairs": {
+            "all_mean_short to center_mean_short": -3.893080651537464,
+            "all_mean_through to center_mean_through": -9.902715535322713,
+            "all_mean_full to center_mean_full": -15.534393467721173,
+            "all_mean_taper to center_mean_taper": -9.244224554852716,
+            "all_mean_half to center_mean_half": -6.137529852895691,
+            "all_peak_short to center_peak_short": -3.820943748394535,
+            "all_peak_through to center_peak_through": -8.813791248192924,
+            "all_peak_full to center_peak_full": -13.946429230642217,
+            "all_peak_taper to center_peak_taper": -8.69868357002089,
+            "all_peak_half to center_peak_half": -6.1167061330836905
+          }
+        },
+        "mean to peak": {
+          "average": 0.7357218022608301,
+          "pairs": {
+            "all_mean_short to all_peak_short": -0.5930155612884798,
+            "all_mean_through to all_peak_through": 0.18357846066100628,
+            "all_mean_full to all_peak_full": 1.086053115342773,
+            "all_mean_taper to all_peak_taper": 0.5188185699710044,
+            "all_mean_half to all_peak_half": 0.8254793606200963,
+            "center_mean_short to center_peak_short": -0.5208786581455508,
+            "center_mean_through to center_peak_through": 1.2725027477907935,
+            "center_mean_full to center_peak_full": 2.6740173524217306,
+            "center_mean_taper to center_peak_taper": 1.06435955480283,
+            "center_mean_half to center_peak_half": 0.846303080432097
+          }
+        },
+        "taper to through": {
+          "average": 0.5557067883242159,
+          "pairs": {
+            "all_mean_taper to all_mean_through": 0.9167265076397226,
+            "all_peak_taper to all_peak_through": 0.5814863983297245,
+            "center_mean_taper to center_mean_through": 0.2582355271697264,
+            "center_peak_taper to center_peak_through": 0.46637872015769
+          }
+        },
+        "short to through": {
+          "average": 4.382700599640008,
+          "pairs": {
+            "all_mean_short to all_mean_through": 6.745024184561174,
+            "all_peak_short to all_peak_through": 7.52161820651066,
+            "center_mean_short to center_mean_through": 0.7353893007759261,
+            "center_peak_short to center_peak_through": 2.5287707067122707
+          }
+        },
+        "through to full": {
+          "average": 2.584416595679067,
+          "pairs": {
+            "all_mean_through to all_mean_full": 4.824258247050122,
+            "all_peak_through to all_peak_full": 5.726732901731888,
+            "center_mean_through to center_mean_full": -0.8074196853483395,
+            "center_peak_through to center_peak_full": 0.5940949192825976
+          }
+        },
+        "taper to half": {
+          "average": -4.804510011301383,
+          "pairs": {
+            "all_mean_taper to all_mean_half": -6.380008441349485,
+            "all_peak_taper to all_peak_half": -6.073347650700394,
+            "center_mean_taper to center_mean_half": -3.27331373939246,
+            "center_peak_taper to center_peak_half": -3.4913702137631932
+          }
+        }
+      },
+      "interaction": {
+        "short": 0.07213690314292898,
+        "through": 1.0889242871297873,
+        "full": 1.5879642370789575,
+        "taper": 0.5455409848318256,
+        "half": 0.020823719812000707
+      },
+      "attribution": {
+        "eligibility": -9.119571785239147,
+        "target": 0.805096775164572,
+        "schedule": 0.6009887301823793
+      },
+      "total": -7.713486279892195
+    }
+  }
+}

@@ -2,10 +2,12 @@
 
 ## Unified intensity
 
+- [x] Retire the [radar-adjusted](research/78-near-serving/README.md) and [tapered](research/80-tapered/README.md) implementations after the [wet-center comparison](research/81-wet-center/README.md).
+- [ ] Verify quarter-weight mean through +30 in serving. Check complete timelines, missing inputs, Jetson cost, cutoffs and the locked replay. Keep v7 until approval.
+- [ ] Compare joint duration and intensity training against shifted mean and peak within one forecast. Check calibration, distinct bursts, dry errors and +15 misses. Investigate missed occurrence separately.
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
 - [x] [Compare station calibration eligibility](research/76-station-calibration/README.md) with both labels and unchanged occurrence. The fixed blend qualifies for review. Activation requires a separate decision.
 - [x] [Compare radar-conditioned intensity](research/77-radar-intensity/README.md) with v7 and the 50/50 blend. The +15-only adjustment qualifies for review. V7 retains lower error on brief bursts.
-- [ ] Reproduce the locked +15-only rule in the full predictor with issue-time rank, including intermediate probabilities, missing-station behavior and cost. Check the same rule on independent storms and report brief bursts separately. Keep one forecast. Obtain approval before activation.
 - [ ] Check the trained v7 conversion on independent gauges and quantify how much the ranking depends on conversion. Evaluate additional leads and burst experts within the unified output as diagnostics.
 
 ## Rolling forecasts between published times

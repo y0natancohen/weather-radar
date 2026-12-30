@@ -36,16 +36,4 @@ At the full refit, Coast +15 had 35 false alarms and 32 misses, against 59 and 1
 
 Start with the [verified issue keys](README.md#reproduction) and run [the extensions](EXTENSIONS.md#uncertainty-and-reproduction). On the ledger host, pipe export59.py with --capture coast and --capture now into separate private gzip files. Keep images, manifests and input records outside Git. For the historical Now manifest, serialize the first return value of Phase 32 radar.inventory() with JSON default=str after checking for conflicts. Use a checkout containing the archived radar collection.
 
-Set DATA to the parent of v2-centered and OUT to a private run directory. The submitted forecast digest covers the uncompressed CSV. The repository stores a gzip copy. The cutoff prediction archive carries that exact digest.
-
-```sh
-s=research/coast-transfer
-b=research/coast-benchmark
-uv run --locked python "$s/candidate.py" "$DATA/v2-centered" "$PANEL" "$COAST_LEDGER" "$OUT/candidate"
-uv run --locked python "$b/promote.py" --data "$DATA" --candidate "$OUT/candidate/predictions.csv" --archive "$OUT/candidate/coast.json.gz" --output "$OUT/decision"
-cmp "$OUT/decision/decision.json" "$s/decision/coast.json"
-uv run --locked python "$s/now_replay.py" "$MANIFEST" "$NOW_LEDGER" "$OUT/now"
-uv run --locked python "$b/release_thresholds.py" "$b/decisions-20261217" --spatial
-```
-
-Keep the original Phase 51 benchmark intact for reproduction. On approval, use the verified winning CSV as the new reference for subsequent comparisons. Publish the model readers and decision table together.
+Use the [original binary replay instructions](https://github.com/y0natancohen/weather-radar/blob/f0ee4d80a591ec20b45900f4beab6f3e331f13dd/research/coast-transfer/DECISION.md#reproduction) in a clean checkout of that revision. The submitted forecast digest covers the uncompressed CSV. The repository stores a gzip copy. The cutoff prediction archive carries that exact digest.

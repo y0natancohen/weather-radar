@@ -45,7 +45,7 @@ th{background:#eaf0f3}tr:hover{background:#f3f6f9}a{color:#00695f}.tag{color:#07
 const D=/*DATA*/;
 const el=id=>document.getElementById(id),pct=x=>(+x*100).toFixed(1)+'%', nums=x=>x===''?null:+x;
 const blue='#1665a3', teal='#008978',orange='#d34a28',slate='#5e7280';
-const plot=(id,data,axis={})=>Plotly.react(id,data,{margin:{l:48,r:18,t:12,b:53},font:{family:'system-ui',size:11,color:'#23415a'},colorway:[blue,teal,orange,'#994e92','#967109','#477754','#404761','#ab6a44'],legend:{orientation:'h',y:-.25},hovermode:'closest',...axis},{displayModeBar:false,responsive:true});
+const plot=(id,data,axis={})=>Plotly.react(id,data,{autosize:true,margin:{l:48,r:18,t:12,b:53},font:{family:'system-ui',size:11,color:'#23415a'},colorway:[blue,teal,orange,'#994e92','#967109','#477754','#404761','#ab6a44'],legend:{orientation:'h',y:-.25},hovermode:'closest',...axis},{displayModeBar:false,responsive:true});
 const axis={range:[0,1],tickformat:'.0%'},line=(x,vertical=true)=>vertical?{type:'line',xref:'x',yref:'paper',x0:x,x1:x,y0:0,y1:1,line:{color:orange,dash:'dot'}}:{type:'line',xref:'paper',yref:'y',y0:x,y1:x,x0:0,x1:1,line:{color:orange,dash:'dot'}};
 let tab=0,list=[];
 function show(){

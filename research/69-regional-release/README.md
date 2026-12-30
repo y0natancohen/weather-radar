@@ -28,15 +28,4 @@ uv run --locked python -m unittest discover -s "$R"
 uv run --locked python "$R/decision69.py" | cmp - research/unified/thresholds-v5.json
 ```
 
-For the following rebuild at the short-lead revision, compare against serving/thresholds.json there. Run with one thread per math library.
-
-```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-O=.radar-week/69
-mkdir -p "$O"
-uv run --locked --with scikit-learn==1.7.2 python "$R/export.py" "$D"
-uv run --locked python "$R/receipts.py" "$LEDGER" "$O/latest.npz"
-uv run --locked python "$R/benchmark69.py" "$V2" "$O/benchmark.npz"
-uv run --locked python "$R/evaluate.py" --panel "$D" --latest "$O/latest.npz" --benchmark "$O/benchmark.npz" --data "$V2" | cmp - serving/thresholds.json
-uv run --locked python "$R/diagnostics.py" --panel "$D" --latest "$O/latest.npz"
-```
+For a full historical rebuild, use the [Phase 69 release instructions](https://github.com/y0natancohen/weather-radar/blob/e9b3761069fb151f0772e01d15ffe8b35ead5dbb/research/69-regional-release/README.md#replay) in a clean checkout of that revision. Keep the generated grid and receipt evidence together for the Phase 70 replay.

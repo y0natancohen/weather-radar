@@ -122,3 +122,5 @@ uv run --locked python -m unittest discover -s "$s" -p 'test_transfer.py'
 Each of the 13,552 forecast inputs produced finite summaries. The optical flow library raised singular-matrix warnings during outlier detection. Independent recomputation on 37 sets of scans gave exactly matching features across all five single-flow operators.
 
 The private `rain.html` contains the full precision–recall sweep. It works offline. The aggregate stores eleven common cutoffs. The repository decision pipeline runs inside the transfer script. Its benchmark verdict applies only to Phase 51. A lower score than Phase 51 alone does not establish a gain over the current motion product.
+
+The stored curves digest identifies the original private archive. For those curves use the chart reader and report from commit `6370e25`. When running this revision, regenerate the curves and report together so their keys and digest match.

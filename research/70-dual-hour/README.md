@@ -44,23 +44,11 @@ The 87 additions overlap 28 of the 67 issues in the [v4 +30 supplement](../66-co
 
 ## Reproduce
 
-Use the Phase 68 private panel D, registered v2-centered directory V2, and Phase 69 replay outputs BENCHMARK and LATEST. Generate both replay files with the short-lead revision to preserve the comparison against its +60 reference. Run the offline replay in a clean checkout, since it regenerates the compact evidence. The chosen submission is in OUT. The other challenger uses its own subdirectory.
-
-```sh
-set -eo pipefail
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-R=research/70-dual-hour
-OUT=.radar-week/70
-uv run --locked python "$R/verify_grid.py" "$V2" "$BENCHMARK"
-uv run --locked python "$R/evaluate.py" --panel "$D" --data "$V2" \
-  --benchmark "$BENCHMARK" --latest "$LATEST" --output "$OUT"
-uv run --locked python research/coast-benchmark/promote.py --data "$(dirname "$V2")" \
-  --candidate "$OUT/predictions.csv" --archive "$OUT/receipt.json.gz" --output "$OUT/decision"
-```
+For the original binary comparison, use the [Phase 70 release instructions](https://github.com/y0natancohen/weather-radar/blob/28bb5e96ace61160066913df7992bfb142c906cf/research/70-dual-hour/README.md#reproduce) in a clean checkout of that revision. Supply the [Phase 69 replay outputs](../69-regional-release/README.md#replay). That revision accepts the historical CSV submission. The current promotion command requires a five-class JSON submission.
 
 The CI replay uses only checked-in data.
 
 ```sh
 uv run --locked python -m unittest discover -s research/70-dual-hour
-uv run --locked python research/70-dual-hour/decision70.py | cmp - serving/thresholds.json
+uv run --locked python research/70-dual-hour/decision70.py | cmp - research/unified/thresholds-v6.json
 ```

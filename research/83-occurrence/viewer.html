@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain at Coast · Case explorer</title><script>/*PLOTLY*/</script>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px clamp(14px,4vw,60px);max-width:1480px;font:15px/1.5 system-ui;color:#183146;background:#f4f6f6}
+h1,h2,h3{line-height:1.16;margin:.55em 0}h1{font-size:clamp(27px,3.5vw,46px);letter-spacing:-.04em}h2{font-size:24px}h3{font-size:17px}
+p{max-width:90ch;margin:8px 0 16px}small,.hint{color:#516779;font-size:13px}
+label{display:grid;gap:3px;font-weight:600;font-size:13px}
+select,button{font:inherit;border:1px solid #b7c8ce;background:white;padding:8px 11px;border-radius:6px;max-width:100%;color:inherit}
+button{cursor:pointer}button:hover,button.active{background:#15354f;color:white}
+nav,.controls,.stats{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+nav{border-bottom:1px solid #cdd7dc;padding-bottom:14px}nav button{font-weight:600}
+b{font-variant-numeric:tabular-nums}.stats{justify-content:space-between;background:#15354f;color:white;padding:14px 22px;border-radius:8px}.stats b{font-size:23px;display:block}
+.images{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}.images div{position:relative}.images img{width:100%;display:block;image-rendering:pixelated}
+.images i{position:absolute;left:50%;top:50%;width:13px;height:13px;transform:translate(-50%,-50%);border:1.5px solid white;border-radius:100%;box-shadow:0 0 0 1px #172433}
+figure{margin:0;text-align:center;font-size:12px;font-weight:600}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+article,.paper{background:white;border-radius:8px;padding:12px;min-width:0}.chart{height:277px}.paper{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:7px;text-align:right;border-bottom:1px solid #e0e8eb;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+th{background:#eaf0f3}tr:hover{background:#f3f6f9}a{color:#00695f}.tag{color:#076a61;letter-spacing:.13em;font-size:12px;font-weight:bold}.note{background:#e0efe9;padding:12px 16px;border-left:3px solid #008976}
+@media(max-width:840px){.pair{grid-template-columns:100%}.images{grid-template-columns:repeat(3,minmax(0,1fr))}.stats b{font-size:19px}nav button{font-size:13px}.controls label{max-width:100%}}
+</style>
+<div class="tag">COAST &nbsp; / &nbsp; V3-PEAK3 &nbsp; / &nbsp; OFFLINE REPLAY</div>
+<h1>When heavy rain went uncalled</h1>
+<p>At +60, both experts fell below the matched cutoff in <b>25 of 30 misses</b>. Explore the evidence at issue time, then compare the cost of changing the forecast or its cutoff.</p>
+<nav><button class="active">Radar &amp; events</button><button>Probability &amp; cutoffs</button><button>Model comparisons</button></nav>
+<div class="controls"><label>Panel<select id="panel"><option>Frozen</option><option>Later</option></select></label>
+<label id="leadLabel">Lead<select id="lead"><option value="60">+60</option><option value="30">+30</option><option value="15">+15</option><option value="0">Now</option></select></label>
+<label class="event">Observation<select id="kind"><option value="heavy">Heavy+</option><option value="burst">Brief burst</option></select></label>
+<label class="event">Outcome<select id="hit"><option value="False">Missed</option><option value="True">Detected</option></select></label>
+<label class="event">Verification time in UTC<select id="case"></select></label><button id="back" class="event" aria-label="Previous">←</button><button id="next" class="event" aria-label="Next">→</button></div>
+<section>
+<div id="headline"></div><div id="cards" class="stats"></div>
+<h3>Radar sequence</h3><div class="images" id="scans"></div>
+<div class="hint">Four issue-time inputs, a fixed mask-flow projection and one later observation. The white circle marks Coast. North is up. Each image spans about 123 km. Radar rank increases from dark blue through green, yellow and red to violet. Neighborhood maxima make small cells visible. The final scan is verification only.</div>
+<div class="pair"><article><h3>How the probability changed</h3><div id="experts" class="chart"></div></article><article><h3>Forecasts for the same target</h3><div id="evolution" class="chart"></div></article></div>
+<div class="pair"><article><h3>Minute-ending depth around verification</h3><div class="chart" id="gauge"></div></article><article><h3>Case notes</h3><div id="detail"></div></article></div>
+</section>
+<section hidden>
+<div id="policy" class="note"></div><div class="pair"><article><h3>Wet probabilities by observation</h3><div id="dist" class="chart"></div></article><article><h3>Rain reliability by decile</h3><div id="rel" class="chart"></div></article>
+<article><h3>Signal quality and recovery</h3><div id="curve" class="chart"></div></article><article><h3>Cost of a lower cutoff</h3><div id="cost" class="chart"></div></article></div>
+<p>Vertical lines mark the released cutoff. Hover for values. Costs count additional dry windows per recovered Heavy+ window or newly detected rain episode. Gaps indicate an undefined ratio. FPR uses all dry observations. The display samples one-point increments. A different cutoff leaves every probability and RPS unchanged.</p>
+<div class="paper" id="thresholdTable"></div></section>
+<section hidden><p>Sorted by four-anchor RPS. “Native” recomputes the hour intensity mixture. Other rows hold the conditional distribution fixed. Plus and minus counts refer to Heavy+ wet signals gained and lost. ΔFP is the net change in dry false alarms. Nine Later-only fits use Frozen for training.</p>
+<div id="models" class="paper"></div></section>
+<p class="hint">Retrospective. Both panels informed earlier choices. All times use UTC. No live decisions or production changes. See the study report for definitions and transfer limits.</p>
+<script>
+const D=/*DATA*/;
+const el=id=>document.getElementById(id),pct=x=>(+x*100).toFixed(1)+'%', nums=x=>x===''?null:+x;
+const blue='#1665a3', teal='#008978',orange='#d34a28',slate='#5e7280';
+const plot=(id,data,axis={})=>Plotly.react(id,data,{margin:{l:48,r:18,t:12,b:53},font:{family:'system-ui',size:11,color:'#23415a'},colorway:[blue,teal,orange,'#994e92','#967109','#477754','#404761','#ab6a44'],legend:{orientation:'h',y:-.25},hovermode:'closest',...axis},{displayModeBar:false,responsive:true});
+const axis={range:[0,1],tickformat:'.0%'},line=(x,vertical=true)=>vertical?{type:'line',xref:'x',yref:'paper',x0:x,x1:x,y0:0,y1:1,line:{color:orange,dash:'dot'}}:{type:'line',xref:'paper',yref:'y',y0:x,y1:x,x0:0,x1:1,line:{color:orange,dash:'dot'}};
+let tab=0,list=[];
+function show(){
+ let r=list[el('case').selectedIndex];if(!r)return;
+ el('headline').innerHTML='<h2>'+r.category+' · '+r.target+' UTC</h2>Issued '+r.issue+' UTC &nbsp; / &nbsp; Storm '+r.storm+' &nbsp; / &nbsp; Episode '+r.episode+(r.burst==='True'?' &nbsp; / &nbsp; Brief burst':'');
+ el('cards').innerHTML=[['Rain probability',pct(r.p)],['Cutoff',pct(r.threshold)],['Decision',r.call==='True'?'Signal':'Silent'],['Peak rate',r.peak_mmh+' mm/h'],['Heavy+ probability',pct(r.p_heavy)],['Heavy+ if wet',pct(r.conditional_heavy)]].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
+ el('scans').innerHTML=r.images.map((src,i)=>'<figure><div><img alt="Radar frame '+(i+1)+'" src="'+src+'"><i></i></div>'+['−25 min','−20 min','−15 min','−10 min','Projected +'+r.lead,'Observed +'+r.lead][i]+'</figure>').join('');
+ const ks=['phase43','phase47','phase49','phase51','station','regional','p'];
+ plot('experts',[{type:'bar',orientation:'h',x:ks.map(k=>+r[k]),y:['Core 43','Correction 47','Blend 49','Weather 51','Station','Regional','Final'],marker:{color:[slate,slate,slate,slate,teal,blue,'#15354f']},hovertemplate:'%{x:.2%}<extra></extra>'}],{margin:{l:85,t:4,b:34,r:10},xaxis:axis,yaxis:{autorange:'reversed'},shapes:[line(+r.threshold)]});
+ plot('evolution',[1,2].map(k=>({x:r.timeline.map(a=>-a[0]),y:r.timeline.map(a=>a[k]),mode:'lines+markers',line:{dash:k===1?'solid':'dot',color:k===1?blue:orange},name:k===1?'Wet probability':'Cutoff'})),{xaxis:{range:[-62,0],title:{text:'Issue relative to target (min)'}},yaxis:axis,legend:{orientation:'h',y:1.21},margin:{l:44,t:38,r:12,b:46}});
+ const mm=r.context_m30_to_p30_mm.split(' ').map(x=>x==='NA'?null:+x),x=mm.map((_,i)=>i-30);
+ plot('gauge',[{type:'bar',x,y:mm,marker:{color:x.map(v=>Math.abs(v)<=2?orange:blue)}}],{xaxis:{title:{text:'Minutes from target · orange verifies'}},yaxis:{title:{text:'mm'},rangemode:'tozero'}});
+ const v=r.nearest===''?'No projected echo in the search patch':'Nearest projected echo '+(+r.nearest*.611).toFixed(1)+' km from Coast';
+ const explain=r.call==='True'?'Final probability reached the inclusive cutoff.':r.lead==='15'?(r.motion_removed==='True'?'Station motion moved this forecast below cutoff.':'Station stayed below cutoff. The regional estimate had no weight.'):(r.station_crossed==='True'||r.regional_crossed==='True'? 'One expert crossed the matched cutoff. Fusion brought it below.':'Both experts fell short. No convex mix could have reached the cutoff.');
+ el('detail').innerHTML='<p><b>'+explain+'</b></p><p>Five depths in mm &nbsp; <b>'+r.sequence_mm+'</b>. Previous window was '+r.previous+'.</p><p>'+v+'. Local motion '+Math.round(+r.speed_kmh)+' km/h'+(r.direction_deg?' toward '+Math.round(+r.direction_deg)+'°':'')+'. Mask coverage '+pct(r.pure)+', ten-path average '+pct(r.ensemble)+'.</p><p>Scan receipts '+(r.scan_status==='archive'?'unknown':'on time')+'. '+(r.missing.length?'Missing auxiliary values include '+r.missing.join(', ')+'.':'All auxiliary fields present.')+'</p><p class="hint">Regional has zero matched weight at +15. The station core learned a wider target. The dotted line marks the final decision cutoff. Each point to the right in the issue chart uses a later forecast. Gaps between issues do not imply published coverage.</p>';
+}
+function table(head,rows){return '<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function draw(){
+ let panel=el('panel').value,lead=el('lead').value;
+ document.querySelectorAll('section').forEach((e,j)=>e.hidden=j!==tab);
+ document.querySelectorAll('nav button').forEach((e,j)=>e.classList.toggle('active',j===tab));
+ document.querySelectorAll('.event').forEach(e=>e.style.display=tab?'none':'');
+ el('leadLabel').style.display=tab===2?'none':'';
+ el('lead').options[3].disabled=tab===0;
+ if(!tab){
+  if(lead==='0')lead=el('lead').value='60';
+  list=D.cases.filter(r=>r[el('kind').value]==='True'&&r.panel===panel&&r.lead===lead&&r.call===el('hit').value);
+  el('back').disabled=el('next').disabled=el('case').disabled=!list.length;
+  el('case').replaceChildren(...list.map((r,i)=>new Option((i+1)+' / '+list.length+'   ·   '+r.target+'   ·   '+pct(r.p),i)));
+  if(!list.length){
+   el('headline').textContent='No forecasts match these choices.';
+   for(const id of ['cards','scans','detail'])el(id).replaceChildren();
+   for(const id of ['experts','evolution','gauge'])Plotly.purge(id);
+   return;
+  }
+  show();return;
+ }
+ const choose=r=>r.panel===panel&&r.lead===lead;
+ if(tab===1){
+  const a=D.series[panel+lead],bins=D.bins.filter(choose),rr=D.curve.filter(choose),curve=rr.filter(r=>r.rule==='curve'),ref=rr.find(r=>r.rule==='release');
+  el('policy').textContent=ref.n+' issues  ·  '+ref.heavy_miss+' of '+ref.heavy+' Heavy+ windows missed at '+pct(a.cut)+'  ·  '+ref.fp+' false alarms';
+  plot('dist',['Dry','Light','Moderate','Heavy','Violent','Burst','Miss','Hit'].map((k,j)=>({type:'box',name:k,y:a.p.filter((_,i)=>j<5?a.y[i]===j:j===5?a.burst[i]:a.y[i]>=3&&a.call[i]===(j===7)),boxpoints:j>=3?'all':false,marker:{size:4}})),{showlegend:false,yaxis:axis,shapes:[line(a.cut,false)],xaxis:{tickangle:-28}});
+  plot('rel',[{x:[0,1],y:[0,1],mode:'lines',line:{dash:'dot',color:slate}},{x:bins.map(r=>+r.mean),y:bins.map(r=>+r.observed),text:bins.map(r=>'n = '+r.n),mode:'markers+lines',marker:{size:bins.map(r=>6+Math.sqrt(+r.n)),color:teal}}],{showlegend:false,xaxis:{...axis,title:{text:'Predicted'}},yaxis:{...axis,title:{text:'Observed'}}});
+  const lines=(pairs,rows)=>pairs.map(([key,name])=>({x:rows.map(r=>+r.threshold),y:rows.map(r=>nums(r[key])),mode:'lines',name}));
+  plot('curve',lines([['precision','Precision'],['recall','Recall'],['heavy_recall','Heavy+'],['burst_recall','Burst'],['f1','F1'],['fpr','FPR'],['onset_f1','Onset F1'],['clearing_f1','Clearing F1']],curve),{margin:{l:45,t:10,b:88,r:10},xaxis:axis,yaxis:axis,shapes:[line(a.cut)]});
+  plot('cost',lines([['fp_per_recovery','FP / window'],['fp_per_new_event','FP / new episode']],curve.filter(r=>+r.threshold<=a.cut)),{xaxis:{tickformat:'.0%',range:[0,a.cut+.02]},shapes:[line(a.cut)]});
+  el('thresholdTable').innerHTML=table(['Rule','Cutoff','Precision','Recall','F1','Heavy+ missed','Burst missed','FP','ΔFP','New episodes'],rr.filter(r=>r.rule!=='curve').map(r=>[r.rule,pct(r.threshold),...[r.precision,r.recall,r.f1].map(x=>x===''?'—':pct(x)),r.heavy_miss,r.burst_miss,r.fp,r.fp_change,r.new_events]));return;
+ }
+ let all=D.scores.filter(r=>r.panel===panel&&r.lead==='all').sort((a,b)=>a.rps-b.rps);
+ el('models').innerHTML=table(['Model','RPS','Future','+60','Middle','Rain Brier¹','Gained','Lost','ΔFP','F1¹'],all.map(r=>{
+  const s=k=>D.scores.find(x=>x.panel===panel&&x.model===r.model&&x.lead===k),c=D.calls.find(x=>x.panel===panel&&x.model===r.model);
+  return [r.model,...[r.rps,s('future').rps,s('60').rps,s('middle').rps,s('future').brier].map(v=>(+v).toFixed(7)),c.recovered,c.lost,c.fp_change,(+c.f1).toFixed(3)]
+ }))+'<p>¹ Future anchors only. Decisions use the released cutoffs. Later includes transfer-only fits. It has no official ranking role.</p>';
+}
+document.querySelectorAll('nav button').forEach((b,j)=>b.onclick=()=>{tab=j;draw()});
+for(const id of ['panel','lead','kind','hit'])el(id).onchange=draw;
+el('case').onchange=show;
+for(const [id,by] of [['next',1],['back',-1]])el(id).onclick=()=>{el('case').selectedIndex=(el('case').selectedIndex+by+list.length)%list.length;show()};
+draw();
+</script></html>

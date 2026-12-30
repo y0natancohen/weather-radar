@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coast · Observation coverage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#173544;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1300px;margin:0 auto;padding:36px 4%}h1{font:500 clamp(32px,5vw,54px)/1.12 Georgia;margin:10px 0}h2{font-size:21px;margin:0 0 5px}small,.note{color:#526877}header>small{letter-spacing:.12em;font-weight:700}section{background:white;border:1px solid #dce2df;border-radius:14px;padding:22px;margin-top:24px}p{margin:6px 0 14px}.bar,nav,.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar{justify-content:space-between}button{font:inherit;color:#173544;cursor:pointer;background:white;border:1px solid #cbd5d6;border-radius:7px;padding:6px 12px}button[aria-pressed=true]{background:#173544;color:white}button:hover{border-color:#117668}#metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;border-block:1px solid #e7ece9;padding:12px 0;gap:10px}strong{display:block;font-size:26px}.legend{gap:5px 16px;font-size:13px}.legend span:before{display:inline-block;content:"";width:11px;height:11px;background:var(--swatch);border-radius:2px;margin-right:5px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:9px 12px;border-bottom:1px solid #e3eae8}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}tr:nth-child(6),tr:nth-child(11){font-weight:bold;background:#eef7f5}footer{margin:15px 0;overflow-wrap:anywhere;font-size:12px;color:#526877}#detail{min-height:340px}#overview{min-height:275px}
+@media(max-width:700px){main{padding:18px 10px}section{padding:14px 8px}#metrics{grid-template-columns:1fr 1fr}button{font-size:13px;padding:6px}strong{font-size:22px}}
+</style><script>/*PLOTLY*/</script></head>
+<body><main>
+<header><small>COAST &nbsp; / &nbsp; OBSERVATION ARCHIVE &nbsp; / &nbsp; UTC</small>
+<h1>Coast radar and gauge coverage</h1><p id="headline"></p></header>
+<section>
+<div class="bar"><h2>Five-minute coverage</h2><nav id="ranges"></nav></div>
+<div class="note" id="interval"></div><div id="metrics"></div>
+<div id="detail"></div>
+<div class="legend" id="legend"></div>
+<p class="note">Drag to zoom. Hover over a strip for its UTC timestamp and status. The gauge strip shows the centered target at that time. Radar shows a single scan. The quartet uses the four scans 25, 20, 15 and 10 minutes before issue. A complete issue also has all four gauge targets through +60.</p>
+<p class="note">Archive means at least one receipt is unknown. Late means a receipt missed issue time. Only the on-time category confirms all four radar receipts. Other station inputs and actual publication are outside this check.</p>
+</section>
+<section><h2>Daily history</h2><p class="note">Daily counts as a share of the full UTC day. The early gauge archive contains sparse observations. Historical radar collection sampled selected calendars. Drag to isolate a season or use the slider.</p><div id="overview"></div></section>
+<section><h2>Rain on the recorded schedules</h2><p class="note">Counts include every complete target at Now, +15, +30 and +60. Heavy+ and brief bursts use future leads only. Each pair of counts shows forecasts and distinct target times. Cohorts overlap. Regional partitions include issues with any original lead mask and describe all available anchors on those issues.</p>
+<div class="scroll"><table><thead><tr><th>Schedule</th><th>Issues</th><th>Complete</th><th>Storms</th><th>Dry</th><th>Light</th><th>Moderate</th><th>Heavy</th><th>Violent</th><th>Heavy+</th><th>Brief bursts</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">The strongest three-minute average within five complete minute-ending depths determines the class. The three positive cutoffs are 2.5, 10 and 50 mm/h. A brief burst contains one or two Heavy+ minutes and a dry minute. A gauge gap or more than six hours between wet tips starts a new storm.</p></section>
+<footer id="digest"></footer></main>
+<script>
+const d=/*DATA*/,by=id=>document.getElementById(id), n=x=>x.toLocaleString("en-US"), iso=x=>new Date(x*1000).toISOString().slice(0,16).replace('T',' ');
+const color=['#e7edef','#bf5149','#45739c','#7053a0','#117668','#da912b','#8aafba','#c6d7dc','#58bcb1','#1b91b8','#254284','#952753'];
+const keys=['Absent','Gap','Frozen','Later','On time','Late','Archive','Dry','Light','Moderate','Heavy','Violent'];
+const raw=d.calendar.raw;
+by('headline').textContent=n(raw.gauge)+' gauge minutes through '+raw.last+' UTC · '+n(raw.radar)+' radar images through '+raw.last_scan+' UTC';
+by('digest').textContent='Coast history  /  SHA-256  '+d.sha256;
+by('legend').innerHTML=keys.map((s,i)=>'<span style="--swatch:'+color[i]+'">'+s+'</span>').join('');
+const x=d.z[0].map((_,i)=>iso(d.start+i*300)),labels=['Original','Gauge','Radar','Quartet','Complete'];
+const codes=[[0,6,2,3],[1,7,8,9,10,11],[1,6,0,1],[1,4,5,6],[1,1,4,5,6]];
+const info=[['Outside original schedules','Regional or Coast training','Frozen evaluation','Later evaluation'],['Incomplete window','Dry','Light','Moderate','Heavy','Violent'],['No image at IMS','Supported scan','Beyond last scan','Unsupported image'],['No complete quartet','On time','Late','Archive'],['Missing radar','Incomplete target','Complete · on time','Complete · late','Complete · archive']];
+const traces=[{type:'heatmap',x,y:labels,z:d.z.map((r,i)=>r.map(v=>codes[i][v])),text:d.z.map((r,i)=>r.map(v=>info[i][v])),colorscale:color.map((c,j)=>[j/(color.length-1),c]),zmin:0,zmax:color.length-1,showscale:false,ygap:8,hovertemplate:'%{x|%d %b %Y %H:%M} UTC<br>%{y} · %{text}<extra></extra>'}];
+const base={font:{family:'system-ui',color:'#173544'},paper_bgcolor:'white',plot_bgcolor:'white',margin:{l:84,r:18,b:46,t:15}};
+const opts={responsive:true,displaylogo:false,modeBarButtonsToRemove:['select2d','lasso2d','autoScale2d']};
+function choose(name){
+ const s=d.calendar[name], r=d.windows[name];
+ by('interval').textContent=s.first+' – '+s.last+' UTC';
+ by('metrics').innerHTML=[[s.slots,'Scheduled slots'],[s.before,'Original issues'],[s.complete,'Complete issues'],[s.on_time_complete,'Complete with on-time radar']].map(([v,k])=>'<div><strong>'+n(v)+'</strong><small>'+k+'</small></div>').join('');
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));
+ Plotly.relayout('detail',{'xaxis.range':[iso(r[0]-150),iso(r[1]+150)]});
+}
+for(const name of Object.keys(d.windows)){const b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(name);by('ranges').append(b)}
+Plotly.newPlot('detail',traces,{...base,height:340,xaxis:{type:'date',showgrid:false,nticks:8},yaxis:{categoryorder:'array',categoryarray:labels,autorange:'reversed',fixedrange:true,showgrid:false}},opts).then(()=>choose('Recent'));
+const names=['Gauge','Radar','Original','Complete'];
+const daily=[{type:'heatmap',x:d.daily[0].map((v,j)=>iso(d.days+j*86400)),y:names,z:d.daily.map((a,i)=>a.map(v=>v/(i===0?1440:288))),text:d.daily,zmin:0,zmax:1,colorscale:[[0,'#f1e2d9'],[0.01,'#e5edef'],[0.5,'#7fb6b7'],[1,'#117668']],ygap:6,showscale:false,hovertemplate:'%{x|%d %b %Y}<br>%{y} · %{text} (%{z:.1%})<extra></extra>'}];
+Plotly.newPlot('overview',daily,{...base,height:275,xaxis:{type:'date',rangeslider:{visible:true,thickness:0.15}},yaxis:{autorange:'reversed',fixedrange:true}},opts);
+for(const [label,r] of Object.entries(d.cohorts)){
+ const tr=document.createElement('tr');
+ for(const field of [label,r.issues,r.complete,r.storms,...r.classes,n(r.heavy)+' / '+r.heavy_targets,n(r.bursts)+' / '+r.burst_targets]){
+ const td=document.createElement('td');td.textContent=typeof field==='number'?n(field):field;tr.append(td)}
+ by('rows').append(tr)
+}
+</script></body></html>

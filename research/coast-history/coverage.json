@@ -1,0 +1,1045 @@
+{
+  "sha256": "55e1334f4a87246cad23e2c9e1f839032b70121279e54ffdf0ca242ca46fc81e",
+  "cohorts": {
+    "Regional archive": {
+      "first": "2024-11-10 10:15",
+      "last": "2026-12-17 08:25",
+      "issues": 11658,
+      "complete": 11636,
+      "full65": 11574,
+      "missing": 22,
+      "classes": [
+        41988,
+        1851,
+        1699,
+        1006,
+        66
+      ],
+      "storms": 78,
+      "heavy": 802,
+      "heavy_targets": 291,
+      "bursts": 511,
+      "burst_targets": 198,
+      "burst_heavy": 224,
+      "lead_classes": [
+        [
+          10503,
+          445,
+          440,
+          252,
+          18
+        ],
+        [
+          10436,
+          501,
+          445,
+          252,
+          17
+        ],
+        [
+          10492,
+          477,
+          415,
+          248,
+          15
+        ],
+        [
+          10557,
+          428,
+          399,
+          254,
+          16
+        ]
+      ],
+      "timing": {
+        "archive": 10857,
+        "late": 0,
+        "on_time": 801
+      }
+    },
+    "Coast v2 train": {
+      "first": "2024-10-14 18:10",
+      "last": "2026-02-01 22:00",
+      "issues": 1333,
+      "complete": 1330,
+      "full65": 1297,
+      "missing": 3,
+      "classes": [
+        5132,
+        78,
+        81,
+        36,
+        2
+      ],
+      "storms": 22,
+      "heavy": 30,
+      "heavy_targets": 24,
+      "bursts": 19,
+      "burst_targets": 18,
+      "burst_heavy": 8,
+      "lead_classes": [
+        [
+          1277,
+          21,
+          24,
+          8,
+          0
+        ],
+        [
+          1282,
+          17,
+          20,
+          13,
+          1
+        ],
+        [
+          1279,
+          22,
+          22,
+          9,
+          1
+        ],
+        [
+          1294,
+          18,
+          15,
+          6,
+          0
+        ]
+      ],
+      "timing": {
+        "archive": 1333,
+        "late": 0,
+        "on_time": 0
+      }
+    },
+    "Frozen": {
+      "first": "2026-11-26 05:10",
+      "last": "2026-12-06 21:05",
+      "issues": 561,
+      "complete": 561,
+      "full65": 561,
+      "missing": 0,
+      "classes": [
+        1666,
+        247,
+        184,
+        144,
+        3
+      ],
+      "storms": 5,
+      "heavy": 113,
+      "heavy_targets": 49,
+      "bursts": 50,
+      "burst_targets": 23,
+      "burst_heavy": 18,
+      "lead_classes": [
+        [
+          419,
+          63,
+          45,
+          34,
+          0
+        ],
+        [
+          424,
+          57,
+          45,
+          34,
+          1
+        ],
+        [
+          413,
+          61,
+          47,
+          39,
+          1
+        ],
+        [
+          410,
+          66,
+          47,
+          37,
+          1
+        ]
+      ],
+      "timing": {
+        "archive": 561,
+        "late": 0,
+        "on_time": 0
+      }
+    },
+    "Later": {
+      "first": "2026-12-12 19:15",
+      "last": "2026-12-18 05:20",
+      "issues": 656,
+      "complete": 656,
+      "full65": 656,
+      "missing": 0,
+      "classes": [
+        2398,
+        116,
+        78,
+        27,
+        5
+      ],
+      "storms": 3,
+      "heavy": 25,
+      "heavy_targets": 18,
+      "bursts": 19,
+      "burst_targets": 13,
+      "burst_heavy": 7,
+      "lead_classes": [
+        [
+          598,
+          29,
+          22,
+          5,
+          2
+        ],
+        [
+          598,
+          30,
+          19,
+          7,
+          2
+        ],
+        [
+          594,
+          35,
+          19,
+          7,
+          1
+        ],
+        [
+          608,
+          22,
+          18,
+          8,
+          0
+        ]
+      ],
+      "timing": {
+        "archive": 0,
+        "late": 0,
+        "on_time": 656
+      }
+    },
+    "Both evaluations": {
+      "first": "2026-11-26 05:10",
+      "last": "2026-12-18 05:20",
+      "issues": 1217,
+      "complete": 1217,
+      "full65": 1217,
+      "missing": 0,
+      "classes": [
+        4064,
+        363,
+        262,
+        171,
+        8
+      ],
+      "storms": 8,
+      "heavy": 138,
+      "heavy_targets": 67,
+      "bursts": 69,
+      "burst_targets": 36,
+      "burst_heavy": 25,
+      "lead_classes": [
+        [
+          1017,
+          92,
+          67,
+          39,
+          2
+        ],
+        [
+          1022,
+          87,
+          64,
+          41,
+          3
+        ],
+        [
+          1007,
+          96,
+          66,
+          46,
+          2
+        ],
+        [
+          1018,
+          88,
+          65,
+          45,
+          1
+        ]
+      ],
+      "timing": {
+        "archive": 561,
+        "late": 0,
+        "on_time": 656
+      }
+    },
+    "Before \u00b7 unique": {
+      "first": "2024-10-14 18:10",
+      "last": "2026-12-18 05:20",
+      "issues": 12870,
+      "complete": 12845,
+      "full65": 12750,
+      "missing": 25,
+      "classes": [
+        46698,
+        1954,
+        1724,
+        1013,
+        66
+      ],
+      "storms": 89,
+      "heavy": 809,
+      "heavy_targets": 295,
+      "bursts": 520,
+      "burst_targets": 201,
+      "burst_heavy": 225,
+      "lead_classes": [
+        [
+          11679,
+          475,
+          443,
+          252,
+          18
+        ],
+        [
+          11621,
+          523,
+          447,
+          255,
+          17
+        ],
+        [
+          11666,
+          500,
+          427,
+          251,
+          15
+        ],
+        [
+          11732,
+          456,
+          407,
+          255,
+          16
+        ]
+      ],
+      "timing": {
+        "archive": 11983,
+        "late": 0,
+        "on_time": 887
+      }
+    },
+    "Added \u00b7 unique": {
+      "first": "2024-02-05 16:30",
+      "last": "2026-12-30 05:40",
+      "issues": 8645,
+      "complete": 8598,
+      "full65": 8585,
+      "missing": 78,
+      "classes": [
+        33288,
+        614,
+        405,
+        184,
+        11
+      ],
+      "storms": 64,
+      "heavy": 145,
+      "heavy_targets": 60,
+      "bursts": 123,
+      "burst_targets": 55,
+      "burst_heavy": 40,
+      "lead_classes": [
+        [
+          8325,
+          157,
+          100,
+          48,
+          2
+        ],
+        [
+          8337,
+          149,
+          97,
+          43,
+          2
+        ],
+        [
+          8328,
+          145,
+          103,
+          47,
+          3
+        ],
+        [
+          8298,
+          163,
+          105,
+          46,
+          4
+        ]
+      ],
+      "timing": {
+        "archive": 4820,
+        "late": 2318,
+        "on_time": 1507
+      }
+    },
+    "Between panels": {
+      "first": "2026-12-06 21:10",
+      "last": "2026-12-12 19:10",
+      "issues": 1605,
+      "complete": 1589,
+      "full65": 1588,
+      "missing": 20,
+      "classes": [
+        6160,
+        136,
+        68,
+        36,
+        0
+      ],
+      "storms": 5,
+      "heavy": 27,
+      "heavy_targets": 9,
+      "bursts": 33,
+      "burst_targets": 11,
+      "burst_heavy": 15,
+      "lead_classes": [
+        [
+          1540,
+          34,
+          17,
+          9,
+          0
+        ],
+        [
+          1540,
+          34,
+          17,
+          9,
+          0
+        ],
+        [
+          1540,
+          34,
+          17,
+          9,
+          0
+        ],
+        [
+          1540,
+          34,
+          17,
+          9,
+          0
+        ]
+      ],
+      "timing": {
+        "archive": 1115,
+        "late": 269,
+        "on_time": 221
+      }
+    },
+    "After Later": {
+      "first": "2026-12-18 05:25",
+      "last": "2026-12-30 05:40",
+      "issues": 2779,
+      "complete": 2761,
+      "full65": 2761,
+      "missing": 45,
+      "classes": [
+        10655,
+        198,
+        121,
+        89,
+        8
+      ],
+      "storms": 2,
+      "heavy": 73,
+      "heavy_targets": 25,
+      "bursts": 41,
+      "burst_targets": 15,
+      "burst_heavy": 17,
+      "lead_classes": [
+        [
+          2667,
+          51,
+          31,
+          22,
+          2
+        ],
+        [
+          2666,
+          49,
+          30,
+          23,
+          2
+        ],
+        [
+          2665,
+          48,
+          30,
+          22,
+          2
+        ],
+        [
+          2657,
+          50,
+          30,
+          22,
+          2
+        ]
+      ],
+      "timing": {
+        "archive": 5,
+        "late": 1267,
+        "on_time": 1507
+      }
+    },
+    "Last 7 days": {
+      "first": "2026-12-23 05:45",
+      "last": "2026-12-30 05:40",
+      "issues": 1781,
+      "complete": 1763,
+      "full65": 1763,
+      "missing": 45,
+      "classes": [
+        6663,
+        198,
+        121,
+        89,
+        8
+      ],
+      "storms": 2,
+      "heavy": 73,
+      "heavy_targets": 25,
+      "bursts": 41,
+      "burst_targets": 15,
+      "burst_heavy": 17,
+      "lead_classes": [
+        [
+          1669,
+          51,
+          31,
+          22,
+          2
+        ],
+        [
+          1668,
+          49,
+          30,
+          23,
+          2
+        ],
+        [
+          1667,
+          48,
+          30,
+          22,
+          2
+        ],
+        [
+          1659,
+          50,
+          30,
+          22,
+          2
+        ]
+      ],
+      "timing": {
+        "archive": 2,
+        "late": 823,
+        "on_time": 956
+      }
+    },
+    "After \u00b7 unique": {
+      "first": "2024-02-05 16:30",
+      "last": "2026-12-30 05:40",
+      "issues": 21515,
+      "complete": 21443,
+      "full65": 21335,
+      "missing": 103,
+      "classes": [
+        79986,
+        2568,
+        2129,
+        1197,
+        77
+      ],
+      "storms": 106,
+      "heavy": 954,
+      "heavy_targets": 336,
+      "bursts": 643,
+      "burst_targets": 237,
+      "burst_heavy": 265,
+      "lead_classes": [
+        [
+          20004,
+          632,
+          543,
+          300,
+          20
+        ],
+        [
+          19958,
+          672,
+          544,
+          298,
+          19
+        ],
+        [
+          19994,
+          645,
+          530,
+          298,
+          18
+        ],
+        [
+          20030,
+          619,
+          512,
+          301,
+          20
+        ]
+      ],
+      "timing": {
+        "archive": 16803,
+        "late": 2318,
+        "on_time": 2394
+      }
+    },
+    "After \u00b7 complete": {
+      "first": "2024-02-05 16:30",
+      "last": "2026-12-30 04:10",
+      "issues": 21443,
+      "complete": 21443,
+      "full65": 21335,
+      "missing": 0,
+      "classes": [
+        79807,
+        2565,
+        2129,
+        1194,
+        77
+      ],
+      "storms": 106,
+      "heavy": 953,
+      "heavy_targets": 336,
+      "bursts": 642,
+      "burst_targets": 237,
+      "burst_heavy": 264,
+      "lead_classes": [
+        [
+          19952,
+          630,
+          543,
+          298,
+          20
+        ],
+        [
+          19911,
+          671,
+          544,
+          298,
+          19
+        ],
+        [
+          19953,
+          645,
+          530,
+          297,
+          18
+        ],
+        [
+          19991,
+          619,
+          512,
+          301,
+          20
+        ]
+      ],
+      "timing": {
+        "archive": 16747,
+        "late": 2308,
+        "on_time": 2388
+      }
+    },
+    "After Later \u00b7 on time": {
+      "first": "2026-12-18 07:00",
+      "last": "2026-12-30 03:55",
+      "issues": 1501,
+      "complete": 1501,
+      "full65": 1501,
+      "missing": 0,
+      "classes": [
+        5789,
+        103,
+        64,
+        46,
+        2
+      ],
+      "storms": 2,
+      "heavy": 35,
+      "heavy_targets": 21,
+      "bursts": 21,
+      "burst_targets": 14,
+      "burst_heavy": 8,
+      "lead_classes": [
+        [
+          1444,
+          26,
+          18,
+          12,
+          1
+        ],
+        [
+          1454,
+          20,
+          13,
+          14,
+          0
+        ],
+        [
+          1449,
+          26,
+          15,
+          11,
+          0
+        ],
+        [
+          1442,
+          31,
+          18,
+          9,
+          1
+        ]
+      ],
+      "timing": {
+        "archive": 0,
+        "late": 0,
+        "on_time": 1501
+      }
+    },
+    "Last 7 days \u00b7 on time": {
+      "first": "2026-12-23 05:45",
+      "last": "2026-12-30 03:55",
+      "issues": 950,
+      "complete": 950,
+      "full65": 950,
+      "missing": 0,
+      "classes": [
+        3585,
+        103,
+        64,
+        46,
+        2
+      ],
+      "storms": 2,
+      "heavy": 35,
+      "heavy_targets": 21,
+      "bursts": 21,
+      "burst_targets": 14,
+      "burst_heavy": 8,
+      "lead_classes": [
+        [
+          893,
+          26,
+          18,
+          12,
+          1
+        ],
+        [
+          903,
+          20,
+          13,
+          14,
+          0
+        ],
+        [
+          898,
+          26,
+          15,
+          11,
+          0
+        ],
+        [
+          891,
+          31,
+          18,
+          9,
+          1
+        ]
+      ],
+      "timing": {
+        "archive": 0,
+        "late": 0,
+        "on_time": 950
+      }
+    },
+    "Regional \u00b7 train": {
+      "first": "2024-11-10 10:15",
+      "last": "2025-12-31 21:25",
+      "issues": 5464,
+      "complete": 5448,
+      "full65": 5387,
+      "missing": 16,
+      "classes": [
+        19406,
+        952,
+        879,
+        563,
+        40
+      ],
+      "storms": 34,
+      "heavy": 453,
+      "heavy_targets": 157,
+      "bursts": 280,
+      "burst_targets": 104,
+      "burst_heavy": 130,
+      "lead_classes": [
+        [
+          4858,
+          226,
+          230,
+          140,
+          10
+        ],
+        [
+          4819,
+          262,
+          228,
+          141,
+          10
+        ],
+        [
+          4844,
+          246,
+          217,
+          139,
+          10
+        ],
+        [
+          4885,
+          218,
+          204,
+          143,
+          10
+        ]
+      ],
+      "timing": {
+        "archive": 5464,
+        "late": 0,
+        "on_time": 0
+      }
+    },
+    "Regional \u00b7 validation": {
+      "first": "2025-12-31 22:25",
+      "last": "2026-04-12 15:40",
+      "issues": 2721,
+      "complete": 2721,
+      "full65": 2721,
+      "missing": 0,
+      "classes": [
+        10024,
+        387,
+        326,
+        147,
+        0
+      ],
+      "storms": 30,
+      "heavy": 108,
+      "heavy_targets": 40,
+      "bursts": 97,
+      "burst_targets": 37,
+      "burst_heavy": 41,
+      "lead_classes": [
+        [
+          2499,
+          98,
+          85,
+          39,
+          0
+        ],
+        [
+          2496,
+          103,
+          87,
+          35,
+          0
+        ],
+        [
+          2514,
+          93,
+          78,
+          36,
+          0
+        ],
+        [
+          2515,
+          93,
+          76,
+          37,
+          0
+        ]
+      ],
+      "timing": {
+        "archive": 2721,
+        "late": 0,
+        "on_time": 0
+      }
+    },
+    "Regional \u00b7 test": {
+      "first": "2026-10-12 00:10",
+      "last": "2026-12-17 07:15",
+      "issues": 3468,
+      "complete": 3462,
+      "full65": 3461,
+      "missing": 6,
+      "classes": [
+        12540,
+        512,
+        494,
+        294,
+        26
+      ],
+      "storms": 14,
+      "heavy": 240,
+      "heavy_targets": 93,
+      "bursts": 134,
+      "burst_targets": 57,
+      "burst_heavy": 53,
+      "lead_classes": [
+        [
+          3142,
+          121,
+          125,
+          72,
+          8
+        ],
+        [
+          3117,
+          136,
+          130,
+          75,
+          7
+        ],
+        [
+          3129,
+          138,
+          120,
+          73,
+          5
+        ],
+        [
+          3152,
+          117,
+          119,
+          74,
+          6
+        ]
+      ],
+      "timing": {
+        "archive": 2669,
+        "late": 0,
+        "on_time": 799
+      }
+    }
+  },
+  "calendar": {
+    "Recent": {
+      "first": "2026-11-22 22:00",
+      "last": "2026-12-30 05:40",
+      "slots": 10749,
+      "before": 1833,
+      "quartets": 9439,
+      "complete": 9405,
+      "no_quartet": 1310,
+      "missing_labels": 34,
+      "on_time_complete": 2388,
+      "late": 2318,
+      "archive": 4727
+    },
+    "Between panels": {
+      "first": "2026-12-06 21:10",
+      "last": "2026-12-12 19:10",
+      "slots": 1705,
+      "before": 221,
+      "quartets": 1605,
+      "complete": 1589,
+      "no_quartet": 100,
+      "missing_labels": 16,
+      "on_time_complete": 221,
+      "late": 269,
+      "archive": 1115
+    },
+    "After Later": {
+      "first": "2026-12-18 05:25",
+      "last": "2026-12-30 05:40",
+      "slots": 3460,
+      "before": 0,
+      "quartets": 2779,
+      "complete": 2761,
+      "no_quartet": 681,
+      "missing_labels": 18,
+      "on_time_complete": 1501,
+      "late": 1267,
+      "archive": 5
+    },
+    "Last 7 days": {
+      "first": "2026-12-23 05:45",
+      "last": "2026-12-30 05:40",
+      "slots": 2016,
+      "before": 0,
+      "quartets": 1781,
+      "complete": 1763,
+      "no_quartet": 235,
+      "missing_labels": 18,
+      "on_time_complete": 950,
+      "late": 823,
+      "archive": 2
+    },
+    "raw": {
+      "first": "2021-12-01 04:01",
+      "last": "2026-12-30 05:15",
+      "gauge": 1770835,
+      "original_gauge": 1739345,
+      "wet": 13951,
+      "recent_gauge": 53696,
+      "recent_missing": 20,
+      "radar": 81167,
+      "transfers": {
+        "historical": {
+          "ok": 266,
+          "404": 275,
+          "unsupported": 1927
+        },
+        "recent": {
+          "ok": 794,
+          "404": 100,
+          "unsupported": 338
+        }
+      },
+      "first_scan": "2023-10-31 03:55",
+      "last_scan": "2026-12-30 05:30",
+      "recent_scans": 10311,
+      "recent_missing_scan": 436,
+      "origins": {
+        "collector": 5295,
+        "ims": 698,
+        "phase47": 362,
+        "phase62": 74812
+      },
+      "latest_complete": "2026-12-30 04:10",
+      "latest_on_time": "2026-12-30 03:55"
+    }
+  }
+}

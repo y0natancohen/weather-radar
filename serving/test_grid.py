@@ -22,6 +22,46 @@ class GridTest(unittest.TestCase):
                  for _,p in grid.live.frame_schedule(self.slot)]
         self.frames = [grid.live.image_fields(path) for path in paths]
 
+    def test_quarter_spatial_fit_on_archived_frames(self):
+        config = dict(predictor.CONFIG, predictor=predictor.QUARTER, model=predictor.QUARTER_MODEL)
+        result = grid.build_grid(self.slot, self.frames, config=config)
+        fields = grid.live.features(self.frames, (2, 5, 8, 14))
+        _, context, _ = grid.regional._design(self.frames, fields)
+        x, y = predictor.station_cell(result["grid"])
+        expected = grid.quarter.predict(context, x, y)
+        grid.np.testing.assert_allclose(result["station_rate"], expected, rtol=0, atol=1e-10)
+        with self.assertRaisesRegex(ValueError, "another revision"):
+            grid.check_revision(result)
+        with patch.dict(grid.CONFIG, config):
+            grid.check_revision(result)
+            del result["station_rate"]
+            with self.assertRaisesRegex(ValueError, "another revision"):
+                grid.check_revision(result)
+
+    def test_quarter_probabilities_on_identical_features(self):
+        # Radar projections differ across architectures. Freeze the station inputs
+        # from the same archived scans to isolate the fitted intensity model.
+        np = grid.np
+        with np.load(Path(__file__).parent / "fixtures/quarter.npz") as data:
+            # Distinct coordinates expose axis swaps and incorrect crop margins.
+            x, y = 28, 35
+            point = np.full((4, 3, 66, 66), np.nan)
+            point[:, :, y+2, x+2] = data["point"]
+            local = np.full((62, 62, 2), np.nan)
+            local[y, x] = data["local"]
+            areas = {h: np.full((62, 62, 3), np.nan) for h in (15, 30, 60)}
+            tracks = np.full((3, 62, 62, 8), np.nan)
+            for j, h in enumerate(areas):
+                areas[h][y, x] = data["areas"][j]
+            tracks[:, y, x] = data["tracks"]
+            images = np.full((3, 82, 82, 15), 255, dtype=np.uint8)
+            images[:, y-2:y+23, x-2:x+23] = data["patch"]
+            actual = grid.quarter.predict((point, local, areas, tracks, images), x, y)
+        grid.np.testing.assert_allclose(actual, [
+            [0.34020911811608884, 0.3795515000505737, 0.25445744993304076, 0.025781931900296647],
+            [0.4465251637002628, 0.3722575553359111, 0.16789413180862797, 0.013323149155198222],
+        ], rtol=0, atol=1e-10)
+
     def test_wet_snapshot_uses_each_projection_and_calibration(self):
         issue = int(self.slot.timestamp())
         with patch.object(grid.time, "time", return_value=issue + 7):

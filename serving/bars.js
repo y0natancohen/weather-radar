@@ -1,6 +1,9 @@
 "use strict";
 
+const quarterModel = "quarter82_spatial";
 const classNames = ["Dry", "Very light", "Light", "Moderate", "Heavy"];
+const rateNames = ["Dry", "Light", "Moderate", "Heavy", "Violent"];
+let displayNames;
 const colors = ["dry", "very-light", "light", "moderate", "heavy"];
 function element(tag, text, css) {
   const node = document.createElement(tag);
@@ -9,13 +12,20 @@ function element(tag, text, css) {
   return node;
 }
 
-for (const [i, name] of classNames.entries()) {
-  const item = element("li");
-  const swatch = element("span", undefined, "key " + colors[i]);
-  swatch.setAttribute("aria-hidden", "true");
-  item.append(swatch, document.createTextNode(name));
-  document.getElementById("legend").append(item);
+function setIntensityLabels(model) {
+  const names = model === quarterModel ? rateNames : classNames;
+  if (displayNames === names) return;
+  displayNames = names;
+  document.getElementById("legend").replaceChildren();
+  for (const [i, name] of displayNames.entries()) {
+    const item = element("li");
+    const swatch = element("span", undefined, "key " + colors[i]);
+    swatch.setAttribute("aria-hidden", "true");
+    item.append(swatch, document.createTextNode(name));
+    document.getElementById("legend").append(item);
+  }
 }
+setIntensityLabels();
 
 function displayPercentages(probabilities) {
   // Apportion whole percentage points before formatting values near 0% and 100%.
@@ -48,10 +58,10 @@ function probabilityBar(probabilities) {
   const values = displayPercentages(probabilities);
   const bar = element("div", undefined, "bar");
   bar.setAttribute("role", "img");
-  bar.setAttribute("aria-label", classNames.map((name, i) => name + " " + values[i]).join(", "));
+  bar.setAttribute("aria-label", displayNames.map((name, i) => name + " " + values[i]).join(", "));
   for (const [i, p] of probabilities.entries()) {
     const segment = element("span", undefined, colors[i]);
-    const label = element("b", values[i] + " " + classNames[i].toLowerCase());
+    const label = element("b", values[i] + " " + displayNames[i].toLowerCase());
     segment.style.width = p * 100 + "%";
     segment.title = label.textContent;
     segment.append(label);

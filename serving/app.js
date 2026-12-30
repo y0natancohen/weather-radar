@@ -95,7 +95,7 @@ function forecastRows(grid, now) {
         !Array.isArray(row.probabilities) || row.probabilities.length !== colors.length ||
         row.probabilities.some(p => !Number.isFinite(p) || p < 0 || p > 1) ||
         Math.abs(row.probabilities.reduce((sum, p) => sum + p, 0) - 1) > 1e-6);
-  const hasMotion = grid.intermediate !== undefined || grid.model === "tel_aviv_unified_v7";
+  const hasMotion = grid.intermediate !== undefined || grid.model === "tel_aviv_unified_v7" || grid.model === quarterModel;
   if (!Number.isFinite(issue) || !valid(grid.forecasts, anchors) ||
       (hasMotion && !valid(grid.intermediate, intermediateLeads))) {
     throw new Error("The forecast response was incomplete. Try again.");
@@ -128,6 +128,7 @@ function forecastRows(grid, now) {
 
 function renderGrid(data, now, expires) {
   const rows = forecastRows(data, now);
+  setIntensityLabels(data.model);
   const stale = data.status === "delayed" || Date.now() - Date.parse(data.issued_at) > 6 * minute;
   const issue = byId("issue");
   issue.dateTime = data.issued_at;

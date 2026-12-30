@@ -12,6 +12,7 @@ from sklearn.preprocessing import StandardScaler
 
 RESEARCH = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(RESEARCH.parent), str(RESEARCH / "76-station-calibration")]
+from research.spatial_features import summarize as summarize
 import station_fit as station
 from rain_target import RATE_THRESHOLDS as RATE_THRESHOLDS, labels, rate_labels
 from replay_station import FUTURE, PANEL_SHA256, checksum
@@ -96,16 +97,6 @@ def logistic(x, idx, labels, w, n):
     fit.fit(z[idx], labels[idx], sample_weight=weights)
     np.testing.assert_array_equal(fit.classes_, np.arange(4))
     return columns, scaler, fit, fit.predict_proba(z[-n:]).reshape(-1, 3, 4)
-
-
-def summarize(patch):
-    if patch.shape[1:] != (25, 25, 15) or patch.dtype != np.uint8:
-        raise ValueError("Invalid radar patch")
-    parts = [patch[:, 12, 12, 2:14] / 255]
-    for r in (2, 5, 12):
-        ranks = patch[:, 12 - r : 13 + r, 12 - r : 13 + r, 1].astype(float) / 15
-        parts.extend([ranks.max((1, 2)), ranks.mean((1, 2)), ranks.std((1, 2)), (ranks >= 6).mean((1, 2))])
-    return np.column_stack(parts)
 
 
 def interpolate(panel, anchors):

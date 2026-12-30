@@ -210,7 +210,7 @@ def predict_grid(frames, fields):
     anchors, context, flow = _design(frames, fields)
     steps = [(h + 10) // 5 for h in motion.LEADS]
     trajectories = [learned.tr.forecast(frames, flow[k], steps) for k in ("rank", "lk")]
-    return (*_anchors(*anchors), motion.predict(*context, trajectories))
+    return (*_anchors(*anchors), motion.predict(*context, trajectories), context)
 
 
 def predict_with_base(frames, fields):

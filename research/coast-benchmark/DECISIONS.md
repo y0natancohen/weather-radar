@@ -1,6 +1,6 @@
 # Unified champion review
 
-Use [one Coast dataset with chronological roles](../coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. A further 656 matched issues supplied the rain cutoff fit. Keep added observations unassigned pending eligibility review.
+Use [one Coast dataset with chronological roles](../coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. A further 656 matched issues supplied the rain cutoff fit. The [eligibility audit](../coast-history/ELIGIBILITY.md) found no new benchmark issues under those rules.
 
 Use `v3-peak3` at matched Coast. The [release](../82-quarter/RELEASE.md) replaces the [translated v7 reference](REPLAY.md) with native quarter82_spatial forecasts on the same 561 issues. The research loop and promotion command both call `rps_score.compare`. Keep the separate radar tracker judge for historical experiments.
 

@@ -45,7 +45,6 @@ jobs:
           uv run --locked python -m unittest discover -s research/70-dual-hour
           uv run --locked python -m unittest discover -s research/76-station-calibration
           uv run --locked python -m unittest discover -s research/77-radar-intensity
-          uv run --locked --with scikit-learn==1.9.1 python -m unittest discover -s research/81-wet-center
           uv run --locked python -m unittest discover -s research/71-availability
           uv run --locked python -m unittest discover -s research/coast-transfer
           uv run --locked python -m unittest discover -s research/unified

@@ -19,7 +19,7 @@ import reminders
 from geometry import OVERLAY, radar_cell
 
 from champion import CLASSES
-from predictor import CONFIG, POLICY, unique_keys, validate_snapshot
+from predictor import CONFIG, POLICY, QUARTER_MODEL, unique_keys, validate_snapshot
 
 
 def decision(product, lead, probability):
@@ -123,8 +123,9 @@ def forecast(snapshot, location, place, now, *, timeline=False):
         rows.append(dict(lead_minutes=lead, target_at=utc(row["target_time"]),
                          experimental=row["experimental"], probabilities=[1-wet]+[wet*s for s in shares],
                          **decision(policy, lead, wet)))
+    classes = ["dry", "light", "moderate", "heavy", "violent"] if snapshot["model"] == QUARTER_MODEL else CLASSES
     result = dict(place=place, status="fresh" if age <= FRESH_SECONDS else "stale",
-                issued_at=utc(issue), scan_at=utc(scan), classes=CLASSES, forecasts=rows)
+                issued_at=utc(issue), scan_at=utc(scan), classes=classes, forecasts=rows)
     if timeline:
         result["intermediate"] = intermediate(snapshot, x, y, "coast" if fused else "grid")
     return result
@@ -324,6 +325,10 @@ class Handler(BaseHTTPRequestHandler):
         version_two = self.path == "/api/forecast?version=2"
         if self.path != "/api/forecast" and not version_two:
             self.fail(APIError(404, "not_found", "Unknown route."))
+            return
+        browser = "Origin" in self.headers or "Sec-Fetch-Site" in self.headers
+        if browser and self.headers.get("X-Rain-Scale") != "peak3-v1":
+            self.fail(APIError(409, "forecast_scale", "Forecast categories have changed. Reload this page."))
             return
         try:
             data = self.read_json()

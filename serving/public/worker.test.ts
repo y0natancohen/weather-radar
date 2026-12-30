@@ -16,7 +16,7 @@ function snapshot(time = issue) {
   const shares = matrix([0, 0, 0.25, 0.75]);
   shares[4][0] = [1, 0, 0, 0];
   return {
-    model: "tel_aviv_unified_v7", issue_time: time, scan_time: time - 600,
+    model: "quarter82_spatial", issue_time: time, scan_time: time - 600,
     grid: bounds, coast_cell: [0, 4],
     intermediate: Object.fromEntries([5, 10, 20, 25, 35, 40, 45, 50, 55].map(h => [h, matrix(0.5)])),
     leads: [0, 15, 30, 60].map(minutes => {
@@ -28,7 +28,7 @@ function snapshot(time = issue) {
 }
 
 function setup(initial: unknown = snapshot()) {
-  const data = new Map<string, unknown>([["champion-v7", initial]]);
+  const data = new Map<string, unknown>([["champion-quarter82", initial]]);
   const reads: string[] = [];
   const writes: string[] = [];
   const env = {PUBLISH_KEY: "test-only", ASSETS: {fetch: async () => new Response(null)}, FORECASTS: {
@@ -54,8 +54,8 @@ function setup(initial: unknown = snapshot()) {
 test("a single snapshot supplies both phone intensity and the matching station forecast", async () => {
   const {forecast, reads} = setup();
   const result = await (await forecast(station)).json();
-  expect(reads).toEqual(["champion-v7"]);
-  expect(result.model).toBe("tel_aviv_unified_v7");
+  expect(reads).toEqual(["champion-quarter82"]);
+  expect(result.model).toBe("quarter82_spatial");
   expect(result.grid.model).toBe(result.model);
   expect(result.coast.model).toBe(result.model);
   expect(result.grid.issued_at).toBe(result.coast.issued_at);
@@ -100,7 +100,7 @@ test("only the matched station uses the new +30 cutoff", async () => {
   const {forecast} = setup(data);
   const coast = await (await forecast(station)).json();
   const regional = await (await forecast(city)).json();
-  expect(coast.grid.forecasts[2].rain_threshold).toBe(0.45215309234592205);
+  expect(coast.grid.forecasts[2].rain_threshold).toBe(0.45215309234592216);
   expect(coast.grid.forecasts[2].rain_signal).toBe(false);
   expect(coast.coast.forecasts[1].rain_signal).toBe(false);
   expect(regional.grid.forecasts[2].rain_signal).toBe(true);
@@ -166,7 +166,7 @@ test("only the publisher can write the configured champion and observations requ
   revised.leads[0].wet_probability[0][0] = 0.7;
   expect((await publish(revised)).status).toBe(409);
   expect((await publish(snapshot(issue - 300))).status).toBe(409);
-  expect(writes).toEqual(["champion-v7"]);
+  expect(writes).toEqual(["champion-quarter82"]);
 });
 
 test("invalid snapshots cannot replace or impersonate the active champion", async () => {
@@ -271,4 +271,44 @@ test("motion rain between dry anchors retains the conditional intensity mix", as
   expect(p[0]).toBe(.5);
   expect(p[1]).toBeCloseTo(.375, 12);
   expect(p[4]).toBeCloseTo(1/24, 12);
+});
+
+test("each regional and Coast decision includes the cutoff and excludes its predecessor", async () => {
+  for (const step of [-1n, 0n, 1n]) {
+    const data = snapshot();
+    for (const [policy, x, y] of [[policies.grid, 3, 0], [policies.coast, 0, 4]] as const) {
+      for (const [lead, cutoff] of Object.entries(policy.thresholds)) {
+        const value = new Float64Array([cutoff]);
+        new BigUint64Array(value.buffer)[0] += step;
+        const anchor = data.leads.find(r => r.minutes === Number(lead));
+        const matrix = anchor ? anchor.wet_probability : data.intermediate[lead];
+        matrix[y][x] = value[0];
+      }
+    }
+    const {forecast} = setup(data);
+    for (const [point, policy] of [[city, policies.grid], [station, policies.coast]] as const) {
+      const {grid} = await (await forecast(point)).json();
+      const rows = [...grid.forecasts, ...grid.intermediate];
+      expect(rows).toHaveLength(13);
+      for (const [lead, cutoff] of Object.entries(policy.thresholds)) {
+        const row = rows.find(r => r.lead_minutes === Number(lead));
+        expect(row.rain_threshold).toBe(cutoff);
+        expect(row.rain_signal).toBe(step >= 0n);
+      }
+    }
+  }
+});
+
+test("old browser tabs cannot label peak rates with the accumulation legend", async () => {
+  const {request, reads} = setup();
+  const post = (headers: HeadersInit) => request("/api/forecast?version=2", {
+    method: "POST", headers, body: JSON.stringify(city)
+  });
+  for (const headers of [{Origin: "https://example.org"}, {"Sec-Fetch-Site": "same-origin"}]) {
+    const res = await post(headers);
+    expect(res.status).toBe(409);
+    expect((await res.json()).error.message).toContain("Reload");
+  }
+  expect(reads).toHaveLength(0);
+  expect((await post({Origin: "https://example.org", "X-Rain-Scale": "peak3-v1"})).status).toBe(200);
 });

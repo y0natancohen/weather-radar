@@ -6,7 +6,7 @@ import numpy as np
 
 import replay_station as replay
 from station_fit import fit
-from test_predictor import inputs
+from test_predictor import v7_inputs, v7_model
 
 
 class StationFitTest(unittest.TestCase):
@@ -67,9 +67,10 @@ class StationReplayTest(unittest.TestCase):
 
     def test_replay_matches_predictor_with_different_expert_probabilities(self):
         model = replay.release.predictor
-        grid, coast = inputs()
+        grid, coast = v7_inputs()
+        reference = v7_model()
         grid["station_radar_30"] = .23
-        baseline = model.CHAMPION.predict(grid, coast, 1830)
+        baseline = reference.predict(grid, coast, 1830)
 
         def mass(result):
             x, y = result["coast_cell"]
@@ -94,7 +95,7 @@ class StationReplayTest(unittest.TestCase):
         self.assertEqual(baseline["leads"][0], updated["leads"][0])
         for old, new in zip(baseline["leads"], updated["leads"], strict=True):
             self.assertEqual(old["wet_probability"], new["wet_probability"])
-        self.assertEqual(model.CHAMPION.predict(grid, coast, 1830), baseline)
+        self.assertEqual(reference.predict(grid, coast, 1830), baseline)
         self.assertEqual(candidate.predict(grid, None, 1830)["leads"], grid["leads"])
         for p in bars.values():
             np.testing.assert_array_equal(p[:, :, 0], native["total_center"][:, :, 0])

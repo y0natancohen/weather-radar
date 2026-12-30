@@ -122,7 +122,13 @@ class PublisherTests(unittest.TestCase):
         self.assertIsNone(build(self.root, 1850))
         result = build(self.root, 1920)
         self.assertIsNone(result["coast_cell"])
-        self.assertEqual(result["leads"], self.grid["leads"])
+        maps = json.loads((Path(__file__).resolve().parents[2] / "research/coast-benchmark/v7-rate-map.json").read_bytes())
+        expected = []
+        for row in self.grid["leads"]:
+            matrix = maps[str(row["minutes"])]
+            shares = [sum(p * matrix[i + 1][j] for i, p in enumerate(row["wet_shares"])) for j in range(1, 5)]
+            expected.append(dict(row, wet_shares=shares))
+        self.assertEqual(result["leads"], expected)
 
     def test_invalid_station_revision_does_not_impersonate_missing_cache(self):
         self.coast.update(model="other", phase51={"fallback_reason": "auxiliary_cache_missing"})

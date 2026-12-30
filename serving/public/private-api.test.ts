@@ -8,7 +8,7 @@ const submit = (path: string, body: string, headers = {}) => new Request(origin 
 
 test("forwards the owner forecast to the private versioned forecast endpoint", async () => {
   const body = JSON.stringify({place: "home"});
-  const response = await privateApi(submit("/api/owner-forecast", body, {Cookie: "private", Authorization: "private"}), {
+  const response = await privateApi(submit("/api/owner-forecast", body, {Cookie: "private", Authorization: "private", "X-Rain-Scale": "peak3-v1"}), {
     async fetch(req) {
       expect(req.url).toBe("https://weather.internal/call");
       expect(await req.json()).toEqual({action: "forecast", input: {place: "home"}});
@@ -40,4 +40,12 @@ test("only history can pass a query and a private origin redirect is never follo
   });
   expect(history.status).toBe(503);
   expect((await privateApi(new Request(origin + "/api/push/key" + query), undefined)).status).toBe(400);
+});
+
+test("an old owner tab gets a reload prompt before any forecast is forwarded", async () => {
+  const response = await privateApi(submit("/api/owner-forecast", "{}"), undefined);
+  expect(response.status).toBe(409);
+  expect((await response.json()).error.message).toContain("Reload");
+  const crossSite = submit("/api/owner-forecast", "{}", {Origin: "https://elsewhere.example"});
+  expect((await privateApi(crossSite, undefined)).status).toBe(403);
 });

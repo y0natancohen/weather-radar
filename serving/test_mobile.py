@@ -14,7 +14,7 @@ import mobile
 
 COAST = (32.058, 34.7588)
 NEIGHBOR = (32.058, 34.755)
-MODEL = "tel_aviv_unified_v7"
+MODEL = "quarter82_spatial"
 
 
 def snapshot(issue):
@@ -33,7 +33,7 @@ class MobileForecastTest(unittest.TestCase):
         self.grid = snapshot(self.issue)
 
     def test_both_policies_include_threshold_equality(self):
-        for product, leads in (("grid", (0, 15, 30, 60)), ("coast", (15, 30, 60))):
+        for product, leads in (("grid", range(0, 61, 5)), ("coast", range(5, 61, 5))):
             for lead in leads:
                 threshold = mobile.POLICY[product]["thresholds"][str(lead)]
                 self.assertTrue(mobile.decision(product, lead, threshold)["rain_signal"])
@@ -89,7 +89,7 @@ class MobileForecastTest(unittest.TestCase):
 
     def test_point_projection_and_probability_order(self):
         result = mobile.forecast(self.grid, COAST, "home", self.issue+60)
-        self.assertEqual(result["classes"], ["dry","very light","light","moderate","heavy"])
+        self.assertEqual(result["classes"], ["dry","light","moderate","heavy","violent"])
         self.assertEqual(result["status"], "fresh")
         self.assertEqual([r["lead_minutes"] for r in result["forecasts"]], [0,15,30,60])
         for row,wet in zip(result["forecasts"],(.3,.1,.2,.4)):
@@ -131,16 +131,26 @@ class MobileForecastTest(unittest.TestCase):
         stage.write_text(json.dumps(dict(self.grid, **fields)))
         stage.replace(self.path)
 
-    def post(self, body=None, version=2):
+    def post(self, body=None, version=2, **headers):
         conn = HTTPConnection(*self.server.server_address, timeout=2)
         try:
             route = "/api/forecast" if version == 1 else "/api/forecast?version=2"
             conn.request("POST", route, json.dumps({"place": "home"} if body is None else body),
-                         {"Content-Type": "application/json"})
+                         {"Content-Type": "application/json", **headers})
             response = conn.getresponse()
             return response.status, json.loads(response.read())
         finally:
             conn.close()
+
+    def test_browser_requires_a_peak_rate_legend(self):
+        self.start_forecast_server()
+        self.publish()
+        for version in (1, 2):
+            for header in ({"Origin": "https://example.org"}, {"Sec-Fetch-Site": "same-origin"}):
+                status, error = self.post(version=version, **header)
+                self.assertEqual(status, 409)
+                self.assertIn("Reload", error["error"]["message"])
+                self.assertEqual(self.post(version=version, **header, **{"X-Rain-Scale": "peak3-v1"})[0], 200)
 
     def test_legacy_station_file_cannot_bypass_champion(self):
         self.start_forecast_server()

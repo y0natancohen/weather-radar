@@ -1,7 +1,7 @@
 import {isOwner, openOwnerSession, type OwnerEnv} from "./owner";
 export {WeatherOwner} from "./weather-owner";
 import {renderPage} from "./page";
-import {apiError, isPrivateApi, privateApi} from "./private-api";
+import {apiError, checkForecastScale, isPrivateApi, privateApi} from "./private-api";
 
 import champion from "../champion.json";
 import policies from "../thresholds.json";
@@ -37,7 +37,7 @@ type FetchBinding = {fetch(request: Request): Promise<Response>};
 type Env = OwnerEnv & {FORECASTS: Store; PUBLISH_KEY?: string; ASSETS: FetchBinding; WEATHER_BRIDGE_KEY?: string};
 
 // The previous KV value must remain intact for coordinated rollback.
-const forecastKey = "champion-v7";
+const forecastKey = champion.predictor === "station_grid_quarter" ? "champion-quarter82" : "champion-v7";
 const cityCentre = {latitude: 32.08, longitude: 34.78};
 const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
 const json = (body: unknown, status = 200) =>
@@ -222,6 +222,8 @@ export default {
       return env.ASSETS.fetch(request);
     }
     if (request.method !== "POST") return new Response(null, {status: 405, headers: {Allow: "POST"}});
+    const error = checkForecastScale(request);
+    if (error) return error;
     let input: unknown;
     try { input = await request.json(); }
     catch { return json({error: {message: "Invalid JSON."}}, 400); }

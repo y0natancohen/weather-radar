@@ -1,4 +1,4 @@
-"""Offline intervention through the direct grid, shared cache and v7 compiler."""
+"""Offline intervention through the direct grid, shared cache and quarter-weight compiler."""
 
 from collections import Counter
 from datetime import UTC, datetime
@@ -86,7 +86,7 @@ class AvailabilityTest(unittest.TestCase):
                     except grid.live.RadarUnavailable:
                         self.assertTrue(blocked.intersection(scans(issue)))
                 snapshot = publish.build(data, issue + max(delay, 120))
-                self.assertEqual(snapshot["model"], "tel_aviv_unified_v7")
+                self.assertEqual(snapshot["model"], "quarter82_spatial")
                 self.assertEqual(snapshot["scan_time"], snapshot["issue_time"] - 600)
                 digest = sha256((data / "champion.json").read_bytes()).hexdigest()
                 if snapshot["issue_time"] == issue:

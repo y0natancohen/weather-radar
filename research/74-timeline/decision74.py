@@ -84,7 +84,7 @@ def evaluate(bank, replay):
 
 def release(report):
     require_target(report)
-    config = json.loads((SERVING / "champion.json").read_bytes())
+    config = json.loads((RESEARCH / "unified/champion-v7.json").read_bytes())
     if (
         report["fit"] != digest(SERVING / "timeline_motion.json")
         or report["leads"] != LEADS
@@ -128,5 +128,9 @@ if __name__ == "__main__":
     if args.evaluate:
         result = evaluate(*args.evaluate)
     else:
-        result = release(json.loads((HERE / "decision.json").read_bytes()))
+        sys.path.insert(0, str(RESEARCH / "82-quarter"))
+        from release82 import release_policy
+
+        historical = release(json.loads((HERE / "decision.json").read_bytes()))
+        result = release_policy(historical)
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))

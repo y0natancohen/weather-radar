@@ -1,6 +1,6 @@
 # Phone champion
 
-See the [v7 candidate and migration](../research/74-timeline/README.md) and the [v6 release record](../research/70-dual-hour/COMPLETION.md) for the v5 rollback target and verification evidence. The [serving contract](UNIFIED.md) defines one predictor, one immutable snapshot and one public key. The [configuration](champion.json) selects the implementation. The phone consumes five probabilities and a calibrated rain decision per lead. Only the station pixel can use the same-issue Coast probability.
+See the [quarter-weight release](../research/82-quarter/RELEASE.md) for the thresholds, device checks and v7 rollback procedure. The [serving contract](UNIFIED.md) defines one predictor, one immutable snapshot and one public key. The [configuration](champion.json) selects the implementation. The phone consumes five probabilities and a calibrated rain decision per lead. Only the station pixel can use the same-issue Coast probability.
 
 ## Internal loopback experts
 

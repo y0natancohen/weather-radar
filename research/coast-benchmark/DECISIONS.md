@@ -1,6 +1,6 @@
 # Unified champion review
 
-Use `v3-peak3` at matched Coast. The [replay](REPLAY.md) establishes the v7 reference. The research loop and promotion command both call `rps_score.compare`. Keep the separate radar tracker judge for historical experiments.
+Use `v3-peak3` at matched Coast. The [release](../82-quarter/RELEASE.md) replaces the [translated v7 reference](REPLAY.md) with native quarter82_spatial forecasts on the same 561 issues. The research loop and promotion command both call `rps_score.compare`. Keep the separate radar tracker judge for historical experiments.
 
 ## Target and ranking
 
@@ -10,12 +10,12 @@ For each forecast compute squared probability error at the Rain, Moderate+, Heav
 
 ## Build and score
 
-Use Python 3.12 from the checkout root. Keep the verified matched replay panel, submissions and threshold archives outside Git. The panel is the Coast replay from the rate study. The builder checks its pinned SHA-256, uses only split 1, checks overlapping minutes, and applies [training-only transition frequencies](v7-rate-map.json) to the four archived v7 distributions. The matrix rows index v7 accumulation classes, columns index rate classes. The scorer checks the complete benchmark digest and the configured incumbent. If the approved model changes, freeze its aligned probabilities in a new reviewed reference before the next comparison.
+Use Python 3.12 from the checkout root. Keep the verified matched replay panel, submissions and threshold archives outside Git. The panel is the Coast replay from the rate study. The builder checks the panel SHA-256, uses only split 1, checks overlapping minutes and requires the [native incumbent submission](../82-quarter/RELEASE.md#reproduce). Apply the [training-only v7 map](v7-rate-map.json) only within the predictor. Never translate a native rate submission twice. The scorer checks the complete benchmark digest and the configured incumbent. If the approved model changes, freeze its aligned probabilities in a new reviewed reference before the next comparison.
 
 ```sh
 r=research/coast-benchmark
 DATA=.radar-week/coast-benchmark
-uv run --locked python "$r/freeze_rate.py" "$PANEL" --data "$DATA"
+uv run --locked python "$r/freeze_rate.py" "$PANEL" --incumbent "$INCUMBENT" --data "$DATA"
 uv run --locked python "$r/rps_score.py" candidate.json --data "$DATA"
 uv run --locked python "$r/promote.py" --data "$DATA" --candidate candidate.json \
   --archive later.json.gz --output .radar-week/decisions/challenger
@@ -96,4 +96,4 @@ The earlier December 17 release before v1 used 17.34% for regional Now and 8.75%
 
 Run `uv run --locked python research/69-regional-release/decision69.py | cmp - research/unified/thresholds-v5.json`. [Phase 69](../69-regional-release/README.md) changes only the grid at +15 and +30. Keep the matched v4 policy.
 
-Run `uv run --locked python research/70-dual-hour/decision70.py | cmp - serving/thresholds.json`. [Phase 70](../70-dual-hour/README.md) changes +60 on the grid and at matched Coast. Require both frozen and later comparisons against the serving blend in addition to the packaged benchmark.
+Run `uv run --locked python research/70-dual-hour/decision70.py | cmp - research/unified/thresholds-v6.json`. [Phase 70](../70-dual-hour/README.md) changes +60 on the grid and at matched Coast. Require both frozen and later comparisons against the serving blend in addition to the packaged benchmark.

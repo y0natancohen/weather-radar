@@ -41,7 +41,7 @@ class DecisionTest(unittest.TestCase):
         saved = json.loads((d.HERE / "decision.json").read_bytes())
         current = d.release(saved)
         self.assertEqual(
-            current, json.loads((d.SERVING / "thresholds.json").read_bytes())
+            current, json.loads((d.RESEARCH / "unified/thresholds-v7.json").read_bytes())
         )
         prior = json.loads((d.RESEARCH / "unified/thresholds-v6.json").read_bytes())
         for product in ("coast", "grid"):
@@ -54,3 +54,29 @@ class DecisionTest(unittest.TestCase):
         for key in ("fit", "leads", "model", "target_id"):
             with self.assertRaises(ValueError):
                 d.release({**saved, key: "wrong"})
+
+    def test_active_policy_uses_only_reviewed_coast_future_anchors(self):
+        import sys
+        from unittest.mock import patch
+
+        sys.path.insert(0, str(d.RESEARCH / "82-quarter"))
+        import release82 as current
+
+        original = d.release(current.read(d.HERE / "decision.json"))
+        policy = current.release_policy(original)
+        self.assertEqual(policy, current.read(d.SERVING / "thresholds.json"))
+        self.assertEqual(policy["grid"], original["grid"])
+        self.assertNotIn("0", policy["coast"]["thresholds"])
+        for lead in d.LEADS:
+            self.assertEqual(policy["coast"]["thresholds"][str(lead)], original["coast"]["thresholds"][str(lead)])
+        read = current.read
+        for key in ("benchmark_sha256", "model", "issues", "target_id", "leads", "threshold"):
+            evidence = read(current.HERE / "cutoffs.json")
+            if key == "threshold":
+                evidence["leads"]["15"]["threshold"] = .5
+            else:
+                evidence[key] = "wrong"
+            with self.subTest(key=key), patch.object(current, "read", side_effect=lambda p:
+                    evidence if p.name == "cutoffs.json" else read(p)):
+                with self.assertRaises(ValueError):
+                    current.release_policy(original)

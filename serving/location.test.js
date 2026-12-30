@@ -54,7 +54,8 @@ function openPage({owner = false, response, now = Date.now} = {}) {
     window: {isSecureContext: true},
     navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
-    fetch: (path, {body}) => {
+    fetch: (path, {body, headers}) => {
+      expect(headers["X-Rain-Scale"]).toBe("peak3-v1");
       paths.push(path);
       forecasts.push(JSON.parse(body));
       return response ? Promise.resolve(Array.isArray(response) ? response.shift() : response) : new Promise(() => {});
@@ -451,4 +452,15 @@ test("incomplete, reordered or mixed-issue timelines cannot degrade to anchor in
     expect(page.getElementById("result").hidden).toBe(true);
     expect(page.getElementById("notice").textContent).toContain("incomplete");
   }
+});
+
+test("the quarter reader uses peak-rate labels and requires the five-minute timeline", async () => {
+  const data = timelineData();
+  data.model = data.grid.model = "quarter82_spatial";
+  const page = await homeForecast(() => issueTime, data);
+  expect(page.getElementById("legend").children.map(item => item.children[1]))
+    .toEqual(["Dry", "Light", "Moderate", "Heavy", "Violent"]);
+  expect(page.getElementById("chart").children[0].children[1].attributes["aria-label"]).toContain("Violent");
+  delete data.grid.intermediate;
+  expect((await homeForecast(() => issueTime, data)).getElementById("result").hidden).toBe(true);
 });

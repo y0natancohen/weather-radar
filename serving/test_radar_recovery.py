@@ -162,7 +162,8 @@ class RadarRecoveryTest(unittest.TestCase):
                 raise TimeoutError()
             return self.dry, {}
 
-        previous = {"issue_time": self.issue - 300, "model": grid.MODEL}
+        previous = {"issue_time": self.issue - 300, "model": grid.MODEL,
+                    "station_rate": [[.1, .2, .3, .4]] * 2}
         grid.write_snapshot(self.path, previous)
         with (patch.object(grid, "datetime") as clock, patch.object(ims, "download", get),
               patch.object(grid.time, "time", side_effect=lambda: self.now)):
@@ -185,7 +186,8 @@ class RadarRecoveryTest(unittest.TestCase):
         with self.assertRaises(ims.DataUnavailable):
             ims.radar_frame(self.root, oldest, path, Mock(return_value=(self.gray, {})),
                             lambda: self.now, self.now + 50)
-        grid.write_snapshot(self.path, {"issue_time": self.issue - 300, "model": grid.MODEL})
+        grid.write_snapshot(self.path, {"issue_time": self.issue - 300, "model": grid.MODEL,
+                    "station_rate": [[.1, .2, .3, .4]] * 2})
         with (patch.object(grid, "datetime") as clock, patch.object(grid.time, "time", return_value=self.now),
               patch.object(ims, "download", return_value=(self.dry, {})) as get):
             clock.now.return_value = self.slot

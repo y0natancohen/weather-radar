@@ -1,6 +1,7 @@
 """One configured forecast per issue. The Jetson publisher runs Python 3.6."""
 
 import copy
+import hashlib
 import json
 import math
 from abc import ABC, abstractmethod
@@ -23,6 +24,8 @@ def read_config(name):
 
 CONFIG = read_config("champion.json")
 POLICY = read_config("thresholds.json")
+QUARTER = "station_grid_quarter"
+QUARTER_MODEL = "quarter82_spatial"
 LEADS = [0, 15, 30, 60]
 INTERMEDIATE = [h for h in range(5, 60, 5) if h not in LEADS]
 REGIONAL_WEIGHT_30 = 0.43068643150024627
@@ -157,7 +160,7 @@ def timeline(leads, motion):
 def validate_anchors(snapshot, config):
     try:
         check_grid(snapshot, config["model"])
-        if "station_radar_30" in snapshot or "motion" in snapshot:
+        if {"station_radar_30", "station_rate", "motion"}.intersection(snapshot):
             raise ValueError("Private station or motion input in champion")
         cell = snapshot["coast_cell"]
         if cell is not None and (
@@ -210,6 +213,11 @@ class StationGridPredictor(ChampionPredictor):
         self.station_shares = {h: fit[1] for h, fit in horizon_models().items()}
 
     def predict(self, grid, coast, now):
+        result = self._assemble(grid, coast, now)
+        validate_snapshot(result, self.config)
+        return result
+
+    def _assemble(self, grid, coast, now):
         check_grid(grid, self.config["grid"])
         if grid["published_at"] > now or now >= grid["issue_time"] + 300:
             raise ValueError("Grid outside publication window")
@@ -227,7 +235,6 @@ class StationGridPredictor(ChampionPredictor):
         motion = result.pop("motion", None)
         check_timeline(motion, grid["grid"])
         result["intermediate"] = timeline(result["leads"], motion)
-        validate_snapshot(result, self.config)
         return result
 
     def apply_station(self, result, coast, station30):
@@ -258,6 +265,43 @@ class StationGridPredictor(ChampionPredictor):
                 shares[y][x] = station.copy()
 
 
+class QuarterPredictor(StationGridPredictor):
+    def __init__(self, config):
+        super().__init__(config)
+        path = Path(__file__).resolve().parents[1] / "research/coast-benchmark/v7-rate-map.json"
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != "d0c4c684f433a1c5506f79effde6ebf6cda7654b4960fa97af1c4e2405c6e95f":
+            raise ValueError("Unexpected v7 rate translation")
+        matrices = json.loads(raw, object_pairs_hook=unique_keys)
+        self.maps = {h: list(zip(*matrices[str(h)][1:]))[1:] for h in LEADS}
+
+    def translate(self, h, shares):
+        return [sum(a * b for a, b in zip(shares, column)) for column in self.maps[h]]
+
+    def _assemble(self, grid, coast, now):
+        result = super()._assemble(grid, coast, now)
+        rates = result.pop("station_rate", None)
+        if not isinstance(rates, list) or len(rates) != 2 or not all(map(distribution, rates)):
+            raise ValueError("Invalid private station intensity")
+        # Translate after station fusion. All cells in a snapshot share one class vocabulary.
+        leads = []
+        for row in result["leads"]:
+            h = row["minutes"]
+            shares = row["wet_shares"]
+            if distribution(shares):
+                values = self.translate(h, shares)
+            else:
+                values = [[self.translate(h, cell) for cell in line] for line in shares]
+            if h in (15, 30) and result["coast_cell"] is not None:
+                x, y = result["coast_cell"]
+                if distribution(values):
+                    values = [[values for _ in line] for line in row["wet_probability"]]
+                values[y][x] = rates[LEADS.index(h) - 1]
+            leads.append(dict(row, wet_shares=values))
+        result["leads"] = leads
+        return result
+
+
 def load_predictor(config=CONFIG):
     if (
         not isinstance(config, dict)
@@ -276,9 +320,13 @@ def load_predictor(config=CONFIG):
             or not all(probability(t) for t in policy["thresholds"].values())
         ):
             raise ValueError("Threshold policy does not match configured expert")
-    if config["predictor"] == "station_grid_v7":
+    if (config["predictor"] == QUARTER) != (config["model"] == QUARTER_MODEL):
+        raise ValueError("Quarter model and predictor must match")
+    if config["predictor"] in ("station_grid_v7", QUARTER):
         if POLICY["coast"]["predictor"] != config["predictor"]:
             raise ValueError("Coast thresholds do not match predictor")
+        if config["predictor"] == QUARTER:
+            return QuarterPredictor(config)
         return StationGridPredictor(config)
     raise ValueError("Unknown champion implementation")
 

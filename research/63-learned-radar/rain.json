@@ -1688,7 +1688,7 @@
   },
   "coast": {
     "15": {
-      "frozen": {
+      "benchmark": {
         "n": 561,
         "weighted": 561,
         "storms": 4,
@@ -2233,7 +2233,7 @@
       }
     },
     "30": {
-      "frozen": {
+      "benchmark": {
         "n": 561,
         "weighted": 561,
         "storms": 4,
@@ -2778,7 +2778,7 @@
       }
     },
     "60": {
-      "frozen": {
+      "benchmark": {
         "n": 561,
         "weighted": 561,
         "storms": 4,
@@ -3341,7 +3341,7 @@
           -3.482882548876942e-05
         ]
       },
-      "coast_frozen": {
+      "coast_benchmark": {
         "training_rows": 649,
         "brier": {
           "coverage": 0.09275638863536811,
@@ -3396,7 +3396,7 @@
           -6.333912944849883e-05
         ]
       },
-      "coast_frozen": {
+      "coast_benchmark": {
         "training_rows": 649,
         "brier": {
           "coverage": 0.11793086977738465,
@@ -3451,7 +3451,7 @@
           0.000654463992601757
         ]
       },
-      "coast_frozen": {
+      "coast_benchmark": {
         "training_rows": 649,
         "brier": {
           "coverage": 0.15573292956615356,

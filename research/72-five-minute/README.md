@@ -6,7 +6,7 @@
 
 ## Evidence
 
-We used the same four input scans for each regional forecast. Dedicated models trained on 5,460 pre-2026 issues. We used 2,721 later issues for model choices, blend weights and alert thresholds. We reserved 3,470 October–December issues for scoring. Earlier v6 research has already examined some of these storms. The comparison tests the regional grid at the Coast gauge. It cannot establish skill across the grid.
+We used the same four input scans for each regional forecast. Dedicated models trained on 5,460 pre-2026 issues. We used 2,721 validation issues for model choices, blend weights and alert thresholds. We reserved 3,470 October–December issues for scoring. Earlier v6 research has already examined some of these storms. The comparison tests the regional grid at the Coast gauge. It cannot establish skill across the grid.
 
 We required all five measured minutes centered on each target. Missing labels excluded 36 of 31,230 test pairs from all methods. The remaining 31,194 pairs contain 2,919 wet cases but only 481 distinct wet target times. Each lead uses its original historical sampling weights. Each receipt has weight one. The headline number is the mean of the nine lead scores. Lower Brier error indicates better rain probabilities. A 5% reduction in Brier error does not mean five percentage points more correct forecasts.
 
@@ -57,7 +57,7 @@ We resampled 71 issue groups 5,000 times, retaining all leads from the same issu
 
 ## Station and production checks
 
-The separate matched station replay uses the frozen v2-centered panel for calibration. On 656 later issues, linear had the lowest Brier among the eight four-anchor methods at .044565. Fitting endpoint weights gave .044568. One storm accounts for 393 of 498 wet pairs. The [exploratory transfer check](transfer72.py) intersected the matched and regional test schedules and held the network fixed. On those 570 matched issues, averaging the station interpolation with the regional motion forecast reduced error from .051214 to .049552 (3.25%). This is a subset of both studies. Never combine the sample counts.
+The separate matched station replay uses the registered v2-centered panel for calibration. On 656 matched receipt issues, linear had the lowest Brier among the eight four-anchor methods at .044565. Fitting endpoint weights gave .044568. One storm accounts for 393 of 498 wet pairs. The [exploratory transfer check](transfer72.py) intersected the matched and regional test schedules and held the network fixed. On those 570 matched issues, averaging the station interpolation with the regional motion forecast reduced error from .051214 to .049552 (3.25%). This is a subset of both studies. Never combine the sample counts.
 
 The separate v6 archive covers December 19–28 UTC through the extraction timestamp in coast.json. Of 2,741 elapsed slots, 2,141 forecasts were archived, including 60 without a matched station forecast. We excluded 379 matched +5 predictions published at or after the first minute of the target window. A target becomes final at the second UTC midnight following the end of its window. Use the latest eligible revision then. The finalized targets were all dry and only two distinct provisional wet targets qualified. This check measures recent coverage and dry-weather behavior. It cannot decide the wet-weather comparison.
 

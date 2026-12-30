@@ -1,4 +1,4 @@
-"""Paired storm replay. Keep receipt cases and the overlapping frozen benchmark separate."""
+"""Paired storm replay. Keep receipt cases and the overlapping registered benchmark separate."""
 
 import json
 
@@ -106,11 +106,11 @@ def report(directory):
     p, q = combine(p, chosen), combine(q, chosen)
     previous = HERE.parent / "64-regional"
     ref = json.loads((previous / "results.json").read_bytes())
-    frozen = json.loads((previous / "frozen.json").read_bytes())
-    for item in (ref, frozen):
+    reference = json.loads((previous / "benchmark.json").read_bytes())
+    for item in (ref, reference):
         t.require_target(item)
-    if frozen["benchmark"] != t.CONTENT_SHA256:
-        raise ValueError("Unmatched frozen benchmark")
+    if reference["benchmark"] != t.CONTENT_SHA256:
+        raise ValueError("Unmatched registered benchmark")
     results = {}
     for j, h in enumerate(HORIZONS):
         key = str(h)
@@ -124,8 +124,8 @@ def report(directory):
         }
         for split, data in results[key].items():
             if split == "fallback":
-                expected = frozen["candidate"]["leads"][key]
-                expected_n = frozen["issues"]
+                expected = reference["candidate"]["leads"][key]
+                expected_n = reference["issues"]
             else:
                 old = ref["leads"][key][split]
                 expected = old["scores"]["candidate"]["brier"]

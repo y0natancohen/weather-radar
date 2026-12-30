@@ -77,7 +77,7 @@ def rain():
     fig = go.Figure()
     groups = {
         "Regional · pooled": ("regional", "pooled"),
-        "Station · frozen": ("coast", "frozen"),
+        "Station · benchmark": ("coast", "benchmark"),
         "Regional · receipts": ("regional", "receipt"),
         "Station · receipts": ("coast", "receipt"),
     }

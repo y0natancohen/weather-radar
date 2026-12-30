@@ -74,7 +74,7 @@ def scores(archive, coast):
             "blend": loss[1],
         }
     if result["all"]["blend"] >= result["all"]["motion"]:
-        raise ValueError("No improvement against matched Coast on later forecasts")
+        raise ValueError("No improvement against matched Coast on receipt forecasts")
     return result
 
 
@@ -88,7 +88,7 @@ def benchmark(directory, archive, regional):
     residual = np.array([scorer.truth[t, 60] - motion[t, 60] for t in regional])
     fitted = np.clip(np.sum(residual * delta) / np.sum(delta**2), 0, 1)
     if not math.isclose(fitted, REGIONAL_WEIGHT_60, abs_tol=1e-12, rel_tol=0):
-        raise ValueError("Benchmark does not reproduce the frozen blend weight")
+        raise ValueError("Benchmark does not reproduce the approved blend weight")
     prediction = dict(motion)
     for t, p in regional.items():
         prediction[t, 60] = wet60(motion[t, 60], p)
@@ -128,22 +128,22 @@ def release(directory=None):
     coast = load_archive(MOTION / "coast.json.gz")
     with np.load(REGIONAL / "lead60.npz") as data:
         archive = matches(coast, data)
-    later = scores(archive, coast)
+    receipt = scores(archive, coast)
     path = HERE / "decision.json"
     if directory:
-        from frozen_grid import paired_forecasts
+        from benchmark_grid import paired_forecasts
 
         pairs = paired_forecasts(Scorer(directory), 4)
         regional = {t: p[1] for (t, h), p in pairs.items() if h == 60}
         result = benchmark(directory, archive, regional)
-        result.update(weight=REGIONAL_WEIGHT_60, later=later)
+        result.update(weight=REGIONAL_WEIGHT_60, receipt=receipt)
         path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     result = json.loads(path.read_bytes())
     decision = evaluate(archive, LEADS, 0)["leads"]["60"]
     motion = json.loads((MOTION / "coast.json").read_bytes())
     if (
         result["weight"] != REGIONAL_WEIGHT_60
-        or result["later"] != later
+        or result["receipt"] != receipt
         or result["decision"] != decision
         or not result["blend_brier"]
         < result["motion_brier"]

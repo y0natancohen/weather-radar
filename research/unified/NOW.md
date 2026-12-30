@@ -1,12 +1,12 @@
 # Current rain
 
-Compare smoothed Phase 59 with the unsmoothed center, equal blending, a 25% center blend, logistic recalibration and a logistic correction with local echo trend. Fit the two logistic models only on the weighted historical out-of-training cohort. Keep the same regional conditional intensity fractions. Fit an F1 threshold per candidate using historical weights and the established tie break. Evaluate the later 791 observations without refitting. Compare Brier, ranked probability score, log loss, absolute calibration bias, precision, recall, F1, false alarms and misses on those identical five-minute labels. Report an interval resampling whole UTC dates. These retrospective examples at Coast informed past model development.
+Compare smoothed Phase 59 with the unsmoothed center, equal blending, a 25% center blend, logistic recalibration and a logistic correction with local echo trend. Fit the two logistic models only on the weighted historical out-of-training cohort. Keep the same regional conditional intensity fractions. Fit an F1 threshold per candidate using historical weights and the established tie break. Evaluate the 791 receipt-time observations without refitting. Compare Brier, ranked probability score, log loss, absolute calibration bias, precision, recall, F1, false alarms and misses on those identical five-minute labels. Report an interval resampling whole UTC dates. These retrospective examples at Coast informed past model development.
 
 Run `uv run --locked python research/unified/current.py` and compare the JSON with current.json.
 
 ## Findings
 
-Training used 2,669 weighted historical cases. On the 791 later forecasts (56 wet) smoothed Phase 59 retained the lowest Brier and ranked score. A quarter of the unsmoothed center raised precision 0.66 percentage points but lost two detections. The probability corrections worsened the mean calibration error. [Scores, coefficients of the decision rule and paired daily intervals](current.json)
+Training used 2,669 weighted historical cases. On the 791 receipt forecasts (56 wet) smoothed Phase 59 retained the lowest Brier and ranked score. A quarter of the unsmoothed center raised precision 0.66 percentage points but lost two detections. The probability corrections worsened the mean calibration error. [Scores, coefficients of the decision rule and paired daily intervals](current.json)
 
 | Method | Brier | Ranked score | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|---:|

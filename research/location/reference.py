@@ -1,4 +1,4 @@
-"""Verify and export the existing Coast decision archive on the frozen evaluation keys."""
+"""Verify and export the existing Coast decision archive on the registered evaluation keys."""
 
 import argparse
 import json
@@ -9,11 +9,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "research"))
-from unified.experiment import CONTENT_SHA256, LEADS, frozen
+from unified.experiment import CONTENT_SHA256, LEADS, benchmark_rows
 
 
 def build(directory, destination):
-    rows, _ = frozen(directory)
+    rows, _ = benchmark_rows(directory)
     rows.sort(key=lambda r: (r.issue, r.lead))
     issues = np.unique([r.issue for r in rows])
     if [(r.issue, r.lead) for r in rows] != [(t, h) for t in issues for h in LEADS]:

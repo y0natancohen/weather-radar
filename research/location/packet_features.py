@@ -1,4 +1,4 @@
-"""Pair frozen benchmark weather packets with the radar replay for all station masks."""
+"""Pair registered benchmark weather packets with the radar replay for all station masks."""
 
 import argparse
 import csv

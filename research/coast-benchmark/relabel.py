@@ -1,4 +1,4 @@
-"""Rebuild five-minute Coast labels without changing any frozen forecast or input."""
+"""Rebuild five-minute Coast labels without changing any pinned forecast or input."""
 import argparse
 import csv
 import gzip
@@ -25,7 +25,7 @@ def relabel(root):
         return
     manifest = json.loads((source / "manifest.json").read_bytes())
     if manifest["version"] != SOURCE or content_digest(manifest) != SOURCE_DIGEST:
-        raise ValueError("Unrecognized frozen input archive")
+        raise ValueError("Unrecognized pinned input archive")
     gauge = RESEARCH / "32-maximum/gauge.csv.gz"
     with gzip.open(gauge, "rt") as stream:
         readings = {minute(row["target"]): float(row["mm"]) for row in csv.DictReader(stream)}

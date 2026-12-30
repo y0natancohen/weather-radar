@@ -183,8 +183,8 @@ def sensitivity(data, tracks, j, primary):
         "regional_pooled": summary(
             regional, primary["regional"][str(h)]["pooled"], later.sum()
         ),
-        "coast_frozen": summary(
-            coast["frozen"], primary["coast"][str(h)]["frozen"], mask.sum()
+        "coast_benchmark": summary(
+            coast["benchmark"], primary["coast"][str(h)]["benchmark"], mask.sum()
         ),
         "coast_receipt": summary(
             coast["receipt"], primary["coast"][str(h)]["receipt"], mask.sum()
@@ -239,7 +239,7 @@ def score(args, data, tracks, ref, report):
             key = str(h)
             report[product][key] = {}
             for panel, values in panels.items():
-                cutoff = "served" if panel == "frozen" else "earlier"
+                cutoff = "served" if panel == "benchmark" else "earlier"
                 report[product][key][panel] = reduce_panel(
                     values, ref[product][key][panel], cutoff
                 )
@@ -254,7 +254,7 @@ def score(args, data, tracks, ref, report):
         pipeline["brier"],
         np.mean(
             [
-                panel["frozen"]["scores"]["tracker"]["brier"]
+                panel["benchmark"]["scores"]["tracker"]["brier"]
                 for panel in report["coast"].values()
             ]
         ),

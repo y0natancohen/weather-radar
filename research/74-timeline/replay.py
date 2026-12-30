@@ -1,4 +1,4 @@
-"""Project the frozen matched schedule using the same timely scans as Phase 72."""
+"""Project the matched schedule using the same timely scans as Phase 72."""
 
 from __future__ import annotations
 
@@ -21,10 +21,10 @@ from serving import timeline_motion as motion
 
 
 def scans(v2, recent, latest, panel):
-    frozen = c.Scorer(v2)
+    scorer = c.Scorer(v2)
     schedule = [
         (int(datetime.fromisoformat(t).timestamp()), paths)
-        for t, paths in c.jobs(frozen.benchmark)
+        for t, paths in c.jobs(scorer.benchmark)
     ]
     report = c.release.read(c.release.HERE / "decision.json")
     early = c.read_ledger(recent, c.EARLY)

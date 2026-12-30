@@ -8,7 +8,7 @@ Use the [reproduced hybrid](../coast-transfer/README.md) as a control. Compare t
 
 ## Shared contract
 
-The coordinator owns the split manifest and the [official scorer](../coast-benchmark/README.md). Use [five complete gauge minutes](../rain_target.py) centered on each Coast target. Never fill missing readings with zero. Keep Now separate. At +15, +30 and +60, rank by equal-lead mean Brier on all 1,683 frozen evaluation rows. Keep grid comparisons separate from Coast. Report five-class ranked probability score against the served grid and Phase 43 for intensity experiments.
+The coordinator owns the split manifest and the [official scorer](../coast-benchmark/README.md). Use [five complete gauge minutes](../rain_target.py) centered on each Coast target. Never fill missing readings with zero. Keep Now separate. At +15, +30 and +60, rank by equal-lead mean Brier on all 1,683 registered evaluation rows. Keep grid comparisons separate from Coast. Report five-class ranked probability score against the served grid and Phase 43 for intensity experiments.
 
 Fit on the 1,333 training issues. Form three expanding chronological validation folds with whole storms, keeping all leads together. Purge overlapping input and verification windows. Fit preprocessing, calibration and blend weights inside each fold. Record any earlier overlap with frozen model training. Only 144 of 3,999 training labels are wet. Report unsupported folds and stop fitting an arm when a required class is absent.
 

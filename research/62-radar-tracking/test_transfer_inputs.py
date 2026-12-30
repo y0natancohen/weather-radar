@@ -66,7 +66,7 @@ class InputPanel(unittest.TestCase):
             patch.object(t.replay, "reference_inputs", return_value={15: "reference"})
         )
         self.enterContext(
-            patch.object(t.experiment, "frozen", return_value=(["frozen"], None))
+            patch.object(t.experiment, "benchmark_rows", return_value=(["benchmark"], None))
         )
         self.enterContext(
             patch.object(
@@ -194,7 +194,7 @@ class InputPanel(unittest.TestCase):
         self.assertEqual(data["mm"][-3], 0.4)
         np.testing.assert_array_equal(data["prior_tracks"], self.tracks["tracks"])
         t.Scorer.assert_called_once_with(self.root / "v2-centered")
-        t.experiment.frozen.assert_called_once_with(self.root / "v2-centered")
+        t.experiment.benchmark_rows.assert_called_once_with(self.root / "v2-centered")
         t.experiment.archive.assert_called_once_with(
             t.experiment.COAST, "coast", (15, 30, 60)
         )
@@ -227,7 +227,7 @@ class InputPanel(unittest.TestCase):
         self.assertEqual(data["motion"], {13000: [0.1, 0.2, 0.3]})
         self.assertIsInstance(next(iter(data["motion"])), int)
         self.assertEqual(data["refs"], {15: "reference"})
-        self.assertEqual(data["rows"], ["frozen"])
+        self.assertEqual(data["rows"], ["benchmark"])
         self.assertEqual(data["train"].sum(), 1333)
         self.assertEqual(data["test"].sum(), 561)
         self.gauge[17] = np.nan

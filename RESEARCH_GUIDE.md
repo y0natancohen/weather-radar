@@ -6,7 +6,7 @@ For current model roles, the five-minute evaluation contract and the next experi
 
 For a forecast at 13:00 require every minute-ending gauge depth from 12:58 to 13:02. Compute each of the three consecutive three-minute sums and divide the largest by three. The unit is mm/min. Use Dry at zero, Light above zero, Moderate from 1/24, Heavy from 1/6 and Violent from 5/6. Only information available at issue may enter the prediction. Verify Now after two more minutes.
 
-Use [the frozen benchmark](research/coast-benchmark/DECISIONS.md) to compare calibrated probabilities on this common outcome. Each of four lead times and each of four cumulative probability boundaries has equal weight. Keep the original training objective if useful. Translate other targets using training data only before submitting.
+Use [the registered benchmark](research/coast-benchmark/DECISIONS.md) to compare calibrated probabilities on this common outcome. Each of four lead times and each of four cumulative probability boundaries has equal weight. Keep the original training objective if useful. Translate other targets using training data only before submitting.
 
 ## Historical +15 study
 

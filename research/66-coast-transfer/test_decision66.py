@@ -46,5 +46,5 @@ class DecisionTest(unittest.TestCase):
 
     def test_ties_and_losses_never_qualify(self):
         for p in (0.3, 0.4):
-            with self.assertRaisesRegex(ValueError, "No later"):
-                decision.later([(0.3, p, False)], 0.5)
+            with self.assertRaisesRegex(ValueError, "No receipt"):
+                decision.receipt([(0.3, p, False)], 0.5)

@@ -148,7 +148,7 @@ def live(folder, schedule, strict):
         hashlib.sha256(native).hexdigest()
         != "421f23200f20c49ff2fdf90f8f359c2460b650c98f30c8d58d4e3d816ce88a60"
     ):
-        raise ValueError("Native weather input differs from the frozen replay")
+        raise ValueError("Native weather input differs from the registered replay")
     rows = json.loads(native)
     gfs = [v for src, _, _, _, v in rows if src == "gfs"]
     if not gfs or any(v["fields"]["cloud_cover_low"] is not None for v in gfs):
@@ -378,7 +378,7 @@ def calibrate(directory, gps, folder, strict):
                 truth["labels"][~train, 0], radar["probs"][~train, 0]
             ),
             "holdout": metrics(y[t >= split], grid[t >= split]),
-            "later": metrics(y, grid),
+            "receipt_replay": metrics(y, grid),
         },
         "models": {},
     }
@@ -445,7 +445,7 @@ def calibrate(directory, gps, folder, strict):
                 old[name],
                 release if name == "release" else thresholds,
             ),
-            "later": metrics(y, dist, thresholds),
+            "receipt_replay": metrics(y, dist, thresholds),
             "current_policy": metrics(y, dist, release) if name == "release" else None,
             "holdout_current": metrics(y[hold], dist[hold], release)
             if name == "release"

@@ -51,12 +51,12 @@ def archive():
     return dict(coast, model=MODEL, issues=issues, minutes=sorted(gauge.items())), rows
 
 
-def later(rows, prior):
+def receipt(rows, prior):
     before, after = [
         math.fsum((r[j] - r[2]) ** 2 for r in rows) / len(rows) for j in (0, 1)
     ]
     if not after < before:
-        raise ValueError("No later +30 improvement over v3")
+        raise ValueError("No receipt +30 improvement over v3")
     return {
         "n": len(rows),
         "v3": before,
@@ -112,22 +112,22 @@ def release(directory=None):
     if config["model"] != MODEL or study_fit["weights"] != [REGIONAL_WEIGHT_30] * 2:
         raise ValueError("Expected the approved +30 blend")
     replay, rows = archive()
-    diagnostic = later(rows, thresholds["coast"]["thresholds"]["30"])
+    diagnostic = receipt(rows, thresholds["coast"]["thresholds"]["30"])
     path = HERE / "decision.json"
     if directory:
-        from frozen_grid import paired_forecasts
+        from benchmark_grid import paired_forecasts
 
         pairs = paired_forecasts(Scorer(directory), 4)
         result = benchmark(directory, {k: v[1] for k, v in pairs.items()}, replay)
         result.update(
-            weight=REGIONAL_WEIGHT_30, later=diagnostic, recent_sha256=checksum(RECENT)
+            weight=REGIONAL_WEIGHT_30, receipt=diagnostic, recent_sha256=checksum(RECENT)
         )
         path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     result = json.loads(path.read_bytes())
     decision = evaluate(replay, LEADS, 0)["leads"]["30"]
     if (
         result["weight"] != REGIONAL_WEIGHT_30
-        or result["later"] != diagnostic
+        or result["receipt"] != diagnostic
         or result["recent_sha256"] != checksum(RECENT)
         or result["decision"] != decision
         or not result["v4"]

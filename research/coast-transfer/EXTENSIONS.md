@@ -19,7 +19,7 @@ Every row uses the same 561 Coast issues on nine UTC dates and 1,683 future pair
 
 **Experiment 1** averaged the Phase 59 Now probabilities with a Gaussian width of one pixel on the same 25×25 patch. It reduced Brier from 0.108800 to 0.106228 on these 561 issues, with 142 wet windows. This tests one location. Regional model selection and threshold fitting require a separate assessment on the regional product's historical and recent panels.
 
-**Experiment 6** needs receipt timestamps for older scan sequences. The [candidate replay](candidate.py) evaluates it on the later archive. The frozen benchmark assumes fixed reporting delays.
+**Experiment 6** needs receipt timestamps for older scan sequences. The [candidate replay](candidate.py) evaluates it on the receipt archive. The registered benchmark assumes fixed reporting delays.
 
 ## Controlled changes
 

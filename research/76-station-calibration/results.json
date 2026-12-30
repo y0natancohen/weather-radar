@@ -151,7 +151,7 @@
       }
     }
   },
-  "frozen": {
+  "benchmark": {
     "future_counts": {
       "center": 206,
       "dry": 1247,
@@ -486,7 +486,7 @@
       0.2689944683388523
     ]
   },
-  "later": {
+  "cutoff_fit": {
     "future_counts": {
       "center": 81,
       "dry": 1800,

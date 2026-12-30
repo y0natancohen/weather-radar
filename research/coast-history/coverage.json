@@ -1,6 +1,174 @@
 {
   "sha256": "55e1334f4a87246cad23e2c9e1f839032b70121279e54ffdf0ca242ca46fc81e",
   "cohorts": {
+    "All issues": {
+      "first": "2024-02-05 16:30",
+      "last": "2026-12-30 05:40",
+      "issues": 21515,
+      "complete": 21443,
+      "full65": 21335,
+      "missing": 103,
+      "classes": [
+        79986,
+        2568,
+        2129,
+        1197,
+        77
+      ],
+      "storms": 106,
+      "heavy": 954,
+      "heavy_targets": 336,
+      "bursts": 643,
+      "burst_targets": 237,
+      "burst_heavy": 265,
+      "lead_classes": [
+        [
+          20004,
+          632,
+          543,
+          300,
+          20
+        ],
+        [
+          19958,
+          672,
+          544,
+          298,
+          19
+        ],
+        [
+          19994,
+          645,
+          530,
+          298,
+          18
+        ],
+        [
+          20030,
+          619,
+          512,
+          301,
+          20
+        ]
+      ],
+      "timing": {
+        "archive": 16803,
+        "late": 2318,
+        "on_time": 2394
+      }
+    },
+    "Complete issues": {
+      "first": "2024-02-05 16:30",
+      "last": "2026-12-30 04:10",
+      "issues": 21443,
+      "complete": 21443,
+      "full65": 21335,
+      "missing": 0,
+      "classes": [
+        79807,
+        2565,
+        2129,
+        1194,
+        77
+      ],
+      "storms": 106,
+      "heavy": 953,
+      "heavy_targets": 336,
+      "bursts": 642,
+      "burst_targets": 237,
+      "burst_heavy": 264,
+      "lead_classes": [
+        [
+          19952,
+          630,
+          543,
+          298,
+          20
+        ],
+        [
+          19911,
+          671,
+          544,
+          298,
+          19
+        ],
+        [
+          19953,
+          645,
+          530,
+          297,
+          18
+        ],
+        [
+          19991,
+          619,
+          512,
+          301,
+          20
+        ]
+      ],
+      "timing": {
+        "archive": 16747,
+        "late": 2308,
+        "on_time": 2388
+      }
+    },
+    "Matched": {
+      "first": "2026-11-26 05:10",
+      "last": "2026-12-18 05:20",
+      "issues": 1217,
+      "complete": 1217,
+      "full65": 1217,
+      "missing": 0,
+      "classes": [
+        4064,
+        363,
+        262,
+        171,
+        8
+      ],
+      "storms": 8,
+      "heavy": 138,
+      "heavy_targets": 67,
+      "bursts": 69,
+      "burst_targets": 36,
+      "burst_heavy": 25,
+      "lead_classes": [
+        [
+          1017,
+          92,
+          67,
+          39,
+          2
+        ],
+        [
+          1022,
+          87,
+          64,
+          41,
+          3
+        ],
+        [
+          1007,
+          96,
+          66,
+          46,
+          2
+        ],
+        [
+          1018,
+          88,
+          65,
+          45,
+          1
+        ]
+      ],
+      "timing": {
+        "archive": 561,
+        "late": 0,
+        "on_time": 656
+      }
+    },
     "Regional archive": {
       "first": "2024-11-10 10:15",
       "last": "2026-12-17 08:25",
@@ -113,175 +281,7 @@
         "on_time": 0
       }
     },
-    "Frozen": {
-      "first": "2026-11-26 05:10",
-      "last": "2026-12-06 21:05",
-      "issues": 561,
-      "complete": 561,
-      "full65": 561,
-      "missing": 0,
-      "classes": [
-        1666,
-        247,
-        184,
-        144,
-        3
-      ],
-      "storms": 5,
-      "heavy": 113,
-      "heavy_targets": 49,
-      "bursts": 50,
-      "burst_targets": 23,
-      "burst_heavy": 18,
-      "lead_classes": [
-        [
-          419,
-          63,
-          45,
-          34,
-          0
-        ],
-        [
-          424,
-          57,
-          45,
-          34,
-          1
-        ],
-        [
-          413,
-          61,
-          47,
-          39,
-          1
-        ],
-        [
-          410,
-          66,
-          47,
-          37,
-          1
-        ]
-      ],
-      "timing": {
-        "archive": 561,
-        "late": 0,
-        "on_time": 0
-      }
-    },
-    "Later": {
-      "first": "2026-12-12 19:15",
-      "last": "2026-12-18 05:20",
-      "issues": 656,
-      "complete": 656,
-      "full65": 656,
-      "missing": 0,
-      "classes": [
-        2398,
-        116,
-        78,
-        27,
-        5
-      ],
-      "storms": 3,
-      "heavy": 25,
-      "heavy_targets": 18,
-      "bursts": 19,
-      "burst_targets": 13,
-      "burst_heavy": 7,
-      "lead_classes": [
-        [
-          598,
-          29,
-          22,
-          5,
-          2
-        ],
-        [
-          598,
-          30,
-          19,
-          7,
-          2
-        ],
-        [
-          594,
-          35,
-          19,
-          7,
-          1
-        ],
-        [
-          608,
-          22,
-          18,
-          8,
-          0
-        ]
-      ],
-      "timing": {
-        "archive": 0,
-        "late": 0,
-        "on_time": 656
-      }
-    },
-    "Both evaluations": {
-      "first": "2026-11-26 05:10",
-      "last": "2026-12-18 05:20",
-      "issues": 1217,
-      "complete": 1217,
-      "full65": 1217,
-      "missing": 0,
-      "classes": [
-        4064,
-        363,
-        262,
-        171,
-        8
-      ],
-      "storms": 8,
-      "heavy": 138,
-      "heavy_targets": 67,
-      "bursts": 69,
-      "burst_targets": 36,
-      "burst_heavy": 25,
-      "lead_classes": [
-        [
-          1017,
-          92,
-          67,
-          39,
-          2
-        ],
-        [
-          1022,
-          87,
-          64,
-          41,
-          3
-        ],
-        [
-          1007,
-          96,
-          66,
-          46,
-          2
-        ],
-        [
-          1018,
-          88,
-          65,
-          45,
-          1
-        ]
-      ],
-      "timing": {
-        "archive": 561,
-        "late": 0,
-        "on_time": 656
-      }
-    },
-    "Before \u00b7 unique": {
+    "Original issues": {
       "first": "2024-10-14 18:10",
       "last": "2026-12-18 05:20",
       "issues": 12870,
@@ -337,7 +337,7 @@
         "on_time": 887
       }
     },
-    "Added \u00b7 unique": {
+    "Added issues": {
       "first": "2024-02-05 16:30",
       "last": "2026-12-30 05:40",
       "issues": 8645,
@@ -393,7 +393,7 @@
         "on_time": 1507
       }
     },
-    "Between panels": {
+    "Longest gap in matches": {
       "first": "2026-12-06 21:10",
       "last": "2026-12-12 19:10",
       "issues": 1605,
@@ -449,7 +449,7 @@
         "on_time": 221
       }
     },
-    "After Later": {
+    "After last match": {
       "first": "2026-12-18 05:25",
       "last": "2026-12-30 05:40",
       "issues": 2779,
@@ -561,119 +561,7 @@
         "on_time": 956
       }
     },
-    "After \u00b7 unique": {
-      "first": "2024-02-05 16:30",
-      "last": "2026-12-30 05:40",
-      "issues": 21515,
-      "complete": 21443,
-      "full65": 21335,
-      "missing": 103,
-      "classes": [
-        79986,
-        2568,
-        2129,
-        1197,
-        77
-      ],
-      "storms": 106,
-      "heavy": 954,
-      "heavy_targets": 336,
-      "bursts": 643,
-      "burst_targets": 237,
-      "burst_heavy": 265,
-      "lead_classes": [
-        [
-          20004,
-          632,
-          543,
-          300,
-          20
-        ],
-        [
-          19958,
-          672,
-          544,
-          298,
-          19
-        ],
-        [
-          19994,
-          645,
-          530,
-          298,
-          18
-        ],
-        [
-          20030,
-          619,
-          512,
-          301,
-          20
-        ]
-      ],
-      "timing": {
-        "archive": 16803,
-        "late": 2318,
-        "on_time": 2394
-      }
-    },
-    "After \u00b7 complete": {
-      "first": "2024-02-05 16:30",
-      "last": "2026-12-30 04:10",
-      "issues": 21443,
-      "complete": 21443,
-      "full65": 21335,
-      "missing": 0,
-      "classes": [
-        79807,
-        2565,
-        2129,
-        1194,
-        77
-      ],
-      "storms": 106,
-      "heavy": 953,
-      "heavy_targets": 336,
-      "bursts": 642,
-      "burst_targets": 237,
-      "burst_heavy": 264,
-      "lead_classes": [
-        [
-          19952,
-          630,
-          543,
-          298,
-          20
-        ],
-        [
-          19911,
-          671,
-          544,
-          298,
-          19
-        ],
-        [
-          19953,
-          645,
-          530,
-          297,
-          18
-        ],
-        [
-          19991,
-          619,
-          512,
-          301,
-          20
-        ]
-      ],
-      "timing": {
-        "archive": 16747,
-        "late": 2308,
-        "on_time": 2388
-      }
-    },
-    "After Later \u00b7 on time": {
+    "After last match \u00b7 on time": {
       "first": "2026-12-18 07:00",
       "last": "2026-12-30 03:55",
       "issues": 1501,
@@ -968,7 +856,7 @@
       "late": 2318,
       "archive": 4727
     },
-    "Between panels": {
+    "Longest gap in matches": {
       "first": "2026-12-06 21:10",
       "last": "2026-12-12 19:10",
       "slots": 1705,
@@ -981,7 +869,7 @@
       "late": 269,
       "archive": 1115
     },
-    "After Later": {
+    "After last match": {
       "first": "2026-12-18 05:25",
       "last": "2026-12-30 05:40",
       "slots": 3460,

@@ -1,5 +1,5 @@
 {
-  "frozen": {
+  "benchmark": {
     "rps": {
       "matched": {
         "all to center": {
@@ -416,7 +416,7 @@
       "total": 0.3183612856789343
     }
   },
-  "later": {
+  "cutoff_fit": {
     "rps": {
       "matched": {
         "all to center": {

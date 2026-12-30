@@ -18,7 +18,7 @@ Six stations participated. Their pairwise distances ranged from 7.66 km (Tel Avi
 
 The sensitivity allowing independently reconciled donor zeros had substantially more support. The first three rows below use exclusively direct, fully observed target truth at Coast, Nahshon and Ariel. The final three rows include target sites with reconciled zeros. All methods use exactly the same cases within each block.
 
-| Target truth | Proxy | February cases / wet | Feb RPS ↓ | Later cases / wet | Later RPS ↓ | Later wet CSI ↑ |
+| Target truth | Proxy | February cases / wet | Feb RPS ↓ | Nov–Dec cases / wet | Nov–Dec RPS ↓ | Nov–Dec wet CSI ↑ |
 |---|---|---:|---:|---:|---:|---:|
 | Three direct stations | Nearest simultaneous | 2,984 / 45 | 0.00360 | 2,053 / 301 | 0.06917 | 0.429 |
 | Three direct stations | Upwind donor simultaneous | 2,984 / 45 | 0.00327 | 2,053 / 301 | 0.07440 | 0.411 |
@@ -27,7 +27,7 @@ The sensitivity allowing independently reconciled donor zeros had substantially 
 | Six stations | Upwind donor simultaneous | 4,868 / 64 | 0.00334 | 3,175 / 435 | 0.06591 | 0.387 |
 | Six stations | Wind-shifted donor | 4,868 / 64 | 0.00534 | 3,175 / 435 | 0.07425 | 0.275 |
 
-On the six-station later panel, transport detected **195 of 435** wet cases, missed 240, and produced 275 false alarms. The nearest simultaneous comparison detected 257, missed 178, and produced 181 false alarms. Median wind travel time was 55 minutes. The storm-only transport-minus-nearest RPS differences were −0.07273, −0.00704, 0 and +0.03652 per network storm. Pooling storm cases yielded +0.02968 (four-storm paired bootstrap 95% interval −0.06349 to +0.03629). Agreement varied by storm and the later interval spans zero. Across all six gauges the comparison covered 3,175 of 24,180 later station-targets (13.1%). Ashdod had no eligible upstream geometry in either calendar. The evidence favors the same-time nearest comparator over this wind rule in both calendar averages. It does not warrant replacing primary ground truth with proxy labels.
+Across six stations from November 23 through December 6, transport detected **195 of 435** wet cases, missed 240, and produced 275 false alarms. The nearest simultaneous comparison detected 257, missed 178, and produced 181 false alarms. Median wind travel time was 55 minutes. The storm-only transport-minus-nearest RPS differences were −0.07273, −0.00704, 0 and +0.03652 per network storm. Pooling storm cases yielded +0.02968 (four-storm paired bootstrap 95% interval −0.06349 to +0.03629). Agreement varied by storm and the later interval spans zero. Across all six gauges the comparison covered 3,175 of 24,180 later station-targets (13.1%). Ashdod had no eligible upstream geometry in either calendar. The evidence favors the same-time nearest comparator over this wind rule in both calendar averages. It does not warrant replacing primary ground truth with proxy labels.
 
 ## Near-home grid coverage
 

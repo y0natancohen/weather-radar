@@ -34,7 +34,7 @@ The December 10–17 ledger contains 1,825 scans. At 801 issue times all four in
 | Rank LK | **.85326** | .75112 | .58130 | .72856 |
 | Dual-flow neural | .83146 | **.75742** | **.62251** | **.73713** |
 
-The neural lead over rank averaged .00857. This reversal from March matters more than a single average across unrelated windows. The [rain replay](RAIN.md) also shows mixed results. Compared with the same regional refit, adding neural features raised Brier at +15 and reduced it at +30 and +60. All three intervals included zero. The frozen station comparison favored the current forecast on average.
+The neural lead over rank averaged .00857. This reversal from March matters more than a single average across unrelated windows. The [rain replay](RAIN.md) also shows mixed results. Compared with the same regional refit, adding neural features raised Brier at +15 and reduced it at +30 and +60. All three intervals included zero. The station benchmark comparison favored the current forecast on average.
 
 ## What the network learns
 

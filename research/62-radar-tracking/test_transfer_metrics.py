@@ -377,7 +377,7 @@ class TransferPanels(unittest.TestCase):
             ["tracker", "motion"],
         )
 
-    def test_coast_mixes_each_frozen_and_fresh_row_once(self):
+    def test_coast_mixes_each_benchmark_and_fresh_row_once(self):
         # The input stores regional rows first. Coast fitting must reorder the
         # matching projections and exclude the entire receipt panel from fitting.
         stamps = np.array([3500, 4000, 4200, 1000, 1200, 2000, 2300])
@@ -449,7 +449,7 @@ class TransferPanels(unittest.TestCase):
             "phase51": 0.085,
             "grid": 0.26,
         }.items():
-            self.assertAlmostEqual(report["frozen"]["scores"][name]["brier"], loss)
+            self.assertAlmostEqual(report["benchmark"]["scores"][name]["brier"], loss)
         self.assertAlmostEqual(report["receipt"]["scores"]["tracker"]["brier"], 0.18)
         self.assertAlmostEqual(report["strict"]["scores"]["tracker"]["brier"], 0.225)
         self.assertAlmostEqual(
@@ -742,7 +742,7 @@ class TransferPanels(unittest.TestCase):
             np.testing.assert_allclose(projections["consensus"], 0.75)
             phase51 = 5e-13 if extra == "near_zero" else 0.25
             scores = {"phase51": score(phase51), "tracker": score((j + 1) / 16)}
-            return {"frozen": {"scores": scores}}, [j + 10], j, j + 10
+            return {"benchmark": {"scores": scores}}, [j + 10], j, j + 10
 
         stream = StringIO()
         extra = None
@@ -821,7 +821,7 @@ class TransferPanels(unittest.TestCase):
             {"brier": 1 / 3, "rps": 1 / 6},
         )
         self.assertEqual(
-            report["means"]["coast_frozen"]["tracker"], {"brier": 0.125, "rps": 0.0625}
+            report["means"]["coast_benchmark"]["tracker"], {"brier": 0.125, "rps": 0.0625}
         )
         self.assertEqual(
             report["regional"]["60"]["pooled"]["scores"]["tracker"],
@@ -833,7 +833,7 @@ class TransferPanels(unittest.TestCase):
         self.assertEqual(report["curves"], t.checksum(curves))
         self.assertEqual(report["fits"], t.checksum(fits))
         self.assertEqual(
-            json.loads(gzip.decompress(curves.read_bytes()))["coast_frozen_30"][
+            json.loads(gzip.decompress(curves.read_bytes()))["coast_benchmark_30"][
                 "tracker"
             ],
             [0.125, 1],

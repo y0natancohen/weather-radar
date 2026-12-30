@@ -1,4 +1,4 @@
-"""Fit the Coast model family on benchmark train rows and score frozen predictions."""
+"""Fit the Coast model family on benchmark train rows and score pinned predictions."""
 
 import argparse
 import json
@@ -134,13 +134,13 @@ def evaluate(directory, archive, out):
     models, history = train(p)
     fit = out / "models.joblib"
     joblib.dump(models, fit, compress=3)
-    frozen_sha = checksum(fit)
+    pinned_sha = checksum(fit)
     summary = {
         "dataset_manifest_sha256": checksum(directory / "manifest.json"),
         "train_sha256": checksum(directory / "train.csv.gz"),
         "gauge_archive_sha256": checksum(RESEARCH / "32-maximum/gauge.csv.gz"),
         "station_radar_archive_sha256": checksum(archive),
-        "model_sha256": frozen_sha,
+        "model_sha256": pinned_sha,
         "training_rows": len(p["y"]),
         "train_station_counts": np.isfinite(p["station_y"]).sum(axis=0).tolist(),
         "folds": history,

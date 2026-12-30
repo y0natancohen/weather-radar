@@ -46,7 +46,7 @@ def run(root):
             (1 - ratio) * linear + ratio * p[test],
         )
     }
-    for key, mask in (("frozen", coast.split == 1), ("receipt", coast.split == 2)):
+    for key, mask in (("benchmark", coast.split == 1), ("receipt", coast.split == 2)):
         _, i, j = np.intersect1d(
             data.issue[test], coast.issue[mask], return_indices=True
         )

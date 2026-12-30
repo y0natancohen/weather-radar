@@ -1,8 +1,10 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from compare82 import ANCHORS, parity
+from replay82 import jobs
 
 
 class ReplayTest(unittest.TestCase):
@@ -19,6 +21,23 @@ class ReplayTest(unittest.TestCase):
 
     def check(self):
         return parity(self.panel, self.actual, self.expected)
+
+    def test_replay_uses_exact_scan_times_from_history(self):
+        history = dict(
+            scan_time=np.arange(0, 1500, 300),
+            ages_seconds=np.array([1500, 1200, 900, 600]),
+            scan_start=np.arange(6),
+            scan_png=np.frombuffer(b"abcde", np.uint8),
+        )
+        issues = np.array([1500, 1800])
+        station = np.zeros((2, 3))
+        with patch("replay82.station_inputs", return_value=(station, None, None, None)):
+            rows = list(jobs(history, issues))
+            self.assertEqual(rows[0][1], [b"a", b"b", b"c", b"d"])
+            self.assertEqual(rows[1][1], [b"b", b"c", b"d", b"e"])
+            history["scan_time"] = np.delete(history["scan_time"], 1)
+            with self.assertRaises(AssertionError):
+                list(jobs(history, issues))
 
     def test_rejects_realignment(self):
         self.check()

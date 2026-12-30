@@ -16,7 +16,7 @@ LEADS = (0, *FUTURE_LEADS)
 BOUNDARIES = ("rain", "moderate_plus", "heavy_plus", "violent")
 CONTRACT = dict(version=VERSION, metric_id=METRIC, target_id=RATE_TARGET,
                 leads=list(LEADS), classes=list(RATE_CLASSES))
-FROZEN_SHA256 = "5e8667a90d84f7f9a2c18086f6415286219590df435ba2fa98a47c5e64a69d8b"
+REFERENCE_SHA256 = "5e8667a90d84f7f9a2c18086f6415286219590df435ba2fa98a47c5e64a69d8b"
 
 
 def unique_fields(pairs):
@@ -33,7 +33,7 @@ def read_json(path):
 
 def require_contract(data):
     if any(data[key] != value for key, value in CONTRACT.items()):
-        raise ValueError("Expected the frozen four-lead peak-rate contract")
+        raise ValueError("Expected the pinned four-lead peak-rate contract")
     if not isinstance(data["model"], str) or not data["model"].strip():
         raise ValueError("Missing forecast model")
 
@@ -77,7 +77,7 @@ def report(data, labels, prior, issues):
     require_contract(data)
     times, forecasts = zip(*data["issues"], strict=True)
     if any(type(t) is not int for t in times) or list(times) != issues:
-        raise ValueError("Expected every frozen issue exactly once in chronological order")
+        raise ValueError("Expected every pinned issue exactly once in chronological order")
     if any(type(p) not in (float, int) for row in forecasts for dist in row for p in dist):
         raise ValueError("Expected numeric probabilities")
     mass = np.asarray(forecasts, dtype=float)
@@ -98,15 +98,15 @@ def report(data, labels, prior, issues):
 
 
 def compare(directory, candidate=None):
-    frozen, digest = read_json(directory / "benchmark.json")
-    if digest != FROZEN_SHA256:
-        raise ValueError("Frozen benchmark changed")
-    incumbent = frozen["incumbent"]
+    pinned, digest = read_json(directory / "benchmark.json")
+    if digest != REFERENCE_SHA256:
+        raise ValueError("Benchmark changed")
+    incumbent = pinned["incumbent"]
     selected = Path(__file__).resolve().parents[2] / "serving/champion.json"
     if incumbent["model"] != json.loads(selected.read_bytes())["model"]:
         raise ValueError("Benchmark incumbent differs from serving configuration")
     issues = [t for t, _ in incumbent["issues"]]
-    inputs = np.array(frozen["labels"]), np.array(frozen["previous"]), issues
+    inputs = np.array(pinned["labels"]), np.array(pinned["previous"]), issues
     result = dict(**CONTRACT, benchmark_sha256=digest, issues=len(issues),
                   last_issue=issues[-1], incumbent=report(incumbent, *inputs))
     if candidate is None:

@@ -67,7 +67,7 @@ Group by what the gauge measured at issue and at +15. These are endpoint labels,
 - December 3 at 05:30. The gauge stayed dry. A strong echo raised the direct rank adjustment from 73.8% to 78.1%. The fixed correction lowered it to 71.0% and the hybrid to 63.9%. Both reduced the probability error but still triggered a false alarm.
 - December 6 at 18:30. Phase 57 estimated 0.5% rain and the gauge was dry. Fifteen minutes later the gauge recorded 0.9 mm. A strong approaching echo helped the direct rank correction, raising 70.5% to 75.0%. The hybrid reduced it to 62.6%. A low Now probability can coexist with a high short-term forecast.
 
-## What the later archive showed
+## What the receipt archive showed
 
 [The replay](live.json) covers December 12–14 UTC, including one wet event on December 14. The reference is the recorded Phase 51 forecast, verified from its saved packet. Candidates are simulations. The export froze December 16 at 19:45 UTC. Each gauge day freezes at the end of the following UTC day. Forecasts must have been archived more than five minutes before the future target. Of 598 archived issues, 595 had at least one eligible target, giving 1,773 pairs with 68 wet outcomes. We score each lead separately before taking the mean.
 

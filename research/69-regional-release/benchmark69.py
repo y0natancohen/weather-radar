@@ -18,7 +18,7 @@ sys.path[:0] = [
     str(HERE.parent / "64-regional"),
     str(HERE.parent / "68-transfer"),
 ]
-from frozen_grid import LEADS, Scorer, checksum, grid
+from benchmark_grid import LEADS, Scorer, checksum, grid
 from station import station
 
 from serving import transitions

@@ -27,7 +27,7 @@ from rain_target import TARGET, labels
 from score import LEADS, Scorer, checksum, read_values
 
 sys.path.insert(0, str(RESEARCH / "69-regional-release"))
-from frozen import grid, jobs
+from benchmark69 import grid, jobs
 
 sys.path.insert(0, str(RESEARCH / "62-radar-tracking"))
 from transfer import clusters, design
@@ -219,15 +219,15 @@ def distribution(issue, n, tasks, expected, panel, workers):
 
 
 def build(v2, recent, latest, panel, workers):
-    report, frozen, later = release.comparison(release.HERE / "lead60.npz")
+    report, benchmark, receipt = release.comparison(release.HERE / "lead60.npz")
     if (
         report != release.read(release.HERE / "decision.json")
         or CONFIG["model"] != report["model"]
     ):
         raise ValueError("Unexpected v6 release")
     chosen = report["selected"]
-    reference = frozen[chosen][1]
-    archive = later[chosen][1]
+    reference = benchmark[chosen][1]
+    archive = receipt[chosen][1]
     scorer = Scorer(v2)
     if scorer.truth.keys() != reference.keys():
         raise ValueError("Changed v2-centered issue keys")

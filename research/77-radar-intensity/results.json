@@ -1,5 +1,5 @@
 {
-  "frozen": {
+  "benchmark": {
     "bursts": {
       "heavy_with_two_or_fewer_wet": 0,
       "n": 50,
@@ -1010,7 +1010,7 @@
       5
     ]
   },
-  "later": {
+  "cutoff_fit": {
     "bursts": {
       "heavy_with_two_or_fewer_wet": 0,
       "n": 19,

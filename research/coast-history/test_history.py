@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 import history
 import numpy as np
+from coverage_report import scope
+from coast_data import matched_rows
 from history import gauge_bank, reconstruct, timing, truth, validate_stamps
 from project47 import quartets, seconds
 
@@ -85,7 +87,7 @@ class HistoryTests(unittest.TestCase):
             ):
                 history.check_bank({**bank, "x": x})
 
-    def test_matching_retains_both_splits_and_excludes_new_rows(self):
+    def test_matching_retains_provenance_and_excludes_new_rows(self):
         bank = {
             "issue": np.arange(300, 1501, 300),
             "matched_split": np.array([0, 1, 0, 2, 0], np.int8),
@@ -103,16 +105,63 @@ class HistoryTests(unittest.TestCase):
             np.testing.assert_array_equal(matched[k], bank["matched_" + k])
         self.assertEqual(matched["ticks"].dtype, np.dtype("int64"))
 
+    def test_history_reader_checks_identity_before_extracting_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "history.npz"
+            np.savez(
+                path,
+                issue=np.arange(300, 1201, 300),
+                matched_split=np.array([0, 1, 2, 0]),
+                x=np.zeros((4, 47)),
+                ticks=np.zeros((4, 65)),
+                matched_group=np.array([7, 8]),
+                matched_mass=np.zeros((2, 13, 5)),
+            )
+            coverage = path.with_suffix(".json")
+            coverage.write_text(json.dumps({"sha256": history.checksum(path)}))
+            with patch("coast_data.COVERAGE", coverage):
+                np.testing.assert_array_equal(matched_rows(path)["issue"], [600, 900])
+                with path.open("ab") as file:
+                    file.write(b"unexpected revision")
+                with self.assertRaisesRegex(ValueError, "history digest"):
+                    matched_rows(path)
+
+    def test_report_uses_one_matched_mask_and_deduplicates_provenance(self):
+        bank = {
+            "issue": np.arange(300, 1801, 300),
+            "matched_split": np.array([0, 1, 0, 0, 2, 0]),
+            "regional_index": np.array([0, 1, 4]),
+            "coast_index": np.array([1, 2]),
+            "coast_test": np.array([True, False]),
+            "y": np.zeros((6, 4), int),
+            "scan_time": np.array([1200]),
+            "timing": np.array(["archive"] * 6),
+            **{f"regional_{name}": np.zeros((3, 3), bool)
+               for name in ("train", "validation", "test")},
+        }
+        masks = scope(bank)
+        np.testing.assert_array_equal(np.flatnonzero(masks["Matched"]), [1, 4])
+        np.testing.assert_array_equal(np.flatnonzero(masks["Original issues"]), [0, 1, 2, 4])
+        np.testing.assert_array_equal(np.flatnonzero(masks["Longest gap in matches"]), [2, 3])
+        np.testing.assert_array_equal(np.flatnonzero(masks["After last match"]), [5])
+        bank["matched_split"][4] = 1
+        for key, mask in scope(bank).items():
+            np.testing.assert_array_equal(mask, masks[key])
+
     def test_coverage_totals(self):
         report = json.loads(Path(__file__).with_name("coverage.json").read_bytes())
         counts = report["cohorts"]
-        for name, expected in (("Frozen", 561), ("Later", 656)):
-            self.assertEqual(counts[name]["issues"], expected)
-            self.assertEqual(counts[name]["complete"], expected)
+        self.assertEqual(counts["All issues"]["issues"], 21515)
+        self.assertEqual(counts["Complete issues"]["issues"], 21443)
+        matched = counts["Matched"]
+        self.assertEqual(matched["issues"], 1217)
+        self.assertEqual(matched["complete"], 1217)
+        self.assertEqual((matched["heavy"], matched["heavy_targets"]), (138, 67))
+        self.assertEqual((matched["bursts"], matched["burst_targets"]), (69, 36))
         for key in ("issues", "complete", "missing", "heavy", "bursts"):
             self.assertEqual(
-                counts["Before · unique"][key] + counts["Added · unique"][key],
-                counts["After · unique"][key],
+                counts["Original issues"][key] + counts["Added issues"][key],
+                counts["All issues"][key],
             )
         for row in counts.values():
             self.assertEqual(sum(row["classes"]) + row["missing"], 4 * row["issues"])
@@ -120,7 +169,7 @@ class HistoryTests(unittest.TestCase):
             np.testing.assert_array_equal(
                 np.sum(row["lead_classes"], axis=0), row["classes"]
             )
-        for name in ("Recent", "Between panels", "After Later", "Last 7 days"):
+        for name in ("Recent", "Longest gap in matches", "After last match", "Last 7 days"):
             row = report["calendar"][name]
             self.assertEqual(row["slots"], row["no_quartet"] + row["quartets"])
             self.assertEqual(row["quartets"], row["complete"] + row["missing_labels"])

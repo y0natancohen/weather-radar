@@ -4,7 +4,7 @@
 
 Use Phase 57 for Now and each selected Phase 58 model at future leads. Apply the model independently to each location, including that location's Now inputs for +15 and +60. Compare center predictions with Gaussian weighted means over the projected 25 × 25 pixels, using the same position uncertainty as the [motion test](MOTION.md). The standard deviations are 1, 2.5, 4 and 7 pixels in order of lead.
 
-For the future leads only, compare both versions as replacements for Phase 51 and as direct convex blends. Test an equal split and a single shared radar fraction minimizing Brier on all training rows, clipped to [0, 1]. Compare against the frozen Coast benchmark. Keep Now separate. All estimates use this same retrospective panel. Inputs to the blends are frozen, but their earlier training periods may overlap the blend training period. This exercise cannot establish fresh out-of-sample gains.
+For the future leads only, compare both versions as replacements for Phase 51 and as direct convex blends. Test an equal split and a single shared radar fraction minimizing Brier on all training rows, clipped to [0, 1]. Compare against the Coast benchmark. Keep Now separate. All estimates use this same retrospective panel. Inputs to the blends are frozen, but their earlier training periods may overlap the blend training period. This exercise cannot establish fresh out-of-sample gains.
 
 ## What transfers
 
@@ -38,4 +38,4 @@ At +15, 25% center alone gained 0.001642 against Phase 51. Averaging contributed
 
 At +15, the largest gain came from the December 2 05:15 UTC issue. Phase 51 predicted 86.0% and the grid average predicted 25.9%. The quarter blend lowered the forecast to 71.0%. The gauge stayed dry. The largest loss came on December 4 at 05:20 UTC. The same blend lowered 34.1% to 26.7% when the gauge recorded rain. Neither change flipped the decision above 50%.
 
-Run `uv run --locked python research/coast-transfer/gridblur.py "$DATASET" "$PANEL" "$PREDICTIONS"` from the repository root. [All paired scores](gridblur.json) use the official Brier function and the centered target. The script checks the center of every reconstructed grid against the shared panel and checks every evaluation key and Phase 51 probability against the frozen benchmark.
+Run `uv run --locked python research/coast-transfer/gridblur.py "$DATASET" "$PANEL" "$PREDICTIONS"` from the repository root. [All paired scores](gridblur.json) use the official Brier function and the centered target. The script checks the center of every reconstructed grid against the shared panel and checks every evaluation key and Phase 51 probability against the benchmark.

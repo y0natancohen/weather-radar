@@ -46,7 +46,7 @@ class BenchmarkTest(unittest.TestCase):
                 )
             )
             manifest = json.loads((root / "manifest.json").read_text())
-            with self.assertRaisesRegex(ValueError, "frozen"):
+            with self.assertRaisesRegex(ValueError, "pinned"):
                 Benchmark(root)
             self.enterContext(patch("score.CONTENT_SHA256", content_digest(manifest)))
             self.assertTrue(compare(root, base).startswith("NOT BETTER"))
@@ -66,7 +66,7 @@ class BenchmarkTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         compare(root, candidate)
 
-    def test_frozen_content_and_provenance(self):
+    def test_pinned_content_and_provenance(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             data = root / "eval.csv.gz"
@@ -85,11 +85,11 @@ class BenchmarkTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "changed"):
                     Benchmark(root).verified(data.name)
                 index.write_text(json.dumps(dict(meta, version="other")))
-                with self.assertRaisesRegex(ValueError, "frozen"):
+                with self.assertRaisesRegex(ValueError, "pinned"):
                     Benchmark(root)
                 meta["sha256"][data.name] = checksum(data)
                 index.write_text(json.dumps(meta))
-                with self.assertRaisesRegex(ValueError, "frozen"):
+                with self.assertRaisesRegex(ValueError, "pinned"):
                     Benchmark(root)
 
     def test_failed_and_conflicting_runs_preserve_previous_results(self):

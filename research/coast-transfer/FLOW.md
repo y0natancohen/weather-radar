@@ -27,11 +27,11 @@ The airport rain indicator was present on 109 issues, all positive. [Live ingest
 
 [The station panel](../49-coast-combinations/live_client.py) ends 30 minutes before issue. [The rain history](../47-gauge-fusion/features47.py) accepts a latest sample only within one reporting interval. Kfar's five-minute cadence on a five-minute grid requires an exact sample at issue −30. Of 1,112 issues, 1,020 had an older latest reading and 50 had none. The Kfar subset was empty on 1,070 issues, including 778 of 788 active +15 issues. Only four issues had positive Kfar peer history. Separately, 112 issues lacked non-Coast surface features. [Phase 49](../../serving/coast_blend.py) can run with named but empty subsets, so a successful response does not establish station coverage.
 
-I replayed the same 1,683 frozen `v2-centered` evaluation pairs using complete centered five-minute labels. The baseline matched every incumbent probability exactly. I removed all Kfar rows newer than issue −55, then independently removed Kfar entirely. The two interventions produced identical probabilities on every row and changed 1,479 relative to the baseline. As a diagnostic, I also placed only the older rain history into the expected slots, shifting its clock 25 minutes forward on an in-memory copy. This last variant leaves Kfar surface data out and does not teach the model the true sample age.
+I replayed the same 1,683 registered `v2-centered` evaluation pairs using complete centered five-minute labels. The baseline matched every incumbent probability exactly. I removed all Kfar rows newer than issue −55, then independently removed Kfar entirely. The two interventions produced identical probabilities on every row and changed 1,479 relative to the baseline. As a diagnostic, I also placed only the older rain history into the expected slots, shifting its clock 25 minutes forward on an in-memory copy. This last variant leaves Kfar surface data out and does not teach the model the true sample age.
 
 | Input treatment | +15 Brier | +30 | +60 | Equal-lead mean |
 |---|---:|---:|---:|---:|
-| Frozen inputs | 0.094463 | 0.118488 | 0.153021 | 0.121991 |
+| Registered inputs | 0.094463 | 0.118488 | 0.153021 | 0.121991 |
 | Kfar delayed to −55 or removed | 0.094382 | 0.118402 | 0.153851 | 0.122212 |
 | Older rain in fixed slots | 0.094583 | 0.118440 | 0.153193 | 0.122072 |
 

@@ -46,7 +46,7 @@ def features(panel, kind):
         )
 
 
-def freeze(panel, scorer, frozen, recent):
+def freeze(panel, scorer, benchmark, recent):
     issue, x, p, current, y = features(panel, "panel")
     served = transitions.neural_probability(x)
     np.testing.assert_allclose(served, p, rtol=0, atol=1e-12)
@@ -59,7 +59,7 @@ def freeze(panel, scorer, frozen, recent):
     if (y < 0).any():
         raise ValueError("Missing benchmark labels")
     # Match v4's full-grid precision. The older point replay can shift the last few bits.
-    with np.load(frozen) as grid:
+    with np.load(benchmark) as grid:
         np.testing.assert_array_equal(times, grid["issue"])
         exact = grid["current"]
         np.testing.assert_allclose(base, exact, rtol=0, atol=1e-8)
@@ -167,9 +167,9 @@ def write(path, data):
     path.write_text(json.dumps(data, allow_nan=False, indent=2) + "\n")
 
 
-def run(panel, data, output, frozen, latest):
+def run(panel, data, output, benchmark, latest):
     scorer = Scorer(data)
-    freeze(panel, scorer, frozen, latest)
+    freeze(panel, scorer, benchmark, latest)
     result, candidates, pairs = comparison(HERE / "lead60.npz")
     selected = result["selected"]
     output.mkdir(parents=True, exist_ok=True)
@@ -180,7 +180,7 @@ def run(panel, data, output, frozen, latest):
         directory.mkdir(exist_ok=True)
         csv = directory / "predictions.csv"
         csv.write_bytes(csv_bytes(predictions))
-        archive = directory / "later.json.gz"
+        archive = directory / "receipt.json.gz"
         with gzip.GzipFile(archive, "wb", mtime=0) as stream:
             stream.write(json.dumps(pairs[name][1], allow_nan=False).encode())
         report = prepare(data, archive, csv)
@@ -191,14 +191,14 @@ def run(panel, data, output, frozen, latest):
         ):
             raise ValueError("Official promotion mismatch")
     with np.load(HERE / "lead60.npz") as saved:
-        later_scores = diagnostics(extended(saved, parse_latest(saved)), result["arms"])
-    write(HERE / "results.json", later_scores)
+        receipt_scores = diagnostics(extended(saved, parse_latest(saved)), result["arms"])
+    write(HERE / "results.json", receipt_scores)
     write(HERE / "decision.json", result)
     print(selected, result["arms"][selected])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("panel", "data", "output", "frozen", "latest"):
+    for key in ("panel", "data", "output", "benchmark", "latest"):
         parser.add_argument("--" + key, required=True, type=Path)
     run(**vars(parser.parse_args()))

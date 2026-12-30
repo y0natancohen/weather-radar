@@ -110,7 +110,7 @@ def build(path):
         (
             "Regional fallback at Coast",
             "fallback",
-            "561 frozen issues per lead, including 244 shared with the pooled replay. Matched Coast predictions remain unchanged.",
+            "561 benchmark issues per lead, including 244 shared with the pooled replay. Matched Coast predictions remain unchanged.",
         ),
     ]
     sections = []

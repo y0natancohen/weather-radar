@@ -4,13 +4,13 @@ Recommend the motion-aware Coast hybrid and smoothed Phase 59 Now for review. Ke
 
 ## Prediction quality
 
-On the 561 frozen Coast issues, equal-lead Brier fell from 0.121991 to 0.120410. This is a 1.30% gain. +15 rain starts regressed from 0.311482 to 0.351620, and wet-only error rose in each of four storm groups. The date-resampled interval includes zero. Removing Kfar retained the ranking. These comparisons reuse data inspected during development.
+On the 561 benchmark Coast issues, equal-lead Brier fell from 0.121991 to 0.120410. This is a 1.30% gain. +15 rain starts regressed from 0.311482 to 0.351620, and wet-only error rose in each of four storm groups. The date-resampled interval includes zero. Removing Kfar retained the ranking. These comparisons reuse data inspected during development.
 
-Experiment 6 selected the newest complete sequence of four consecutive five-minute IMS scans received by issue. The newest scan may be 10, 15, 20 or 25 minutes old. Project extra steps to keep the target fixed. Do not use later revisions. If no sequence qualifies, the policy retains Phase 51 and records this outcome. Corrupt inputs fail replay. The benchmark uses ten-minute scans for every issue, so only the later replay distinguishes the acquisition policies.
+Experiment 6 selected the newest complete sequence of four consecutive five-minute IMS scans received by issue. The newest scan may be 10, 15, 20 or 25 minutes old. Project extra steps to keep the target fixed. Do not use later revisions. If no sequence qualifies, the policy retains Phase 51 and records this outcome. Corrupt inputs fail replay. The benchmark uses ten-minute scans for every issue, so only the receipt replay distinguishes the acquisition policies.
 
 We checked all 1,236 Phase 51 forecasts against the archived model inputs and the [December 17 release](../coast-benchmark/DECISIONS.md). The [age record](decision/availability.json) lists issue seconds and newest eligible scan age in minutes. Counts at each age were 569, 350, 172 and 67. Another 78 issues retained Phase 51. This policy uses the existing receipt archive. The underlying Phase 51 producer also uses direct observations. We cannot reconstruct all direct receipt times.
 
-| Later replay | +15 | +30 | +60 | Mean |
+| Receipt replay | +15 | +30 | +60 | Mean |
 |---|---:|---:|---:|---:|
 | Phase 51 | .044955 | .052055 | .071392 | .056134 |
 | Motion, only 10-minute scans | .043483 | .051864 | .071514 | .055620 |
@@ -36,7 +36,7 @@ At the full refit, Coast +15 had 35 false alarms and 32 misses, against 59 and 1
 
 Start with the [verified panel](README.md#reproduction) and run [the extensions](EXTENSIONS.md#uncertainty-and-reproduction). On the ledger host, pipe export59.py with --capture coast and --capture now into separate private gzip files. Keep images, manifests and input records outside Git. For the historical Now manifest, serialize the first return value of Phase 32 radar.inventory() with JSON default=str after checking for conflicts. Use a checkout containing the archived radar collection.
 
-Set DATA to the parent of v2-centered and OUT to a private run directory. The submitted forecast digest covers the uncompressed CSV. The repository stores a gzip copy. The later decision archive carries that exact digest.
+Set DATA to the parent of v2-centered and OUT to a private run directory. The submitted forecast digest covers the uncompressed CSV. The repository stores a gzip copy. The cutoff prediction archive carries that exact digest.
 
 ```sh
 s=research/coast-transfer

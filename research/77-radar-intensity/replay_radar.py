@@ -78,32 +78,29 @@ def burst_report(panel, mask, bars):
 
 
 def run(source, bench, destination):
-    if base.checksum(source) != base.PANEL_SHA256:
-        raise ValueError("Unexpected Coast replay")
-    with np.load(source) as file:
-        panel = dict(file)
-    frozen, later = panel["split"] == 1, panel["split"] == 2
+    panel = base.matched_rows(source)
+    benchmark, cutoff = panel["split"] == 1, panel["split"] == 2
     bars, native, params = forecasts(panel)
     reference = read_json(bench / "benchmark.json")[0]["incumbent"]
-    np.testing.assert_array_equal(bars["total_center"][frozen], [p for _, p in reference["issues"]])
+    np.testing.assert_array_equal(bars["total_center"][benchmark], [p for _, p in reference["issues"]])
     pairs = [(name, "half") for name in bars if name not in ("total_center", "half")]
     with run_output(destination) as out:
-        primary = base.analyze(panel, bars, native, frozen, out, prefix="radar77_", pairs=pairs)
-        check = base.analyze(panel, bars, native, later, None, prefix="radar77_", pairs=pairs)
-        primary["bursts"] = burst_report(panel, frozen, bars)
-        check["bursts"] = burst_report(panel, later, bars)
+        primary = base.analyze(panel, bars, native, benchmark, out, prefix="radar77_", pairs=pairs)
+        check = base.analyze(panel, bars, native, cutoff, None, prefix="radar77_", pairs=pairs)
+        primary["bursts"] = burst_report(panel, benchmark, bars)
+        check["bursts"] = burst_report(panel, cutoff, bars)
         for name, mass in bars.items():
-            decision = base.review(bench, out / name, panel, later, mass)
+            decision = base.review(bench, out / name, panel, cutoff, mass)
             row = primary["metrics"][name]
             if row["rps"] != decision["candidate"]["rps"]:
                 raise ValueError("Official and replay RPS differ")
             row["status"] = decision["status"]
-        base.save(out / "results.json", dict(parameters=params, frozen=primary, later=check))
+        base.save(out / "results.json", dict(parameters=params, benchmark=primary, cutoff_fit=check))
 
 
 if __name__ == "__main__":
     parser = benchmark_parser(__doc__)
-    parser.add_argument("panel", type=Path)
+    parser.add_argument("history", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    run(args.panel, args.data / VERSION, args.output)
+    run(args.history, args.data / VERSION, args.output)

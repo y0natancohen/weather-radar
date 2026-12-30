@@ -8,7 +8,7 @@ This replay used the Phase 64 grid from PR #51. PR #52 subsequently changed matc
 
 ## Rain at the Coast gauge
 
-The [protocol](../65-transitions/PROTOCOL.md) fixed the choice procedure before the later replay. We compared seven statistical models, [four neural models](../65-transitions/NEURAL.md) and three tracker transfers against the [Phase 64 regional grid](../64-regional/README.md). We used complete five-minute totals from target −2 through +2. Present gauge state was available for training and analysis only. We trained on pre-2026 issues and selected on 2,721 January–June 2026 issues per lead. We allowed no scan or target to cross a split boundary.
+The [protocol](../65-transitions/PROTOCOL.md) fixed the choice procedure before the receipt replay. We compared seven statistical models, [four neural models](../65-transitions/NEURAL.md) and three tracker transfers against the [Phase 64 regional grid](../64-regional/README.md). We used complete five-minute totals from target −2 through +2. Present gauge state was available for training and analysis only. We trained on pre-2026 issues and selected on 2,721 January–June 2026 issues per lead. We allowed no scan or target to cross a split boundary.
 
 Each model predicts rain probability. The direct logistic fit learns the future event. The joint fit adds the probabilities of onset and continuing rain from a four-class regression. The conditional model learns different regressions for starts and continuation. It mixes them using a radar estimate of whether rain is already falling. The neural network shares parameters across leads. The tracker transfer refits the regional five-class model using projected coverage and rank at the point and in a neighborhood. It uses continuous scores before the FSS cutoff.
 
@@ -36,14 +36,14 @@ At +15 the mean forecast on observed onsets rose from .454 to .507. It also rose
 |---|---:|---|---|---|
 | Historical, simulated scan availability | 2,666–2,669 | .025236 → .023846 | .032060 → .030873 | .048091 → .048424 |
 | Confirmed receipts | 796–799 | .032705 → .033292 | .040446 → .041638 | .047169 → .046765 |
-| Frozen v2-centered fallback | 561 | .108506 → .094678 | .120181 → .120923 | .163726 → .164949 |
+| Registered v2-centered fallback | 561 | .108506 → .094678 | .120181 → .120923 | .163726 → .164949 |
 | [Bet Dagan](secondary.json), wet windows only | 13 / 18 / 15 | .142221 → .075492 | .282481 → .302631 | .579370 → .565808 |
 
-The first two rows partition the pooled sample. The frozen regional fallback shares 244 issues with it and none with training or validation. We kept the matched Coast expert outside this comparison. At Bet Dagan the 46 windows cover just 22 distinct wet targets. No dry target qualifies. This cannot measure false alarms across the region.
+The first two rows partition the pooled sample. The registered regional fallback shares 244 issues with it and none with training or validation. We kept the matched Coast expert outside this comparison. At Bet Dagan the 46 windows cover just 22 distinct wet targets. No dry target qualifies. This cannot measure false alarms across the region.
 
 ### A separate +60 lead
 
-The dual-flow neural model alone lost on validation (.013831 versus .013197 for conditional). After replay, it stood out at +60. Pooled Brier fell from .047974 to .047047 and F1 rose from .4020 to .4304. Precision rose from .3002 to .3785 while recall fell from .6079 to .4988. Its Brier advantage survived each single wet-storm omission, but the paired interval was −.003651 to +.002031. Confirmed receipt Brier fell from .047169 to .045250. Frozen fallback Brier fell from .163726 to .162334 while F1 fell from .6092 to .5559. Treat this as an exploratory finding. We did not change the primary selection.
+The dual-flow neural model alone lost on validation (.013831 versus .013197 for conditional). After replay, it stood out at +60. Pooled Brier fell from .047974 to .047047 and F1 rose from .4020 to .4304. Precision rose from .3002 to .3785 while recall fell from .6079 to .4988. Its Brier advantage survived each single wet-storm omission, but the paired interval was −.003651 to +.002031. Confirmed receipt Brier fell from .047169 to .045250. Benchmark fallback Brier fell from .163726 to .162334 while F1 fell from .6092 to .5559. Treat this as an exploratory finding. We did not change the primary selection.
 
 The [post hoc December 15–17 transfer](delayed.json) reuses the [Phase 67](../67-latency/README.md) holdout. It applies January–June cutoffs to both models, unlike Phase 67's earlier December cutoffs. We checked every current-model probability against the independent delay replay. With on-time scans at +60, the neural model improved Brier from .106453 to .096581 and F1 from .4865 to .5280 on 268 pairs. Omitting one of three dates reversed the Brier gain. With older scans on 252 pairs it worsened Brier from .136548 to .137327 and F1 from .5581 to .5479. The primary +60 mixture improved delayed Brier to .13234. Neither shorter-lead selection improved Brier on either December subset. These dates overlap earlier comparisons.
 

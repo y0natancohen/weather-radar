@@ -1,15 +1,14 @@
-"""Rebuild the private v3 benchmark from the verified matched Coast replay."""
+"""Rebuild the private v3 benchmark from the canonical Coast history."""
 import json
 from pathlib import Path
 
 import numpy as np
 
-from rps_score import FROZEN_SHA256, LEADS, VERSION, benchmark_parser, read_json, report
+from coast_data import matched_rows
+from rps_score import REFERENCE_SHA256, LEADS, VERSION, benchmark_parser, read_json, report
 from rain_target import rate_observed
 from run_output import run_output
 from score import checksum
-
-PANEL_SHA256 = "19d4949f44f374c0e68b54e4aa71a7f6efb37b6052be800c1c24ec4332d6cad5"
 
 
 def observations(issues, ticks):
@@ -27,17 +26,15 @@ def observations(issues, ticks):
     labels = [[label(t + 60 * h) for h in LEADS] for t in issues]
     previous = [[label(t + 60 * (h - 5)) for h in LEADS] for t in issues]
     if np.any(np.asarray(labels) < 0):
-        raise ValueError("Missing frozen outcome")
+        raise ValueError("Missing reference outcome")
     return labels, previous
 
 
-def freeze(panel, destination, submission):
-    if checksum(panel) != PANEL_SHA256:
-        raise ValueError("Unexpected Coast replay panel")
-    with np.load(panel) as data:
-        select = data["split"] == 1
-        issues = data["issue"][select].tolist()
-        labels, previous = observations(issues, data["ticks"][select])
+def freeze(history, destination, submission):
+    data = matched_rows(history)
+    select = data["split"] == 1
+    issues = data["issue"][select].tolist()
+    labels, previous = observations(issues, data["ticks"][select])
     if len(issues) != 561 or issues != sorted(set(issues)):
         raise ValueError("Unexpected issue schedule")
     incumbent, _ = read_json(submission)
@@ -45,17 +42,17 @@ def freeze(panel, destination, submission):
     if incumbent["model"] != json.loads(selected.read_bytes())["model"]:
         raise ValueError("Expected a native replay of the configured champion")
     report(incumbent, np.asarray(labels), np.asarray(previous), issues)
-    frozen = dict(incumbent=incumbent, labels=labels, previous=previous)
+    reference = dict(incumbent=incumbent, labels=labels, previous=previous)
     with run_output(destination / VERSION) as staging:
         path = staging / "benchmark.json"
-        path.write_text(json.dumps(frozen, sort_keys=True, allow_nan=False, separators=(",", ":")))
-        if checksum(path) != FROZEN_SHA256:
+        path.write_text(json.dumps(reference, sort_keys=True, allow_nan=False, separators=(",", ":")))
+        if checksum(path) != REFERENCE_SHA256:
             raise ValueError(f"Unexpected benchmark digest {checksum(path)}")
 
 
 if __name__ == "__main__":
     parser = benchmark_parser(__doc__)
-    parser.add_argument("panel", type=Path, help="verified coast-inputs.npz from the rate study")
-    parser.add_argument("--incumbent", type=Path, required=True, help="native frozen submission")
+    parser.add_argument("history", type=Path, help="registered Coast history.npz")
+    parser.add_argument("--incumbent", type=Path, required=True, help="native reference submission")
     args = parser.parse_args()
-    freeze(args.panel, args.data, args.incumbent)
+    freeze(args.history, args.data, args.incumbent)

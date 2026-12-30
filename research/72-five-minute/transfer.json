@@ -12,7 +12,7 @@
     "omit_min": -0.00010492126951833306,
     "omit_max": -1.0295167445185746e-05
   },
-  "frozen_half": {
+  "benchmark_half": {
     "groups": 4,
     "wet_groups": 3,
     "draws": 5000,
@@ -25,7 +25,7 @@
     "omit_min": -0.007522228953684734,
     "omit_max": -0.004337183462374405
   },
-  "frozen_fitted": {
+  "benchmark_fitted": {
     "groups": 4,
     "wet_groups": 3,
     "draws": 5000,

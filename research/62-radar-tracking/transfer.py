@@ -167,7 +167,7 @@ def inputs(args):
     data = args.data / "v2-centered"
     scorer = Scorer(data)
     bench = scorer.benchmark
-    rows, _ = experiment.frozen(data)
+    rows, _ = experiment.benchmark_rows(data)
     with np.load(args.panel) as p:
         times, split = p["issue"], p["split"]
         patch = p["patches"]
@@ -607,18 +607,18 @@ def coast_report(data, tracks, j):
     p = {k: 0.75 * motion + 0.25 * (1 - v[use, 0]) for k, v in q.items()}
     p["motion"] = motion
     path = data["scorer"].benchmark.verified("incumbent.csv.gz")
-    frozen = read_values(path, "p_rain")
-    p["phase51"] = np.array([frozen[utc(k), h] for k in t[use]])
+    baseline = read_values(path, "p_rain")
+    p["phase51"] = np.array([baseline[utc(k), h] for k in t[use]])
     p["grid"] = np.array([r.probabilities["grid"] for r in reference])
     scores = {k: wet_distribution(v, h) for k, v in p.items()}
     scores["phase43"] = np.array([r.phase43 for r in reference])
     test_y, test_t, test_w = y[use], t[use], w[use]
     report = {
-        "frozen": summarize(test_t, x[use], mm, start, h, scores, test_w, {}, "coast")
+        "benchmark": summarize(test_t, x[use], mm, start, h, scores, test_w, {}, "coast")
     }
     locked = {k: best_threshold(alerts(test_y, test_w, v)) for k, v in p.items()}
-    later, predicted = receipt(data, h, subset(q, slice(-len(recent), None)), locked)
-    report.update(later)
+    receipt_scores, predicted = receipt(data, h, subset(q, slice(-len(recent), None)), locked)
+    report.update(receipt_scores)
     return report, fit, (test_t, p["tracker"]), predicted
 
 
@@ -701,7 +701,7 @@ def evaluate(args):
     if args.consensus:
         variants.add("consensus_pure")
     out["features"] = {v: checksum(args.output / f"{v}.npz") for v in sorted(variants)}
-    submissions, later, coefficients = [], [], {}
+    submissions, receipt_predictions, coefficients = [], [], {}
     for j, h in enumerate(LEADS):
         key = str(h)
         arrays, digest = projected(args, choices[key], data["stamps"])
@@ -714,7 +714,7 @@ def evaluate(args):
         out["coast"][key] = coast
         coefficients[key] = {"regional": rfit, "coast": cfit}
         submissions.append(submission)
-        later.append(post)
+        receipt_predictions.append(post)
     curves = {}
     out["means"] = {}
     for product in ("regional", "coast"):
@@ -733,13 +733,13 @@ def evaluate(args):
                 }
                 for name in methods
             }
-    out["benchmark_review"] = decisions_report(data, submissions, later, args.output)
+    out["benchmark_review"] = decisions_report(data, submissions, receipt_predictions, args.output)
     for model, value in [
         ("phase51", data["scorer"].incumbent),
         ("tracker", out["benchmark_review"]["brier"]),
     ]:
         np.testing.assert_allclose(
-            out["means"]["coast_frozen"][model]["brier"], value, atol=1e-12
+            out["means"]["coast_benchmark"][model]["brier"], value, atol=1e-12
         )
     curves_path = args.output / "curves.json.gz"
     curves_path.write_bytes(

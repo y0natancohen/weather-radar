@@ -39,20 +39,18 @@ def check(root):
     import coast72 as archive
 
     sys.path.insert(0, str(ROOT / "research/76-station-calibration"))
-    from replay_station import PANEL_SHA256, checksum
+    from replay82 import FUTURE, jobs, open_history
 
     assert predictor.CHAMPION.config["model"] == "quarter82_spatial"
-    assert checksum(root / "eval.npz") == PANEL_SHA256
-    with np.load(root / "eval.npz") as f:
-        echo = f["x"][:561, 4]
-    rows = list(archive.jobs(archive.Scorer(root / "v2").benchmark))
-    motion = archive.read_values(archive.release.study.MOTION / "predictions.csv.gz", "p_rain")
+    with open_history(root / "history.npz") as history:
+        matched = history["matched_split"] > 0
+        echo = history["x"][matched, 4]
+        rows = list(jobs(history, history["issue"][matched]))
     tests = []
     for case, i in enumerate((np.argmax(echo), np.argmin(echo), np.argmax(echo))):
         data = folder / str(case)
         data.mkdir()
-        iso, paths = rows[i]
-        t = int(datetime.fromisoformat(iso).timestamp())
+        t, paths, wet = rows[i]
         g = grid.build_grid(datetime.fromtimestamp(t, UTC), [archive.decode(p) for p in paths])
         g["published_at"] = t + 10
         m = predictor.CONFIG["coast"]
@@ -61,7 +59,7 @@ def check(root):
             issue_time=t,
             published_at=t + 20,
             model=m,
-            leads=[dict(model=m, lead_minutes=h, wet_probability=motion[iso, h]) for h in (15, 30, 60)],
+            leads=[dict(model=m, lead_minutes=h, wet_probability=p) for h, p in zip(FUTURE, wet, strict=True)],
         )
         publish.write_atomic(data / "grid.json", g)
         if case == 2:

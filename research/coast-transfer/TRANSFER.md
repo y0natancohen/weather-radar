@@ -32,7 +32,7 @@ To isolate why the primary fit regressed, intervene on the fixed linear predicto
 | Raw triplets | 0.016746 | 0.094460 | 0.118631 | 0.153905 | 0.122332 |
 | Joint at +15 only | 0.016898 | 0.094496 | 0.118488 | 0.153021 | 0.122002 |
 
-The training holdout has 77 wet outcomes in 1,854 rows. A calibration adjustment that helped most on this holdout hurt most on the later benchmark. Phase 51 gave a mean 7.09% probability on training cases with 3.60% wet outcomes. The corresponding evaluation numbers were 25.95% predicted and 25.91% wet. The joint correction decreased dry Brier from 0.05977 to 0.05821 and increased wet Brier from 0.29995 to 0.30500. At a 50% threshold this saved two false alarms and lost four detections.
+The training holdout has 77 wet outcomes in 1,854 rows. A calibration adjustment that helped most on this holdout hurt most on the receipt replay. Phase 51 gave a mean 7.09% probability on training cases with 3.60% wet outcomes. The corresponding evaluation numbers were 25.95% predicted and 25.91% wet. The joint correction decreased dry Brier from 0.05977 to 0.05821 and increased wet Brier from 0.29995 to 0.30500. At a 50% threshold this saved two false alarms and lost four detections.
 
 The two small positive results merit caution. The persistence term gained 0.028% overall and the Now terms gained 0.015%. Each date-resampled interval includes zero. Now terms alone improved +15 by 0.092% at a cost to both later leads. None of the 1,683 Now-only corrections changed a probability by a full percentage point.
 
@@ -70,4 +70,4 @@ uv run --locked python research/coast-transfer/transfer.py --dataset "$DATASET" 
 uv run --locked python research/coast-benchmark/score.py --data "$(dirname "$DATASET")" --version v2-centered --candidate "$PREDICTIONS"
 ```
 
-The script checks the frozen train and eval keys, reads labels directly from the benchmark, verifies the replayed incumbent, and uses the official Brier function. It writes the primary predictions to the chosen path. [Weights, diagnostics and scores](transfer.json)
+The script checks the registered training and scoring keys, reads labels directly from the benchmark, verifies the replayed incumbent, and uses the official Brier function. It writes the primary predictions to the chosen path. [Weights, diagnostics and scores](transfer.json)

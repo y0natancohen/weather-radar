@@ -13,7 +13,8 @@ from pathlib import Path
 
 import numpy as np
 import project47 as radar
-from freeze_rate import PANEL_SHA256, observations
+from coast_data import reconstruct
+from freeze_rate import observations
 from project47 import R, t
 from rain_target import RATE_TARGET, RATE_THRESHOLDS, labels, rate_labels, rps
 from rps_score import CONTRACT, LEADS, report
@@ -26,7 +27,7 @@ V7_REFERENCE = "75ce036afaab2261f601c581d632c3bd7f8b4ee2aa85700660b1f3caee2db8c9
 PINS = {
     "regional": "d972fb40c94a8d067b096970aa3fca544319a087e1e0736679d6b559144872d9",
     "coast": "77f7ca5ecacbf60e746fb68b2618eaaa0c2193955e41fd71bf2245b3766eb281",
-    "matched": PANEL_SHA256,
+    "matched": "19d4949f44f374c0e68b54e4aa71a7f6efb37b6052be800c1c24ec4332d6cad5",
     "gauge": "7f1a01da7061130795b603837457cec1a5acbd0577aa67f52ebb104cf3dc18b5",
 }
 START = radar.START
@@ -285,30 +286,6 @@ def scan_bank(scans):
     }
 
 
-def reconstruct(d, key):
-    if key == "matched":
-        split = d["matched_split"]
-        sel = split > 0
-        return {
-            "issue": d["issue"][sel],
-            "split": split[sel].astype(np.int64),
-            "x": d["x"][sel],
-            "mass": d["matched_mass"],
-            "ticks": d["ticks"][sel].astype(np.int64),
-            "group": d["matched_group"],
-        }
-    fields = ["x", "tracks", "labels", "groups", "issue", "current"]
-    fields += (
-        ["train", "validation", "test", "weights", "receipt"]
-        if key == "regional"
-        else ["test"]
-    )
-    return {
-        k: d["issue"][d[key + "_index"]] // 60 if k == "issue" else d[key + "_" + k]
-        for k in fields
-    }
-
-
 def check_bank(d):
     np.testing.assert_array_equal(d["leads"], ANCHORS)
     np.testing.assert_array_equal(d["ages_seconds"], AGES)
@@ -348,28 +325,22 @@ def verify(path):
             checked(out, key)
         bridge = json.loads((R / "coast-benchmark/v7-rate-map.json").read_bytes())
         matrix = np.array([bridge[str(h)] for h in LEADS])
-        scores = {}
-        for split in (1, 2):
-            m = panel["split"] == split
-            issues = panel["issue"][m].tolist()
-            y, previous = observations(issues, panel["ticks"][m])
-            np.testing.assert_array_equal(y, d["y"][d["matched_split"] == split])
-            p = np.einsum("nhi,hij->nhj", panel["mass"][m][:, ANCHORS // 5], matrix)
-            if split == 1:
-                # This archive contains native v7 bars even after a champion replacement.
-                v7 = dict(CONTRACT, model="tel_aviv_unified_v7", issues=list(zip(issues, p.tolist(), strict=True)))
-                frozen = dict(incumbent=v7, labels=y, previous=previous)
-                raw = json.dumps(frozen, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
-                if hashlib.sha256(raw).hexdigest() != V7_REFERENCE:
-                    raise ValueError("Historical v7 benchmark mismatch")
-                original = report(v7, np.asarray(y), np.asarray(previous), issues)
-            scores[split] = np.mean(
-                [rps(np.asarray(y)[:, j], p[:, j]) for j in range(4)]
-            )
-        np.testing.assert_allclose(
-            scores[1], original["rps"], rtol=0, atol=1e-14
-        )
-        print("Verified source archives and benchmark. v7 RPS", scores, flush=True)
+        matched = d["matched_split"] > 0
+        y, _ = observations(panel["issue"].tolist(), panel["ticks"])
+        np.testing.assert_array_equal(y, d["y"][matched])
+        # Only registered issues can contribute minutes to the reference transition labels.
+        select = panel["split"] == 1
+        issues = panel["issue"][select].tolist()
+        labels_ref, previous = observations(issues, panel["ticks"][select])
+        p = np.einsum("nhi,hij->nhj", panel["mass"][select][:, ANCHORS // 5], matrix)
+        v7 = dict(CONTRACT, model="tel_aviv_unified_v7", issues=list(zip(issues, p.tolist(), strict=True)))
+        reference = dict(incumbent=v7, labels=labels_ref, previous=previous)
+        raw = json.dumps(reference, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+        if hashlib.sha256(raw).hexdigest() != V7_REFERENCE:
+            raise ValueError("Historical v7 benchmark mismatch")
+        original = report(v7, np.asarray(labels_ref), np.asarray(previous), issues)
+        np.testing.assert_allclose(rps(np.asarray(y)[select], p), original["rps"], rtol=0, atol=1e-14)
+        print("Verified source archives and benchmark. Reference v7 RPS", original["rps"], flush=True)
 
 
 def build(root, archive, extra, panels, coast, output):

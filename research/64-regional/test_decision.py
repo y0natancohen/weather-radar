@@ -55,7 +55,7 @@ class DecisionTest(unittest.TestCase):
 
     def test_auxiliary_controls_and_winner_match_artifact(self):
         fit = decision.checksum(decision.ROOT / "serving/regional.json")
-        for name, key in [("frozen", "fit"), ("secondary", "model_sha256")]:
+        for name, key in [("benchmark", "fit"), ("secondary", "model_sha256")]:
             results = json.loads((decision.HERE / f"{name}.json").read_bytes())
             self.assertEqual(results[key], fit)
             decision.require_target(results)

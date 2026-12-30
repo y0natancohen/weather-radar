@@ -1,3 +1,4 @@
+import json
 import unittest
 from unittest.mock import patch
 
@@ -6,6 +7,10 @@ import rain_study as study
 
 
 class TestTransfer(unittest.TestCase):
+    def test_transfer_reference_matches_report(self):
+        report = json.loads((study.HERE / "rain.json").read_bytes())
+        self.assertEqual(report["reference"], study.t.checksum(study.REF / "transfer.json"))
+
     def test_continuous_scores_and_center_match_reference_geometry(self):
         rng = np.random.default_rng(63)
         patches = rng.integers(

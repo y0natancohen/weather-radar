@@ -75,7 +75,7 @@ def latest(data):
         or times[0] <= data["issue"].max()
         or times[-1] > data["new_until"]
     ):
-        raise ValueError("Expected later issues only")
+        raise ValueError("Expected receipt issues only")
     station = data["new_coast"]
     current = data["new_current"]
     readings = data["new_readings"]
@@ -145,19 +145,19 @@ def regional(sample, y, p, data, extra):
             raise ValueError("Unpaired regional comparison")
         scores[name] = loss
     m = extra["valid"]
-    later_wet = extra["y"][m] > 0
+    receipt_wet = extra["y"][m] > 0
     full = {}
     recent = {}
     alerts = {}
-    wet_totals = np.r_[wet[test], later_wet]
-    test_weights = np.r_[w[test], np.ones(len(later_wet), int)]
+    wet_totals = np.r_[wet[test], receipt_wet]
+    test_weights = np.r_[w[test], np.ones(len(receipt_wet), int)]
     cutoffs = read(HERE.parent / "68-transfer/selection.json")["60"]["cutoffs"]
     earlier = {"current": sample["p"][test], "nn_dual": p[test]}
     for key, values in (
         ("current", data["new_current"][m, 2]),
         ("nn_dual", data["new_neural60"][m]),
     ):
-        loss = (values - later_wet) ** 2
+        loss = (values - receipt_wet) ** 2
         recent[key] = float(loss.mean())
         forecast = np.r_[earlier[key], values]
         alerts[key] = counts(
@@ -175,8 +175,8 @@ def regional(sample, y, p, data, extra):
     if not full["nn_dual"] < full["current"]:
         raise ValueError("Regional candidate did not win")
     p = np.r_[p, data["new_neural60"][m]]
-    w = np.r_[w, np.ones(len(later_wet), int)]
-    wet = np.r_[wet, later_wet]
+    w = np.r_[w, np.ones(len(receipt_wet), int)]
+    wet = np.r_[wet, receipt_wet]
     pairs = list(zip(np.repeat(p, w).tolist(), np.repeat(wet, w).tolist(), strict=True))
     cutoff = best_threshold(pairs)
     return {
@@ -204,7 +204,7 @@ def mix(station, radar, w):
     return 1 - predictor.blend(1 - station, 1 - radar, w)
 
 
-def frozen(data):
+def benchmark(data):
     motion = read_values(study.MOTION / "predictions.csv.gz", "p_rain")
     times = sorted({t for t, h in motion})
     np.testing.assert_array_equal(
@@ -216,7 +216,7 @@ def frozen(data):
         for j, h in enumerate(LEADS)
     }
     if len(truth) != len(motion) or not np.isin(data["truth"], [0, 1]).all():
-        raise ValueError("Invalid frozen rows")
+        raise ValueError("Invalid benchmark rows")
     station = np.array([motion[t, 60] for t in times])
     v4 = read(previous.HERE / "decision.json")
     baseline = read(previous.PRIOR / "decision.json")["weight"]
@@ -246,11 +246,11 @@ def frozen(data):
         result["v4"][0]["submission"] != v4["submission"]
         or result["v4"][0]["mean_brier"] != v4["v4"]
     ):
-        raise ValueError("Cannot reproduce matched v4 frozen score")
+        raise ValueError("Cannot reproduce matched v4 benchmark score")
     return result
 
 
-def later(stamps, p):
+def receipt(stamps, p):
     source = study.load_archive(study.MOTION / "coast.json.gz")
     times, station, radar, gauge = study.receipts(source)
     take = np.isin(stamps, times)
@@ -267,7 +267,7 @@ def later(stamps, p):
 
 
 def extended(data, extra):
-    common, times, station, early, (base, shares), outcomes, nn = later(
+    common, times, station, early, (base, shares), outcomes, nn = receipt(
         data["issue"], data["p"]
     )
     matched = extra["match"]
@@ -314,7 +314,7 @@ def coast(panel, candidates):
         results[name] = (
             {
                 **stats,
-                "later_brier": float(np.mean((wet - (outcomes > 0)) ** 2)),
+                "receipt_brier": float(np.mean((wet - (outcomes > 0)) ** 2)),
                 "original_brier": float(
                     np.mean((wet[:569] - (outcomes[:569] > 0)) ** 2)
                 ),
@@ -322,11 +322,11 @@ def coast(panel, candidates):
             },
             replay,
         )
-    earlier = read(previous.PRIOR / "decision.json")["later"]["all"]
+    earlier = read(previous.PRIOR / "decision.json")["receipt"]["all"]
     if not math.isclose(
         results["v4"][0]["original_brier"], earlier["blend"], abs_tol=1e-12, rel_tol=0
     ):
-        raise ValueError("Changed v4 later score")
+        raise ValueError("Changed v4 receipt score")
     return results
 
 
@@ -336,7 +336,7 @@ def decide(arms):
         k
         for k in ("fixed", "refit")
         if arms[k]["mean_brier"] < base["mean_brier"]
-        and arms[k]["later_brier"] < base["later_brier"]
+        and arms[k]["receipt_brier"] < base["receipt_brier"]
     ]
     if not winners:
         raise ValueError("No paired matched win")
@@ -356,10 +356,10 @@ def comparison(path):
         data["issue"][sample["split"] == "receipt"].min()
         <= data["times"].max() + 62 * 60
     ):
-        raise ValueError("Overlapping frozen and receipt issues")
+        raise ValueError("Overlapping benchmark and receipt issues")
     extra = latest(data)
     grid = regional(sample, y, data["p"], data, extra)
-    candidates = frozen(data)
+    candidates = benchmark(data)
     panel = extended(data, extra)
     pairs = coast(panel, candidates)
     arms = {k: s for k, (s, _) in pairs.items()}

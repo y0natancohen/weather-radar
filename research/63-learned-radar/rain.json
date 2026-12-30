@@ -3,7 +3,7 @@
   "benchmark": "cb999521c1c7e7e1e292aaa7de3348f030a8dc7ee65a8395f851e9ca730f54e1",
   "winner": "dual",
   "arms": "33ba20d7526680697ebf320ea9b86b1ff7c945150926172734fadf6781242f5d",
-  "reference": "811feb98f4e4894807004e4593e6316745655ebd0efd2cf23ce698d276f1ebc4",
+  "reference": "dc26367b0a3c39a04eab5633c929033d36e565bd4e941c29470f817d67b04482",
   "regional": {
     "15": {
       "historical": {
@@ -1688,7 +1688,7 @@
   },
   "coast": {
     "15": {
-      "frozen": {
+      "benchmark": {
         "n": 561,
         "weighted": 561,
         "storms": 4,
@@ -2233,7 +2233,7 @@
       }
     },
     "30": {
-      "frozen": {
+      "benchmark": {
         "n": 561,
         "weighted": 561,
         "storms": 4,
@@ -2778,7 +2778,7 @@
       }
     },
     "60": {
-      "frozen": {
+      "benchmark": {
         "n": 561,
         "weighted": 561,
         "storms": 4,
@@ -3341,7 +3341,7 @@
           -3.482882548876942e-05
         ]
       },
-      "coast_frozen": {
+      "coast_benchmark": {
         "training_rows": 649,
         "brier": {
           "coverage": 0.09275638863536811,
@@ -3396,7 +3396,7 @@
           -6.333912944849883e-05
         ]
       },
-      "coast_frozen": {
+      "coast_benchmark": {
         "training_rows": 649,
         "brier": {
           "coverage": 0.11793086977738465,
@@ -3451,7 +3451,7 @@
           0.000654463992601757
         ]
       },
-      "coast_frozen": {
+      "coast_benchmark": {
         "training_rows": 649,
         "brier": {
           "coverage": 0.15573292956615356,

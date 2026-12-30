@@ -67,7 +67,7 @@
       "mean_brier": 0.11855705303811183,
       "brier60": 0.15045587233693736,
       "submission": "e34254fa2b092b43c897a774a729a19850c5a66c92e889e00972c9ec037fb957",
-      "later_brier": 0.055003959313828336,
+      "receipt_brier": 0.055003959313828336,
       "original_brier": 0.06322503054369759,
       "signal": {
         "release_threshold": 0.3927509750748537,
@@ -115,7 +115,7 @@
       "mean_brier": 0.11846195986337422,
       "brier60": 0.15017059281272455,
       "submission": "f892dc8d0b65308a24fad65e12c0210f9459e6a8b8a30cbce015080732f306aa",
-      "later_brier": 0.054702975235706025,
+      "receipt_brier": 0.054702975235706025,
       "original_brier": 0.06288091956517,
       "signal": {
         "release_threshold": 0.38004165691875724,
@@ -163,7 +163,7 @@
       "mean_brier": 0.11845704662247826,
       "brier60": 0.15015585309003668,
       "submission": "c40a858e25097b592444352ddfb18fe4fef176f80978935c3a56032f1284790e",
-      "later_brier": 0.05452586557174025,
+      "receipt_brier": 0.05452586557174025,
       "original_brier": 0.06268550968824758,
       "signal": {
         "release_threshold": 0.39052715096511903,

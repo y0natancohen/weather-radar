@@ -54,7 +54,7 @@ class TransferTest(unittest.TestCase):
                     self.assertAlmostEqual(report[key]["rps"], rows[model][key]["rps"])
                     if h == 60 and model == "phase65":
                         self.assertAlmostEqual(
-                            report[key]["brier"], receipt["later"][key]["blend"]
+                            report[key]["brier"], receipt["receipt"][key]["blend"]
                         )
                 self.assertEqual(
                     report["holdout"]["alerts"], rows[model]["holdout"]["alerts"]

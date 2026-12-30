@@ -67,7 +67,7 @@ def fallback(archive, directory):
     if archive["model"] != checksum(transitions.FIT_PATH) or archive[
         "base"
     ] != checksum(ROOT / "serving/regional.json"):
-        raise ValueError("Frozen grid uses another model")
+        raise ValueError("Benchmark grid uses another model")
     result = {}
     for j, h in enumerate((15, 30, 60)):
         keys = sorted(
@@ -95,13 +95,13 @@ def run(args):
     with (
         np.load(args.panel / "panel.npz") as panel,
         np.load(args.latest) as extra,
-        np.load(args.frozen) as frozen,
+        np.load(args.benchmark) as benchmark,
     ):
         for h in (15, 30):
             build(panel, extra, h)
         result, report = policy()
         diagnostic = {
-            "frozen": fallback(frozen, args.data),
+            "benchmark": fallback(benchmark, args.data),
             "ledger": str(extra["source"]),
             "until": int(extra["until"]),
         }
@@ -118,6 +118,6 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("panel", "latest", "frozen", "data"):
+    for name in ("panel", "latest", "benchmark", "data"):
         parser.add_argument("--" + name, type=Path, required=True)
     run(parser.parse_args())

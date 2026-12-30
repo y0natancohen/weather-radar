@@ -13,6 +13,7 @@ from rain_target import rate_labels, rps
 from replay_station import paired, review, save
 from rps_score import CONTRACT, LEADS, VERSION, benchmark_parser, read_json, report
 from run_output import run_output
+from coast_data import matched_rows
 
 MODEL = "quarter82_spatial"
 SELECTED = "soft25_mean_through"
@@ -78,13 +79,12 @@ def evaluate(panel, mask, forecasts, timeline, historical, out):
 
 
 def compare(root, bench, out):
-    if fit.checksum(root / "eval.npz") != fit.PANEL_SHA256:
-        raise ValueError("Unexpected Coast panel")
-    with np.load(root / "eval.npz") as data, np.load(root / "replayed.npz") as replayed:
-        panel, actual = dict(data), dict(replayed)
-    with np.load(root / "fits/forecasts.npz") as frozen:
-        bars = {k: frozen[k] for k in CONTROLS}
-        errors = parity(panel, actual, frozen[SELECTED])
+    panel = matched_rows(root / "history.npz")
+    with np.load(root / "replayed.npz") as replayed:
+        actual = dict(replayed)
+    with np.load(root / "fits/forecasts.npz") as predictions:
+        bars = {k: predictions[k] for k in CONTROLS}
+        errors = parity(panel, actual, predictions[SELECTED])
     history = read_json(R / "81-wet-center/results.json")[0]
     archive, digest = read_json(bench / "benchmark.json")
     if digest != history["benchmark_sha256"]:
@@ -94,7 +94,7 @@ def compare(root, bench, out):
     )
     bars[MODEL] = actual["candidate"][:, ANCHORS]
     result = dict(model=MODEL, max_absolute_error=errors)
-    for name, split in (("frozen", 1), ("later", 2)):
+    for name, split in (("benchmark", 1), ("cutoff_fit", 2)):
         result[name] = evaluate(panel, panel["split"] == split, bars, actual["candidate"], history[name], out)
     decision = review(bench, out / "candidate", panel, panel["split"] == 2, bars[MODEL])
     if decision["candidate"]["model"] != MODEL:

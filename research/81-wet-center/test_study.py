@@ -4,7 +4,7 @@ from itertools import product
 
 import numpy as np
 
-from export81 import AXES, HERE, METRICS, PANELS, contrast
+from export81 import AXES, HERE, METRICS, ROLES, contrast
 from models81 import CORE, SCHEDULES, conversion, mix, subsets
 from score81 import loss
 
@@ -59,7 +59,7 @@ class StudyTests(unittest.TestCase):
         contrasts = json.loads((HERE / "contrasts.json").read_text())
         self.assertEqual(set(CORE), set(data["core"]))
         self.assertEqual(len(CORE), 20)
-        for key in PANELS:
+        for key in ROLES:
             rows = data[key]["rows"]
             self.assertEqual(len(rows), 72)
             self.assertEqual(set(rows), set(data["review"]))

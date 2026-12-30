@@ -1,4 +1,4 @@
-"""Compare one candidate with the frozen Coast incumbent on identical forecast keys."""
+"""Compare one candidate with the pinned Coast incumbent on identical forecast keys."""
 
 import argparse
 import csv
@@ -39,7 +39,7 @@ class Benchmark:
             self.manifest["version"] != VERSION
             or content_digest(self.manifest) != CONTENT_SHA256
         ):
-            raise ValueError(f"Dataset does not match the frozen {VERSION} content")
+            raise ValueError(f"Dataset does not match the pinned {VERSION} content")
 
     def verified(self, name):
         path = self.directory / name

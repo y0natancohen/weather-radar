@@ -41,6 +41,22 @@ The judge emits per-lead reliability bins and confusion counts for each submissi
 
 ## Evidence and reproduction
 
-Use the private matched Coast panel and the raw submissions from the controlled label study. Run the [freeze and scoring commands](DECISIONS.md#build-and-score) for each submission. The panel, model inputs and per-issue predictions remain outside Git. The frozen file digest is `75ce036afaab2261f601c581d632c3bd7f8b4ee2aa85700660b1f3caee2db8c9`. Use the released v7 anchor distributions and the fixed lead matrices estimated from regional training examples only. The v8 submission uses its own five-class output. The four refit submissions use the original v7 inputs and the indicated changes.
+Use the matched rows in [Coast history](../coast-history/README.md) and the raw submissions from the controlled label study. For the original v7 scores, use the [pre-promotion scoring commands](https://github.com/y0natancohen/weather-radar/blob/b76c0bc2c8a9ce418315dd3be8f5e9f8f8894bcb/research/coast-benchmark/DECISIONS.md#build-and-score) in a clean checkout of that revision with the matched export reconstructed from history. The current builder verifies the quarter-weight reference. The history, model inputs and per-issue predictions remain outside Git. The v7 reference digest is `75ce036afaab2261f601c581d632c3bd7f8b4ee2aa85700660b1f3caee2db8c9`. Use the released v7 anchor distributions and the fixed lead matrices estimated from regional training examples only. The v8 submission uses its own five-class output. The four refit submissions use the original v7 inputs and the indicated changes.
 
-The replay matched the original experiment's four individual RPS values and sixteen boundary Briers per model within 1e-14. Self-comparison returned HOLD. All five alternatives returned HOLD. Replaying the incumbent on 656 later issues exercised the F1 sweep separately. No threshold from that check was deployed.
+To create the private v7 input in this checkout, set HISTORY to the canonical archive and PANEL to a new file outside Git. Pass PANEL to the historical commands above.
+
+~~~sh
+umask 077
+PYTHONPATH=research/coast-benchmark:research uv run --locked python - "$HISTORY" "$PANEL" <<'PYTHON'
+import sys
+from pathlib import Path
+import numpy as np
+from coast_data import matched_rows
+
+data = matched_rows(Path(sys.argv[1]))
+with Path(sys.argv[2]).open("xb") as output:
+    np.savez_compressed(output, **data)
+PYTHON
+~~~
+
+The replay matched the original experiment's four individual RPS values and sixteen boundary Briers per model within 1e-14. Self-comparison returned HOLD. All five alternatives returned HOLD. Replaying the incumbent on 656 eligible issues exercised the F1 sweep separately. No threshold from that check was deployed.

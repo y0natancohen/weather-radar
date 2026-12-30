@@ -18,7 +18,7 @@ and scan times before replacing `weather.npz`. A failed run preserves the last
 complete cache. Rebuild both caches if the radar extraction changes.
 
 The weather cache contains `issue` (Unix seconds), `pixels`, `benchmark`, `names`
-and eight float64 arrays in issue, pixel, lead, feature order. The frozen panel
+and eight float64 arrays in issue, pixel, lead, feature order. The registered extract
 has 1,894 issues, seven replay pixels, four leads and 28 weather features.
 The replay pixels include points without a matching gauge. Only a location with
 its own complete labels can contribute to a score.

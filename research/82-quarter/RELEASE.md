@@ -1,6 +1,6 @@
 # Quarter-weight promotion
 
-Use `quarter82_spatial` as the single champion. The [serving replay](README.md) scored 0.06421029 against translated v7 at 0.06534854 on the same 561 issues. Later RPS fell from 0.02364068 to 0.02242272 on 656 issues. Both panels informed research. Brief-burst RPS at +15 rose 8.92% and 9.32% respectively. Keep that diagnostic visible when evaluating the next model.
+Use `quarter82_spatial` as the single champion. The [serving replay](README.md) scored 0.06421029 against translated v7 at 0.06534854 on the same 561 issues. Cutoff diagnostic RPS fell from 0.02364068 to 0.02242272 on 656 issues. These observations informed research. Brief-burst RPS at +15 rose 8.92% and 9.32% respectively. Keep that diagnostic visible when evaluating the next model.
 
 The public forecast uses Dry, Light, Moderate, Heavy and Violent. At every location the predictor maps the v7 anchors to peak-rate classes. At matched Coast only, the new spatial estimates replace the conditional intensity at +15 and +30. The intermediate leads interpolate the new class masses. Rain probabilities stay unchanged. For the [official reference](../coast-benchmark/DECISIONS.md), keep the keys, labels, previous outcomes, metric and equal anchor weights fixed. Replace the incumbent with its native bars exactly once. The new benchmark SHA-256 is `5e8667a90d84f7f9a2c18086f6415286219590df435ba2fa98a47c5e64a69d8b`.
 
@@ -8,7 +8,7 @@ The public forecast uses Dry, Light, Moderate, Heavy and Violent. At every locat
 
 Use the unrounded wet probability and classify equality as rain. Reconstruct regional anchors from their weighted release archives. Refit the [nine intermediate leads](../74-timeline/README.md) on each product's original eligible panel. The occurrence event is identical for the old and new intensity targets because any positive minute in a complete five-minute window enters at least one three-minute mean. Those cutoffs all reproduced. Now always uses the grid cutoff of 11.3064%.
 
-Fit matched Coast future anchors on all 656 eligible later issues, after the last frozen verification minute. [Direct wet values](cutoffs.json) reproduced the reviewed anchor decisions. The following F1 scores measure fit, with no claim of generalization.
+Fit matched Coast future anchors on all 656 eligible issues, after the last benchmark verification minute. [Direct wet values](cutoffs.json) reproduced the reviewed anchor decisions. The following F1 scores measure fit, with no claim of generalization.
 
 | Coast lead | Old cutoff | Release cutoff | Old F1 | Release F1 |
 |---|---:|---:|---:|---:|
@@ -26,7 +26,7 @@ Stage the verified merged revision with a fresh issue. Keep the prior schedule, 
 
 ## Reproduce
 
-Use the original private [replay inputs](README.md#reproduce) and a new ignored output directory. The historical comparison requires the pre-promotion commit. On the release revision run the following commands. Retain the old benchmark separately.
+Set `HISTORY` to the private [Coast history.npz](../coast-history/README.md) and use a new ignored output directory. The historical comparison requires the pre-promotion commit. Run the following commands from the repository root. Retain the old benchmark separately.
 
 ```sh
 set -eu
@@ -36,10 +36,10 @@ out="$d/release82"
 mkdir "$out"
 r=research/82-quarter
 b=research/coast-benchmark
-uv run --locked python "$r/replay82.py" "$d/eval.npz" "$d/v2" "$d/recent.gz" "$d/latest.gz" "$out/replay.npz"
-uv run --locked python "$r/release82.py" "$d/eval.npz" "$out/replay.npz" "$out/native.json" > "$out/fit.json"
+uv run --locked python "$r/replay82.py" "$HISTORY" "$out/replay.npz"
+uv run --locked python "$r/release82.py" "$HISTORY" "$out/replay.npz" "$out/native.json" > "$out/fit.json"
 cmp "$out/fit.json" "$r/cutoffs.json"
-uv run --locked python "$b/freeze_rate.py" "$d/eval.npz" --incumbent "$out/native.json" --data "$out"
+uv run --locked python "$b/freeze_rate.py" "$HISTORY" --incumbent "$out/native.json" --data "$out"
 uv run --locked python "$b/rps_score.py" "$out/native.json" --data "$out"
 uv run --locked python research/74-timeline/decision74.py | cmp - serving/thresholds.json
 ```

@@ -1,4 +1,4 @@
-"""Check the shipping hour against the independent point replay at every frozen issue."""
+"""Check the shipping hour against the independent point replay at every benchmark issue."""
 
 import argparse
 import sys
@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "69-regional-release"))
-from frozen import LEADS, Scorer, grid, jobs
+from benchmark69 import LEADS, Scorer, grid, jobs
 
 
 def project(job):
@@ -34,13 +34,13 @@ def project(job):
     return snapshot["issue_time"], p, shares, snapshot["station_radar_30"]
 
 
-def verify(data, frozen):
+def verify(data, benchmark):
     with ProcessPoolExecutor(
         4, initializer=grid.live.cv2.setNumThreads, initargs=(1,)
     ) as pool:
         rows = list(pool.map(project, jobs(Scorer(data).benchmark), chunksize=4))
     issue, p, shares, original30 = map(np.asarray, zip(*rows, strict=True))
-    with np.load(frozen) as old:
+    with np.load(benchmark) as old:
         np.testing.assert_array_equal(issue, old["issue"])
         np.testing.assert_array_equal(original30, old["current"][:, 1])
         np.testing.assert_array_equal(shares, old["shares"])
@@ -55,6 +55,6 @@ def verify(data, frozen):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
-    parser.add_argument("frozen", type=Path)
+    parser.add_argument("benchmark", type=Path)
     args = parser.parse_args()
-    verify(args.data, args.frozen)
+    verify(args.data, args.benchmark)

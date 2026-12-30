@@ -1,5 +1,7 @@
 # Tel Aviv rain nowcast
 
+Use the [Coast history](research/coast-history/README.md) for training history, evaluation and coverage reports. The [benchmark](research/coast-benchmark/DECISIONS.md) reads the registered issue schedule from the same `history.npz`.
+
 Rank unified rain forecasts with [four-lead ranked probability score](research/coast-benchmark/DECISIONS.md) on peak three-minute rainfall rates. The [quarter-weight release](research/82-quarter/RELEASE.md) serves Dry, Light, Moderate, Heavy and Violent.
 
 The phone reads one [configured champion](serving/champion.json). The [predictor](serving/predictor.py) combines radar and a same-issue station expert at the Tel Aviv Coast cell. It returns five intensity probabilities every five minutes from Now through +60. The gauge cell uses the station expert at +15 and blends station and regional radar at [+30](research/66-coast-transfer/README.md) and [+60](research/70-dual-hour/README.md). Other locations use [regional radar fits](research/69-regional-release/README.md) with a neural blend at +15 and a conditional model at +30 and neural occurrence at +60. [Release record and follow-up research](research/70-dual-hour/COMPLETION.md) · [Serving contract](serving/UNIFIED.md) · [Experiment plan](research/unified/PLAN.md) · [Evidence](research/unified/RESULTS.md)

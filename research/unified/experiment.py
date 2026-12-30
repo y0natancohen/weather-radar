@@ -118,7 +118,7 @@ def stamp(iso):
     return int(dt.timestamp())
 
 
-def frozen(directory):
+def benchmark_rows(directory):
     # PySTEPS prints its configuration during import. Reserve stdout for JSON.
     with redirect_stdout(sys.stderr):
         from extra_reference import reference
@@ -329,7 +329,7 @@ def passes(panels, name):
                     for a, b in zip(new["cumulative"], ref["cumulative"], strict=True)
                 ):
                     return False
-                if panel_name == "later":
+                if panel_name == "holdout":
                     for baseline in ("decisions", "release"):
                         for m in ("precision", "recall", "f1", "fp", "fn"):
                             a, b = new["decisions"][m], ref[baseline][m]
@@ -345,9 +345,9 @@ def passes(panels, name):
 def run(directory):
     rows, readings, split = replay()
     panels = {
-        "frozen": panel(*frozen(directory)),
+        "benchmark": panel(*benchmark_rows(directory)),
         "december": panel(rows, readings),
-        "later": panel(rows, readings, split),
+        "holdout": panel(rows, readings, split),
     }
     return {
         "target": TARGET,

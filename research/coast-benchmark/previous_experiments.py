@@ -1,4 +1,4 @@
-"""Replay six frozen Coast experiments against the v2-centered champion."""
+"""Replay six pinned Coast experiments against the v2-centered champion."""
 
 import argparse
 import json

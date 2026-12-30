@@ -6,7 +6,7 @@ This is an offline comparison. Keep the current serving configuration. The compl
 
 ## Reproduce
 
-Use the locked Python environment. Set `V2` to the frozen benchmark directory and `GAUGES` to the private Phase 44 packet directory. Follow [the inventory instructions](TRUTH.md#reproduction) to stage the eleven monthly packets. Keep all private inputs, intermediate panels, models and issue-level predictions under ignored paths. Start with an empty run directory to avoid mixing caches from different code revisions. Stop on any failure and rebuild the affected stage and its dependents.
+Use the locked Python environment. Set `V2` to the benchmark directory and `GAUGES` to the private Phase 44 packet directory. Follow [the inventory instructions](TRUTH.md#reproduction) to stage the eleven monthly packets. Keep all private inputs, intermediate panels, models and issue-level predictions under ignored paths. Start with an empty run directory to avoid mixing caches from different code revisions. Stop on any failure and rebuild the affected stage and its dependents.
 
 ```sh
 set -e
@@ -29,7 +29,7 @@ done
 uv run --locked python -m unittest discover -s research/location
 ```
 
-The frozen scorer reports the historical Phase 51 reference. The comparison in `gps_study.py` also verifies the current Coast motion submission, its hash, centered labels, issue keys and current regional controls. Keep those distinct. The two CSV digests refer to uncompressed submissions. Scientific libraries can differ at floating-point precision across hosts. Compare probabilities numerically before explaining a digest change.
+The registered scorer reports the historical Phase 51 reference. The comparison in `gps_study.py` also verifies the current Coast motion submission, its hash, centered labels, issue keys and current regional controls. Keep those distinct. The two CSV digests refer to uncompressed submissions. Scientific libraries can differ at floating-point precision across hosts. Compare probabilities numerically before explaining a digest change.
 
 ## Model design
 
@@ -41,6 +41,6 @@ The initial point, neighborhood and source ablations also test a learned stack. 
 
 ## Validation
 
-Train on 1,333 earlier issues and verify on 561 later issues. All supervised fits use Coast labels. Four chronological validation blocks start on January 6, February 3, April 1 and December 20 of 2025 UTC. End training at least a day before the block after allowing for the latest +62 minute reading. Use identical splits across all leads. Fit F1 thresholds on pooled out-of-fold predictions with the repository's inclusive tie rule. The first fold uses 223 training issues. The next 24 issues fall in its gap. Of 4,343 eligible out-of-fold windows, 136 are wet. Exclude missing targets. The historical Phase 58 and Phase 59 refit fields enter comparison controls only.
+Train on 1,333 earlier issues and verify on 561 benchmark issues. All supervised fits use Coast labels. Four chronological validation blocks start on January 6, February 3, April 1 and December 20 of 2025 UTC. End training at least a day before the block after allowing for the latest +62 minute reading. Use identical splits across all leads. Fit F1 thresholds on pooled out-of-fold predictions with the repository's inclusive tie rule. The first fold uses 223 training issues. The next 24 issues fall in its gap. Of 4,343 eligible out-of-fold windows, 136 are wet. Exclude missing targets. The historical Phase 58 and Phase 59 refit fields enter comparison controls only.
 
 The 135-entry screen includes 44 weighted point and source controls, four averages, 72 trajectory experts, three averages and twelve mixtures. Each array in `results.json` under `sweep` gives Brier at Now, +15, +30, +60 and the equal-lead future average. These are related comparisons on the same nine dates. The exploration used those results to choose architectures and weights. It provides no blind estimate of generalization. The date bootstrap resamples whole UTC dates with replacement 5,000 times. It does not correct selection bias. The decision diagnostic checks whether any cutoff on this same panel can reduce both error counts. It exports no such cutoff.

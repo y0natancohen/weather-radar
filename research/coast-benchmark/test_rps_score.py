@@ -22,7 +22,7 @@ class UnifiedReviewTest(unittest.TestCase):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.base = self.root / "benchmark.json"
         self.submission = self.root / "candidate.json"
-        self.archive = self.root / "later.json.gz"
+        self.archive = self.root / "cutoff.json.gz"
         self.incumbent = dict(scoring.CONTRACT, model="quarter82_spatial", issues=[
             [0, [LIGHT] * 4], [300, [DRY] * 4],
         ])
@@ -30,7 +30,7 @@ class UnifiedReviewTest(unittest.TestCase):
             incumbent=self.incumbent, labels=[[3] * 4, [0] * 4],
             previous=[[-1, 0, 0, 0], [3] * 4],
         )))
-        self.enterContext(patch("rps_score.FROZEN_SHA256", checksum(self.base)))
+        self.enterContext(patch("rps_score.REFERENCE_SHA256", checksum(self.base)))
 
     def submit(self, now, **changes):
         data = dict(self.incumbent, model="test", issues=[
@@ -38,7 +38,7 @@ class UnifiedReviewTest(unittest.TestCase):
         ])
         self.submission.write_text(json.dumps({**data, **changes}))
 
-    def later(self, **changes):
+    def cutoff(self, **changes):
         archive = dict(
             model="test", benchmark_sha256=checksum(self.submission),
             target_id=scoring.RATE_TARGET, leads=list(scoring.LEADS),
@@ -50,7 +50,7 @@ class UnifiedReviewTest(unittest.TestCase):
 
     def test_now_breaks_binary_tie_and_fits_all_four_thresholds_after_selection(self):
         self.submit(HEAVY)
-        self.later()
+        self.cutoff()
         result = prepare(self.root, self.archive, self.submission)
         self.assertEqual(result["status"], "pending_approval")
         self.assertEqual(result["incumbent"]["rps"], 0.25)
@@ -126,7 +126,7 @@ class UnifiedReviewTest(unittest.TestCase):
         for changes in (dict(model="other"), dict(benchmark_sha256="wrong"),
                         dict(target_id="rain_sum_m2_p2_v1"), dict(leads=[15, 30, 60]),
                         dict(issues=[[3900, [0.5] * 4]])):
-            self.later(**changes)
+            self.cutoff(**changes)
             with self.assertRaises(ValueError):
                 prepare(self.root, self.archive, self.submission)
 

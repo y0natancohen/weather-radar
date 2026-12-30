@@ -3,7 +3,7 @@
 ## Unified Coast dataset
 
 - [x] [Consolidate the historical data and recover observations through December 30](research/coast-history/README.md). Retain all source memberships. Keep the expanded rows outside official evaluation.
-- [ ] Re-evaluate the training, validation, calibration and test splits. Check overlapping radar inputs, target windows and storms across partitions. Treat Frozen and Later as previously inspected evidence.
+- [ ] Re-evaluate the training, validation, calibration and test splits. Start with the 589 complete additions after the last benchmark issue and before the [December 9 boundary](research/coast-history/SPLITS.md). Check overlapping radar inputs, target windows and storms across partitions. Treat matched Coast issues as previously inspected evidence.
 - [ ] After split approval, rebuild the official benchmark and rerun all model comparisons on identical observations. Preserve the old reference. Report receipt eligibility, Heavy+ and brief bursts alongside normalized five-class RPS.
 - [ ] Automate incremental dataset maintenance and benchmark refresh. Version snapshots, deduplicate revisions, recheck gaps, monitor freshness and retry within provider limits. Keep benchmark changes separately reviewed and approved.
 
@@ -11,19 +11,21 @@
 
 - [x] Retire the [radar-adjusted](research/78-near-serving/README.md) and [tapered](research/80-tapered/README.md) implementations after the [wet-center comparison](research/81-wet-center/README.md).
 - [x] [Replay quarter-weight mean through +30](research/82-quarter/README.md) with full timelines, station fallback, Jetson timing, reader parity and the locked comparison.
-- [x] [Promote quarter-weight through +30](research/82-quarter/RELEASE.md), review Jetson decisions, refit product cutoffs and replace the frozen incumbent on the existing schedule.
+- [x] [Promote quarter-weight through +30](research/82-quarter/RELEASE.md), review Jetson decisions, refit product cutoffs and replace the incumbent on the existing schedule.
 - [x] [Migrate champion review to normalized RPS](research/coast-benchmark/REPLAY.md) on four equally weighted anchors. Keep the serving model and rain cutoffs unchanged.
 - [x] [Compare station calibration eligibility](research/76-station-calibration/README.md) with both labels and unchanged occurrence. The fixed blend qualifies for review. Activation requires a separate decision.
 - [x] [Compare radar-conditioned intensity](research/77-radar-intensity/README.md) with v7 and the 50/50 blend. The +15-only adjustment qualifies for review. V7 retains lower error on brief bursts.
 
 ### Follow-ups from [PR #73](https://github.com/y0natancohen/weather-radar/pull/73)
 
-Use [quarter82_spatial](research/82-quarter/RELEASE.md) as the baseline. Keep one five-category forecast. Rank by [normalized RPS](research/coast-benchmark/DECISIONS.md) alone, weighting Now, +15, +30 and +60 equally. Use the [split review](#unified-coast-dataset) before claiming gains on independent storms. Both existing panels informed research.
+Use [quarter82_spatial](research/82-quarter/RELEASE.md) as the baseline. Keep one five-category forecast. Rank by [normalized RPS](research/coast-benchmark/DECISIONS.md) alone, weighting Now, +15, +30 and +60 equally. Use the [split review](#unified-coast-dataset) before claiming gains on independent storms. The matched observations informed research.
 
-- [ ] **Rain occurrence.** Trace why the released forecast gave no rain signal in 46 of 113 frozen Heavy+ windows and 10 of 25 later windows. For [brief bursts](research/82-quarter/README.md#error-analysis), it missed 25 of 50 and 5 of 19 after refitting. Separate weak wet probabilities from cutoff effects. Report onset, continuation and cessation by lead, with precision, recall, F1 and false alarms.
-- [ ] **Conditional intensity.** Explain why +15 burst RPS rose 8.92% frozen and 9.32% later versus v7. Hold wet probabilities fixed and measure how well the model separates light from heavy rain when wet. Check Heavy+ reliability, boundary Brier scores and dry-window errors. Count distinct events and storms alongside overlapping forecasts.
+- [x] [Investigate rain occurrence](research/83-occurrence/README.md). Reproduced 56/138 Heavy+ and 30/69 burst misses across all matched forecasts. Separated wet probabilities, decisions and visibility. Keep current cutoffs.
+- [ ] **Rain starting after a dry issue.** After split review, compare a shared model with longer radar history and evolving motion against equal hour weights and shared motion. Check +60 onsets, dry false alarms and newly warned episodes alongside the four-anchor RPS. Keep the verified issue state diagnostic only.
+- [ ] **Signal visibility.** Replay a timestamped indication of the next published positive target between exact rows. Check delayed and missing publications, clock skew, stale suppression and expiry. Separate local availability from actual render time.
+- [ ] **Conditional intensity.** Explain why +15 burst RPS rose 8.92% on benchmark rows and 9.32% on cutoff fit rows versus v7. Hold wet probabilities fixed and measure how well the model separates light from heavy rain when wet. Check Heavy+ reliability, boundary Brier scores and dry-window errors. Count distinct events and storms alongside overlapping forecasts.
 - [ ] **Burst modeling.** Compare joint duration and intensity training, shifted mean, shifted peak and a burst expert inside one ensemble. Include the [tapered reference](research/80-tapered/README.md). Test sensitivity to the weight of wet windows with a dry center. Report intermediate leads and storm-level uncertainty without adding another promotion score.
-- [ ] **Coast +15 cutoff.** Validate 55.23% against 57.49% on new storms. The [656-issue refit](research/82-quarter/cutoffs.json) recovered three hits and added two false alarms. Check whether the small frozen declines in pooled rain and onset F1 persist. Compare direct wet values with values reconstructed from the dry bar at inclusive cutoffs.
+- [ ] **Coast +15 cutoff.** Validate 55.23% against 57.49% on new storms. The [656-issue refit](research/82-quarter/cutoffs.json) recovered three hits and added two false alarms. Check whether the small benchmark declines in pooled rain and onset F1 persist. Compare direct wet values with values reconstructed from the dry bar at inclusive cutoffs.
 - [ ] **Jetson projection.** Reproduce the five cross-device flips at +25, +30, +35, +45 and +55 for both models. Identical grids gave 273 matching calls. Freeze decoded inputs, isolate motion and regional arithmetic, then estimate frequency on representative issues. Keep inclusive ties without offsets.
 - [ ] **Transfer and calibration.** Check the training-only v7 conversion against independent gauges. Quantify how much the conversion affects ranking. Keep matched Coast, regional and station-unavailable results separate.
 - [ ] **Publication delay.** Measure issue-to-display latency across scheduled forecasts. The [first scheduled release](https://github.com/y0natancohen/weather-radar/pull/73#issuecomment-8212774347) took 182 seconds to build locally. Separate radar arrival, computation, upload and public availability. Include delayed and missed issues in the [rolling forecast checks](#rolling-forecasts-between-published-times).
@@ -73,11 +75,11 @@ The [December 17 calibration](research/location/CALIBRATION.md) found the larges
 - [ ] Reconstruct earlier training issues from raw revisions. Select the latest version received by issue time. Record observation age, source availability, issue coverage and reasons for exclusion. Separate reconstructed delays from measured receipts. Never sample training delays from the evaluation period.
 - [ ] Generate features for radar sequences ending 10, 15, 20 and 25 minutes before issue. Advance projections to the same target times. Preserve episodes with missing scans for coverage reporting.
 - [ ] Represent gauge gaps, missing humidity or wind, incomplete METAR reports and missing GFS low cloud explicitly. Fit any imputation on the training fold. Check availability flags vary during training and measure sensitivity to each outage.
-- [ ] Keep every location and lead for an issue in the same chronological partition. Preserve the centered five-minute target and dry separation. Keep the December panels as retrospective diagnostics and report each storm separately.
+- [ ] Keep every location and lead for an issue in the same chronological partition. Preserve the centered five-minute target and dry separation. Keep the December observations as retrospective diagnostics and report each storm separately.
 
 ### 2. Compare training choices
 
-- [ ] Start with the frozen standalone model. Train with each source delay or outage separately, then combine the changes. Test dropping the GFS cloud field independently of accepting older stations. The previous experiment changed both at once.
+- [ ] Start with the fixed standalone model. Train with each source delay or outage separately, then combine the changes. Test dropping the GFS cloud field independently of accepting older stations. The previous experiment changed both at once.
 - [ ] Compare a dedicated +60 predictor with a shared model that uses lead-specific coefficients. Keep both inside the same predictor interface. Examine overprediction after rain stops and missed onset. Check dry periods and continuing rain separately.
 - [ ] At Now and +15, test local echo growth, decay, scan age and upwind rain. Measure misses at the current false-alarm count. Revisit the December 3 04:10 and 05:40 UTC Coast issues alongside the dry December 2 08:00 issue.
 - [ ] Compare with the current Coast and regional controls, the joint model and the recalibrated incumbent. Fit the probability map on earlier predictions only. Test it on separate storms before considering it for release. Refit each model's F1 thresholds separately from probability calibration.

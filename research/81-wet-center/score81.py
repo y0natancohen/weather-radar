@@ -11,6 +11,7 @@ from rain_target import rate_labels, rps
 from replay_station import FUTURE, observations, review, save
 from rps_score import CONTRACT, LEADS, VERSION, benchmark_parser, read_json, report
 from run_output import run_output
+from coast_data import matched_rows
 
 
 def panels(panel, mask):
@@ -136,7 +137,7 @@ def evaluate(panel, bars, mask, destination, folder, split):
         )
         metrics = report(submission, y, prev, issues)
         save(detail / (name + ".metrics.json"), metrics)
-        if split == "frozen":
+        if split == "benchmark":
             save(detail / (name + ".json"), submission)
         errors[name] = loss(p, y)
         np.testing.assert_allclose(metrics["rps"], errors[name].mean(), atol=1e-14, rtol=0)
@@ -211,23 +212,22 @@ def uncertainty(errors, groups, slices):
 
 
 def run(root, folder, bench, out):
-    if fit.checksum(root / "eval.npz") != fit.PANEL_SHA256:
-        raise ValueError("Changed benchmark panel")
-    with np.load(root / "eval.npz") as data, np.load(folder / "forecasts.npz") as pred:
-        panel, bars = dict(data), dict(pred)
-    frozen = panel["split"] == 1
-    later = panel["split"] == 2
+    panel = matched_rows(root / "history.npz")
+    with np.load(folder / "forecasts.npz") as pred:
+        bars = dict(pred)
+    benchmark = panel["split"] == 1
+    cutoff = panel["split"] == 2
     archive, digest = read_json(bench / "benchmark.json")
-    np.testing.assert_array_equal(bars["v7"][frozen], [p for _, p in archive["incumbent"]["issues"]])
+    np.testing.assert_array_equal(bars["v7"][benchmark], [p for _, p in archive["incumbent"]["issues"]])
     results = dict(
         contract=CONTRACT, benchmark_sha256=digest, core=CORE, training=read_json(folder / "training.json")[0]
     )
-    for key, use in (("frozen", frozen), ("later", later)):
+    for key, use in (("benchmark", benchmark), ("cutoff_fit", cutoff)):
         results[key] = evaluate(panel, bars, use, out, folder, key)
     decisions = {}
     for key, mass in bars.items():
-        entry = review(bench, out / "frozen" / key, panel, later, mass)
-        np.testing.assert_equal(entry["candidate"]["rps"], results["frozen"]["rows"][key]["rps"])
+        entry = review(bench, out / "benchmark" / key, panel, cutoff, mass)
+        np.testing.assert_equal(entry["candidate"]["rps"], results["benchmark"]["rows"][key]["rps"])
         decisions[key] = entry["status"]
         if "decisions" in entry:
             if "refit" in results:

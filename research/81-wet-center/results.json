@@ -40,7 +40,7 @@
     "center_peak_taper",
     "center_peak_half"
   ],
-  "frozen": {
+  "benchmark": {
     "cases": {
       "bracket": {
         "called": 4,
@@ -10955,7 +10955,7 @@
       }
     }
   },
-  "later": {
+  "cutoff_fit": {
     "cases": {
       "bracket": {
         "called": 2,

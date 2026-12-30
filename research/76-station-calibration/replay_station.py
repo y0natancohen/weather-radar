@@ -11,7 +11,8 @@ from station_fit import RESEARCH, fit, training_windows
 
 sys.path.insert(0, str(RESEARCH / "70-dual-hour"))
 import decision70 as release
-from freeze_rate import PANEL_SHA256, observations
+from coast_data import matched_rows
+from freeze_rate import observations
 from promote import prepare
 from rain_target import labels, rps
 from rps_score import CONTRACT, LEADS, VERSION, benchmark_parser, report, read_json
@@ -22,7 +23,7 @@ BENCH = RESEARCH / "coast-benchmark"
 FUTURE = LEADS[1:]
 
 
-def station_mass(issue, v7):
+def station_inputs(issue):
     source = release.HERE / "lead60.npz"
     if checksum(source) != release.read(release.HERE / "decision.json")["features"]:
         raise ValueError("Changed Phase 70 replay")
@@ -30,14 +31,19 @@ def station_mass(issue, v7):
         data = dict(file)
     motion = read_values(release.study.MOTION / "predictions.csv.gz", "p_rain")
     times = sorted({stamp for stamp, h in motion})
-    frozen = np.array([[motion[t, h] for h in FUTURE] for t in times])
+    benchmark = np.array([[motion[t, h] for h in FUTURE] for t in times])
     early = [int(datetime.fromisoformat(t).timestamp()) for t in times]
     np.testing.assert_array_equal(early, data["times"])
-    _, later, recent, blend30, _, _, radar60 = release.extended(data, release.latest(data))
-    np.testing.assert_array_equal(np.r_[early, later], issue)
-    wet = np.vstack((frozen, recent))
+    _, cutoff, recent, blend30, _, _, radar60 = release.extended(data, release.latest(data))
+    np.testing.assert_array_equal(np.r_[early, cutoff], issue)
+    wet = np.vstack((benchmark, recent))
+    return wet, data, blend30, radar60
+
+
+def station_mass(issue, v7):
+    wet, data, blend30, radar60 = station_inputs(issue)
     model = release.predictor
-    p30 = np.r_[model.wet30(frozen[:, 1], data["base"][:, 1]), blend30]
+    p30 = np.r_[model.wet30(wet[:len(data["times"]), 1], data["base"][:, 1]), blend30]
     p60 = model.wet60(wet[:, 2], np.r_[data["forecast"], radar60])
     np.testing.assert_allclose(np.column_stack([wet[:, 0], p30, p60]),
                                1 - v7[:, 1:, 0], atol=1e-12, rtol=0)
@@ -159,17 +165,17 @@ def save(path, payload):
     path.write_text(json.dumps(payload, sort_keys=True, indent=2, allow_nan=False) + "\n")
 
 
-def review(bench, path, panel, later, mass):
+def review(bench, path, panel, cutoff, mass):
     submission = path.with_suffix(".json")
-    issues = panel["issue"][later].tolist()
+    issues = panel["issue"][cutoff].tolist()
     minutes = {}
-    for t, row in zip(issues, panel["ticks"][later].tolist(), strict=True):
+    for t, row in zip(issues, panel["ticks"][cutoff].tolist(), strict=True):
         for offset, value in enumerate(row, -2):
             if minutes.setdefault(t + offset * 60, value / 10) != value / 10:
                 raise ValueError("Conflicting gauge reading")
     archive = dict(model=read_json(submission)[0]["model"], target_id=CONTRACT["target_id"],
                    benchmark_sha256=checksum(submission), leads=list(LEADS),
-                   issues=list(zip(issues, (1 - mass[later, :, 0]).tolist(), strict=True)),
+                   issues=list(zip(issues, (1 - mass[cutoff, :, 0]).tolist(), strict=True)),
                    minutes=sorted(minutes.items()), holdout_start=None)
     file = path.with_suffix(".json.gz")
     file.write_bytes(gzip.compress(json.dumps(archive).encode(), mtime=0))
@@ -179,31 +185,28 @@ def review(bench, path, panel, later, mass):
 
 
 def run(source, bench, destination):
-    if checksum(source) != PANEL_SHA256:
-        raise ValueError("Unexpected Coast replay")
-    with np.load(source) as file:
-        panel = {name: file[name] for name in ("issue", "mass", "split", "group", "ticks")}
-    frozen, later = panel["split"] == 1, panel["split"] == 2
+    panel = matched_rows(source)
+    benchmark, cutoff = panel["split"] == 1, panel["split"] == 2
     v7 = panel["mass"][:, [h // 5 for h in LEADS]]
     fitted = fits()
     bars, native, candidate = forecasts(v7, station_mass(panel["issue"], v7), fitted)
     reference = read_json(bench / "benchmark.json")[0]["incumbent"]
-    np.testing.assert_array_equal(bars["total_center"][frozen], [p for _, p in reference["issues"]])
+    np.testing.assert_array_equal(bars["total_center"][benchmark], [p for _, p in reference["issues"]])
     with run_output(destination) as out:
-        primary = analyze(panel, bars, native, frozen, out)
-        check = analyze(panel, bars, native, later, None)
+        primary = analyze(panel, bars, native, benchmark, out)
+        check = analyze(panel, bars, native, cutoff, None)
         for name, mass in bars.items():
-            decision = review(bench, out / name, panel, later, mass)
+            decision = review(bench, out / name, panel, cutoff, mass)
             row = primary["metrics"][name]
             if row["rps"] != decision["candidate"]["rps"]:
                 raise ValueError("Official and replay RPS differ")
             row["status"] = decision["status"]
-        save(out / "results.json", dict(fitted=fitted, half_shares=candidate, frozen=primary, later=check))
+        save(out / "results.json", dict(fitted=fitted, half_shares=candidate, benchmark=primary, cutoff_fit=check))
 
 
 if __name__ == "__main__":
     parser = benchmark_parser(__doc__)
-    parser.add_argument("panel", type=Path)
+    parser.add_argument("history", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    run(args.panel, args.data / VERSION, args.output)
+    run(args.history, args.data / VERSION, args.output)

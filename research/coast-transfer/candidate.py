@@ -1,4 +1,4 @@
-"""Rebuild the exact Coast submission and later receipt-timed decision archive."""
+"""Rebuild the exact Coast submission and receipt-timed decision archive."""
 
 import argparse
 import base64

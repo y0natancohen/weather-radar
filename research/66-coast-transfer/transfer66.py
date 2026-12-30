@@ -185,10 +185,10 @@ def fifty(scorer, motion, regional, times, station, radar, gauge, split, thirty)
     labels = [observed(gauge, int(t) + 3000, unit=60) for t in times]
     valid = np.array([v is not None for v in labels])
     wet = np.array([v > 0 for v in labels if v is not None])
-    later, coast, grid = fifty_inputs(
+    receipt, coast, grid = fifty_inputs(
         station[:, 1], station[:, 2], radar[30][0], radar[60][0]
     )
-    predictions = {"v3_interpolation": (base, later)}
+    predictions = {"v3_interpolation": (base, receipt)}
     for name, w in options.items():
         predictions[name] = (mix(c, r, w), mix(coast, grid, w))
     for name, w in thirty.items():
@@ -203,7 +203,7 @@ def fifty(scorer, motion, regional, times, station, radar, gauge, split, thirty)
     out = {}
     for name, (fit, p) in predictions.items():
         loss = (p[valid] - wet) ** 2
-        diff = loss - (later[valid] - wet) ** 2
+        diff = loss - (receipt[valid] - wet) ** 2
         held = times[valid] >= split
         out[name] = {
             "fit_brier": float(np.mean((fit - y) ** 2)),
@@ -266,7 +266,7 @@ def run(directory, regional):
     ):
         raise ValueError("Overlapping training and evaluation")
     release_scores = json.loads((HERE.parent / "65-coast60/decision.json").read_bytes())
-    frozen = json.loads((REGIONAL / "frozen.json").read_bytes())
+    benchmark = json.loads((REGIONAL / "benchmark.json").read_bytes())
     results = {}
     for j, h in enumerate(LEADS):
         keys = sorted(k for k in scorer.truth if k[1] == h)
@@ -276,7 +276,7 @@ def run(directory, regional):
         )
         np.testing.assert_allclose(
             np.mean((r - y) ** 2),
-            frozen["candidate"]["leads"][str(h)],
+            benchmark["candidate"]["leads"][str(h)],
             rtol=0,
             atol=1e-12,
         )
@@ -293,7 +293,7 @@ def run(directory, regional):
             for name, check in sensitivity(h, stamps, c, r, y).items():
                 report[name]["leave_day_out"] = check
         results[str(h)] = report
-    for key, scores in release_scores["later"].items():
+    for key, scores in release_scores["receipt"].items():
         for model, field in (("motion", "motion"), ("phase65", "blend")):
             np.testing.assert_allclose(
                 results["60"][model][key]["brier"], scores[field], atol=1e-14, rtol=0
@@ -331,7 +331,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
-    from frozen_grid import paired_forecasts
+    from benchmark_grid import paired_forecasts
 
     pairs = paired_forecasts(Scorer(args.directory), 4)
     result = run(args.directory, {key: v[1] for key, v in pairs.items()})

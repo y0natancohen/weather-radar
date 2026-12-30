@@ -150,7 +150,7 @@ def regional(directory, issues, controls):
 
 
 def evaluate(directory, cache):
-    source, _ = experiment.frozen(directory)
+    source, _ = experiment.benchmark_rows(directory)
     controls = {(r.issue, r.lead): r.probabilities for r in source}
     readings, digests = explicit(cache)
     labels = targets(controls, readings)

@@ -1,6 +1,6 @@
 # Location-aware multisource experiments
 
-## Frozen inputs and scope
+## Registered inputs and scope
 
 Use the v2-centered split and the shared five complete increments at offsets −2 through +2 minutes. Keep train and evaluation separate. Retain all matching rows, including clear weather. The Coast Motion forecast plus conditional regional intensity, smoothed Phase 59 Now and the requested point's local radar forecast are the references. Include the older Phase 43 five-class control for future horizons at Coast. Carry out sensitivity checks at every other station with eligible labels. Never score another location against Coast as a proxy.
 

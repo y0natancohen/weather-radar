@@ -1,4 +1,4 @@
-"""Align explicit station minute readings to both frozen v2-centered calendars."""
+"""Align explicit station minute readings to the v2-centered training and evaluation calendars."""
 
 from __future__ import annotations
 
@@ -140,7 +140,7 @@ def verify_coast(labels, expected):
     future = labels[:, 1:]
     if np.any(future < 0) or not np.array_equal(future > 0, expected):
         raise ValueError(
-            "Coast completeness or wet labels differ from frozen benchmark"
+            "Coast completeness or wet labels differ from registered benchmark"
         )
 
 

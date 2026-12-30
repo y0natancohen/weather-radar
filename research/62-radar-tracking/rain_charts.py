@@ -45,7 +45,7 @@ footer,section p{font-size:.9rem;margin:6px 0}
 <option value="regional_pooled">Regional · Historical and December</option>
 <option value="regional_historical">Regional · Historical</option>
 <option value="regional_receipt">Regional · December replay</option>
-<option value="coast_frozen">Coast · Frozen v2</option>
+<option value="coast_benchmark">Coast · Benchmark v2</option>
 <option value="coast_receipt">Coast · All December issues</option>
 <option value="coast_strict">Coast · Ten-minute scans</option>
 </select></label>
@@ -85,13 +85,13 @@ function update(){
  const id=el('panel').value,h=el('lead').value;
  const [product,panel]=id.split('_');
  const r=report[product][h][panel], scores=r.scores, rule=el('rule');
- rule.options[0].disabled=panel==='frozen';
+ rule.options[0].disabled=panel==='benchmark';
  if(rule.selectedOptions[0].disabled)rule.value='half';
  const choice=h==='60'?'path spread':'LK with smoothing and growth';
  el('status').textContent=r.n+' windows · '+(r.n-r.classes[0])+' wet · '+r.storms+' wet storm groups · Frozen choice uses '+choice+'.';
  el('note').textContent=product==='regional'?
  'Regional fits used pre-2026 data. January through June set the alert cutoffs. Historical test dates and receipt replay overlap prior studies.':
- 'Coast blends 25% of the radar model into the motion forecast. Frozen v2 provides cutoffs only for later replay. When no ten-minute sequence qualifies, all new arms keep the motion forecast.';
+ 'Coast blends 25% of the radar model into the motion forecast. Benchmark v2 provides cutoffs only for receipt replay. When no ten-minute sequence qualifies, all new arms keep the motion forecast.';
  const names=Object.keys(models).filter(k=>scores[k]);
  el('rows').innerHTML=names.map(k=>{
   const [name,color]=models[k],s=scores[k],a=s.alerts[rule.value],b=s.calibration[0];

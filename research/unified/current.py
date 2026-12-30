@@ -1,4 +1,4 @@
-"""Evaluate fixed Now blends and historical probability corrections on the later cohort."""
+"""Evaluate fixed Now blends and historical probability corrections on the holdout rows."""
 
 from __future__ import annotations
 

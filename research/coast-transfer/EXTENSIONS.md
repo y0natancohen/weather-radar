@@ -4,7 +4,7 @@
 
 ## Matched scores
 
-Every row uses the same 561 Coast issues on nine UTC dates and 1,683 future pairs, including 436 wet outcomes. The scorer weighs +15, +30 and +60 equally. The onset column covers only the cases dry at Now and wet at +15. The Kfar column gives the overall mean after removing the station at inference. All other columns use the full inputs.
+Every row uses the same 561 v2-centered issues in the [Coast history](../coast-history/README.md) on nine UTC dates from November 26 to December 6 and 1,683 future pairs, including 436 wet outcomes. The scorer weighs +15, +30 and +60 equally. The onset column covers only the cases dry at Now and wet at +15. The Kfar column gives the overall mean after removing the station at inference. All other columns use the full inputs.
 
 | Forecast | +15 | +30 | +60 | Mean | Without Kfar | Onset +15 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -17,9 +17,9 @@ Every row uses the same 561 Coast issues on nine UTC dates and 1,683 future pair
 | 7. Station recency | 0.093115 | 0.117313 | 0.152176 | 0.120868 | 0.121438 | 0.336775 |
 | 8. Chronological ensemble | 0.093816 | 0.117313 | 0.152176 | 0.121102 | 0.121368 | 0.346056 |
 
-**Experiment 1** averaged the Phase 59 Now probabilities with a Gaussian width of one pixel on the same 25×25 patch. It reduced Brier from 0.108800 to 0.106228 on these 561 issues, with 142 wet windows. This tests one location. Regional model selection and threshold fitting require a separate assessment on the regional product's historical and recent panels.
+**Experiment 1** averaged the Phase 59 Now probabilities with a Gaussian width of one pixel on the same 25×25 patch. It reduced Brier from 0.108800 to 0.106228 on these 561 issues, with 142 wet windows. This tests one location. Regional selection and threshold fitting use the regional issue calendar and its original sampling weights.
 
-**Experiment 6** needs receipt timestamps for older scan sequences. The [candidate replay](candidate.py) evaluates it on the later archive. The frozen benchmark assumes fixed reporting delays.
+**Experiment 6** needs receipt timestamps for older scan sequences. The [candidate replay](candidate.py) evaluates it on the receipt archive. The registered benchmark assumes fixed reporting delays.
 
 ## Controlled changes
 
@@ -37,7 +37,7 @@ The outage experiment removes all Kfar station records before reconstructing Pha
 
 The paired 95% interval for the change in mean error from experiment 5 was −0.003297 to +0.000334 against Phase 51 and −0.000178 to −0.000004 against the original hybrid. These are 5,000 paired resamples of issue dates. Nearby dates can share storms. These dates have informed past choices, and the intervals omit adjustment for multiple comparisons. The [full results](extensions.json) include wet errors in chronological storm order. Select by Brier and fit decision thresholds separately through the [decision pipeline](../coast-benchmark/DECISIONS.md).
 
-Build the panel and original hybrid CSV using the [reproduction steps](README.md#reproduction), then run these commands from the repository root. The replay checks the original hybrid and the single-issue motion predictor within an absolute tolerance of 1e−12.
+Build the feature bank and original hybrid CSV using the [reproduction steps](README.md#reproduction), then run these commands from the repository root. The replay checks the original hybrid and the single-issue motion predictor within an absolute tolerance of 1e−12.
 
 ```sh
 uv run --locked python research/coast-transfer/extensions.py "$DATASET" "$PANEL" "$OUT/hybrid.csv" "$OUT/extensions.json"

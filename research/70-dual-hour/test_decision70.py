@@ -9,7 +9,7 @@ import numpy as np
 class HourDecisionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.result, cls.frozen, cls.later = hour.comparison(hour.HERE / "lead60.npz")
+        cls.result, cls.benchmark, cls.receipt = hour.comparison(hour.HERE / "lead60.npz")
 
     def test_checked_in_receipt_and_config(self):
         self.assertEqual(self.result, hour.read(hour.HERE / "decision.json"))
@@ -78,13 +78,13 @@ class HourDecisionTest(unittest.TestCase):
             hour.comparison(hour.HERE / "lead60.npz")
 
     def test_only_the_hour_changes(self):
-        baseline = self.frozen["v4"][1]
-        prior = self.later["v4"][1]["issues"]
+        baseline = self.benchmark["v4"][1]
+        prior = self.receipt["v4"][1]["issues"]
         self.assertEqual(len(baseline), 561 * 3)
         self.assertEqual(len(prior), 569 + self.result["latest"]["matched"])
         for name in ("fixed", "refit"):
-            current = self.frozen[name][1]
-            replay = self.later[name][1]
+            current = self.benchmark[name][1]
+            replay = self.receipt[name][1]
             self.assertEqual(current.keys(), baseline.keys())
             self.assertEqual(
                 replay["benchmark_sha256"], self.result["arms"][name]["submission"]
@@ -96,8 +96,8 @@ class HourDecisionTest(unittest.TestCase):
                 self.assertEqual(t, u)
                 self.assertEqual(p[:2], q[:2])
             self.assertLess(
-                self.result["arms"][name]["later_brier"],
-                self.result["arms"]["v4"]["later_brier"],
+                self.result["arms"][name]["receipt_brier"],
+                self.result["arms"]["v4"]["receipt_brier"],
             )
             self.assertLess(
                 self.result["arms"][name]["mean_brier"],
@@ -105,7 +105,7 @@ class HourDecisionTest(unittest.TestCase):
             )
 
     def test_reject_ties_and_one_panel_wins(self):
-        for key in ("mean_brier", "later_brier"):
+        for key in ("mean_brier", "receipt_brier"):
             arms = copy.deepcopy(self.result["arms"])
             arms["refit"][key] = arms["v4"][key]
             self.assertEqual(hour.decide(arms), "fixed")
@@ -156,13 +156,13 @@ class HourDecisionTest(unittest.TestCase):
         self.assertEqual(incomplete["complete"], summary["complete"] - 1)
         self.assertEqual(incomplete["matched"], changed["matched"] - 1)
         fresh["new_issue"][0] = fresh["issue"].max()
-        with self.assertRaisesRegex(ValueError, "later issues"):
+        with self.assertRaisesRegex(ValueError, "receipt issues"):
             hour.latest(fresh)
         fresh["new_issue"][0] = fresh["new_issue"][1]
         with self.assertRaisesRegex(ValueError, "ordered"):
             hour.latest(fresh)
 
-    def test_refuse_partial_later_window(self):
+    def test_refuse_partial_receipt_window(self):
         with np.load(hour.HERE / "lead60.npz") as data:
             issue, p = data["issue"], data["p"]
 
@@ -176,7 +176,7 @@ class HourDecisionTest(unittest.TestCase):
             patch.object(hour.study, "receipts", incomplete),
             self.assertRaisesRegex(ValueError, "Incomplete matched"),
         ):
-            hour.later(issue, p)
+            hour.receipt(issue, p)
 
     def test_holdout_population_and_prior_weight(self):
         base = self.result["arms"]["v4"]
@@ -187,7 +187,7 @@ class HourDecisionTest(unittest.TestCase):
         self.assertEqual(self.result["latest"]["matched_wet"], 0)
         self.assertAlmostEqual(
             base["original_brier"],
-            hour.read(hour.previous.PRIOR / "decision.json")["later"]["all"]["blend"],
+            hour.read(hour.previous.PRIOR / "decision.json")["receipt"]["all"]["blend"],
             places=12,
         )
         for row in self.result["arms"].values():

@@ -37,7 +37,7 @@ Use the same four expanding training folds and gap as `gps_model.folds`.
 Select by mean of +15, +30 and +60 Brier across out-of-fold predictions.
 Fit the selected model's per-horizon F1 cutoffs from the same predictions
 with the shared tie rule. Refit on the 1,333 training issues. Score each
-setting on the same 561 later issues. The evaluation scores for alternative
+setting on the same 561 benchmark issues. The evaluation scores for alternative
 settings are diagnostics. They do not select the model.
 
 Forests and extra trees use 192 trees with 40% of features available per split.

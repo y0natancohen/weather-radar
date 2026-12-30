@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from frozen import LEADS, grid, station, transitions
+from benchmark69 import LEADS, grid, station, transitions
 
 
 # A radar issue may predate the original export while its target was still

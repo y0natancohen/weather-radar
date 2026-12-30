@@ -1,4 +1,4 @@
-"""Freeze matched spatial forecasts before scoring either evaluation panel."""
+"""Freeze matched spatial forecasts before scoring the matched Coast issues."""
 
 import sys
 from pathlib import Path
@@ -12,6 +12,8 @@ sys.path[:0] = [str(R / "77-radar-intensity")]
 import spatial_fit as fit
 import replay_radar as radar
 from replay_station import save
+from score import checksum
+from coast_data import open_history, reconstruct
 from run_output import run_output
 
 SCHEDULES = dict(
@@ -29,11 +31,14 @@ PREVIOUS = dict(
 
 
 def dataset(root):
-    panel, x, lead, train, w, mm, y = fit.load(root / "train.npz", root / "eval.npz")
+    with open_history(root / "history.npz") as source:
+        data = reconstruct(source, "regional")
+        panel = reconstruct(source, "matched")
+        panel, x, lead, train, w, mm, y = fit.load(data, panel, source)
     for name, digest in (("patches", fit.PATCH), ("patch_eval", fit.PATCH_EVAL)):
-        if fit.checksum(root / (name + ".npz")) != digest:
+        if checksum(root / (name + ".npz")) != digest:
             raise ValueError("Changed radar inputs")
-    with np.load(root / "train.npz") as data, np.load(root / "patches.npz") as archive:
+    with np.load(root / "patches.npz") as archive:
         np.testing.assert_array_equal(archive["issue"][: len(data["issue"])], data["issue"])
         i, j = np.where(data["train"] | data["validation"])
         history = fit.summarize(archive["features"][i, j])

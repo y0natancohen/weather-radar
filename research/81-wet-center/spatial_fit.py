@@ -1,9 +1,6 @@
 """Load and fit the common spatial intensity features."""
 
-import csv
-import gzip
 import sys
-from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -13,36 +10,14 @@ from sklearn.preprocessing import StandardScaler
 RESEARCH = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(RESEARCH.parent), str(RESEARCH / "76-station-calibration")]
 from research.spatial_features import summarize as summarize
-import station_fit as station
+from replay_station import FUTURE
 from rain_target import RATE_THRESHOLDS as RATE_THRESHOLDS, labels, rate_labels
-from replay_station import FUTURE, PANEL_SHA256, checksum
 
 PATCH = "2611cf9da8598b64a1b10f136447cee7a0d34d3f610fb59757f59b75c0527ac3"
 PATCH_EVAL = "193b9ad9708db620957a95e038a7b2130e0bad90579993746179df62d3210727"
-TRAIN_HASH = "d972fb40c94a8d067b096970aa3fca544319a087e1e0736679d6b559144872d9"
 
 
-def readings(keys):
-    needed = set(keys.ravel())
-    gauge = {}
-    with gzip.open(station.GAUGE, "rt") as stream:
-        for row in csv.DictReader(stream):
-            minute = int(datetime.fromisoformat(row["target"]).timestamp() // 60)
-            if minute in needed:
-                if minute in gauge:
-                    raise ValueError("Duplicate gauge minute")
-                gauge[minute] = float(row["mm"])
-    return np.asarray([[gauge[k] for k in row] for row in keys])
-
-
-def load(training, matched):
-    for path, digest in ((training, TRAIN_HASH), (matched, PANEL_SHA256), (station.GAUGE, station.GAUGE_SHA)):
-        if checksum(path) != digest:
-            raise ValueError(f"Unexpected input {path.name}")
-    with np.load(matched) as data:
-        panel = dict(data)
-    with np.load(training) as data:
-        d = dict(data)
+def load(d, panel, history):
     x = np.column_stack((np.sqrt(d["x"]), d["tracks"][:, :, :2].reshape(len(d["issue"]), 24)))
     common, left, right = np.intersect1d(d["issue"], panel["issue"] // 60, return_indices=True)
     if len(common) != 814:
@@ -61,7 +36,10 @@ def load(training, matched):
     ):
         raise ValueError("Training, development or benchmark overlap")
     keys = target[:, None] + np.arange(-2, 3)
-    mm = readings(keys)
+    index = keys - int(history["gauge_start"]) // 60
+    if index.min() < 0 or not (history["gauge_origin"][index] & 1).all():
+        raise ValueError("Missing original training gauge minute")
+    mm = history["gauge_tick"][index] / 10
     centers = 5 * np.arange(len(i)) + 2
     total = labels(mm.ravel(), centers)
     y = rate_labels(mm.ravel(), centers)

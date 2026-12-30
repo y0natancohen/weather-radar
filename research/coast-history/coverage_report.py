@@ -261,7 +261,9 @@ def main(path, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("path", type=Path)
-    parser.add_argument("out", type=Path)
+    parser.add_argument("path", type=Path, help="Verified Coast history NPZ")
+    parser.add_argument(
+        "out", type=Path, help="Directory for the local timeline and coverage reports"
+    )
     args = parser.parse_args()
     main(args.path, args.out)

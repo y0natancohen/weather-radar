@@ -1,20 +1,89 @@
+import gzip
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+import history
 import numpy as np
-from history import reconstruct, timing, truth, validate_stamps
+from history import gauge_bank, reconstruct, timing, truth, validate_stamps
 from project47 import quartets, seconds
 
 
 class HistoryTests(unittest.TestCase):
+    def test_external_gauge_directory_and_conflicting_sources(self):
+        with tempfile.TemporaryDirectory() as outside:
+            root = Path(outside)
+            history = root / "archive.csv.gz"
+            with gzip.open(history, "wt") as f:
+                f.write("target,mm\n1970-01-01T00:00:00+00:00,0\n")
+            minutes = root / "minutes"
+            minutes.mkdir()
+            record = {
+                "sid": "299",
+                "Rain_1_min": 0.2,
+                "orig_winter_date": "1970-01-01T02:01:00+02:00",
+            }
+            with gzip.open(
+                minutes / "minute-197001010200-197001010205.json.gz", "wt"
+            ) as f:
+                json.dump({"data": {"records": [record]}}, f)
+            forward = root / "forward.json"
+            forward.write_text("[[60,0.2]]")
+            ledger = {"coast_minute": [[180, 200, 0.1]]}
+            with patch("history.checked", return_value=history):
+                bank = gauge_bank(root, ledger, forward)
+                np.testing.assert_array_equal(bank["gauge_tick"], [0, 2, -1, 1])
+                np.testing.assert_array_equal(bank["gauge_origin"], [1, 10, 0, 4])
+                np.testing.assert_array_equal(bank["gauge_received"], [-1, -1, -1, 200])
+                forward.write_text("[[60,0.3]]")
+                with self.assertRaisesRegex(ValueError, "Conflicting gauge"):
+                    gauge_bank(root, ledger, forward)
+
     def test_timestamp_guards(self):
-        for values in ([300, 300], [600, 300], [301], [300.5]):
+        for values in (
+            [300, 300],
+            [600, 300],
+            np.array([600, 300], dtype=np.uint64),
+            [301],
+            [300.5],
+            [[300]],
+        ):
             with self.assertRaises(ValueError):
                 validate_stamps(np.array(values), 300)
         self.assertEqual(seconds("202612090000"), 1796767200)
         with self.assertRaises(ValueError):
             seconds("202610250130")
+
+    def test_cache_record_width(self):
+        row = np.arange(47, dtype="<f8")
+        np.testing.assert_array_equal(history.decode_features(row.tobytes()), row)
+        for n in (1, 46, 48):
+            with self.subTest(width=n), self.assertRaises(ValueError):
+                history.decode_features(np.full(n, 0.5, dtype="<f8").tobytes())
+
+    def test_bank_rejects_invalid_features(self):
+        scan = (history.radar.digest(b"scan"), b"scan", None, "archive")
+        bank = history.scan_bank({t: scan for t in range(0, 1200, 300)})
+        bank.update(
+            leads=history.ANCHORS,
+            ages_seconds=history.AGES,
+            target_id=np.array(history.RATE_TARGET),
+            issue=np.array([1500]),
+            gauge_start=0,
+            gauge_tick=np.zeros(100, dtype=int),
+            timing=np.array(["archive"]),
+            x=np.zeros((1, 47)),
+        )
+        bank.update(truth(bank, bank["issue"]))
+        history.check_bank(bank)
+        for x in (np.full((1, 47), np.nan), np.zeros((1, 1)), np.zeros(47)):
+            with (
+                self.subTest(shape=x.shape),
+                self.assertRaisesRegex(ValueError, "features"),
+            ):
+                history.check_bank({**bank, "x": x})
 
     def test_matching_retains_both_splits_and_excludes_new_rows(self):
         bank = {

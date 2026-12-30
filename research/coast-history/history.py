@@ -35,9 +35,10 @@ ANCHORS = np.array(LEADS)
 
 def validate_stamps(times, step):
     if (
-        times.dtype.kind not in "iu"
+        times.ndim != 1
+        or times.dtype.kind not in "iu"
         or (times % step).any()
-        or (np.diff(times) <= 0).any()
+        or (times[1:] <= times[:-1]).any()
     ):
         raise ValueError("Duplicate, unordered or misaligned observations")
 
@@ -64,7 +65,7 @@ def gauge_bank(root, ledger, forward):
     validate_stamps(times, 60)
     first = int(times[0])
     files = sorted((root / "minutes").glob("minute-*.json.gz"))
-    extra, _, _ = gauge.merge([p.resolve() for p in files])
+    extra, _, _ = gauge.merge(files, source_root=root)
     live = ledger["coast_minute"]
     end = max(max(extra), max(row[0] for row in live))
     if end > datetime.now(UTC).timestamp():
@@ -166,6 +167,15 @@ def timing(ts, group):
     return "on_time"
 
 
+def decode_features(blob):
+    return np.frombuffer(blob, dtype="<f8").reshape(47)
+
+
+def validate_features(x, count):
+    if x.shape != (count, 47) or x.dtype.kind != "f" or not np.isfinite(x).all():
+        raise ValueError("Invalid radar features")
+
+
 def assemble(root, scans, panels, bank):
     rows = list(schedule(scans, panels))
     issue = np.array([stamp for stamp, _ in rows])
@@ -198,11 +208,9 @@ def assemble(root, scans, panels, bank):
     for i, (ts, group) in enumerate(rows):
         status.append(timing(ts, group))
         if ts >= START or np.isnan(data["x"][i, 0]):
-            x = np.frombuffer(cache[radar.fingerprint(group)], dtype="<f8")
-            data["x"][i] = x
+            data["x"][i] = decode_features(cache[radar.fingerprint(group)])
     data["timing"] = np.array(status)
-    if not np.isfinite(data["x"]).all():
-        raise ValueError("Missing radar features")
+    validate_features(data["x"], len(issue))
     for key in ("regional", "coast"):
         ix = data[key + "_index"]
         ref = reference_x(panels[key])
@@ -307,6 +315,7 @@ def check_bank(d):
     scans, issues = d["scan_time"], d["issue"]
     validate_stamps(scans, 300)
     validate_stamps(issues, 300)
+    validate_features(d["x"], len(issues))
     expected = issues[:, None] - AGES
     indices = np.searchsorted(scans, expected)
     np.testing.assert_array_equal(scans[indices], expected)

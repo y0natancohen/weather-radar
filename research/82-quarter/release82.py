@@ -14,8 +14,9 @@ sys.path.insert(0, str(RESEARCH / "coast-benchmark"))
 from decisions import best_threshold, counts
 from coast_data import matched_rows
 from rain_target import RATE_TARGET, rate_labels
-from rps_score import CONTRACT, REFERENCE_SHA256, LEADS
+from rps_score import CONTRACT, LEADS
 
+REFERENCE_SHA256 = "5e8667a90d84f7f9a2c18086f6415286219590df435ba2fa98a47c5e64a69d8b"
 MODEL = "quarter82_spatial"
 PREDICTOR = "station_grid_quarter"
 FUTURE = LEADS[1:]
@@ -61,7 +62,7 @@ def release_policy(historical):
     if historical != read(RESEARCH / "unified/thresholds-v7.json"):
         raise ValueError("Unexpected v7 threshold evidence")
     expected = dict(read(RESEARCH / "unified/champion-v7.json"), model=MODEL, predictor=PREDICTOR)
-    if expected != read(SERVING / "champion.json"):
+    if expected != read(HERE / "champion.json"):
         raise ValueError("Unexpected quarter-weight configuration")
     report = read(HERE / "cutoffs.json")
     if (report["model"] != MODEL or report["target_id"] != RATE_TARGET

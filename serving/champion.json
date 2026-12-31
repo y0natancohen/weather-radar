@@ -1,6 +1,6 @@
 {
-  "model": "quarter82_spatial",
-  "predictor": "station_grid_quarter",
+  "model": "coast84_motion25",
+  "predictor": "station_grid_coast84",
   "grid": "regional_transitions_v3",
   "coast": "coast_motion_25_v1",
   "station": [461, 463]

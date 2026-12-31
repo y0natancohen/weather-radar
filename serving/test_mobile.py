@@ -14,7 +14,7 @@ import mobile
 
 COAST = (32.058, 34.7588)
 NEIGHBOR = (32.058, 34.755)
-MODEL = "quarter82_spatial"
+MODEL = "coast84_motion25"
 
 
 def snapshot(issue):
@@ -150,7 +150,8 @@ class MobileForecastTest(unittest.TestCase):
                 status, error = self.post(version=version, **header)
                 self.assertEqual(status, 409)
                 self.assertIn("Reload", error["error"]["message"])
-                self.assertEqual(self.post(version=version, **header, **{"X-Rain-Scale": "peak3-v1"})[0], 200)
+                self.assertEqual(self.post(version=version, **header, **{"X-Rain-Scale": "peak3-v1"})[0], 409)
+                self.assertEqual(self.post(version=version, **header, **{"X-Rain-Scale": "peak3-v2"})[0], 200)
 
     def test_legacy_station_file_cannot_bypass_champion(self):
         self.start_forecast_server()

@@ -23,7 +23,7 @@ class UnifiedReviewTest(unittest.TestCase):
         self.base = self.root / "benchmark.json"
         self.submission = self.root / "candidate.json"
         self.archive = self.root / "cutoff.json.gz"
-        self.incumbent = dict(scoring.CONTRACT, model="quarter82_spatial", issues=[
+        self.incumbent = dict(scoring.CONTRACT, model="coast84_motion25", issues=[
             [0, [LIGHT] * 4], [300, [DRY] * 4],
         ])
         self.base.write_text(json.dumps(dict(

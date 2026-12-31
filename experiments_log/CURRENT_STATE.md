@@ -1,12 +1,12 @@
 # Current state
 
-Use [one Coast dataset with chronological roles](../research/coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. A further 656 matched issues supplied the rain cutoff fit. The [eligibility audit](../research/coast-history/ELIGIBILITY.md) found no new benchmark issues under those rules.
+Use [one Coast dataset with chronological roles](../research/coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. The three future anchor cutoffs use 656 earlier issues plus 126 on-time December 29 issues. The nine intermediate cutoffs use all 1,217 original matches plus those 126. The [eligibility audit](../research/coast-history/ELIGIBILITY.md) found no new benchmark issues under those rules.
 
 [Next-session roadmap and current evaluation requirements](../RESEARCH_ROADMAP.md)
 
 ## Which baseline to use
 
-The [v3 reference](../research/coast-benchmark/DECISIONS.md) uses [quarter82_spatial](../research/82-quarter/RELEASE.md) natively at matched Coast. Its four-lead normalized RPS is 0.06421029. Translated v7 scored 0.06534854 on the same issues.
+The [v3 reference](../research/coast-benchmark/DECISIONS.md) uses [coast84_motion25](../research/84-dec29/RELEASE.md) natively at matched Coast. Its four-lead normalized RPS is 0.06388986. The previous quarter-weight forecast scored 0.06421029. Translated v7 scored 0.06534854 on the same issues.
 
 The [December 18 release handoff](../research/70-dual-hour/COMPLETION.md) documents the earlier binary comparison. For continuity, the three future leads still have a separate rain Brier diagnostic. Keep regional and matched Coast results separate.
 

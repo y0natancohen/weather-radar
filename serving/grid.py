@@ -21,7 +21,7 @@ from serving import collect_sources as ims
 import nowcast
 import regional
 import quarter
-from predictor import CONFIG, QUARTER
+from predictor import COAST84, CONFIG, QUARTER
 from calibration import HORIZONS
 from geometry import OVERLAY
 from source_store import SourceStore
@@ -57,7 +57,8 @@ def build_grid(slot, frames, *, config=CONFIG):
         rank = persistence = np.zeros(shape)
     if growth.shape != (len(steps), *shape) or not np.isfinite(growth).all():
         raise ValueError("Invalid radar projection")
-    future, base, motion, context = regional.predict_grid(frames, fields)
+    motion_leads = tuple(range(5, 61, 5)) if config["predictor"] == COAST84 else regional.motion.LEADS
+    future, base, motion, context = regional.predict_grid(frames, fields, leads=motion_leads)
     # The approved matched blend depends on the original Phase 64 radar expert.
     px, py = live.pixel(*live.COAST)
     station30 = float(base[30][0][py - live.CENTER[1] + 31, px - live.CENTER[0] + 31])
@@ -81,8 +82,11 @@ def build_grid(slot, frames, *, config=CONFIG):
                 grid=dict(width=size, height=size, x0=live.CENTER[0]-live.HALF_SCORE+2,
                           y0=live.CENTER[1]-live.HALF_SCORE+2, **OVERLAY),
                 leads=leads, motion=motion)
-    if config["predictor"] == QUARTER:
-        result["station_rate"] = quarter.predict(context, px - result["grid"]["x0"], py - result["grid"]["y0"])
+    if config["predictor"] in (QUARTER, COAST84):
+        x, y = px - result["grid"]["x0"], py - result["grid"]["y0"]
+        result["station_rate"] = quarter.predict(context, x, y)
+        if config["predictor"] == COAST84:
+            result["coast_motion"] = [motion.pop(str(h))[y][x] for h in HORIZONS]
     return result
 
 
@@ -99,7 +103,9 @@ def write_snapshot(path, snapshot):
 
 
 def check_revision(snapshot):
-    if snapshot["model"] != MODEL or ("station_rate" in snapshot) != (CONFIG["predictor"] == QUARTER):
+    if (snapshot["model"] != MODEL
+            or ("station_rate" in snapshot) != (CONFIG["predictor"] in (QUARTER, COAST84))
+            or ("coast_motion" in snapshot) != (CONFIG["predictor"] == COAST84)):
         raise ValueError("Grid already issued by another revision")
 
 
@@ -174,7 +180,8 @@ def refresh(path, source_cache=None):
                     store.record_skip("grid", issue, "deadline")
                 raise TimeoutError("The +15 minute target has already passed")
             if store is not None:
-                version = "regional-grid-quarter82" if CONFIG["predictor"] == QUARTER else "regional-grid-v7"
+                version = {COAST84: "regional-grid-coast84", QUARTER: "regional-grid-quarter82",
+                           "station_grid_v7": "regional-grid-v7"}[CONFIG["predictor"]]
                 snapshot["inputs"] = {"as_of": issue, "radar": manifest, "feature_version": version}
                 snapshot = store.save_issue("grid", issue, snapshot)
                 check_revision(snapshot)

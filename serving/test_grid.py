@@ -101,6 +101,14 @@ class GridTest(unittest.TestCase):
         future, base = grid.regional.predict_with_base(self.frames, grid.live.features(self.frames, (2,5,8,14)))
         x, y = predictor.station_cell(result["grid"])
         self.assertEqual(result["station_radar_30"], base[30][0][y,x])
+        grid.check_revision(result)
+        with self.assertRaisesRegex(ValueError, "another revision"):
+            grid.check_revision({k: v for k, v in result.items() if k != "coast_motion"})
+        _, _, motion, _ = grid.regional.predict_grid(
+            self.frames, grid.live.features(self.frames, (2, 5, 8, 14)), leads=(15, 30, 60)
+        )
+        self.assertEqual(result["coast_motion"], [motion[str(h)][y][x] for h in (15, 30, 60)])
+        self.assertEqual(set(result["motion"]), set(map(str, predictor.INTERMEDIATE)))
         for h, lead in [(15, lead15), (30, lead30), (60, lead60)]:
             expected = softmax(features[h] @ fit["coefficients"][str(h)], axis=-1)
             q = grid.np.array(lead["wet_probability"])
@@ -206,7 +214,7 @@ class GridTest(unittest.TestCase):
                 self.assertEqual(result["published_at"], issue + 7)
                 self.assertEqual(result["inputs"]["as_of"], issue)
                 self.assertEqual(len(result["inputs"]["radar"]), 4)
-                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-quarter82")
+                self.assertEqual(result["inputs"]["feature_version"], "regional-grid-coast84")
                 self.assertEqual(store.get_issue("grid", issue), result)
                 with source_health.readonly(store.dbpath) as db:
                     health = source_health.window_report(db, issue, issue+8)["products"]["grid"]

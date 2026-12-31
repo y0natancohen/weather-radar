@@ -16,6 +16,7 @@ def inputs(issue=1800):
     grid = {
         "version": 1,
         "station_radar_30": 0.4,
+        "coast_motion": [0.1, 0.2, 0.3],
         "station_rate": [[.05, .15, .3, .5], [.1, .5, .2, .2]],
         "motion": {str(h): [[0.6, 0.7], [0.8, 0.9]] for h in INTERMEDIATE},
         "issue_time": issue,
@@ -52,7 +53,7 @@ V7 = dict(CONFIG, predictor="station_grid_v7", model="tel_aviv_unified_v7")
 
 def v7_inputs(issue=1800):
     grid, coast = inputs(issue)
-    del grid["station_rate"]
+    del grid["station_rate"], grid["coast_motion"]
     return grid, coast
 
 
@@ -284,3 +285,22 @@ class PredictionTest(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 validate_snapshot(dict(snapshot, **patch))
+
+
+class CoastMotionTest(unittest.TestCase):
+    def test_motion_is_mandatory_private_and_bound_to_this_revision(self):
+        model = load_predictor()
+        grid, coast = inputs()
+        for invalid in ([], [0.1, 0.2], [0.1, 0.2, True], [0.1, 0.2, float("nan")], [1, 0, 1, 0]):
+            with self.assertRaisesRegex(ValueError, "Coast motion"):
+                model.predict(dict(grid, coast_motion=invalid), coast, 1850)
+        snapshot = model.predict(grid, None, 1850)
+        self.assertNotIn("coast_motion", snapshot)
+        with self.assertRaisesRegex(ValueError, "Private"):
+            validate_snapshot(dict(snapshot, coast_motion=grid.pop("coast_motion")))
+        for station in (coast, None):
+            with self.assertRaisesRegex(ValueError, "Coast motion"):
+                model.predict(grid, station, 1850)
+        for config in (dict(CONFIG, model="other"), dict(CONFIG, predictor="station_grid_v7")):
+            with self.assertRaisesRegex(ValueError, "must match"):
+                load_predictor(config)

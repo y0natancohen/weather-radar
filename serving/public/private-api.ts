@@ -18,7 +18,7 @@ export function apiError(status: number, message: string): Response {
 // Tabs can keep polling across a rollout. The old legend would mislabel all four wet classes.
 export function checkForecastScale(request: Request): Response | undefined {
   const browser = request.headers.has("Origin") || request.headers.has("Sec-Fetch-Site");
-  if (browser && request.headers.get("X-Rain-Scale") !== "peak3-v1")
+  if (browser && request.headers.get("X-Rain-Scale") !== "peak3-v2")
     return apiError(409, "Forecast categories have changed. Reload this page.");
 }
 

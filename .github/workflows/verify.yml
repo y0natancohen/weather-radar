@@ -30,6 +30,7 @@ jobs:
           uv run --locked python -m unittest research.test_rate_target
           uv run --locked python -m unittest discover -s research/coast-benchmark
           uv run --locked python -m unittest discover -s research/coast-history
+          uv run --locked python -m unittest discover -s research/84-dec29
           uv run --locked --with scikit-learn==1.9.1 python -m unittest discover -s research/82-quarter
           uv run --locked --with scikit-learn==1.9.1 python -m unittest discover -s research/83-occurrence
           uv run --locked python -m unittest discover -s research/42-centered
@@ -78,7 +79,8 @@ jobs:
           uv run --locked python research/66-coast-transfer/decision66.py | cmp - research/unified/thresholds-v4.json
           uv run --locked python research/69-regional-release/decision69.py | cmp - research/unified/thresholds-v5.json
           uv run --locked python research/70-dual-hour/decision70.py | cmp - research/unified/thresholds-v6.json
-          uv run --locked python research/74-timeline/decision74.py | cmp - serving/thresholds.json
+          uv run --locked python research/74-timeline/decision74.py | cmp - research/82-quarter/thresholds.json
+          uv run --locked python research/84-dec29/release84.py | cmp - serving/thresholds.json
           uv run --locked python research/57-now/fit.py
           uv run --locked python research/58-future/replay.py --check
           git diff --exit-code -- research/57-now/model.json

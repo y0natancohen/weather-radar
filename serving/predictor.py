@@ -26,6 +26,8 @@ CONFIG = read_config("champion.json")
 POLICY = read_config("thresholds.json")
 QUARTER = "station_grid_quarter"
 QUARTER_MODEL = "quarter82_spatial"
+COAST84 = "station_grid_coast84"
+COAST84_MODEL = "coast84_motion25"
 LEADS = [0, 15, 30, 60]
 INTERMEDIATE = [h for h in range(5, 60, 5) if h not in LEADS]
 REGIONAL_WEIGHT_30 = 0.43068643150024627
@@ -160,7 +162,7 @@ def timeline(leads, motion):
 def validate_anchors(snapshot, config):
     try:
         check_grid(snapshot, config["model"])
-        if {"station_radar_30", "station_rate", "motion"}.intersection(snapshot):
+        if {"station_radar_30", "station_rate", "motion", "coast_motion"}.intersection(snapshot):
             raise ValueError("Private station or motion input in champion")
         cell = snapshot["coast_cell"]
         if cell is not None and (
@@ -231,6 +233,16 @@ class StationGridPredictor(ChampionPredictor):
                 raise ValueError("Coast input published in the future")
             if issue == grid["issue_time"]:
                 self.apply_station(result, coast, station30)
+        if self.config["predictor"] == COAST84:
+            flow = result.pop("coast_motion", None)
+            if not isinstance(flow, list) or len(flow) != 3 or not all(map(probability, flow)):
+                raise ValueError("Invalid private Coast motion probabilities")
+            # Adjust occurrence after fusion so the conditional intensity mix stays intact.
+            if result["coast_cell"] is not None:
+                x, y = result["coast_cell"]
+                for row, p in zip(result["leads"][1:], flow):
+                    line = row["wet_probability"][y]
+                    line[x] = blend(line[x], p, 0.25)
         # Match the station first so both endpoints come from the final forecast.
         motion = result.pop("motion", None)
         check_timeline(motion, grid["grid"])
@@ -322,10 +334,12 @@ def load_predictor(config=CONFIG):
             raise ValueError("Threshold policy does not match configured expert")
     if (config["predictor"] == QUARTER) != (config["model"] == QUARTER_MODEL):
         raise ValueError("Quarter model and predictor must match")
-    if config["predictor"] in ("station_grid_v7", QUARTER):
+    if (config["predictor"] == COAST84) != (config["model"] == COAST84_MODEL):
+        raise ValueError("Coast motion model and predictor must match")
+    if config["predictor"] in ("station_grid_v7", QUARTER, COAST84):
         if POLICY["coast"]["predictor"] != config["predictor"]:
             raise ValueError("Coast thresholds do not match predictor")
-        if config["predictor"] == QUARTER:
+        if config["predictor"] in (QUARTER, COAST84):
             return QuarterPredictor(config)
         return StationGridPredictor(config)
     raise ValueError("Unknown champion implementation")

@@ -1,5 +1,7 @@
 # One Coast dataset and the roles of its rows
 
+The table describes the original history. The [Coast motion release](../84-dec29/RELEASE.md) retains those assignments and adds 126 on-time issues from December 29 for decision fitting only. It uses 782 issues for the future anchors and 1,343 for the nine intermediate leads.
+
 The [December 30 archive](README.md) contains **21,515 distinct UTC issue times**. Each issue has one identity and can have several uses. Of those issues, 21,443 have all four outcomes, and 1,217 have the matched Coast replay needed for the published comparison. The remaining issues lack that replay. Completeness of radar and gauge observations alone does not establish forecast eligibility.
 
 The official model comparison and the release of rain decisions do different jobs. Only the **benchmark** rows rank forecasts. The **cutoff fit** rows determine the binary rain decisions after selection. Their scores document sensitivity and in-sample decision quality. Do not give the two roles equal votes, pool them into an official score or treat either as an untouched test.

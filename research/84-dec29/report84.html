@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coast · Rain forecast comparison</title>
+<style>
+:root{color-scheme:light;--ink:#153238;--muted:#53696b;--teal:#006c63;--line:#cad8d6;--paper:#f7faf8}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:38px 36px 65px}h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.045em;margin:22px 0 16px;max-width:820px}h2{font-size:23px;letter-spacing:-.026em;margin-bottom:7px}
+header{border-top:5px solid var(--ink);padding-top:15px}header div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--teal);font-size:12px;font-weight:680;letter-spacing:.085em;text-transform:uppercase}
+p{max-width:84ch}header p{font-size:18px}.muted,small{color:var(--muted);font-size:14px}section{padding-top:26px;margin-top:28px;border-top:1px solid var(--line)}
+.controls{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin-bottom:14px}label{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:600}select{font:inherit;font-size:15px;border:1px solid #99afaa;color:var(--ink);padding:9px 30px 9px 12px;border-radius:6px;background:#fff;max-width:100%}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:18px 21px;margin:16px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}td,th{padding:11px 10px;text-align:right;border-bottom:1px solid #dce5e2}th{font-size:13px;color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left;font-weight:600}tbody tr:last-child td{border:0}tr.both td{background:#ddf2ec;color:#075e53}#summary{margin:12px 0;font-weight:590;color:#005e56}#plot{height:285px;width:100%}strong{font-weight:650}.badge{border:1px solid #9ec7be;padding:1px 8px;border-radius:4px}.notes{display:grid;grid-template-columns:1fr 1fr;gap:26px}.notes p{font-size:15px}.notes h2{font-size:19px}
+@media(max-width:660px){main{padding:22px 15px 42px}.panel{padding:12px 10px}header p{font-size:16px}label{width:100%}.controls{gap:10px}select{width:100%}.notes{grid-template-columns:1fr}.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 0 #e1ece9}.scroll tr.both td:first-child{background:#ddf2ec}td,th{font-size:13px;padding:10px 8px}#plot{height:245px}}
+</style>
+<main>
+<header><div><span>Coast &nbsp; / &nbsp; 30 Dec 2026</span><span class="badge">Candidate under review</span></div>
+<h1>What catches more rain?</h1>
+<p>Lower cutoffs account for the extra rain warnings. Radar motion improves the benchmark probability score and removes some false alarms. Its effect on rain detection depends on the cutoff.</p>
+</header>
+<section>
+<div class="controls">
+<label>Comparison dates<select id="period"></select></label>
+<label>Count by<select id="lead"><option value="all">+15, +30 and +60</option><option value="15">+15 minutes</option><option value="30">+30 minutes</option><option value="60">+60 minutes</option><option value="distinct">Distinct target times</option></select></label>
+</div>
+<p id="role" class="muted"></p>
+<div class="panel">
+<h2 id="title"></h2><p class="muted" id="unit"></p>
+<div class="scroll"><table aria-label="Detection comparison"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<p id="summary" aria-live="polite"></p>
+<p class="muted" id="note"></p>
+</div>
+<p class="muted">Motion alone keeps the current cutoffs of 55.23%, 45.22% and 39.05%. The proposed anchor cutoffs are 37.59%, 30.92% and 30.79%. These values apply at +15, +30 and +60 respectively.</p>
+</section>
+<section><h2>Probability accuracy by lead</h2>
+<p id="score"></p>
+<div class="panel"><strong>Change in normalized ranked probability score</strong><p class="muted">Below zero favors motion. Only Now, +15, +30 and +60 count toward selection.</p><div id="plot"></div><p id="mid" class="muted"></p></div>
+<p class="muted">Moving a cutoff changes a yes or no decision. It leaves the five forecast probabilities and the ranked probability score unchanged. The chart uses all leads for the selected dates.</p>
+</section>
+<section class="notes"><div><h2>What qualifies for review</h2><p>On 561 benchmark forecasts, the four equally weighted anchors improved from 0.064210 to 0.063890. The paired 95% interval for the change was −0.000435 to −0.000081 across 10,000 resamples of storms and quiet days. Earlier research used these dates. The interval excludes model selection uncertainty.</p></div>
+<div><h2>Where uncertainty remains</h2><p>The three main future cutoffs use 656 earlier issues plus 126 from one December 29 storm. The nine intermediate cutoffs use all 1,217 earlier matches plus those 126. Intermediate and full timeline alert scores include fitting data. The new probabilities put 25% weight on the motion model at the three future anchors. The regional fallback and Now stay unchanged. This report compares the two models retrospectively.</p></div></section>
+</main>
+<script>__PLOTLY__</script>
+<script>
+const panels=__PANELS__;
+const $=id=>document.getElementById(id);
+const info={
+ benchmark:['Benchmark · Nov 26 – Dec 6','Only this set ranks candidates. Its 561 issues predate the three future anchor fits. They also contribute to the intermediate cutoffs. Several components were selected using these dates.'],
+ prior_fit:['Earlier fit · Dec 12 – 18','These 656 issues helped set the current and proposed cutoffs. Treat the results as fit diagnostics.'],
+ matched:['Original matches · Nov 26 – Dec 18','These 1,217 issues combine the benchmark and earlier fitting dates. This is a descriptive total.'],
+ union:['Outside storm at issue time','Descriptive total of the original 1,217 matched issues and 1,245 additional matches outside the December 29 storm at issue time. Four more issues overlap the storm at a target time. Removing those leaves 2,458 matches with the same hits and false alarms.'],
+ separate:['Later dates · issue time','These additional on-time forecasts exclude the December 29 storm group at issue time. Four have a target within that group. Almost all windows were dry, so this set mainly tests false alarms.'],
+ shared_storm:['Dec 28 · shared storm','These additional on-time forecasts share a storm group with December 29 at issue time. They provide context for that storm.']
+};
+const labels={current:'Current',motion:'Motion only',lower:'Lower cutoffs only',both:'Both changes'};
+if(panels.benchmark.timeline){
+ $('lead').add(new Option('All 12 future leads','timeline'));
+ $('lead').add(new Option('9 intermediate leads','intermediate'));
+}
+for(const [key,[name]] of Object.entries(info)) if(panels[key]) $('period').add(new Option(name,key));
+const pct=n=>n==null?'—':(100*n).toFixed(1)+'%';
+const fixed=n=>n==null?'—':n.toFixed(3);
+const change=(x,y)=>x===y?'unchanged':(x>y?'+':'−')+Math.abs(x-y);
+function render(){
+ const key=$('period').value, lead=$('lead').value,d=panels[key],unique=lead==='distinct',multi=lead==='timeline'||lead==='intermediate';
+ $('role').textContent=info[key][1];
+ const rows=Object.keys(labels).map(id=>{
+   const v=d.arms[id],r=multi?d[lead][id]:unique?v.distinct:lead==='all'?v:v.by_lead[lead];
+   return unique?{tp:r.hits,fn:r.wet-r.hits,fp:r.false_alarms,tn:r.dry-r.false_alarms}:r;
+ });
+ const a=rows[0],b=rows[3];
+ $('title').textContent=(a.tp+a.fn).toLocaleString()+' wet and '+(a.fp+a.tn).toLocaleString()+' dry '+(unique?'target times':'forecast windows');
+ $('unit').textContent=unique?'A target counts once if any of the three available leads signals rain.':d.issues.toLocaleString()+' issues. Each selected lead counts separately, even when forecasts overlap.';
+ const headings=['Policy','Hits','Misses','False alarms','Recall','Precision','F1',...(unique||multi)?[]:['Heavy+ missed']];
+ $('thead').innerHTML='<tr>'+headings.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr>';
+ $('tbody').innerHTML=rows.map((r,i)=>{
+  const p=r.tp+r.fp,q=r.tp+r.fn;
+  const cells=[multi&&i===2?'Refit only':Object.values(labels)[i],r.tp,r.fn,r.fp,pct(q?r.tp/q:null),pct(p?r.tp/p:null),fixed(p+q?2*r.tp/(p+q):null)];
+  if(!unique&&!multi)cells.push(r.heavy_missed+' / '+r.heavy);
+  return '<tr class="'+Object.keys(labels)[i]+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ }).join('');
+ $('summary').textContent='Both changes vs current    ·    Hits '+change(b.tp,a.tp)+'    ·    False alarms '+change(b.fp,a.fp);
+ $('note').textContent=multi?'The proposed policy lowers the three future anchor cutoffs and refits the other nine separately. Some intermediate cutoffs rise. Each model uses the same two policies.':unique?'The available leads vary by target. Missing forecasts never count as dry.':'Recall measures the share of rain caught. Precision measures the share of warnings that verified wet. F1 balances the two. Heavy+ missed counts heavy or violent windows with no rain signal.';
+ const x=d.scores.current,y=d.scores.motion;
+ $('score').textContent='Motion changes the four-anchor score from '+x.rps.toFixed(6)+' to '+y.rps.toFixed(6)+' on these dates. Lower scores are better.';
+ const delta=y.rps_by_lead.map((z,i)=>z-x.rps_by_lead[i]);
+ const names=delta.map((_,i)=>i?'+'+i*5:'Now');
+ Plotly.react('plot',[{x:names,y:delta,type:'bar',marker:{color:delta.map(v=>v<0?'#007868':'#c46032')},customdata:delta.map((_,i)=>[x.rps_by_lead[i],y.rps_by_lead[i]]),hovertemplate:'%{x}<br>Current %{customdata[0]:.6f}<br>Motion %{customdata[1]:.6f}<br>Change %{y:+.6f}<extra></extra>'}],
+ {margin:{l:65,r:10,t:13,b:42},font:{family:'system-ui',color:'#315458',size:11},paper_bgcolor:'white',plot_bgcolor:'white',xaxis:{type:'category',fixedrange:true,tickangle:window.innerWidth<620?-60:0},yaxis:{fixedrange:true,zerolinecolor:'#486460',gridcolor:'#e2ece8',nticks:5,tickformat:'.5f'}},{displayModeBar:false,responsive:true});
+ $('mid').textContent='Average over the nine intermediate leads   ·   Current '+x.mid_rps.toFixed(6)+'   ·   Motion '+y.mid_rps.toFixed(6)+'.';
+}
+$('period').onchange=render;$('lead').onchange=render;render();
+</script>
+</html>

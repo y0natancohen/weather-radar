@@ -362,16 +362,8 @@ def replay_training(args, archive, report):
             complete = all(
                 t + h + k in archive.readings for h in s.LEADS for k in range(-4, 6)
             )
-            try:
-                snap = archive.snapshot(t, source, ref)[0]
-            except ValueError as exc:
-                if not str(exc).startswith(("Unsupported scan", "Missing projection")):
-                    raise
-                print(s.iso(t), source, y, complete, str(exc))
-            else:
-                print(
-                    s.iso(t), source, y, complete, "snapshot", len(build.encode(snap))
-                )
+            snap = archive.snapshot(t, source, ref)[0]
+            print(s.iso(t), source, y, complete, "snapshot", len(build.encode(snap)))
 
 
 def recovery_report(report, a, extra_air):

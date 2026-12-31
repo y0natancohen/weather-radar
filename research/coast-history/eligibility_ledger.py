@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from eligibility import ANCHORS, R, checksum, dry_boundary, overlap
+from transfer import clusters
 
 ISSUED = "67c08ba6a075ef987266aa90f6fa69e5e28e2fadbdc9f117d8f96ef20d774367"
 DAY = "dce27c63e399987d267a7c35e9aef342d951f0f954a0b73741c1bbbeeb388533"
@@ -78,6 +79,17 @@ def evidence(key, row, aux, receipts):
     raise ValueError("Unclassified issue")
 
 
+def storm_overlap(issues, ticks, epoch, proposal):
+    centers = (issues[:, None] - epoch) // 60 + ANCHORS
+    if centers.min() < 0 or centers.max() >= len(ticks):
+        raise ValueError("Storm check outside gauge history")
+    mm = np.where(ticks >= 0, ticks / 10, np.nan)
+    groups, _ = clusters(mm, centers.ravel(), epoch // 60)
+    groups = groups.reshape(centers.shape)
+    used = groups[np.isin(issues, list(proposal))]
+    return np.isin(groups, used[used > 0]).any(axis=1)
+
+
 def ledger(history, phase72, day, root):
     report = json.loads(Path(__file__).with_name("eligibility.json").read_bytes())
     if report != json.loads((root / "eligibility.json").read_bytes()):
@@ -143,6 +155,17 @@ def ledger(history, phase72, day, root):
     proposal_groups = set(storms[np.isin(t, list(proposal)) & (storms > 0)])
     if not proposal <= eligible:
         raise ValueError("Missing December 29 proposal issues")
+    selected = np.isin(t, list(eligible))
+    shared_storm = storm_overlap(t[selected], ticks, epoch, proposal)
+    remaining = y[selected, 1:][~shared_storm]
+    print(
+        "Exclude proposal storms at issue or target time",
+        int(shared_storm.sum()),
+        "remaining issues, wet and Heavy+ pairs",
+        len(remaining),
+        int((remaining > 0).sum()),
+        int((remaining >= 3).sum()),
+    )
     last = max(
         k
         for k, r in regional.items()

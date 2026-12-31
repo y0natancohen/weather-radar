@@ -10,6 +10,7 @@ import sys
 import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 SOURCE = Path.home() / ".local/share/weather-radar-mobile/data/sources/sources.sqlite3"
@@ -23,51 +24,56 @@ PINS = {
 FIRST, LAST = 1797571500, 1798609200
 
 
+@contextmanager
+def capture_stream():
+    with closing(
+        sqlite3.connect(SOURCE.as_uri() + "?mode=ro", uri=True, timeout=5)
+    ) as db:
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as stream:
+            yield db, stream
+
+
 def capture(product):
     if product not in ("coast", "grid", "champion"):
         raise ValueError("Unexpected product")
-    with sqlite3.connect(SOURCE.as_uri() + "?mode=ro", uri=True, timeout=5) as db:
-        db.execute("PRAGMA query_only=ON")
-        db.execute("BEGIN")
+    with capture_stream() as (db, stream):
         query = "SELECT issued,payload FROM issue WHERE product=? AND issued BETWEEN ? AND ? ORDER BY issued"
-        with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as stream:
-            for t, payload in db.execute(query, ("production_" + product, FIRST, LAST)):
-                row = json.loads(zlib.decompress(payload))
-                if row["issue_time"] != t or t % 300:
-                    raise ValueError("Off-schedule record")
-                keys = ["issue_time", "model", "published_at", "archived_at"]
-                if product == "coast":
-                    keys += ["motion", "phase51", "leads", "station", "station_cutoff"]
-                else:
-                    keys += ["grid", "scan_time"]
-                    keys += [
-                        key for key in ("coast_cell", "station_radar_30") if key in row
-                    ]
-                keep = {k: row[k] for k in keys}
-                if product == "coast":
-                    keep["has_manifest"] = "inputs" in row
-                else:
-                    x, y = 461 - row["grid"]["x0"], 463 - row["grid"]["y0"]
-                    keep["wet"] = {
-                        r["minutes"]: r["wet_probability"][y][x]
-                        for r in row["leads"]
-                        if r["target_time"] == t + 60 * r["minutes"]
-                    }
-                keep["payload_sha256"] = hashlib.sha256(payload).hexdigest()
-                stream.write((json.dumps(keep, allow_nan=False) + "\n").encode())
+        for t, payload in db.execute(query, ("production_" + product, FIRST, LAST)):
+            row = json.loads(zlib.decompress(payload))
+            if row["issue_time"] != t or t % 300:
+                raise ValueError("Off-schedule record")
+            keys = ["issue_time", "model", "published_at", "archived_at"]
+            if product == "coast":
+                keys += ["motion", "phase51", "leads", "station", "station_cutoff"]
+            else:
+                keys += ["grid", "scan_time"]
+                keys += [
+                    key for key in ("coast_cell", "station_radar_30") if key in row
+                ]
+            keep = {k: row[k] for k in keys}
+            if product == "coast":
+                keep["has_manifest"] = "inputs" in row
+            else:
+                x, y = 461 - row["grid"]["x0"], 463 - row["grid"]["y0"]
+                keep["wet"] = {
+                    r["minutes"]: r["wet_probability"][y][x]
+                    for r in row["leads"]
+                    if r["target_time"] == t + 60 * r["minutes"]
+                }
+            keep["payload_sha256"] = hashlib.sha256(payload).hexdigest()
+            stream.write((json.dumps(keep, allow_nan=False) + "\n").encode())
 
 
 def revisions():
-    with sqlite3.connect(SOURCE.as_uri() + "?mode=ro", uri=True, timeout=5) as db:
-        db.execute("PRAGMA query_only=ON")
-        db.execute("BEGIN")
+    with capture_stream() as (db, stream):
         query = """SELECT id,source,key,observed,received,
             CASE WHEN source IN ('station','coast_minute') THEN value ELSE NULL END
             FROM revision WHERE source IN ('station','coast_minute','gfs','metar','infrared','sounding')
             AND observed BETWEEN ? AND ? AND received<=? ORDER BY observed,id"""
-        with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as stream:
-            for row in db.execute(query, (FIRST - 22 * 3600, LAST + 3600, LAST)):
-                stream.write((json.dumps(row, allow_nan=False) + "\n").encode())
+        for row in db.execute(query, (FIRST - 22 * 3600, LAST + 3600, LAST)):
+            stream.write((json.dumps(row, allow_nan=False) + "\n").encode())
 
 
 def checked(path, expected):

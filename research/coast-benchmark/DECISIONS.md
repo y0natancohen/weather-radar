@@ -1,6 +1,6 @@
 # Unified champion review
 
-Use [one Coast dataset with chronological roles](../coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. The three future anchor cutoffs use 656 earlier issues plus 126 on-time December 29 issues. The nine intermediate cutoffs use all 1,217 original matches plus those 126. Keep other additions unassigned pending eligibility review.
+Use [one Coast dataset with chronological roles](../coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. The three future anchor cutoffs use 656 earlier issues plus 126 on-time December 29 issues. The nine intermediate cutoffs use all 1,217 original matches plus those 126. The [eligibility audit](../coast-history/ELIGIBILITY.md) found no new benchmark issues under those rules.
 
 Use `v3-peak3` at matched Coast. The [release](../84-dec29/RELEASE.md) replaces the [quarter-weight reference](../82-quarter/RELEASE.md) with native coast84_motion25 forecasts on the same 561 issues. The research loop and promotion command both call `rps_score.compare`. Keep the separate radar tracker judge for historical experiments.
 

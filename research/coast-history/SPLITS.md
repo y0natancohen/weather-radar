@@ -38,34 +38,8 @@ The [regional split](../58-future/replay.py) uses midnight in Asia/Jerusalem for
 * The [quarter-weight intensity fit](../81-wet-center/models81.py) used 1,828 wet regional training pairs across the three leads, with 641, 612 and 575 by lead. If the center minute was dry it retained 25% of the design weight. Development included 638 wet pairs. The released model applies these conditional intensities only at matched +15 and +30.
 * The [+60 neural occurrence component](../65-transitions/neural.py) required all lead masks, complete joint labels and the dual-flow input period beginning April 2, 2025 UTC. It used 4,502 issues. The [component audit](../83-occurrence/ARCHITECTURE.md#fitted-components-and-their-training-populations) documents the separate station models, the February combination fit, March weather correction and the Now refit.
 
-## Recommended extension, pending approval
+## Audit of additions
 
-1. Keep the existing time boundaries, target, sampling rules and use of each row. Reconstruct all required inputs for each new key from the archive. Record eligibility or an exclusion reason. Keep delayed and simulated inputs distinguishable. Apply the same criteria to the incumbent and every challenger.
-2. First inspect the **589** new complete issue times from December 6 at 21:10 up to the December 9 boundary, including the original +65 minute guard. These follow the last modeled issue and precede the cutoff fit. They include 12 Heavy+ future forecasts at four distinct targets in one additional storm. Applying only these checks gives an upper bound of 1,150 benchmark issues. The 589 have historical radar without confirmed receipt times. The calendar, station history, weather fields, as-of revisions, replay parity and storm separation still need checking. Apply the eligibility rule to every qualifying time regardless of rain.
-3. Audit the full historical backfill with the same rules. In the original evaluation calendar, **3,389** new issues have all four outcomes, including the 589 above. They add only six distinct Heavy+ targets. One of their three Heavy+ storm groups already contributes to the benchmark. Applying the July regional test boundary as an additional safeguard leaves 3,314 candidates. Inspect the other 75 for component training or validation overlap before deciding on eligibility. A date and a complete label alone cannot grant test status.
-4. After the final match at 05:20 UTC on December 18, 2,761 new issues have all four labels, 1,501 with confirmed on-time radar. These are candidates for extending the cutoff fit after checking all forecast inputs. Including them in selection would require a reviewed change to the original calendar and a subsequent nonoverlapping cutoff fit. Do not count a storm used to fit a decision as independent evidence about that decision.
-5. Before admitting rows, check issue and input hashes, overlap of training and evaluation histories, verification windows, common storms and the dry-day guard. Keep the roles of existing issues. Reproduce the incumbent on the original keys, report a coverage diff, and request approval for a versioned schedule before rebuilding. Rerun every comparator on the identical expanded keys. Preserve the previous digest for reproduction. No score from a changed schedule is directly comparable to an old score.
+The [issue audit](ELIGIBILITY.md) reproduced the original roles and checked the full calendar. None of the 3,389 complete additions within the evaluation window passes both collection and weather input checks. That includes all 589 after the final benchmark issue. The [input reconstruction](AUXILIARY.md) also identified 12 possible training additions under the historical coverage filter. They require a revised source inventory.
 
-### Reproduce the candidate counts
-
-Run with DATA pointing at the verified [private archive](README.md#use-the-private-npz). This diagnostic never assigns a row to a role.
-
-```sh
-uv run --offline --locked python - "$DATA" <<'PY'
-import sys
-import numpy as np
-
-with np.load(sys.argv[1], allow_pickle=False) as d:
-    t, y = d["issue"], d["y"]
-    used = d["matched_split"] > 0
-    used[d["regional_index"]] = True
-    used[d["coast_index"]] = True
-    eligible = ~used & (y >= 0).all(axis=1)
-    end = np.datetime64("2026-12-09T00:00", "s").astype(int)
-    target = t[:, None] + np.array([15, 30, 60]) * 60
-    for start in ("2026-04-02T06:00", "2026-12-06T21:10"):
-        mask = eligible & (t >= np.datetime64(start, "s").astype(int)) & (t + 65*60 < end)
-        heavy = mask[:, None] & (y[:, 1:] >= 3)
-        print(start, mask.sum(), heavy.sum(), np.unique(target[heavy]).size)
-PY
-```
+The [receipt audit](RECEIPTS.md) identifies 1,501 issues for retrospective cutoff replay. Prior [regional evaluations](REGIONAL.md) and other research already used some of these forecasts and outcomes. All additional Heavy+ forecasts in that replay share a storm used in an experimental fit. Retain the existing roles and keep all audit flags outside the decision pipeline.

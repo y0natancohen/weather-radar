@@ -3,8 +3,10 @@
 ## Unified Coast dataset
 
 - [x] [Consolidate the historical data and recover observations through December 30](research/coast-history/README.md). Retain all source memberships. Keep the expanded rows outside official evaluation.
-- [ ] Re-evaluate the training, validation, calibration and test splits. Start with the 589 complete additions after the last benchmark issue and before the [December 9 boundary](research/coast-history/SPLITS.md). Check overlapping radar inputs, target windows and storms across partitions. Treat matched Coast issues as previously inspected evidence.
-- [ ] After split approval, rebuild the official benchmark and rerun all model comparisons on identical observations. Preserve the old reference. Report receipt eligibility, Heavy+ and brief bursts alongside normalized five-class RPS.
+- [x] [Audit all 8,645 additions](research/coast-history/ELIGIBILITY.md). No new issue meets the current benchmark rules. Of 589 complete issues after the last benchmark issue, 160 pass the collection check and none has every auxiliary input.
+- [ ] Recover archived airport reports, soundings and infrared observations for all independently scheduled issues. Recheck the full historical source inventory and sampling support for the 12 possible training additions. Keep missing values unknown.
+- [ ] Compare unchanged published decisions with an offline cutoff sensitivity calculation on the full eligible schedule. The 1,501 extra stored forecasts include a single Heavy+ storm already used in development. Separate probability errors from decision errors. Report the influence of removing each storm and of requiring independent station reconstruction.
+- [ ] If coverage supports a schedule revision, document the exact key differences and get approval before changing any role. Rerun every model on identical keys and preserve the registered reference.
 - [ ] Automate incremental dataset maintenance and benchmark refresh. Version snapshots, deduplicate revisions, recheck gaps, monitor freshness and retry within provider limits. Keep benchmark changes separately reviewed and approved.
 
 ## Unified intensity
@@ -21,7 +23,7 @@
 Use [coast84_motion25](research/84-dec29/RELEASE.md) as the baseline. Keep one five-category forecast. Rank by [normalized RPS](research/coast-benchmark/DECISIONS.md) alone, weighting Now, +15, +30 and +60 equally. Use the [split review](#unified-coast-dataset) before claiming gains on independent storms. The matched observations informed research.
 
 - [x] [Investigate rain occurrence](research/83-occurrence/README.md). Reproduced 56/138 Heavy+ and 30/69 burst misses across all matched forecasts. Separated wet probabilities, decisions and visibility. Keep current cutoffs.
-- [ ] **Rain starting after a dry issue.** After split review, compare a shared model with longer radar history and evolving motion against equal hour weights and shared motion. Check +60 onsets, dry false alarms and newly warned episodes alongside the four-anchor RPS. Keep the verified issue state diagnostic only.
+- [ ] **Rain starting after a dry issue.** Compare a shared model with longer radar history and evolving motion against equal hour weights and shared motion. Check +60 onsets, dry false alarms and newly warned episodes alongside the four-anchor RPS. Keep the verified issue state diagnostic only.
 - [ ] **Signal visibility.** Replay a timestamped indication of the next published positive target between exact rows. Check delayed and missing publications, clock skew, stale suppression and expiry. Separate local availability from actual render time.
 - [ ] **Conditional intensity.** Explain why +15 burst RPS rose 8.92% on benchmark rows and 9.32% on cutoff fit rows versus v7. Hold wet probabilities fixed and measure how well the model separates light from heavy rain when wet. Check Heavy+ reliability, boundary Brier scores and dry-window errors. Count distinct events and storms alongside overlapping forecasts.
 - [ ] **Burst modeling.** Compare joint duration and intensity training, shifted mean, shifted peak and a burst expert inside one ensemble. Include the [tapered reference](research/80-tapered/README.md). Test sensitivity to the weight of wet windows with a dry center. Report intermediate leads and storm-level uncertainty without adding another promotion score.

@@ -1,6 +1,6 @@
 # Current state
 
-Use [one Coast dataset with chronological roles](../research/coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. The three future anchor cutoffs use 656 earlier issues plus 126 on-time December 29 issues. The nine intermediate cutoffs use all 1,217 original matches plus those 126. Keep other additions unassigned pending eligibility review.
+Use [one Coast dataset with chronological roles](../research/coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. The three future anchor cutoffs use 656 earlier issues plus 126 on-time December 29 issues. The nine intermediate cutoffs use all 1,217 original matches plus those 126. The [eligibility audit](../research/coast-history/ELIGIBILITY.md) found no new benchmark issues under those rules.
 
 [Next-session roadmap and current evaluation requirements](../RESEARCH_ROADMAP.md)
 

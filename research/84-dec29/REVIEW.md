@@ -38,11 +38,13 @@ A unique target counts once if any available future lead signals rain. The combi
 
 On the 656 fitting issues alone, both changes add 11 hits and 36 false alarms. One storm accounts for 28 of those additional false alarms. F1 falls from .6561 to .6353. Motion alone scores .6387 and lower cutoffs alone score .6183. Four-anchor RPS improves from .022423 to .021886.
 
-## All matched dates outside the December 29 storm
+## Matches outside the December 29 storm at issue time
 
-The history has 21,515 issue times. A paired comparison needs a complete forecast replay for both models. The later archive adds 1,271 matched issues with complete gauge coverage and on-time radar after an 87-minute gap from the earlier fit. Rebuild both models from the radar scans and archived station inputs. Verify the station publication time against each served issue. Keep the 26 later issues in the December 29 storm group separate. The other 1,245 issues contain only one wet future forecast out of 3,735. All four policies missed it. False alarms were 1, 0, 1 and 2 respectively. The intermediate RPS improves from .000142 to .000127 in this mostly dry period.
+The history has 21,515 issue times. A paired comparison needs a complete forecast replay for both models. The later archive adds 1,271 matched issues with complete gauge coverage and on-time radar after an 87-minute gap from the earlier fit. Rebuild both models from the radar scans and archived station inputs. Verify the station publication time against each served issue. Keep the 26 later issues in the December 29 storm group at issue time separate. The other 1,245 issues contain only one wet future forecast out of 3,735. All four policies missed it. False alarms were 1, 0, 1 and 2 respectively. The intermediate RPS improves from .000142 to .000127 in this mostly dry period.
 
-The table combines the original 1,217 issues and those 1,245 additional issues. It covers 7,386 future forecasts and excludes the whole December 29 storm. The final two columns count each target once.
+The table combines the original 1,217 issues and those 1,245 additional issues. It covers 7,386 future forecasts and excludes matches in the December 29 storm group at issue time. The final two columns count each target once.
+
+The stricter [overlap check](../coast-history/eligibility_ledger.py) also excludes issues with any anchor target in that storm. Four additional issues meet this rule. All their future targets were dry with no alerts. Removing them leaves 2,458 issues covering 302 distinct wet and 4,088 distinct dry times. Hit and false alarm counts remain identical.
 
 | Policy | Hits | Misses | False alarms | Recall | Precision | F1 | Heavy+ misses | Wet caught / 302 | Dry flagged / 4,096 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -55,9 +57,9 @@ Combined F1 improves by .0283. The paired 95% interval spans −.0363 to +.1144.
 
 ## Full timeline and readers
 
-The nine intermediate cutoffs follow the Phase 74 fitting schedule with all 1,217 original matches plus 126 eligible December 29 issues. These 1,343 issues include the benchmark, so intermediate and whole-timeline alert scores describe the fit. The three future anchor cutoffs exclude the benchmark and use 782 issues. Four of those nine cutoffs increase. Across the nine intermediate benchmark leads, both changes lose 32 hits and remove 39 false alarms. F1 falls from .7108 to .7060. Over all 12 future leads, the combined change adds 16 hits and removes four false alarms on the benchmark. Across the 2,462 matches outside the storm it adds 22 hits and ten false alarms.
+The nine intermediate cutoffs follow the Phase 74 fitting schedule with all 1,217 original matches plus 126 eligible December 29 issues. These 1,343 issues include the benchmark, so intermediate and whole-timeline alert scores describe the fit. The three future anchor cutoffs exclude the benchmark and use 782 issues. Four of those nine cutoffs increase. Across the nine intermediate benchmark leads, both changes lose 32 hits and remove 39 false alarms. F1 falls from .7108 to .7060. Over all 12 future leads, the combined change adds 16 hits and removes four false alarms on the benchmark. Across the 2,462 matches outside the storm at issue time it adds 22 hits and ten false alarms.
 
-| Twelve future leads | Benchmark F1 | All matches outside storm F1 |
+| Twelve future leads | Benchmark F1 | Outside storm at issue time F1 |
 |---|---:|---:|
 | Current | .6910 | .6700 |
 | Motion only | .6867 | .6645 |

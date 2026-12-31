@@ -38,19 +38,19 @@ p{max-width:84ch}header p{font-size:18px}.muted,small{color:var(--muted);font-si
 <p class="muted">Moving a cutoff changes a yes or no decision. It leaves the five forecast probabilities and the ranked probability score unchanged. The chart uses all leads for the selected dates.</p>
 </section>
 <section class="notes"><div><h2>What qualifies for review</h2><p>On 561 benchmark forecasts, the four equally weighted anchors improved from 0.064210 to 0.063890. The paired 95% interval for the change was −0.000435 to −0.000081 across 10,000 resamples of storms and quiet days. Earlier research used these dates. The interval excludes model selection uncertainty.</p></div>
-<div><h2>Where uncertainty remains</h2><p>The proposal adds 126 forecasts from a single December 29 storm to 656 earlier forecasts for fitting the cutoffs. The new probabilities put 25% weight on the motion model at the three future anchors. The regional fallback and Now stay unchanged. The live system still uses the current forecast.</p></div></section>
+<div><h2>Where uncertainty remains</h2><p>The three main future cutoffs use 656 earlier issues plus 126 from one December 29 storm. The nine intermediate cutoffs use all 1,217 earlier matches plus those 126. Intermediate and full timeline alert scores include fitting data. The new probabilities put 25% weight on the motion model at the three future anchors. The regional fallback and Now stay unchanged. This report compares the two models retrospectively.</p></div></section>
 </main>
 <script>__PLOTLY__</script>
 <script>
 const panels=__PANELS__;
 const $=id=>document.getElementById(id);
 const info={
- benchmark:['Benchmark · Nov 26 – Dec 6','Only this set ranks candidates. Its 561 issues predate both cutoff fitting periods. Several components were selected using these dates.'],
+ benchmark:['Benchmark · Nov 26 – Dec 6','Only this set ranks candidates. Its 561 issues predate the three future anchor fits. They also contribute to the intermediate cutoffs. Several components were selected using these dates.'],
  prior_fit:['Earlier fit · Dec 12 – 18','These 656 issues helped set the current and proposed cutoffs. Treat the results as fit diagnostics.'],
  matched:['Original matches · Nov 26 – Dec 18','These 1,217 issues combine the benchmark and earlier fitting dates. This is a descriptive total.'],
- union:['All matches outside storm','Descriptive total of the original 1,217 matched issues and 1,245 additional matches outside the December 29 storm. This includes earlier cutoff fitting dates and many dry hours.'],
- separate:['Later dates · outside storm','These additional on-time forecasts exclude the December 29 storm group. Almost all windows were dry, so this set mainly tests false alarms.'],
- shared_storm:['Dec 28 · shared storm','These additional on-time forecasts share a storm group with December 29. They provide context for that storm.']
+ union:['Outside storm at issue time','Descriptive total of the original 1,217 matched issues and 1,245 additional matches outside the December 29 storm at issue time. Four more issues overlap the storm at a target time. Removing those leaves 2,458 matches with the same hits and false alarms.'],
+ separate:['Later dates · issue time','These additional on-time forecasts exclude the December 29 storm group at issue time. Four have a target within that group. Almost all windows were dry, so this set mainly tests false alarms.'],
+ shared_storm:['Dec 28 · shared storm','These additional on-time forecasts share a storm group with December 29 at issue time. They provide context for that storm.']
 };
 const labels={current:'Current',motion:'Motion only',lower:'Lower cutoffs only',both:'Both changes'};
 if(panels.benchmark.timeline){

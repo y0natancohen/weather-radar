@@ -433,7 +433,10 @@ def public_product(folder, name):
 
 def verify(history, folder):
     import numpy as np
-    from predictor import POLICY, wet30, wet60
+    from predictor import wet30, wet60
+
+    # Compare historical quarter-weight decisions even after the serving policy changes.
+    policy = json.loads((Path(__file__).resolve().parents[1] / "82-quarter/thresholds.json").read_bytes())
 
     with (folder / "status.csv").open() as stream:
         status = list(csv.DictReader(stream))
@@ -592,7 +595,7 @@ def verify(history, folder):
             if matched and abs(archived - record["wet"][str(h)]) > 1e-12:
                 raise ValueError("Archived anchors disagree with archived experts")
             local = forecast[h // 5]
-            threshold = POLICY["coast" if h else "grid"]["thresholds"][str(h)]
+            threshold = policy["coast" if h else "grid"]["thresholds"][str(h)]
             parity.append(
                 {
                     "issue": t,

@@ -323,7 +323,7 @@ def later(args, data, ext, day, controls, before, after, shares, split, y, out):
             controls["expanded"],
             controls,
         )
-    # A descriptive union excludes all of the storm used in the proposed refit.
+    # Keep the original issue-time split for comparison. Four issues have targets that overlap the refit storm.
     union = np.r_[data["issue"][data["matched_split"] > 0], times[~same_storm]]
     combined = np.vstack([before, a[~same_storm]])
     changed = np.vstack([after, b[~same_storm]])

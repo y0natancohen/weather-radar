@@ -6,7 +6,7 @@ The dataset contains 21,515 issues. Of these, 21,443 have all four targets. The 
 
 The December 30 snapshot adds 8,645 unique issues, 8,598 with all four targets. The [registered benchmark](../coast-benchmark/DECISIONS.md), v7 conversion, model weights and serving configuration stay unchanged. The [next tasks](../../RESEARCH_TODO.md) require separate decisions.
 
-[Chronology and eligibility](SPLITS.md) · [Rainfall and event counts](counts.md) · [Machine-readable coverage and per-lead totals](coverage.json)
+[Historical split](SPLITS.md) · [Issue eligibility and leakage](ELIGIBILITY.md) · [Rainfall and event counts](counts.md) · [Machine-readable coverage and per-lead totals](coverage.json)
 
 Class totals include all observed anchors without design weights. Heavy+ and burst counts cover future leads only. Pairs count issue–lead forecasts. Times count distinct verification timestamps. The regional partition rows describe all observed anchors on issues with at least one original lead in that partition. Use the preserved masks for model evaluation. These selections overlap. Count a UTC issue only once.
 

@@ -80,7 +80,11 @@ def trajectory_features(pair, index, lead):
     return np.sqrt(np.concatenate([point, local], axis=-1)[10:-10, 10:-10])
 
 
-def predict(projected, local, areas, tracks, images, trajectories):
+def predict(projected, local, areas, tracks, images, trajectories, *, leads=None):
+    if leads is None:
+        leads = LEADS
+    if not leads or any(h not in range(5, 61, 5) for h in leads) or len(set(leads)) != len(leads):
+        raise ValueError("Expected unique five-minute motion leads through +60")
     points = projected[:, :, 2:-2, 2:-2].transpose(0, 2, 3, 1)
     context = [
         np.concatenate([areas[h], track, patch_features(image)], axis=-1)
@@ -88,7 +92,7 @@ def predict(projected, local, areas, tracks, images, trajectories):
     ]
     anchors = (0, 15, 30, 60)
     result = {}
-    for i, lead in enumerate(LEADS):
+    for i, lead in enumerate(leads):
         right = int(np.searchsorted(anchors, lead))
         left = right - 1
         w = (lead - anchors[left]) / (anchors[right] - anchors[left])

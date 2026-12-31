@@ -206,11 +206,11 @@ def transition_design(frames, fields):
     return _design(frames, fields)[0]
 
 
-def predict_grid(frames, fields):
+def predict_grid(frames, fields, *, leads=motion.LEADS):
     anchors, context, flow = _design(frames, fields)
-    steps = [(h + 10) // 5 for h in motion.LEADS]
+    steps = [(h + 10) // 5 for h in leads]
     trajectories = [learned.tr.forecast(frames, flow[k], steps) for k in ("rank", "lk")]
-    return (*_anchors(*anchors), motion.predict(*context, trajectories), context)
+    return (*_anchors(*anchors), motion.predict(*context, trajectories, leads=leads), context)
 
 
 def predict_with_base(frames, fields):

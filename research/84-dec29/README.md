@@ -1,5 +1,7 @@
 # December 29 Coast rain
 
+For the selected policy, native replay and rollout steps, see the [Coast motion release](RELEASE.md). The study below describes the comparison before promotion. Reproduce it at commit `89c8654`.
+
 See the [full champion comparison](REVIEW.md) for the fixed-cutoff experiment across the archive. The table below refits cutoffs for each model.
 
 The proposed correction caught **34 of 43 wet five-minute windows**, up from 26. It also signaled rain for **49 dry windows**, up from 32. The extra fitting data come from one storm group. These are retrospective results. The forecast archive, production policy and official benchmark remain unchanged.

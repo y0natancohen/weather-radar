@@ -2,12 +2,9 @@
 
 import argparse
 import json
-import shutil
 import subprocess
 import tempfile
-from copy import deepcopy
 from pathlib import Path
-from unittest.mock import patch
 
 import numpy as np
 from candidate84 import MODEL, predictor
@@ -42,18 +39,13 @@ def snapshot(issue, wet, shares):
     }
 
 
-def checks(review, policy, dest):
+def checks(native, policy, dest):
     cut = [policy["grid"]["thresholds"]["0"]] + [
         policy["coast"]["thresholds"][str(h)] for h in range(5, 61, 5)
     ]
-    with np.load(review / "projections.npz") as data:
+    with np.load(native) as data:
         times, values, mass, shares = (data[k] for k in ("issue", "wet", "bars", "shares"))
-    # The current reader binds the peak class names to a single configured model ID.
-    with (
-        patch.object(mobile, "QUARTER_MODEL", MODEL),
-        patch.object(mobile, "POLICY", policy),
-        dest.open("w") as stream,
-    ):
+    with dest.open("w") as stream:
         for i, issue in enumerate(times.tolist()):
             row = snapshot(issue, values[i].tolist(), shares[i].tolist())
             phone = mobile.forecast(row, COAST, "coast", issue + 120, timeline=True)
@@ -68,21 +60,20 @@ def checks(review, policy, dest):
             print(json.dumps([row, predictions], allow_nan=False), file=stream)
 
 
-def verify(review):
+def verify(review, native):
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
-        shutil.copytree(
-            SERVING / "public", root / "public", ignore=shutil.ignore_patterns("node_modules", ".wrangler")
-        )
-        policy = deepcopy(predictor.POLICY)
-        policy["coast"]["thresholds"] = json.loads((review / "coast-cutoffs.json").read_text())
-        (root / "champion.json").write_text(json.dumps(dict(predictor.CONFIG, model=MODEL)))
-        (root / "thresholds.json").write_text(json.dumps(policy))
-        checks(review, policy, root / "cases.jsonl")
-        subprocess.run(["bun", str(HERE / "readers84.ts"), folder], check=True)
+        if predictor.CONFIG["model"] != MODEL or predictor.POLICY["coast"]["thresholds"] != json.loads(
+            (review / "coast-cutoffs.json").read_text()
+        ):
+            raise ValueError("Serving policy differs from reviewed Coast fit")
+        checks(native, predictor.POLICY, root / "cases.jsonl")
+        subprocess.run(["bun", str(HERE / "readers84.ts"), folder, str(SERVING)], check=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("review", type=Path)
-    verify(parser.parse_args().review)
+    parser.add_argument("native", type=Path)
+    args = parser.parse_args()
+    verify(args.review, args.native)

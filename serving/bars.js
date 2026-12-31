@@ -1,7 +1,7 @@
 "use strict";
 
-const forecastScale = "peak3-v1";
-const quarterModel = "quarter82_spatial";
+const forecastScale = "peak3-v2";
+const peakModels = new Set(["quarter82_spatial", "coast84_motion25"]);
 const classNames = ["Dry", "Very light", "Light", "Moderate", "Heavy"];
 const rateNames = ["Dry", "Light", "Moderate", "Heavy", "Violent"];
 let displayNames;
@@ -14,7 +14,7 @@ function element(tag, text, css) {
 }
 
 function setIntensityLabels(model) {
-  const names = model === quarterModel ? rateNames : classNames;
+  const names = peakModels.has(model) ? rateNames : classNames;
   if (displayNames === names) return;
   displayNames = names;
   document.getElementById("legend").replaceChildren();

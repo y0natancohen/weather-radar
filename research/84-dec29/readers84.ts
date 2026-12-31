@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {resolve} from "node:path";
 
 const root = process.argv[2];
-const {default: worker} = await import(resolve(root, "public/worker.ts"));
+const {default: worker} = await import(resolve(process.argv[3], "public/worker.ts"));
 const forecasts = new Map<string, unknown>();
 const env = {
   PUBLISH_KEY: "offline",

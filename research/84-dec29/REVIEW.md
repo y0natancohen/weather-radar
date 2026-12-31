@@ -1,5 +1,7 @@
 # Coast champion review · December 30, 2026
 
+This comparison records the pre-promotion decision. Run these historical commands at commit `89c8654`. See the [release](RELEASE.md) for the final configuration and native replay.
+
 **Advance coast84_motion25 for champion review.** The official comparison returns REVIEW, pending approval. The motion model improves forecast probabilities at all three future benchmark leads. Lower cutoffs explain the increase in rain detection. The proposed combination catches fewer heavy windows than the same cutoffs applied to current probabilities.
 
 ## Controlled comparison
@@ -53,7 +55,7 @@ Combined F1 improves by .0283. The paired 95% interval spans −.0363 to +.1144.
 
 ## Full timeline and readers
 
-Refit the nine intermediate cutoffs separately on the same 782 issues as the proposed future anchors. Four of those nine cutoffs increase. Across the nine intermediate benchmark leads, both changes lose 32 hits and remove 39 false alarms. F1 falls from .7108 to .7060. Over all 12 future leads, the combined change adds 16 hits and removes four false alarms on the benchmark. Across the 2,462 matches outside the storm it adds 22 hits and ten false alarms.
+The nine intermediate cutoffs follow the Phase 74 fitting schedule with all 1,217 original matches plus 126 eligible December 29 issues. These 1,343 issues include the benchmark, so intermediate and whole-timeline alert scores describe the fit. The three future anchor cutoffs exclude the benchmark and use 782 issues. Four of those nine cutoffs increase. Across the nine intermediate benchmark leads, both changes lose 32 hits and remove 39 false alarms. F1 falls from .7108 to .7060. Over all 12 future leads, the combined change adds 16 hits and removes four false alarms on the benchmark. Across the 2,462 matches outside the storm it adds 22 hits and ten false alarms.
 
 | Twelve future leads | Benchmark F1 | All matches outside storm F1 |
 |---|---:|---:|

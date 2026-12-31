@@ -5,7 +5,7 @@ import csv
 from pathlib import Path
 
 import numpy as np
-from candidate84 import MODEL, predictor
+from candidate84 import MODEL, PRIOR_POLICY, predictor
 from dec29 import (
     ANCHORS,
     DIRECT,
@@ -30,7 +30,7 @@ MOTION = "607b9202188c29beb2f901d57713b5a844d61e07b981911ae6a1b3c8f76c6a7f"
 EXPERTS = "14d0c80f11ade03cc07eac7a8a8133d81ae0852d10e54887ca5330a1626678d7"
 OTHER = np.array(predictor.INTERMEDIATE) // 5
 FUTURE = ANCHORS[1:]
-CURRENT = thresholds(predictor.POLICY, True)[1:]
+CURRENT = thresholds(PRIOR_POLICY, True)[1:]
 
 
 def fits(wet, labels):
@@ -281,7 +281,7 @@ def later(args, data, ext, day, controls, before, after, shares, split, y, out):
     np.testing.assert_array_equal(
         prior,
         [
-            predictor.POLICY["coast"]["thresholds"][str(h)]
+            PRIOR_POLICY["coast"]["thresholds"][str(h)]
             for h in predictor.INTERMEDIATE
         ],
     )
@@ -340,7 +340,7 @@ def later(args, data, ext, day, controls, before, after, shares, split, y, out):
         controls,
     )
     old = np.array(
-        [predictor.POLICY["coast"]["thresholds"][str(t)] for t in range(5, 61, 5)]
+        [PRIOR_POLICY["coast"]["thresholds"][str(t)] for t in range(5, 61, 5)]
     )
     new = np.array([policy[t] for t in range(5, 61, 5)])
     for name, pre, post, labels in (

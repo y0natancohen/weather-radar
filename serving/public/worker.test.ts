@@ -16,7 +16,7 @@ function snapshot(time = issue) {
   const shares = matrix([0, 0, 0.25, 0.75]);
   shares[4][0] = [1, 0, 0, 0];
   return {
-    model: "quarter82_spatial", issue_time: time, scan_time: time - 600,
+    model: "coast84_motion25", issue_time: time, scan_time: time - 600,
     grid: bounds, coast_cell: [0, 4],
     intermediate: Object.fromEntries([5, 10, 20, 25, 35, 40, 45, 50, 55].map(h => [h, matrix(0.5)])),
     leads: [0, 15, 30, 60].map(minutes => {
@@ -28,7 +28,7 @@ function snapshot(time = issue) {
 }
 
 function setup(initial: unknown = snapshot()) {
-  const data = new Map<string, unknown>([["champion-quarter82", initial]]);
+  const data = new Map<string, unknown>([["champion-coast84", initial]]);
   const reads: string[] = [];
   const writes: string[] = [];
   const env = {PUBLISH_KEY: "test-only", ASSETS: {fetch: async () => new Response(null)}, FORECASTS: {
@@ -54,8 +54,8 @@ function setup(initial: unknown = snapshot()) {
 test("a single snapshot supplies both phone intensity and the matching station forecast", async () => {
   const {forecast, reads} = setup();
   const result = await (await forecast(station)).json();
-  expect(reads).toEqual(["champion-quarter82"]);
-  expect(result.model).toBe("quarter82_spatial");
+  expect(reads).toEqual(["champion-coast84"]);
+  expect(result.model).toBe("coast84_motion25");
   expect(result.grid.model).toBe(result.model);
   expect(result.coast.model).toBe(result.model);
   expect(result.grid.issued_at).toBe(result.coast.issued_at);
@@ -71,7 +71,7 @@ test("a single snapshot supplies both phone intensity and the matching station f
       lead_minutes: Number(lead), target_at: future[i].target_at, wet_probability: 0.5,
       rain_threshold: future[i].rain_threshold, rain_signal: future[i].rain_signal
     });
-    expect(future[i].rain_signal).toBe(i > 0);
+    expect(future[i].rain_signal).toBe(true);
   }
 });
 
@@ -95,12 +95,12 @@ test("the station and city retain distinct wet intensity distributions at each l
 test("only the matched station uses the new +30 cutoff", async () => {
   const data = snapshot();
   const lead = data.leads[2];
-  lead.wet_probability[4][0] = 0.42;
-  lead.wet_probability[0][3] = 0.42;
+  lead.wet_probability[4][0] = 0.30;
+  lead.wet_probability[0][3] = 0.30;
   const {forecast} = setup(data);
   const coast = await (await forecast(station)).json();
   const regional = await (await forecast(city)).json();
-  expect(coast.grid.forecasts[2].rain_threshold).toBe(0.45215309234592216);
+  expect(coast.grid.forecasts[2].rain_threshold).toBe(0.3092376181212507);
   expect(coast.grid.forecasts[2].rain_signal).toBe(false);
   expect(coast.coast.forecasts[1].rain_signal).toBe(false);
   expect(regional.grid.forecasts[2].rain_signal).toBe(true);
@@ -166,7 +166,7 @@ test("only the publisher can write the configured champion and observations requ
   revised.leads[0].wet_probability[0][0] = 0.7;
   expect((await publish(revised)).status).toBe(409);
   expect((await publish(snapshot(issue - 300))).status).toBe(409);
-  expect(writes).toEqual(["champion-quarter82"]);
+  expect(writes).toEqual(["champion-coast84"]);
 });
 
 test("invalid snapshots cannot replace or impersonate the active champion", async () => {
@@ -310,5 +310,6 @@ test("old browser tabs cannot label peak rates with the accumulation legend", as
     expect((await res.json()).error.message).toContain("Reload");
   }
   expect(reads).toHaveLength(0);
-  expect((await post({Origin: "https://example.org", "X-Rain-Scale": "peak3-v1"})).status).toBe(200);
+  expect((await post({Origin: "https://example.org", "X-Rain-Scale": "peak3-v1"})).status).toBe(409);
+  expect((await post({Origin: "https://example.org", "X-Rain-Scale": "peak3-v2"})).status).toBe(200);
 });

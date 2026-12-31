@@ -16,7 +16,7 @@ LEADS = (0, *FUTURE_LEADS)
 BOUNDARIES = ("rain", "moderate_plus", "heavy_plus", "violent")
 CONTRACT = dict(version=VERSION, metric_id=METRIC, target_id=RATE_TARGET,
                 leads=list(LEADS), classes=list(RATE_CLASSES))
-REFERENCE_SHA256 = "5e8667a90d84f7f9a2c18086f6415286219590df435ba2fa98a47c5e64a69d8b"
+REFERENCE_SHA256 = "dcd79281ade94f7c7974c13f06f84139d418c81cce5c27e00a840b026e85a768"
 
 
 def unique_fields(pairs):

@@ -18,7 +18,7 @@
 
 ### Follow-ups from [PR #73](https://github.com/y0natancohen/weather-radar/pull/73)
 
-Use [quarter82_spatial](research/82-quarter/RELEASE.md) as the baseline. Keep one five-category forecast. Rank by [normalized RPS](research/coast-benchmark/DECISIONS.md) alone, weighting Now, +15, +30 and +60 equally. Use the [split review](#unified-coast-dataset) before claiming gains on independent storms. The matched observations informed research.
+Use [coast84_motion25](research/84-dec29/RELEASE.md) as the baseline. Keep one five-category forecast. Rank by [normalized RPS](research/coast-benchmark/DECISIONS.md) alone, weighting Now, +15, +30 and +60 equally. Use the [split review](#unified-coast-dataset) before claiming gains on independent storms. The matched observations informed research.
 
 - [x] [Investigate rain occurrence](research/83-occurrence/README.md). Reproduced 56/138 Heavy+ and 30/69 burst misses across all matched forecasts. Separated wet probabilities, decisions and visibility. Keep current cutoffs.
 - [ ] **Rain starting after a dry issue.** After split review, compare a shared model with longer radar history and evolving motion against equal hour weights and shared motion. Check +60 onsets, dry false alarms and newly warned episodes alongside the four-anchor RPS. Keep the verified issue state diagnostic only.

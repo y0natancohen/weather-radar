@@ -55,7 +55,7 @@ class DecisionTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 d.release({**saved, key: "wrong"})
 
-    def test_active_policy_uses_only_reviewed_coast_future_anchors(self):
+    def test_quarter_policy_uses_only_reviewed_coast_future_anchors(self):
         import sys
         from unittest.mock import patch
 
@@ -64,7 +64,7 @@ class DecisionTest(unittest.TestCase):
 
         original = d.release(current.read(d.HERE / "decision.json"))
         policy = current.release_policy(original)
-        self.assertEqual(policy, current.read(d.SERVING / "thresholds.json"))
+        self.assertEqual(policy, current.read(current.HERE / "thresholds.json"))
         self.assertEqual(policy["grid"], original["grid"])
         self.assertNotIn("0", policy["coast"]["thresholds"])
         for lead in d.LEADS:

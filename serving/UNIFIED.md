@@ -4,19 +4,19 @@ The phone needs one forecast for the requested point. The former API read two in
 
 ## Regional release
 
-The `quarter82_spatial` champion uses `station_grid_quarter` and the [Phase 69 grid](../research/69-regional-release/README.md). Use a neural blend at +15 and conditional occurrence at +30. Keep Phase 59 Now. Use the [Phase 70 neural model](../research/70-dual-hour/README.md) at +60. For matched Coast use motion at +15 and blend five class masses with 43.07% Phase 64 radar at +30 and 28.90% neural radar at +60. Only the private grid carries the Phase 64 +30 station probability.
+The `coast84_motion25` champion uses `station_grid_coast84` and the [Phase 69 grid](../research/69-regional-release/README.md). Use a neural blend at +15 and conditional occurrence at +30. Keep Phase 59 Now. Use the [Phase 70 neural model](../research/70-dual-hour/README.md) at +60. For matched Coast use motion at +15 and blend five class masses with 43.07% Phase 64 radar at +30 and 28.90% neural radar at +60. At the matched station, blend each fused future rain probability with 25% motion before interpolating. Keep the wet class mix. The private grid carries the Phase 64 +30 input and three anchor motion values in `coast_motion`.
 
 The [Phase 74 timeline](../research/74-timeline/README.md) averages motion probability with time interpolation between the final anchors. Keep raw motion matrices inside the private grid. The compiler validates and replaces them with nine blended matrices keyed by lead before publication. A missing or invalid matrix fails the issue. Preserve the previous valid forecast until its normal expiry.
 
-The Worker reads and writes `champion-quarter82`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-quarter82`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
+The Worker reads and writes `champion-coast84`. The previous key belongs to the previous Worker. Seed the new key before switching versions. Keep the stable private source product `grid` for monitoring. Its receipt records `regional-grid-coast84`. If a saved grid belongs to a previous model, the writer must never relabel that issue. Use a newer issue for migration.
 
-Browser forecast requests must send `X-Rain-Scale: peak3-v1` from the updated legend script. A tab still using accumulation labels receives HTTP 409 with a reload prompt. Apply this check to public, owner and direct browser requests. The private bridge and non-browser probes can still request the versioned forecast without browser headers.
+Browser forecast requests must send `X-Rain-Scale: peak3-v2` from the updated legend script. A tab with the old model-specific legend receives HTTP 409 with a reload prompt. Apply this check to public, owner and direct browser requests. The private bridge and non-browser probes can still request the versioned forecast without browser headers.
 
 ## Quarter-weight intensity
 
-[Phase 82](../research/82-quarter/README.md) uses `quarter82_spatial` with `station_grid_quarter`. Select this pair only with a matching Coast policy. Reuse existing grid projections with no new network requests. Mark the private input revision `regional-grid-quarter82` and require two conditional distributions in `station_rate`. Reject stale grids from a different revision. Preserve the last valid snapshot until normal expiry on failure.
+The Coast motion champion retains [Phase 82](../research/82-quarter/README.md) conditional intensity. Require the matching Coast motion policy. Reuse existing grid projections with no new network requests. Mark the private input revision `regional-grid-coast84` and require two conditional distributions in `station_rate`. Reject stale grids from a different revision. Preserve the last valid snapshot until normal expiry on failure.
 
-Translate all anchors to peak-rate classes after station fusion. Apply the spatial result only for matched Coast at +15 and +30. Strip the private fields. Keep eyewitness tags and old replays on their original scales. Stage a new issue, separate receipts, matching readers and Worker key `champion-quarter82` together. Retain the old key and files for rollback. Use the [refitted policy and native benchmark](../research/82-quarter/RELEASE.md).
+Translate all anchors to peak-rate classes after station fusion. Apply the spatial result only for matched Coast at +15 and +30. Strip the private fields. Keep eyewitness tags and old replays on their original scales. Stage a new issue, separate receipts, matching readers and Worker key `champion-coast84` together. Retain the old key and files for rollback. Use the [refitted policy and native benchmark](../research/84-dec29/RELEASE.md).
 
 ## Implementation plan
 

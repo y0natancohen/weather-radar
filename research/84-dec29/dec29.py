@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
-from candidate84 import MODEL, correct
+from candidate84 import MODEL, PRIOR_POLICY, correct
 from capture import START, STOP
 
 R = Path(__file__).resolve().parents[1]
@@ -185,7 +185,7 @@ def evaluate(history, day, motion, replay, bench, out):
         best_threshold(list(zip(unchanged[:, j].tolist(), truth[:, j].tolist(), strict=True)))
         for j in range(1, 4)
     ]
-    current = thresholds(read_json(R.parent / "serving/thresholds.json")[0], True)[1:]
+    current = thresholds(PRIOR_POLICY, True)[1:]
     panels = {}
     for name, sel in (("benchmark", test), ("prior_fit", ~test)):
         labels = history["y"][historical[sel]]
@@ -206,7 +206,7 @@ def evaluate(history, day, motion, replay, bench, out):
 
 
 def target_rows(history, day, result):
-    policy = read_json(R.parent / "serving/thresholds.json")[0]
+    policy = PRIOR_POLICY
     cuts = np.array([thresholds(policy, m) for m in day["matched"]])
     calls = {"archived": day["wet"] >= day["issued_cut"], "current": day["wet"] >= cuts}
     for name in ("registered", "expanded", "cutoff_only"):

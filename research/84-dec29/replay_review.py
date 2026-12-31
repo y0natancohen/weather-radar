@@ -6,17 +6,14 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
-from unittest.mock import patch
 
 import numpy as np
-from candidate84 import MotionPredictor, predictor
+from candidate84 import BASELINE, predictor
 from project import GRID, REGION, archive, frames, open_history
 from replay82 import mobile
 from score import checksum
 
 WEEK = "1a46c15b63c3d5ffa090fa2173e59b9461a9c9dbd2dcf9f28a11c477b2da842a"
-FUTURE = predictor.LEADS[1:]
-ALL = tuple(range(5, 61, 5))
 
 
 def records(path):
@@ -47,11 +44,9 @@ def task(job):
     t, raw, station, published = job
     images = [archive.decode(p) for p in raw]
     REGION.motion.model()
-    # Share the two flow fields and the regional projection across all twelve leads.
-    with patch.object(REGION.motion, "LEADS", ALL):
-        grid = GRID.build_grid(datetime.fromtimestamp(t, UTC), images)
+    grid = GRID.build_grid(datetime.fromtimestamp(t, UTC), images)
     x, y = predictor.station_cell(grid["grid"])
-    extra = [grid["motion"].pop(str(h))[y][x] for h in FUTURE]
+    extra = grid["coast_motion"]
     other = [grid["motion"][str(h)][y][x] for h in predictor.INTERMEDIATE]
     if station is None:
         return t, extra, other, None, None
@@ -59,8 +54,8 @@ def task(job):
         raise ValueError("Station unavailable at publication")
     grid["published_at"] = published
     coast = dict(station, station="coast")
-    base = predictor.CHAMPION.predict(grid, coast, published)
-    candidate = MotionPredictor().predict(dict(grid, coast_motion=extra), coast, published)
+    base = BASELINE.predict({k: v for k, v in grid.items() if k != "coast_motion"}, coast, published)
+    candidate = predictor.CHAMPION.predict(grid, coast, published)
     output = []
     for snap in (base, candidate):
         if snap["coast_cell"] != [x, y]:

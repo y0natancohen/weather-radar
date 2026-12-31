@@ -18,7 +18,7 @@ MAP = json.loads((ROOT / "research/coast-benchmark/v7-rate-map.json").read_bytes
 class QuarterTest(unittest.TestCase):
     def setUp(self):
         self.grid, self.coast = inputs()
-        self.model = predictor.CHAMPION
+        self.model = predictor.QuarterPredictor(CONFIG)
 
     def test_factory_requires_matching_policy_and_identity(self):
         with self.assertRaisesRegex(ValueError, "thresholds"):
@@ -30,7 +30,10 @@ class QuarterTest(unittest.TestCase):
         with patch.dict(predictor.POLICY["coast"], predictor=V7["predictor"]):
             with self.assertRaisesRegex(ValueError, "thresholds"):
                 predictor.load_predictor(CONFIG)
-        self.assertIsInstance(predictor.load_predictor(CONFIG), predictor.QuarterPredictor)
+        with self.assertRaisesRegex(ValueError, "thresholds"):
+            predictor.load_predictor(CONFIG)
+        with patch.dict(predictor.POLICY["coast"], predictor=CONFIG["predictor"]):
+            self.assertIsInstance(predictor.load_predictor(CONFIG), predictor.QuarterPredictor)
 
     def test_rejects_incomplete_or_leaked_rate_inputs(self):
         for bad in (None, RATES[:1], RATES + [RATES[0]], [RATES[0], [1, 0, 1, 0]]):

@@ -1,5 +1,7 @@
 # Reproduce Phase 83 without publishing
 
+Use commit `a3e4ebc` for this historical study. It pins the Phase 82 forecast, benchmark and thresholds together.
+
 Use the repository root, Python 3.12 and the project lock. The scientific run uses archived observations only. The scripts never write a production model, activate a policy, or rebuild the official benchmark. Protect the output directory as private. Each replay writes synthetic and actual timestamps into separate fields.
 
 ## Inputs

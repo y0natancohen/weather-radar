@@ -8,7 +8,7 @@ const submit = (path: string, body: string, headers = {}) => new Request(origin 
 
 test("forwards the owner forecast to the private versioned forecast endpoint", async () => {
   const body = JSON.stringify({place: "home"});
-  const response = await privateApi(submit("/api/owner-forecast", body, {Cookie: "private", Authorization: "private", "X-Rain-Scale": "peak3-v1"}), {
+  const response = await privateApi(submit("/api/owner-forecast", body, {Cookie: "private", Authorization: "private", "X-Rain-Scale": "peak3-v2"}), {
     async fetch(req) {
       expect(req.url).toBe("https://weather.internal/call");
       expect(await req.json()).toEqual({action: "forecast", input: {place: "home"}});

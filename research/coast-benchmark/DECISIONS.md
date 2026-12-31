@@ -1,8 +1,8 @@
 # Unified champion review
 
-Use [one Coast dataset with chronological roles](../coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. A further 656 matched issues supplied the rain cutoff fit. Keep added observations unassigned pending eligibility review.
+Use [one Coast dataset with chronological roles](../coast-history/SPLITS.md). The 561 benchmark issues determine the official RPS. The three future anchor cutoffs use 656 earlier issues plus 126 on-time December 29 issues. The nine intermediate cutoffs use all 1,217 original matches plus those 126. Keep other additions unassigned pending eligibility review.
 
-Use `v3-peak3` at matched Coast. The [release](../82-quarter/RELEASE.md) replaces the [translated v7 reference](REPLAY.md) with native quarter82_spatial forecasts on the same 561 issues. The research loop and promotion command both call `rps_score.compare`. Keep the separate radar tracker judge for historical experiments.
+Use `v3-peak3` at matched Coast. The [release](../84-dec29/RELEASE.md) replaces the [quarter-weight reference](../82-quarter/RELEASE.md) with native coast84_motion25 forecasts on the same 561 issues. The research loop and promotion command both call `rps_score.compare`. Keep the separate radar tracker judge for historical experiments.
 
 ## Target and ranking
 
@@ -14,7 +14,7 @@ For each forecast compute squared probability error at the Rain, Moderate+, Heav
 
 Use Python 3.12 from the checkout root. Set `HISTORY` to the private [Coast dataset](../coast-history/README.md), `history.npz`. Its 21,515 unique issues include 1,217 matched issues. The builder checks the snapshot digest and uses the registered scoring mask. The other matched issues support cutoff fitting. Additional observations stay unassigned until the [split review](../../RESEARCH_TODO.md). In research exports, `benchmark` and `cutoff_fit` identify the purpose of each statistic. Only the benchmark score ranks models.
 
-Set `INCUMBENT` to the [native submission](../82-quarter/RELEASE.md#reproduce). The builder checks overlapping gauge minutes and writes the reference predictions and verification labels for the scorer. The scorer checks the benchmark digest and configured incumbent. Apply the [training-only v7 map](v7-rate-map.json) only within the predictor. Never translate a native rate submission twice. Keep all issue-level files outside Git.
+Set `INCUMBENT` to the [native submission](../84-dec29/RELEASE.md#reproduce). The builder checks overlapping gauge minutes and writes the reference predictions and verification labels for the scorer. The scorer checks the benchmark digest and configured incumbent. Apply the [training-only v7 map](v7-rate-map.json) only within the predictor. Never translate a native rate submission twice. Keep all issue-level files outside Git.
 
 ```sh
 r=research/coast-benchmark

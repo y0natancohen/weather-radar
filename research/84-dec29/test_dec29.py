@@ -114,12 +114,13 @@ class PredictorTest(unittest.TestCase):
         from copy import deepcopy
 
         import predictor
-        from candidate84 import MotionPredictor
+        from candidate84 import BASELINE
         from test_predictor import inputs
 
         grid, coast = inputs()
-        candidate = MotionPredictor()
-        old = predictor.CHAMPION.predict(grid, coast, 1850)
+        candidate = predictor.CHAMPION
+        prior = {k: v for k, v in grid.items() if k != "coast_motion"}
+        old = BASELINE.predict(prior, coast, 1850)
         motion = [0.1, 0.2, 0.3]
         grid["coast_motion"] = motion
         before = deepcopy(grid)
@@ -137,7 +138,7 @@ class PredictorTest(unittest.TestCase):
             fallback = candidate.predict(grid, packet, 1850)
             self.assertIsNone(fallback["coast_cell"])
             self.assertEqual(
-                fallback["leads"], predictor.CHAMPION.predict(inputs()[0], packet, 1850)["leads"]
+                fallback["leads"], BASELINE.predict(prior, packet, 1850)["leads"]
             )
         with self.assertRaises(ValueError):
             candidate.predict(dict(grid, coast_motion=[0, -1, 0]), coast, 1850)

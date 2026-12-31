@@ -55,7 +55,7 @@ function openPage({owner = false, response, now = Date.now} = {}) {
     navigator: {geolocation: {getCurrentPosition(success, error, options) { positions.push({success, error, options}); }}},
     localStorage: {getItem() { return "current"; }, setItem() {}},
     fetch: (path, {body, headers}) => {
-      expect(headers["X-Rain-Scale"]).toBe("peak3-v1");
+      expect(headers["X-Rain-Scale"]).toBe("peak3-v2");
       paths.push(path);
       forecasts.push(JSON.parse(body));
       return response ? Promise.resolve(Array.isArray(response) ? response.shift() : response) : new Promise(() => {});
@@ -454,9 +454,9 @@ test("incomplete, reordered or mixed-issue timelines cannot degrade to anchor in
   }
 });
 
-test("the quarter reader uses peak-rate labels and requires the five-minute timeline", async () => {
+test.each(["quarter82_spatial", "coast84_motion25"])("%s uses peak-rate labels and requires the five-minute timeline", async (model) => {
   const data = timelineData();
-  data.model = data.grid.model = "quarter82_spatial";
+  data.model = data.grid.model = model;
   const page = await homeForecast(() => issueTime, data);
   expect(page.getElementById("legend").children.map(item => item.children[1]))
     .toEqual(["Dry", "Light", "Moderate", "Heavy", "Violent"]);

@@ -17,10 +17,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "67-latency"))
 import latency
 import predictor
+
 from decisions import counts
 
 from research.rain_target import observed
 
+HISTORICAL = json.loads((HERE.parent / "82-quarter/champion.json").read_bytes())
+POLICY = json.loads((HERE.parent / "82-quarter/thresholds.json").read_bytes())
 radar = latency.radar
 grid = radar.grid
 LEADS = grid.LIVE_HORIZONS
@@ -58,7 +61,7 @@ def point(frames, extra, issue):
         raise ValueError("Expected four scans aged 10 to 25 minutes")
     slot = datetime.fromtimestamp(issue, UTC)
     if not extra:
-        field = grid.build_grid(slot, frames)
+        field = grid.build_grid(slot, frames, config=HISTORICAL)
     else:
         # Shift both flow trackers, dual-flow network inputs and growth
         # projections together. Never persist the synthetic grid.
@@ -75,7 +78,7 @@ def point(frames, extra, issue):
             ),
             patch.object(grid.live, "features", lambda f, s: features(f, shifted(s))),
         ):
-            field = grid.build_grid(slot, frames)
+            field = grid.build_grid(slot, frames, config=HISTORICAL)
     x, y = predictor.station_cell(field["grid"])
     p = [lead["wet_probability"][y][x] for lead in field["leads"]]
     return p, field["station_radar_30"]
@@ -121,7 +124,7 @@ def verify_strict(scores, strict):
             expected = archive[key][idx]
         actual = np.array([scores["strict", t][0][j] for t in strict])
         np.testing.assert_allclose(actual, expected, atol=1e-10, rtol=0)
-        cutoff = predictor.POLICY["grid"]["thresholds"][str(h)]
+        cutoff = POLICY["grid"]["thresholds"][str(h)]
         np.testing.assert_array_equal(actual >= cutoff, expected >= cutoff)
 
 
@@ -183,7 +186,7 @@ def paired_delta(minutes, targets, loss_change):
 
 def predictions(arm, product, lead, keys, prior, scores, station):
     original = lead + 15 if arm == "prior" else lead
-    cutoff = predictor.POLICY[product]["thresholds"][str(original)]
+    cutoff = POLICY[product]["thresholds"][str(original)]
     j = LEADS.index(original)
     values = []
     for t in keys:
